@@ -1,0 +1,51 @@
+{
+  "0.1.0": {
+    "lead": "Welcome to nexdesign. Design posts, flyers, cards, slides and moving pictures on your own server, from a template or a blank page, alone or with others.",
+    "sections": [
+      {
+        "title": "A thousand templates",
+        "where": "Sidebar › Templates",
+        "body": "For clubs, birthdays, families, weddings, holidays, sales and food, in formats from an Instagram story to a poster. Filter by format and occasion, star your favorites, and moving templates play when you point at them. Offer your own designs to everybody on the server as templates."
+      },
+      {
+        "title": "Designing",
+        "where": "Open a design › Tools on the left",
+        "body": "Text with fonts from Google Fonts and your own, shapes with text inside, frames for photos, tables, charts from a CSV file, QR codes, drawing, and thousands of icons, illustrations and emoji. Color palettes and font pairs in one click, removing the background in the browser, find and replace with Ctrl + F."
+      },
+      {
+        "title": "Motion",
+        "where": "Open a design › Animate",
+        "body": "Elements come and go with animations, pages change with transitions, also gliding from one page to the next. A timeline sets when something appears; you draw paths yourself. Moving stickers bring life onto the page."
+      },
+      {
+        "title": "Presenting and downloading",
+        "where": "Open a design › Present and Download",
+        "body": "Present full screen with click steps and a presenter view with notes. Download as PNG, JPG, WebP, print PDF, PowerPoint with its animations, MP4, WebM and GIF. “Change format …” makes adapted copies in one or several formats."
+      },
+      {
+        "title": "Together",
+        "where": "Open a design › Share …, Comments and Versions",
+        "body": "Share designs and folders with other accounts to view or to edit, or through a link for guests. Comments keep track of what is missing; earlier versions come back. One person edits at a time, the others watch and can take over."
+      },
+      {
+        "title": "Brand sets",
+        "where": "Sidebar › Brand sets",
+        "body": "The colors, fonts and logos of a club or a firm in one place, at hand while you design."
+      },
+      {
+        "title": "Photos and texts with AI",
+        "where": "Settings › Server › Services and AI provider",
+        "body": "Free photos from Openverse, and with a key of your own from Pexels, Pixabay and Unsplash; the credit line goes onto the page by itself. Photos from Immich once you connect it. With an AI provider, nexdesign rephrases, shortens, lengthens and translates texts, or fills a template's texts from a few words.",
+        "operator": true
+      }
+    ],
+    "smallTitle": "Also",
+    "small": [
+      "Elements copied in Canva can be pasted, with their texts, shapes and positions.",
+      "A .nexdesign file takes a whole design with its images and fonts to any nexdesign.",
+      "nexnotes and nexlore insert designs into notes, after one click under Settings › My account › Connections.",
+      "On a phone you view, present and download your designs; nexdesign installs as an app.",
+      "A REST API and an MCP server, each key with its own rights and folders."
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "0.1.0": {
+    "lead": "Willkommen bei nexdesign. Hier gestaltest du Beiträge, Flyer, Karten, Folien und bewegte Bilder auf deinem eigenen Server, aus einer Vorlage oder auf einer leeren Seite, allein oder mit anderen.",
+    "sections": [
+      {
+        "title": "Tausend Vorlagen",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Für Verein, Geburtstag, Familie, Hochzeit, Feste, Verkauf und Gastro, in Formaten von der Instagram-Story bis zum Plakat. Filter nach Format und Anlass, Favoriten mit dem Stern, bewegte Vorlagen spielen beim Überfahren. Eigene Designs bietest du allen auf dem Server als Vorlage an."
+      },
+      {
+        "title": "Gestalten",
+        "where": "Ein Design öffnen › Werkzeuge links",
+        "body": "Texte mit Schriften von Google Fonts und eigenen, Formen mit Text darin, Rahmen für Fotos, Tabellen, Diagramme aus einer CSV-Datei, QR-Codes, Zeichnen und Tausende Symbole, Illustrationen und Emoji. Farbpaletten und Schriftpaare mit einem Klick, Hintergrund entfernen im Browser, Suchen und Ersetzen mit Strg + F."
+      },
+      {
+        "title": "Bewegung",
+        "where": "Ein Design öffnen › Animieren",
+        "body": "Elemente kommen und gehen mit Animationen, Seiten wechseln mit Übergängen, auch gleitend von einer Seite zur nächsten. Eine Zeitleiste legt fest, wann etwas erscheint; Bahnen ziehst du selbst. Bewegte Sticker bringen Leben auf die Seite."
+      },
+      {
+        "title": "Präsentieren und herunterladen",
+        "where": "Ein Design öffnen › Präsentieren und Herunterladen",
+        "body": "Präsentiere im Vollbild mit Klickschritten und einer Referentenansicht mit Notizen. Herunterladen geht als PNG, JPG, WebP, Druck-PDF, PowerPoint samt Animationen, MP4, WebM und GIF. „Format ändern …“ macht angepasste Kopien in einem oder mehreren Formaten."
+      },
+      {
+        "title": "Gemeinsam",
+        "where": "Ein Design öffnen › Teilen …, Kommentare und Fassungen",
+        "body": "Teile Designs und Ordner mit anderen Konten zum Ansehen oder Bearbeiten, oder über einen Link für Gäste. Kommentare halten fest, was noch fehlt; frühere Fassungen holst du zurück. Es bearbeitet immer eine Person, die anderen sehen zu und können übernehmen."
+      },
+      {
+        "title": "Marken-Sets",
+        "where": "Seitenleiste › Marken-Sets",
+        "body": "Farben, Schriften und Logos eines Vereins oder einer Firma an einem Ort, griffbereit beim Gestalten."
+      },
+      {
+        "title": "Fotos und Texte mit KI",
+        "where": "Einstellungen › Server › Dienste und KI-Anbieter",
+        "body": "Freie Fotos von Openverse, mit eigenem Schlüssel auch von Pexels, Pixabay und Unsplash, die Quellenangabe kommt von selbst auf die Seite. Fotos aus Immich, wenn du es verbindest. Mit einem KI-Anbieter formuliert nexdesign Texte um, kürzt, verlängert, übersetzt oder füllt die Texte einer Vorlage aus wenigen Stichworten.",
+        "operator": true
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": [
+      "Aus Canva kopierte Elemente lassen sich einfügen, mit Texten, Formen und Lage.",
+      "Eine .nexdesign-Datei nimmt ein ganzes Design samt Bildern und Schriften mit, zu jedem nexdesign.",
+      "nexnotes und nexlore fügen Designs in Notizen ein, nach einem Klick unter Einstellungen › Mein Konto › Verbindungen.",
+      "Am Handy siehst, präsentierst und lädst du deine Designs; nexdesign lässt sich als App installieren.",
+      "Eine REST-API und ein MCP-Server, jeder Schlüssel mit eigenen Rechten und Ordnern."
+    ]
+  }
+}

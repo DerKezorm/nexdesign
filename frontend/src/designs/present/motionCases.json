@@ -1,0 +1,655 @@
+[
+ {
+  "name": "still page",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text"
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "no pages",
+  "pages": [],
+  "moves": false
+ },
+ {
+  "name": "page animation none",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "animation": {
+     "kind": "none"
+    }
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "page animation unknown",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "animation": {
+     "kind": "explode"
+    }
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "page animation fade",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "animation": {
+     "kind": "fade"
+    }
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "page sequence",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "animation": {
+     "kind": "sequence"
+    }
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "transition none",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "transition": {
+     "kind": "none"
+    }
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "transition glide on the second page",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": []
+   },
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "transition": {
+     "kind": "glide"
+    }
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "transition unknown",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "transition": {
+     "kind": "warp"
+    }
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "own duration",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "duration": 5
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "duration as text",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "duration": "5"
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "duration true",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "duration": true
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element follows the page",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "page"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element without animation",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {}
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element none",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "none"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element unknown kind",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "teleport"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element rise",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "rise"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element typewriter",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "typewriter",
+       "unit": "letter"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element loop only",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "kind": "page",
+       "loop": "pulse"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element unknown loop",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "loop": "bounce"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element click step",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "click": true
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element click as text",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "click": "yes"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element from",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "from": 1.5
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element from zero",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "from": 0
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element until",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "until": 4
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "element from as text",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "from": "1"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "element animation not an object",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": "rise"
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "only speed set",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e1",
+      "kind": "text",
+      "animation": {
+       "speed": "slow"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "sticker on the page",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "s",
+      "type": "sticker",
+      "sticker": "arrows/nudge-right"
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "sticker in a group",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "g",
+      "type": "group",
+      "children": [
+       {
+        "id": "s",
+        "type": "sticker",
+        "sticker": "words/new"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "hidden sticker",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "s",
+      "type": "sticker",
+      "sticker": "words/new",
+      "hidden": true
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "own way",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e",
+      "type": "shape",
+      "animation": {
+       "kind": "path",
+       "path": {
+        "points": [
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          120,
+          40,
+          600
+         ]
+        ],
+        "use": "move"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "way with one point",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e",
+      "type": "shape",
+      "animation": {
+       "kind": "path",
+       "path": {
+        "points": [
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          "x",
+          1,
+          2
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "moves": false
+ },
+ {
+  "name": "new element style",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e",
+      "type": "shape",
+      "animation": {
+       "kind": "tumble"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "new text style",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [
+     {
+      "id": "e",
+      "type": "text",
+      "animation": {
+       "kind": "scatter"
+      }
+     }
+    ]
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "new transition",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "transition": {
+     "kind": "colorWipe"
+    }
+   }
+  ],
+  "moves": true
+ },
+ {
+  "name": "new page style",
+  "pages": [
+   {
+    "id": "p1",
+    "background": "#ffffff",
+    "elements": [],
+    "animation": {
+     "kind": "neon"
+    }
+   }
+  ],
+  "moves": true
+ }
+]

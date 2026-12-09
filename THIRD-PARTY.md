@@ -1,0 +1,486 @@
+# Third-party software
+
+nexdesign itself is under the AGPL-3.0 (`LICENSE`). This lists what it brings along from others and that is not
+fetched by the package managers alone: files that lie in this repository or go into the image as they are.
+
+| What | Where | Authors | Licence | Text |
+|---|---|---|---|---|
+| Lucide icons in the interface (`lucide-react`) | in the built frontend | Lucide Contributors, Cole Bemis (Feather) | ISC | `frontend/public/licenses/lucide.txt` |
+| Lucide icons as elements of designs (`lucide-static` 0.546.0: the icons' SVG nodes and tags, a chunk of their own loaded when "Elemente" opens; an icon put on a page is copied into the design) | in the built frontend and in designs | Lucide Contributors, Cole Bemis (Feather) | ISC | `frontend/public/licenses/lucide.txt` |
+| Inter for the interface (`@fontsource-variable/inter`) | in the built frontend | The Inter Project Authors | OFL-1.1 | `frontend/public/licenses/fonts.txt` |
+| SQLite 3.54.1, the database, built from sqlite.org's source by `docker/sqlite.sh` (instead of Debian's older library) | `/usr/local/lib/libsqlite3.so.0` in the image | The SQLite developers (sqlite.org) | Public Domain | none needed, see https://sqlite.org/copyright.html |
+
+## Graphics in "Elemente"
+
+These sets lie in the repository as paths (`frontend/src/designs/graphics/data/`), made from their SVGs by
+`frontend/scripts/graphic-sets.py`. Each set is a chunk of its own beside the app, loaded when "Elemente" shows it;
+a graphic put on a page is copied into the design. The other graphics there (gradients, blobs, waves, patterns,
+confetti, tape, seals, labels, frames, brush strokes, arrows) are nexdesign's own, drawn in code.
+
+| What | Where | Authors | Licence | Text |
+|---|---|---|---|---|
+| Phosphor Icons, `@phosphor-icons/core` 2.1.1, weights fill and duotone (1,434 icons each) | in the built frontend and in designs | Phosphor Icons | MIT | `frontend/public/licenses/phosphor.txt` |
+| Microsoft Fluent Emoji, flat style, github.com/microsoft/fluentui-emoji at `1ffb34c` (1,577 emoji; those with masks or clipping left out) | in the built frontend and in designs | Microsoft Corporation | MIT | `frontend/public/licenses/fluent-emoji.txt` |
+| Unicode CLDR 49 annotations (`cldr-annotations-full`, `cldr-annotations-derived-full` 49.0.0): the emoji's German names | in the built frontend | Unicode, Inc. | Unicode-3.0 | `frontend/public/licenses/unicode-cldr.txt` |
+| Open Peeps, the assembled peeps of openpeeps.com (93) | in the built frontend and in designs | Pablo Stanley | CC0-1.0 | `frontend/public/licenses/open-peeps.txt` |
+| Humaaans, "Flat Assets" of github.com/Calinou/humaaans at `818f184` (38) | in the built frontend and in designs | Pablo Stanley | CC BY 4.0 (the copy used; humaaans.com itself offers them freely) | `frontend/public/licenses/humaaans.txt` |
+
+## Moving downloads (MP4, WebM, GIF)
+
+Videos and GIFs are made in the browser: the browser's own `VideoEncoder` (WebCodecs) encodes the frames, these
+libraries put them into a file. Each is a chunk of its own, loaded when such a download starts.
+
+| What | Where | Authors | Licence | Text |
+|---|---|---|---|---|
+| `mp4-muxer` 5.2.2, the MP4 file around the H.264 frames | in the built frontend | Vanilagy | MIT | `frontend/public/licenses/motion.txt` |
+| `webm-muxer` 5.1.4, the WebM file where the browser writes no H.264 | in the built frontend | Vanilagy | MIT | `frontend/public/licenses/motion.txt` |
+| `gifenc` 1.0.3, palette and GIF encoder | in the built frontend | Matt DesLauriers | MIT | `frontend/public/licenses/motion.txt` |
+
+## Removing backgrounds in the browser
+
+| What | Where | Authors | Licence |
+|---|---|---|---|
+| `@imgly/background-removal` 1.7.0, the tool | in the built frontend (a worker of its own) | IMG.LY GmbH | AGPL-3.0 |
+| onnxruntime-web 1.21.0, runs the model (`ort-wasm-simd-threaded.wasm`/`.mjs`) | `/bgtool/1.7.0/` and the built frontend | Microsoft Corporation | MIT |
+| The model `isnet_quint8` (IS-Net, as IMG.LY packs it) | `/bgtool/1.7.0/` | Xuebin Qin et al. (DIS, IS-Net); IMG.LY | Apache-2.0 (IS-Net); as distributed by IMG.LY with the tool |
+
+The files under `/bgtool/` are fetched from IMG.LY's server by `frontend/scripts/fetch-bgtool.mjs` while the image is
+built, checked against their SHA-256, and served by nexdesign itself: a browser never asks another server for them.
+
+## Python packages with a binary inside
+
+| Package | What it does here | Licence |
+|---|---|---|
+| Pillow | reads and makes pictures (profile pictures) | MIT-CMU |
+| pillow-heif | reads HEIC profile pictures from iPhones; BSD-3-Clause for its own code, the binary wheels are **GPLv2** as a whole, see below | BSD-3-Clause / GPL-2.0 |
+| Brotli | unpacks WOFF2 fonts uploaded into brand sets (with fontTools, MIT) | MIT |
+| Playwright | starts the server's own browser that draws designs for the API, MCP and other nex apps; brings its Node.js driver | Apache-2.0 |
+| Chromium headless shell | that browser, installed into the image by Playwright (with Debian's libraries it needs) | BSD-3-Clause and others, see `/opt/playwright` |
+
+### HEIC pictures: pillow-heif and the libraries it brings
+
+Its binary wheels, and so the container image, contain:
+
+| Library | Licence |
+|---|---|
+| libheif | LGPL-3.0 |
+| libde265 | LGPL-3.0 |
+| x265 | GPL-2.0-or-later |
+
+The wheel ships these notices in `pillow_heif-*.dist-info/licenses/`. GPL-2.0-or-later and LGPL-3.0 may be combined
+with an AGPL-3.0 work, and the source of every part is public.
+
+## Python packages added by features
+
+| Package | What it does here | Licence |
+|---|---|---|
+| tzdata 2026.6 | the time zones by name, so that every account's own zone counts | Apache-2.0 |
+
+## Programs in the image
+
+| Program | What it does here | Licence |
+|---|---|---|
+| gosu (Debian `gosu`) | drops root at the start, so nexdesign runs as `PUID`/`PGID` | Apache-2.0 |
+| curl (Debian `curl`) | the container's health check | curl (MIT-style) |
+
+## Photos in the built-in templates
+
+The built-in templates use photos from [Unsplash](https://unsplash.com) under the
+[Unsplash License](https://unsplash.com/license): free to use, also commercially, without asking. The license does
+not require a credit; nexdesign names each photographer anyway, in the credit line on the page and in the photo's
+origin. Each template carries its photos inside its file (`backend/app/builtin_templates`).
+
+| Template | File | Photographer | Photo |
+|---|---|---|---|
+| 61, 91, 417 | `balloons-blue.jpg` | audrey martin | https://unsplash.com/photos/low-angle-photo-of-blue-balloons-FJpHcqMud_Y |
+| 61, 415 | `balloons-gold.jpg` | Shamblen Studios | https://unsplash.com/photos/a-group-of-balloons-with-streamers-and-confetti-SYfH2bqf1yk |
+| 61, 90, 287 | `balloons-pink.jpg` | Shamblen Studios | https://unsplash.com/photos/person-holding-pink-and-white-balloon-pJ_DCj9KswI |
+| 62, 145, 146, 413 | `rings.jpg` | Daniel Gutko | https://unsplash.com/photos/a-close-up-of-two-people-holding-hands-kV8c_1YvTzs |
+| 63 | `cafe.jpg` | Nathan Dumlao | https://unsplash.com/photos/high-angle-photo-of-two-green-mugs-filled-with-coffee-c2Y16tC3yO8 |
+| 64, 119, 259, 266, 429 | `pasta.jpg` | Ionut Vlad | https://unsplash.com/photos/a-colorful-pasta-dish-with-vegetables-and-olives-3yhkCoP0plE |
+| 65, 175, 331, 456 | `football.jpg` | Mike Cho | https://unsplash.com/photos/an-overhead-view-of-a-soccer-field-with-a-soccer-goal-7tM-Mw6doxE |
+| 66, 127, 193, 194, 364 | `alps-lake.jpg` | Thierry Lemaitre | https://unsplash.com/photos/a-clear-blue-lake-surrounded-by-grassy-hills-and-mountains-mR0cXPSMMC4 |
+| 66, 198, 316, 369 | `lake-view.jpg` | SOHAM BANERJEE | https://unsplash.com/photos/lake-nestled-between-mountains-and-a-village-j_Evb9O00Vc |
+| 67, 568 | `flowers.jpg` | Sixteen Miles Out | https://unsplash.com/photos/pink-and-white-flowers-in-tilt-shift-lens-v5wPpg7ydPE |
+| 68, 226, 300, 380 | `tree-lights.jpg` | Jakub Čihák | https://unsplash.com/photos/a-christmas-tree-with-lights-in-the-background-982lWKI5auQ |
+| 69, 127, 180, 284, 364, 369 | `forest-path.jpg` | Johannes Plenio | https://unsplash.com/photos/forest-during-golden-hour-time-sPt5RIjKfpk |
+| 70, 119 | `brunch.jpg` | Colin Michel | https://unsplash.com/photos/sliced-bread-on-white-ceramic-plate-7N8amvEYF-0 |
+| 71, 90, 420 | `cupcake.jpg` | Angèle Kamp | https://unsplash.com/photos/taper-candle-on-cupcake-poH6OvcEeXE |
+| 72, 443, 489 | `mv-chairs.jpg` | Dele Oke | https://unsplash.com/photos/blue-padded-brown-wooden-chairs-xsLspDntmw0 |
+| 73, 80, 172, 328 | `run-street.jpg` | Martin Gleizes | https://unsplash.com/photos/person-running-in-bright-athletic-shoes-DoNxm6IS7So |
+| 74, 80, 332 | `tennis-court.jpg` | Sam Hojati | https://unsplash.com/photos/green-tennis-ball-w6-_hcmVhYA |
+| 75, 489, 599 | `garden-lights.jpg` | Ella de Kross | https://unsplash.com/photos/green-wooden-bench-near-green-trees-during-night-time-vRKwnApuqkg |
+| 76, 171, 667 | `yoga-mats.jpg` | Margaret Young | https://unsplash.com/photos/rolled-yoga-mats-in-a-woven-basket-with-plants-ZySBZ2_XS2A |
+| 77, 80, 314, 390, 392, 452 | `team-hands.jpg` | Hannah Busing | https://unsplash.com/photos/group-stacking-hands-in-colorful-sweaters-Zyx1bK9mqmA |
+| 78 | `flea-china.jpg` | Mats Hagwall | https://unsplash.com/photos/assorted-ceramic-mugs-on-stainless-steel-rack-7f0nfLisUtk |
+| 78, 354 | `flea-clocks.jpg` | Eduardo Rodriguez | https://unsplash.com/photos/black-and-brown-vintage-camera-on-brown-wooden-table-sNQ5Sn73Pqo |
+| 78, 354 | `flea-frames.jpg` | Nikola Đuza | https://unsplash.com/photos/gold-and-silver-trophy-on-brown-wooden-shelf-fi6kmznklGQ |
+| 78, 454, 576 | `kraft-paper.jpg` | Heather Green | https://unsplash.com/photos/a-piece-of-paper-that-has-been-wrinkled-uy59x-4dSsA |
+| 79, 80, 173, 333 | `pool-lanes.jpg` | Thomas Park | https://unsplash.com/photos/swimming-pool-close-up-photography-QGdRrty4054 |
+| 80, 176, 393, 456 | `trophy.jpg` | Giorgio Trovato | https://unsplash.com/photos/yellow-and-white-trophy-_XTY6lD8jgM |
+| 81, 174, 334 | `bike-road.jpg` | Éole Wind | https://unsplash.com/photos/a-person-riding-a-bike-down-a-dirt-road-d-ncDQ45CYk |
+| 82, 304 | `confetti.jpg` | Mel Poole | https://unsplash.com/photos/multicolored-fabric-pad-lot-TocLTCixeAw |
+| 83, 418 | `gift-boxes.jpg` | Ubaid E. Alyafizi | https://unsplash.com/photos/a-group-of-three-colorful-gift-boxes-with-ribbons-gQhrrWOG60c |
+| 84, 303, 711 | `champagne.jpg` | Billy Huynh | https://unsplash.com/photos/gold-chalice-set-saS98jKhVjA |
+| 85, 235, 426 | `gift-kraft.jpg` | Jess Bailey | https://unsplash.com/photos/brown-gift-box-with-pink-ribbon-f94JPVrDbnY |
+| 86, 144, 302 | `sparkler.jpg` | Anil Jose Xavier | https://unsplash.com/photos/a-firework-exploding-in-the-night-sky-K9hkBFOT27M |
+| 87, 607, 698 | `cozy-lights.jpg` | Stacy | https://unsplash.com/photos/cozy-christmas-scene-with-cat-hot-chocolate-and-gifts-RnmGMk7HklU |
+| 88, 179, 689 | `garden-flowers.jpg` | Bruno Ngarukiye | https://unsplash.com/photos/a-beautifully-set-table-with-floral-arrangements-for-an-event-3nj-jsGwjVg |
+| 88, 284, 443 | `garden-table.jpg` | Bruno Ngarukiye | https://unsplash.com/photos/outdoor-table-setting-with-floral-centerpiece-and-lemons-ogSlX2-5XIY |
+| 89, 345 | `popcorn.jpg` | hello aesthe | https://unsplash.com/photos/a-bunch-of-popcorn-sitting-on-top-of-a-red-table-DWsHmxcVWIU |
+| 90, 419 | `birthday-cake.jpg` | Deva Williamson | https://unsplash.com/photos/macaroon-on-cake-tW0Ix_Ajg6Y |
+| 90, 728 | `gift-pink.jpg` | eskay lim | https://unsplash.com/photos/red-gift-box-with-pink-ribbon-EtVAsOcadU4 |
+| 92 | `baby-shoes.jpg` | Madhuri Mohite | https://unsplash.com/photos/red-and-white-polka-dot-flip-flops-on-white-textile-kWJm2a6DbAw |
+| 93, 408 | `wedding-table.jpg` | Chasse Sauvage | https://unsplash.com/photos/white-pillar-candle-on-brown-wooden-table-wuZnwi-rEaQ |
+| 94, 293 | `bouquet-peach.jpg` | Marina Abrosimova | https://unsplash.com/photos/pink-and-white-flower-bouquet-QmwV53wTxHc |
+| 94, 712 | `bouquet-white.jpg` | The Now Time | https://unsplash.com/photos/a-bouquet-of-white-flowers-sitting-on-top-of-a-table-mcHcSEI77NU |
+| 94, 710 | `wedding-flowers.jpg` | Stefan Maass | https://unsplash.com/photos/pink-and-white-roses-in-clear-glass-vase-on-table-w4RKzC4W0V0 |
+| 95, 614 | `house-keys.jpg` | Tierra Mallorca | https://unsplash.com/photos/white-and-red-wooden-house-miniature-on-brown-table-rgJ1J8SDEAY |
+| 96, 297, 917 | `easter-nest.jpg` | Annie Spratt | https://unsplash.com/photos/easter-eggs-on-brown-nest-43o1KVbOWXA |
+| 97, 213, 286 | `pencils.jpg` | Tamanna Rumee | https://unsplash.com/photos/multi-colored-pencils-on-pink-background-tYnnY7gKyZs |
+| 98, 182, 378 | `white-blossoms.jpg` | Sophie Z. | https://unsplash.com/photos/a-close-up-of-a-white-flower-on-a-tree-TkpaP0sywN4 |
+| 99, 225, 691 | `fireworks.jpg` | Lewis Zhao | https://unsplash.com/photos/low-angle-photography-of-fireworks-jNZerYJNESg |
+| 100, 127, 364 | `beach-dunes.jpg` | Thomas Konings | https://unsplash.com/photos/a-beach-with-sand-and-plants-KqkCj_TdTXA |
+| 100, 195, 364, 372 | `beach-hut.jpg` | Paolo Bendandi | https://unsplash.com/photos/yellow-wooden-lifeguard-stall-gJMR3bsAsqw |
+| 100, 197, 284 | `beach-sunset.jpg` | Sean Oulashin | https://unsplash.com/photos/seashore-during-golden-hour-KMn4VEeEPR8 |
+| 100, 196 | `beach-umbrella.jpg` | Ferran Feixas | https://unsplash.com/photos/a-couple-of-people-sitting-on-top-of-a-beach-under-an-umbrella-itVVB95og1A |
+| 100, 371, 639 | `beach-waves.jpg` | Mink Mingle | https://unsplash.com/photos/seashore-under-clear-blue-sky-during-daytime-g0Qdolm3K14 |
+| 101 | `baby-clothes.jpg` | jackson kondili | https://unsplash.com/photos/baby-clothes-hanging-on-a-rack-with-shoes-below-shoes-x5VhI538fII |
+| 102, 399 | `sunglasses.jpg` | Orion | https://unsplash.com/photos/brown-framed-sunglasses-m_T5fWmYSWw |
+| 103, 220, 395 | `clothing-rack.jpg` | Thom Bradley | https://unsplash.com/photos/clothing-racks-with-neutral-toned-garments-mwa_nzFpnJw |
+| 104, 294, 397 | `shopping-bags.jpg` | Tamanna Rumee | https://unsplash.com/photos/red-and-gold-beaded-necklace-eD1RNYzzUxc |
+| 105, 177, 265, 266 | `vegetables.jpg` | Skön Communication | https://unsplash.com/photos/a-wooden-crate-filled-with-lots-of-different-types-of-vegetables-okh4GVtiJDU |
+| 106, 178, 292 | `tulips.jpg` | Slava | https://unsplash.com/photos/red-and-green-flower-petals-on-brown-paper-bag-6-12MRO2ru0 |
+| 107, 214, 285, 346, 387, 438, 442 | `books.jpg` | Rey Seven | https://unsplash.com/photos/brown-books-closeup-photography-_nm_mZ4Cs2I |
+| 108, 181, 383 | `plants.jpg` | Annie Spratt | https://unsplash.com/photos/green-plant-in-white-pot-JruJFy08KB8 |
+| 109, 347, 442 | `ceramics.jpg` | Vladimir Gladkov | https://unsplash.com/photos/white-and-brown-ceramic-bowls-NPPIq1XFdck |
+| 110, 221, 396 | `spa.jpg` | Anna Keibalo | https://unsplash.com/photos/a-couple-of-rolled-up-towels-sitting-on-top-of-a-bed--kYCpF55lIg |
+| 111, 215, 404, 425 | `workshop.jpg` | Alexander Andrews | https://unsplash.com/photos/black-hammer-on-brown-wood-c91LS-JK7cw |
+| 112, 260 | `pizza.jpg` | Narek Petrosyan | https://unsplash.com/photos/a-plate-of-food--0nj85eRLPk |
+| 113 | `cocktail.jpg` | Olena Bohovyk | https://unsplash.com/photos/a-drink-sitting-on-top-of-a-wooden-table-6nG7m9AYbio |
+| 114, 263 | `wine.jpg` | Saman Taheri | https://unsplash.com/photos/red-wine-in-clear-wine-glass-MXMs8q2OjeA |
+| 115 | `burger.jpg` | David Foodphototasty | https://unsplash.com/photos/burger-with-lettuce-and-tomato-Fn6dPYtPUMc |
+| 116, 264, 445 | `ice-cream.jpg` | ian dooley | https://unsplash.com/photos/strawberry-ice-cream-on-cone-TLD6iCOlyb0 |
+| 117, 447, 597 | `bread.jpg` | DDP | https://unsplash.com/photos/baked-bread-HJ3tXZpY1Qw |
+| 118, 262 | `ramen.jpg` | ikhsan baihaqi | https://unsplash.com/photos/ramen-bowl-with-egg-and-chili-RwAXb8Hv_sU |
+| 119, 596 | `buffet.jpg` | Jason Leung | https://unsplash.com/photos/platter-of-mini-burgers-and-bruschetta-appetizers-jUEbV0C1XYc |
+| 120, 398 | `coffee.jpg` | Nathan Dumlao | https://unsplash.com/photos/top-view-photography-of-heart-latte-coffee-XOhI_kW_TaM |
+| 121, 261 | `pancakes.jpg` | Amber Fisher | https://unsplash.com/photos/a-stack-of-pancakes-covered-in-blueberries-and-syrup-krqTbKwuFgw |
+| 122, 355, 438 | `orchestra.jpg` | Myznik Egor | https://unsplash.com/photos/musicians-in-an-orchestra-preparing-to-play-their-instruments-ZWhL9qTf9i0 |
+| 123, 440, 647 | `spiral-stairs.jpg` | Ibrahim Abazid | https://unsplash.com/photos/people-walking-on-white-spiral-staircase-HYsXj18eEkk |
+| 124, 224, 416 | `sparkler-hand.jpg` | Warren | https://unsplash.com/photos/photo-of-person-holding-lighted-sparkler-kMRMcUcO81M |
+| 125, 699 | `gift-yellow.jpg` | khampha phimmachak | https://unsplash.com/photos/a-wrapped-gift-box-with-a-ribbon-on-a-yellow-background-QRVx6D5fbpE |
+| 126, 152, 433 | `green-door.jpg` | Alexander Kaufmann | https://unsplash.com/photos/elegant-dark-green-door-with-heart-wreath-and-vibrant-flowers-xXWq1UaTbzk |
+| 128, 317, 440 | `modern-house.jpg` | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y |
+| 129, 216, 566 | `salon-arches.jpg` | Barney Goodman | https://unsplash.com/photos/a-modern-hair-salon-interior-with-stylish-chairs-and-mirrors-_Fy7Kq0w6OI |
+| 130, 222 | `coat-arch.jpg` | Mina Rad | https://unsplash.com/photos/two-women-in-elegant-abayas-standing-indoors-adOqgac8v6U |
+| 130, 222 | `coat-stairs.jpg` | Mina Rad | https://unsplash.com/photos/woman-in-a-long-beige-coat-stands-on-stairs-2O2cXJemDmo |
+| 130, 222 | `coat-door.jpg` | The AW Creative Digital Marketing | https://unsplash.com/photos/woman-in-brown-coat-standing-beside-black-wooden-door-ydT30WRWeEc |
+| 131, 714 | `martini.jpg` | Brandee Taylor | https://unsplash.com/photos/a-martini-with-olives-on-a-wooden-surface-mb-CRfKZDFY |
+| 132, 270 | `taco-yellow.jpg` | Alimentos Fotogénicos | https://unsplash.com/photos/hand-holding-taco-against-yellow-background-U_1wqcqnW54 |
+| 133, 253, 588 | `coffee-scoop.jpg` | Wojciech Pacześ | https://unsplash.com/photos/a-spoon-full-of-coffee-beans-on-top-of-a-table-OgJYC8q7QSE |
+| 134, 269 | `noodle-soup.jpg` | Kirill Tonkikh | https://unsplash.com/photos/a-bowl-of-noodle-soup-with-chopsticks-on-the-side-NFQi_2HUNRI |
+| 135, 146, 412, 454 | `wed-bw.jpg` | Kevin Andre | https://unsplash.com/photos/man-and-woman-holding-hands-6c_HPOZcuCU |
+| 136, 146, 407 | `wed-moon.jpg` | Hector Reyes | https://unsplash.com/photos/a-man-and-a-woman-standing-next-to-each-other-Rd-3aKo5HyU |
+| 137, 411 | `wed-peonies.jpg` | Diana Light | https://unsplash.com/photos/three-flowers-and-a-card-on-a-table-IP70EVPkjNs |
+| 138, 146, 414 | `wed-aisle.jpg` | Sergio Butko | https://unsplash.com/photos/an-outdoor-ceremony-set-up-with-chairs-and-rugs-f-AFdkhAk0I |
+| 139, 143, 146, 410 | `wed-forest.jpg` | Ozkan Guner | https://unsplash.com/photos/a-man-and-woman-posing-for-a-picture-d1jKNTxKk4A |
+| 140, 409 | `wed-arch.jpg` | Giorgi Khatchapuridze | https://unsplash.com/photos/outdoor-wedding-ceremony-setup-with-floral-arch-and-mountain-backdrop-D6ZzpJZgkBs |
+| 142 | `wed-stationery.jpg` | Ahmad Budi | https://unsplash.com/photos/wedding-ring-on-paper-with-palm-leaf-shadows-9goZh2u8FLc |
+| 147, 149, 440 | `facade-white.jpg` | Joel Filipe | https://unsplash.com/photos/white-modern-cement-building-under-blue-sky-RFDP7_80v5A |
+| 147, 155, 160, 306, 311, 312, 401 | `pro-man.jpg` | Dũng văn | https://unsplash.com/photos/man-in-blue-blazer-with-arms-crossed-VhK7DuJi5e8 |
+| 148, 359 | `living-beige.jpg` | Spacejoy | https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-mirror-c0JoR_-2x3E |
+| 149, 318 | `living-bright.jpg` | Spacejoy | https://unsplash.com/photos/white-and-gray-sofa-chair-near-window-Kh4tedFdHz4 |
+| 149, 151 | `living-arch.jpg` | Pipcke | https://unsplash.com/photos/a-living-room-with-a-white-couch-and-chairs-SZ-DsEZxzlg |
+| 150, 440, 451 | `facade-curve.jpg` | Mika Ruusunen | https://unsplash.com/photos/white-and-black-glass-building-JQUrgUn_pr4 |
+| 154, 155, 305, 352, 401 | `pro-woman.jpg` | Shoham Avisrur | https://unsplash.com/photos/a-woman-in-a-black-blazer-and-top-oXmlT46UIuo |
+| 155, 159, 163, 166, 312, 405 | `office-lounge.jpg` | Copernico | https://unsplash.com/photos/modern-office-workspace-with-two-people--8DAN9_oi8g |
+| 155, 158, 306, 307 | `pro-satin.jpg` | DIEGO SÁNCHEZ | https://unsplash.com/photos/woman-in-white-satin-halter-top-0ZyDJJyzH14 |
+| 155, 157, 161, 164, 165, 310, 352, 401 | `office-bright.jpg` | Raj Rana | https://unsplash.com/photos/chairs-beside-table-zCQsBI7ZltQ |
+| 169, 329, 678 | `gym-dumbbells.jpg` | Aadesh Padave | https://unsplash.com/photos/metal-dumbbells-on-gym-rack-s3Vri0RGevM |
+| 170, 330, 662 | `gym-pullup.jpg` | Edgar Chaparro | https://unsplash.com/photos/grayscale-photo-of-man-working-out-sHfo3WOgGTU |
+| 183, 486 | `sax-bw.jpg` | Konstantin Aal | https://unsplash.com/photos/man-playing-saxophone-Otx5FHbr3OE |
+| 184, 421, 445 | `crowd-pink.jpg` | Roger Harris | https://unsplash.com/photos/crowd-raising-their-hands-Sj_FOinWBPI |
+| 185, 477 | `sax-red.jpg` | dimitri.photography | https://unsplash.com/photos/man-playing-saxophone-ryFLoYs9YS4 |
+| 186, 493 | `vinyl-white.jpg` | Brett Jordan | https://unsplash.com/photos/black-vinyl-record-on-white-background-aZVuQWEtX5Y |
+| 187, 343 | `sax-blue.jpg` | Gracious Adebayo | https://unsplash.com/photos/a-silhouette-of-a-man-playing-a-saxophone-zAPbXrhIfTU |
+| 188, 339 | `crowd-beams.jpg` | Dominic Hampton | https://unsplash.com/photos/people-inside-building-having-a-party-SPuLUQDZp3k |
+| 189, 340 | `crowd-orange.jpg` | Tijs van Leur | https://unsplash.com/photos/people-raising-their-hands-on-concert-Qnlp3FCO2vc |
+| 190, 363 | `palm-beach.jpg` | Kelly Sikkema | https://unsplash.com/photos/palm-tree-on-beach-shore-during-daytime-NfwsYUzoFW8 |
+| 191, 367, 439 | `palm-lagoon.jpg` | Shreyas Sane | https://unsplash.com/photos/infinity-pool-in-front-coconut-tree-G9QPsPvw63g |
+| 192, 356 | `city-yellow.jpg` | Neil Bates | https://unsplash.com/photos/a-narrow-street-with-buildings-and-balconies-5esDxfHX67E |
+| 192, 362 | `city-cobble.jpg` | Abby Rurenko | https://unsplash.com/photos/man-walking-in-alley-oVLo352HdpY |
+| 193, 360, 439 | `mountain-tent.jpg` | Adam Young | https://unsplash.com/photos/a-couple-of-tents-sitting-on-top-of-a-mountain-eUzo0iylFJs |
+| 193, 335, 376, 454 | `mountain-misty.jpg` | Kathrine Coonjohn | https://unsplash.com/photos/mountain-ranges-near-lake-twG_u1iugdA |
+| 199, 337 | `physio.jpg` | Marc Zeman | https://unsplash.com/photos/a-woman-getting-a-back-massage-from-a-man-uLWW09LLG04 |
+| 200, 336, 485 | `bowl.jpg` | David Foodphototasty | https://unsplash.com/photos/corn-and-sliced-tomato-on-white-ceramic-bowl-zhkhwGrqilw |
+| 201, 323 | `meditation.jpg` | Ian Stauffer | https://unsplash.com/photos/man-sitting-on-cliff-uftqFbfWGFY |
+| 202, 321 | `practice.jpg` | Lisa Anna | https://unsplash.com/photos/a-kitchen-with-a-counter-chairs-and-a-bar-oLtNPzG0_uU |
+| 203, 322 | `back.jpg` | Vitaly Gariev | https://unsplash.com/photos/woman-in-yoga-pose-on-mat-indoors-HF3dwty75uk |
+| 204, 309, 320, 443 | `carpenter.jpg` | Craft Kitties | https://unsplash.com/photos/person-marking-wooden-board-with-pencil-GfYA6q5ESLI |
+| 205, 747 | `roof.jpg` | Michael Jasmund | https://unsplash.com/photos/dark-grey-roof-tiles-pattern-m_vEaZizd2s |
+| 206, 347, 571 | `painter.jpg` | Andrew Itaga | https://unsplash.com/photos/a-person-using-a-paint-roller-to-paint-a-wall-rMVjOX8nm2U |
+| 207, 319 | `tools.jpg` | Minh Đức | https://unsplash.com/photos/various-woodworking-tools-neatly-arranged-on-a-dark-wall-WWLuyDP3t1U |
+| 209, 567 | `pottery-terra.jpg` | Earl Wilcox | https://unsplash.com/photos/person-holding-round-clay-pot--aebrWVmr80 |
+| 210, 442, 580 | `pottery-vase.jpg` | Courtney Cook | https://unsplash.com/photos/person-holding-white-clay-pot-nXYmYO_-JUk |
+| 211, 494, 555 | `language.jpg` | Kelly Sikkema | https://unsplash.com/photos/a-cup-of-coffee-and-a-pen-on-a-wooden-table-qFapey8qgtc |
+| 212, 296, 311, 406 | `laptop.jpg` | Daniil Komov | https://unsplash.com/photos/laptop-with-code-plant-and-coffee-cup-on-desk-K6Y3xEjRuh0 |
+| 217 | `barber-chair.jpg` | Joshua Lawrence | https://unsplash.com/photos/black-and-silver-barber-chair-dU6eE_j2My8 |
+| 218 | `makeup-peach.jpg` | Shamblen Studios | https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk |
+| 219 | `jewel-neck.jpg` | Cat Han | https://unsplash.com/photos/woman-in-black-blazer-wearing-gold-necklace-Ks6wd1Zyf1o |
+| 219, 730 | `jewel-rings.jpg` | Mariano Rivas | https://unsplash.com/photos/gold-wedding-bands-on-fabric-ZYet8yoepik |
+| 219, 564 | `jewel-shell.jpg` | Nataliya Melnychuk | https://unsplash.com/photos/gold-twisted-hoop-earrings-on-stones-5ngCICAXiH0 |
+| 223 | `barber-comb.jpg` | Gulom Nazarov | https://unsplash.com/photos/barber-trimming-hair-with-thinning-shears-DrG4V5skbMY |
+| 227, 301 | `xmas-cookies.jpg` | Hamideh Jafari | https://unsplash.com/photos/a-tray-of-decorated-christmas-cookies-on-a-table-Uob05epD1qg |
+| 228, 299 | `advent-red.jpg` | Jonas Von Werne | https://unsplash.com/photos/a-group-of-red-candles-sitting-on-top-of-a-christmas-tree-nJwQGZW-b10 |
+| 229, 281, 385 | `candle-white.jpg` | Katriona McCarthy | https://unsplash.com/photos/a-candle-with-a-flame-llmooo9BnP0 |
+| 230, 298 | `easter-speckled.jpg` | Annie Spratt | https://unsplash.com/photos/chocolate-mini-eggs-reU05EIlNCQ |
+| 231 | `easter-grass.jpg` | Olena Somak_ua | https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY |
+| 232, 288 | `pumpkins.jpg` | Łukasz Nieścioruk | https://unsplash.com/photos/jack-o-lantern-on-brown-wooden-table-xVG-TpHG2NY |
+| 233, 424 | `lantern.jpg` | Vladimir Fedotov | https://unsplash.com/photos/lighted-kerosene-lantern-aPdUKy65qWE |
+| 234, 290, 291 | `roses.jpg` | Paolo Bendandi | https://unsplash.com/photos/red-and-black-abstract-painting-WmI8mPEBu9A |
+| 236, 422 | `party-table.jpg` | Dragon White Munthe | https://unsplash.com/photos/festive-holiday-table-setting-with-golden-chairs-and-lights-9b1Jum6uw2g |
+| 237, 250, 447 | `dessert-dark.jpg` | Sophie Lee-Tin-Yien | https://unsplash.com/photos/two-gourmet-desserts-featuring-fruit-ice-cream-and-pastries-e1yQbGc0RnQ |
+| 237, 267, 447 | `steak-plating.jpg` | Urban Gyllström | https://unsplash.com/photos/chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ |
+| 238, 445, 747 | `latte-top.jpg` | Phil Desforges | https://unsplash.com/photos/cafe-latte-Nw8wbiDE3gU |
+| 239, 268 | `pastry-board.jpg` | tabitha turner | https://unsplash.com/photos/pastries-and-baking-tools-for-breakfast-Ns2aJ5OXKds |
+| 240 | `croissant-dark.jpg` | Mae Mu | https://unsplash.com/photos/two-brown-croissants-m9pzwmxm2rk |
+| 241 | `sushi-flat.jpg` | Mahmoud Fawzy | https://unsplash.com/photos/green-and-red-floral-plastic-pack-SY6kOypwGMM |
+| 242 | `sushi-board.jpg` | Bladimir Garcia | https://unsplash.com/photos/sliced-bread-with-sliced-fruits-on-brown-wooden-tray-YyVxoeJFBBY |
+| 243 | `martini-spot.jpg` | Brandee Taylor | https://unsplash.com/photos/a-martini-with-olives-on-a-wooden-surface-mb-CRfKZDFY |
+| 244, 603 | `sour-dark.jpg` | Sandie Clarke | https://unsplash.com/photos/sepia-toned-cocktail-with-foam-in-a-coupe-glass-TpLLgNQ2Jv4 |
+| 245 | `whisky-bar.jpg` | Callum Mullin | https://unsplash.com/photos/a-glass-of-whiskey-with-ice-on-a-wooden-bar-eEvdnaLCTjM |
+| 246, 247 | `charcuterie.jpg` | Anto Meneghini | https://unsplash.com/photos/sliced-fruits-on-brown-wooden-bowl-YiaDJAjD1S0 |
+| 247 | `cheese-wood.jpg` | Daniel | https://unsplash.com/photos/a-plate-of-cheese-and-crackers-on-a-wooden-table-uftGdvvlsys |
+| 248 | `donuts-pastel.jpg` | Heather Ford | https://unsplash.com/photos/six-assorted-flavor-doughnuts-Fq54FqucgCE |
+| 249 | `donuts-dark.jpg` | Pushpak Dsilva | https://unsplash.com/photos/chocolate-doughnut-with-sprinkles-on-top-kD0_LMuCg3o |
+| 251 | `barista-pour.jpg` | Caramel | https://unsplash.com/photos/a-person-holding-a-cup-of-coffee-in-their-hand-UBoH66BA48c |
+| 252 | `latte-dark.jpg` | pariwat pannium | https://unsplash.com/photos/a-cappuccino-with-a-heart-in-it-WJp_QjM537Q |
+| 255 | `ribs-dark.jpg` | Diego Arenas de Rodrigo | https://unsplash.com/photos/close-up-of-glazed-ribs-with-sesame-seeds-and-dill-gxpy8GZgm3Q |
+| 256, 592 | `dinner-candles.jpg` | Raúl Mermans García | https://unsplash.com/photos/candles-and-wine-glasses-on-a-table-at-a-dimly-lit-table-3J689M7eWAc |
+| 257, 604 | `restaurant-room.jpg` | Joseph Sung | https://unsplash.com/photos/restaurant-dining-room-with-tables-and-chairs-4OcwZ7SwsJI |
+| 271, 539 | `kids-drawing.jpg` | Stephen Andrews | https://unsplash.com/photos/a-little-boy-that-is-sitting-at-a-table-with-some-crayons-6NbSIxwZ3_4 |
+| 272, 448, 538 | `crayons.jpg` | William Leucht | https://unsplash.com/photos/a-close-up-of-a-red-and-yellow-tube-plEueXFrX00 |
+| 273, 553 | `kids-class.jpg` | Jenna Burghart | https://unsplash.com/photos/children-in-school-uniforms-drawing-QTvl7ptXev0 |
+| 274, 747 | `grad-sky.jpg` | Ugip | https://unsplash.com/photos/a-man-in-a-graduation-gown-throwing-a-hat-in-the-air-huHkFmVglLk |
+| 275 | `grad-group.jpg` | Pang Yuhao | https://unsplash.com/photos/people-throwing-hats-on-air-_kd5cxwZOK4 |
+| 276 | `grad-sunset.jpg` | Joan Kwamboka | https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-heart-shaped-paper-hvL7qlvZ5T4 |
+| 277 | `baby-feet.jpg` | Luma Pimentel | https://unsplash.com/photos/baby-covered-with-white-blanket-1vnB2l7j3bY |
+| 278, 611 | `baby-wrap.jpg` | Taksh | https://unsplash.com/photos/child-covered-with-brown-blanket-Ss3bXajj-po |
+| 279 | `baby-hands.jpg` | Igor Rodrigues | https://unsplash.com/photos/grayscale-photo-of-man-and-woman-kissing-babys-leg-BL-XTRjVXaA |
+| 280 | `elder-path.jpg` | micheile henderson | https://unsplash.com/photos/man-and-woman-walking-on-road-during-daytime-PpZasS086os |
+| 282, 454, 617 | `golden-couple.jpg` | Godz1 | https://unsplash.com/photos/elderly-couple-in-wedding-attire-holding-hands-outdoors-cIFVt0YblWc |
+| 283, 504 | `elder-hands.jpg` | Narissa de Villiers | https://unsplash.com/photos/a-close-up-of-two-people-holding-hands-nh6gux2AW-I |
+| 324, 449 | `dog-groom.jpg` | Erik Mclean | https://unsplash.com/photos/wet-puppy-being-held-in-hands-during-bath-time-LaLIxDwT4tk |
+| 325, 449 | `dog-run.jpg` | Jan Gustavsson | https://unsplash.com/photos/a-dog-running-in-a-field-with-trees-in-the-background-n0lxw1T5d50 |
+| 326, 616 | `cat-window.jpg` | Oksana Lysenko | https://unsplash.com/photos/fluffy-brown-tabby-cat-on-windowsill-xtMo3su6dIY |
+| 327, 449, 725 | `cat-sleep.jpg` | Alexandru Zdrobău | https://unsplash.com/photos/brown-and-white-cat-on-white-textile-_STvosrG-pw |
+| 341, 438, 467 | `theatre-stage.jpg` | nooooodles 1337 | https://unsplash.com/photos/red-curtain-stage-m3th3rIQ9-w |
+| 344 | `dj.jpg` | Scarlett Alt | https://unsplash.com/photos/teal-and-purple-nightclub-spotlights-QOajY0MNp8Y |
+| 357, 631 | `van-road.jpg` | Jan Kopřiva | https://unsplash.com/photos/a-car-parked-in-a-field-JKAF7EwIlMc |
+| 358, 607 | `hotel-room.jpg` | Antonio Araujo | https://unsplash.com/photos/a-bedroom-with-a-white-bed-and-a-wooden-headboard-WWYF8Lts8Ho |
+| 361, 631 | `snow-ski.jpg` | Hendrik Morkel | https://unsplash.com/photos/a-man-riding-skis-down-a-snow-covered-slope-tOfSrHC6n8A |
+| 366, 439, 454 | `lighthouse.jpg` | Ethan Dow | https://unsplash.com/photos/white-lighthouse-on-green-grass-field-near-body-of-water-during-daytime-loagcQJf9-8 |
+| 368, 607, 632 | `desert-road.jpg` | Brent Pace | https://unsplash.com/photos/gray-concrete-road-near-green-grass-field-under-blue-sky-during-daytime-lxuFX5laZWg |
+| 373, 463, 570 | `marble.jpg` | Jocelyn Morales | https://unsplash.com/photos/white-and-black-abstract-painting-sUFVSodUHfo |
+| 374, 631 | `autumn-forest.jpg` | Johannes Plenio | https://unsplash.com/photos/autumn-trees-H3_GQYwcyH8 |
+| 377, 607 | `night-sky.jpg` | Nadine Marfurt | https://unsplash.com/photos/milky-way-over-a-mountain-reflected-in-water-8CunQ9GcUwo |
+| 381 | `library.jpg` | J. Balla Photography | https://unsplash.com/photos/a-large-ornate-room-with-many-arches-EovEY0OePp0 |
+| 382, 571 | `sofa-plant.jpg` | Олег Мороз | https://unsplash.com/photos/a-white-couch-sitting-on-top-of-a-wooden-floor-A8vT--OAjHY |
+| 432, 629 | `dog-portrait.jpg` | Jay Wennington | https://unsplash.com/photos/white-long-coated-dog-lying-on-red-textile-vXjNwYi2B8M |
+| 435 | `xmas-dough.jpg` | Dari lli | https://unsplash.com/photos/brown-wooden-heart-shaped-ornament-zf8yjaSHMis |
+| 437 | `cv-planner.jpg` | amirreza momennia | https://unsplash.com/photos/a-woman-wearing-glasses-and-a-black-shirt-QuDxxWypu9U |
+| 438 | `cv-editor.jpg` | Beatriz Cattel | https://unsplash.com/photos/a-smiling-woman-with-long-brown-hair--UQ85UBIfwo |
+| 439 | `cv-travel.jpg` | Brooke Balentine | https://unsplash.com/photos/a-smiling-woman-poses-in-front-of-a-wall-xSEFkIAopxA |
+| 440 | `cv-architect.jpg` | Vitaly Gariev | https://unsplash.com/photos/man-with-beard-and-glasses-BrZevstmhAo |
+| 441 | `cv-designer.jpg` | Daniel Stiel | https://unsplash.com/photos/black-and-white-portrait-of-a-young-woman-RAfAsA3Fn8k |
+| 442 | `cv-curator.jpg` | Freddy Rezvanian | https://unsplash.com/photos/a-close-up-of-a-woman-with-red-hair-kPT-WYSSW0g |
+| 443 | `cv-carpenter.jpg` | Paul Schafer | https://unsplash.com/photos/man-leaning-on-gray-wooden-fence-NDcN_8JiAqw |
+| 444 | `cv-nurse.jpg` | Beatriz Mendez | https://unsplash.com/photos/a-woman-in-blue-scrubs-with-glasses-smiles-_4xStiTXY1o |
+| 445 | `cv-social.jpg` | Isaiah McClean | https://unsplash.com/photos/woman-looking-back-while-smiling-DrVJk1EaPSc |
+| 446 | `cv-developer.jpg` | Vitaly Gariev | https://unsplash.com/photos/man-in-blue-suit-and-shirt-fLqt89Z7Yng |
+| 447 | `cv-chef.jpg` | Levi Meir Clancy | https://unsplash.com/photos/a-man-with-a-headband-on-smiling-at-the-camera-4X-zGgWgiy0 |
+| 448 | `cv-teacher.jpg` | Ernest Flowers | https://unsplash.com/photos/smiling-man-in-light-blue-shirt-RtKn1I85Nhw |
+| 449 | `cv-trainee.jpg` | Nika Sidor | https://unsplash.com/photos/smiling-woman-1PddDkYZ2Fw |
+| 450 | `cv-cfo.jpg` | Bj Pearce | https://unsplash.com/photos/man-in-black-suit-smiling-vF2jKeF3cbc |
+| 450, 510 | `facade-dark.jpg` | Ryunosuke Kikuno | https://unsplash.com/photos/blue-and-white-concrete-building-zU3TfyW9WhY |
+| 451 | `cv-lawyer.jpg` | DarceyStone Photography | https://unsplash.com/photos/a-woman-with-her-arms-crossed-standing-in-front-of-a-building-KmRM8RkL2ZI |
+| 452 | `cv-hr.jpg` | Christina @ wocintechchat.com M | https://unsplash.com/photos/smiling-woman-sitting-on-black-chair-kXmKqYOGA4Y |
+| 453 | `cv-analyst.jpg` | Abhishek Rai | https://unsplash.com/photos/a-man-with-black-hair-and-a-beard-smiling-eucPfcmTQig |
+| 454 | `cv-photographer.jpg` | Brooke Balentine | https://unsplash.com/photos/a-smiling-woman-poses-for-a-portrait-cdZcNIca4w0 |
+| 455 | `cv-lab.jpg` | Tony Luginsland | https://unsplash.com/photos/a-person-with-a-grey-sweater-ZAo0cKz_IKM |
+| 456 | `cv-coach.jpg` | ThisisEngineering | https://unsplash.com/photos/man-in-red-crew-neck-shirt-leaning-on-black-metal-fence-33iHByNG4Vc |
+| 457 | `concert-stage.jpg` | ActionVance | https://unsplash.com/photos/crowd-facing-lighted-stage-eXVd7gDPO9A |
+| 460, 470 | `theatre-curtain.jpg` | Barry Weatherall | https://unsplash.com/photos/red-and-yellow-stage-Hm_iFim94bw |
+| 462 | `telescope.jpg` | Conner Baker | https://unsplash.com/photos/stardust-on-sky-bEX9z0Y4ZAI |
+| 464 | `gallery-wall.jpg` | Neon Wang | https://unsplash.com/photos/a-room-with-a-lot-of-paintings-on-the-walls-PmF9EcHvFB0 |
+| 465, 496 | `book-open.jpg` | Olga Tutunaru | https://unsplash.com/photos/open-book-with-fanned-pages-JMATuFkXeHU |
+| 469 | `brick-mic.jpg` | De An Sun | https://unsplash.com/photos/spotlight-on-textured-red-brick-wall-I2xrIJuBHsw |
+| 471 | `dance-feet.jpg` | Preillumination SeTh | https://unsplash.com/photos/couple-dancing-ballroom-on-a-wooden-floor-fLovySG_2l0 |
+| 475 | `lecture-hall.jpg` | Beau Carpenter | https://unsplash.com/photos/lecture-hall-with-wooden-chairs-kj93W30zuXk |
+| 476 | `violin.jpg` | Juan Pablo | https://unsplash.com/photos/close-up-of-a-vintage-violin-with-intricate-details-2xV0SY4mqTw |
+| 482 | `mountain-ridge.jpg` | Chris Herath | https://unsplash.com/photos/snow-capped-mountain-peak-in-mist-FcvIlm3I2Ts |
+| 483 | `fashion-portrait.jpg` | Galih Jelih | https://unsplash.com/photos/young-woman-wearing-white-rimmed-sunglasses-cOFUbRX6Y_g |
+| 490 | `wind-turbines.jpg` | Abby Anaday | https://unsplash.com/photos/white-windmill-Nnn2Dc6niVU |
+| 503 | `portrait-man-smile.jpg` | Lance Reis | https://unsplash.com/photos/a-man-with-a-beard-pp76Y6Fq6xw |
+| 505 | `podcast-guest.jpg` | Soundtrap | https://unsplash.com/photos/woman-in-black-tank-top-sitting-on-chair-in-front-of-microphone-n30_i7mx62o |
+| 506 | `bookshop.jpg` | Elimende Inagella | https://unsplash.com/photos/books-on-white-wooden-shelf-JCx11EJ9sXc |
+| 507 | `team-meeting.jpg` | Kelly Sikkema | https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-Z95lOyaciWg |
+| 509 | `studio-desk.jpg` | Brecht Corbeel | https://unsplash.com/photos/a-drafting-table-with-a-transparent-stool-and-yellow-lamp-IpRs2nl065A |
+| 512 | `speaker-woman.jpg` | Ufoma Ojo | https://unsplash.com/photos/a-woman-speaks-into-a-microphone-at-a-podium-IdlNlU8PQmU |
+| 517 | `film-camera.jpg` | Eun Jun Kim | https://unsplash.com/photos/a-wooden-table-topped-with-lots-of-money-CRz-HkVM7b4 |
+| 521 | `calculator-desk.jpg` | 2H Media | https://unsplash.com/photos/a-wooden-table-topped-with-papers-and-a-pen-spScdgWY-_c |
+| 522 | `coworkers-laugh.jpg` | Azwedo L.LC | https://unsplash.com/photos/a-group-of-men-standing-next-to-each-other-in-a-room-FhMYB8g-ar4 |
+| 524 | `coworking.jpg` | Copernico | https://unsplash.com/photos/modern-lounge-interior-with-plants-and-chairs-p_kICQCOM4s |
+| 525 | `client-portrait.jpg` | Nolan Manning | https://unsplash.com/photos/smiling-woman-at-wooden-table-Ll9YOG20UFI |
+| 530 | `hands-stack.jpg` | Rineshkumar Ghirao | https://unsplash.com/photos/team-stacking-hands-together-in-unity-UdDjFekHQuk |
+| 536 | `fern-leaf.jpg` | Massimiliano Morosinotto | https://unsplash.com/photos/green-leaf-plant-in-close-up-photography-sLGfG-pOBeY |
+| 542 | `disco-ball.jpg` | Dustin Tramel | https://unsplash.com/photos/hanging-mirror-ball-jXkeRL4k6-g |
+| 543 | `piano-keys.jpg` | Amir Doreh | https://unsplash.com/photos/grayscale-photography-of-piano-cHUBZFjY13g |
+| 550 | `kids-yoga.jpg` | Desiray Green | https://unsplash.com/photos/a-couple-of-girls-stretching-on-a-blanket-in-a-grassy-field-qXRUy66pzl8 |
+| 551 | `craft-paper.jpg` | Vitaly Gariev | https://unsplash.com/photos/a-boy-and-a-boy-are-making-crafts-together-Mt7W3gxcaGs |
+| 552 | `lab-colors.jpg` | Alex | https://unsplash.com/photos/three-assorted-color-liquid-filled-laboratory-apparatuses-yS3XM9qx3hQ |
+| 557 | `facial-treatment.jpg` | kimia kazemi | https://unsplash.com/photos/facial-treatment-with-brush-applying-white-cream-to-face-Xxs9WvkUPLo |
+| 559 | `manicure.jpg` | Ellie Eshaghi | https://unsplash.com/photos/persons-hand-with-white-manicure-DtoWpHt2_d8 |
+| 562 | `fashion-rack.jpg` | Moses Janga | https://unsplash.com/photos/gray-crew-neck-shirt-on-white-clothes-hanger-WV80-Rf-a3A |
+| 563 | `knit-sweater.jpg` | Meg MacDonald | https://unsplash.com/photos/a-stack-of-sweaters-sitting-on-top-of-each-other-9cxiJMMUJZ4 |
+| 565 | `skincare-bottles.jpg` | Cosmin Ursea | https://unsplash.com/photos/three-bottles-of-essential-oils-sitting-on-a-shelf-yoxlQMq-Sbk |
+| 578 | `singing-bowl.jpg` | DrematiNap | https://unsplash.com/photos/person-holding-brass-colored-song-bowl-set-HqPEr7aGDzc |
+| 580 | `stoneware.jpg` | cafeconcetto | https://unsplash.com/photos/a-small-metal-container-4fXPCj0_828 |
+| 584 | `pizza-oven.jpg` | Fabrizio Pullara | https://unsplash.com/photos/pizza-baking-in-wood-fired-oven-vHRFraV4U00 |
+| 585 | `dumplings.jpg` | Kaitlin 99 | https://unsplash.com/photos/steamed-soup-dumplings-xiaolongbao-in-a-bamboo-steamer-ZfH-MG-FzNc |
+| 586 | `bubble-tea.jpg` | Rosalind Chang | https://unsplash.com/photos/two-clear-glass-jars-with-straws-P_wPicZYoPI |
+| 590 | `chef-hands.jpg` | Margaret Jaszowska | https://unsplash.com/photos/person-holding-stainless-steel-fork-and-knife-slicing-vegetable-Fkvz1ys02U4 |
+| 593 | `harvest-crate.jpg` | Skön Communication | https://unsplash.com/photos/a-wooden-crate-filled-with-assorted-fruits-and-vegetables-OqXXSSPs4zw |
+| 594 | `smoothie.jpg` | Denis | https://unsplash.com/photos/pink-smoothie-hsTwPUzFegQ |
+| 623 | `grandmother.jpg` | Hosein Sediqi | https://unsplash.com/photos/an-older-woman-with-white-hair-and-a-smile-sBkSyfPzakI |
+| 624 | `street-party.jpg` | Margo Evardson | https://unsplash.com/photos/people-gathered-for-an-outdoor-meal-on-a-street-kNEef9YEaC8 |
+| 633 | `airplane-window.jpg` | Marissa Lewis | https://unsplash.com/photos/white-airplane-C8fj1NKC_MI |
+| 634 | `lisbon-tram.jpg` | Mehmet Bozgedik | https://unsplash.com/photos/a-yellow-tram-travels-down-a-cobblestone-street-c-ibE7UOpGQ |
+| 635 | `alpine-hut.jpg` | Jan Suchánek | https://unsplash.com/photos/wooden-cabin-on-alpine-meadow-ZRRDQLvvRcA |
+| 636 | `climbing-rope.jpg` | Jef Willemyns | https://unsplash.com/photos/man-climbing-on-gray-mountain-mluUYXoTotY |
+| 637 | `surf-wave.jpg` | Knut Robinson | https://unsplash.com/photos/woman-surfing-on-pink-board-DTHtjyRuozs |
+| 638 | `campfire.jpg` | Mike Erskine | https://unsplash.com/photos/people-having-a-bonfire-S_VbdMTsdiA |
+| 641 | `iceland-waterfall.jpg` | Lukas Tennie | https://unsplash.com/photos/waterfalls-on-green-grass-covered-mountain-during-daytime-54Pfu4EK4pc |
+| 642 | `hot-air-balloon.jpg` | AARON JONES | https://unsplash.com/photos/a-colorful-hot-air-balloon-flying-in-the-sky-z0uSs-Q1EkI |
+| 644 | `greek-village.jpg` | Ana-Maria Stancu | https://unsplash.com/photos/pink-flowers-overlook-a-bay-with-sailboats-and-coastal-village-SpK1x3PQzv8 |
+| 644 | `santorini.jpg` | Brad Switzer | https://unsplash.com/photos/a-scenic-view-of-a-town-on-the-edge-of-a-cliff-MAGEG1r5mdQ |
+| 645 | `train-window.jpg` | Ephraim Mayrena | https://unsplash.com/photos/a-view-of-a-field-through-a-window-3hl2IdWECMI |
+| 651 | `fjord.jpg` | Krisjanis Mezulis | https://unsplash.com/photos/body-of-water-between-mountains-zSRqJsMcrAc |
+| 654 | `beach-huts.jpg` | Jacob Narkiewicz | https://unsplash.com/photos/colorful-beach-huts-line-a-wide-sandy-beach-at-sunset-wtOLR62HAuM |
+| 655 | `lake-boat.jpg` | Frantisek Duris | https://unsplash.com/photos/a-boat-floating-on-top-of-a-lake-surrounded-by-mountains-phUA473IW_8 |
+| 656 | `aurora.jpg` | Vincent Guth | https://unsplash.com/photos/silhouette-photo-of-aurora-borealis-uhoILl3HUZM |
+| 660 | `stadium-lights.jpg` | Abigail  Keenan | https://unsplash.com/photos/group-of-people-playing-soccer-on-soccer-field-8-s5QuUBtyM |
+| 663 | `martial-arts.jpg` | Ashima Pargal | https://unsplash.com/photos/man-in-white-button-up-shirt-and-green-necktie-o3KQX_VLhVY |
+| 664 | `aqua-fitness.jpg` | Nelka | https://unsplash.com/photos/people-stretching-inside-pool-room-sGIp9xdj7kA |
+| 665 | `road-cycling.jpg` | Atul Pandey | https://unsplash.com/photos/cyclist-blurred-by-motion-at-night-with-light-streaks-pCS5gimk5B8 |
+| 669 | `boxing-gloves.jpg` | Moustafa Neamatalla | https://unsplash.com/photos/two-brown-leather-boxing-gloves-held-up-G-ChBzcwNJA |
+| 671 | `team-huddle.jpg` | Outward Bound Costa Rica | https://unsplash.com/photos/a-group-of-people-putting-their-hands-together-DZpptolimCg |
+| 674 | `golf-green.jpg` | Atte Grönlund | https://unsplash.com/photos/golf-green-with-a-flag-and-some-trees-bB4VjPHsv08 |
+| 675 | `horse.jpg` | Thomas-Olivier Guimond | https://unsplash.com/photos/close-up-of-a-light-brown-horses-face-tbwcFgOFT3o |
+| 685 | `holi-powder.jpg` | Adam Whitlock | https://unsplash.com/photos/people-holding-pouches-with-colored-powders-I9j8Rk-JYFM |
+| 693 | `easter-blue.jpg` | Dessy Dimcheva | https://unsplash.com/photos/blue-egg-on-brown-wooden-surface-DJ4WsGAYikg |
+| 696 | `snowy-pines.jpg` | Aleksi Partanen | https://unsplash.com/photos/a-snow-covered-pine-tree-in-the-middle-of-a-field-oWVT6BANgTI |
+| 697 | `cherry-blossom.jpg` | Philip Myrtorp | https://unsplash.com/photos/map-z3w58XVI5ww |
+| 703 | `church-organ.jpg` | Kristijan Arsov | https://unsplash.com/photos/a-large-pipe-organ-in-a-large-building-gFGwCZXb0pM |
+| 713 | `wedding-kiss.jpg` | Alexander Mass | https://unsplash.com/photos/bride-and-groom-kissing-under-veil-in-veil-outdoors-BpXjTmvDLLg |
+| 715 | `couple-field.jpg` | Alexander Mass | https://unsplash.com/photos/a-bride-and-groom-walking-in-a-field-at-sunset-p4uGFc1ZlIk |
+| 721 | `garden-feast.jpg` | Bruno Ngarukiye | https://unsplash.com/photos/a-beautifully-set-outdoor-dining-table-with-floral-arrangements-fCeXqhv_6bo |
+| 723 | `confetti-hands.jpg` | Jorge Rosales | https://unsplash.com/photos/woman-blowing-confettis-jldjmVGi4AM |
+| 741 | `photographer.jpg` | Djan MacAlister | https://unsplash.com/photos/silhouette-of-man-taking-picture-9sFCB8NAQ88 |
+| 751 | `garden-bed.jpg` | Ulrike R. Donohue | https://unsplash.com/photos/a-lush-green-field-filled-with-lots-of-plants-JN8yHig26sM |
+
+The holiday templates (numbers 757 and up) take most of their photos from Unsplash under the same license. Those
+marked CC0 were found through [Openverse](https://openverse.org) on Wikimedia Commons, where their photographers
+released them under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); each was checked on its Commons
+page.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 758 | `xmas-family-tree.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/family-decorating-christmas-tree-in-apartment-6A4vyeKuXu0 |
+| 759 | `xmas-snow-village.jpg` | Livia | Unsplash License | https://unsplash.com/photos/a-town-with-a-church-lit-up-at-night-NEFZEwCTyb0 |
+| 760 | `xmas-bauble-red.jpg` | Philippe AWOUTERS | Unsplash License | https://unsplash.com/photos/a-red-ornament-hanging-from-a-christmas-tree-YHzf4vb_ra0 |
+| 766, 792 | `xmas-tree-lot.jpg` | Ross Sneddon | Unsplash License | https://unsplash.com/photos/two-people-carrying-a-large-tree-down-a-street-4CNjGJAnJLo |
+| 769, 794 | `xmas-gift-wrap.jpg` | Jess Bailey | Unsplash License | https://unsplash.com/photos/gift-wrapping-with-scissors-and-ribbon-30c8EkH54gk |
+| 770 | `xmas-child-window.jpg` | Shaylyn | Unsplash License | https://unsplash.com/photos/a-little-girl-standing-in-front-of-a-window-BE5FICm81AU |
+| 771 | `xmas-cookies-plate.jpg` | Kira auf der Heide | Unsplash License | https://unsplash.com/photos/cookies-on-white-plate-r2JGiTmn5gc |
+| 774 | `xmas-baking-kids.jpg` | Michal Balog | Unsplash License | https://unsplash.com/photos/a-person-with-a-brush-is-making-cookies-A-HJtZbhwmw |
+| 775 | `xmas-lights-bokeh.jpg` | Zyanya BMO | Unsplash License | https://unsplash.com/photos/a-blurry-photo-of-a-bunch-of-lights-O-LfOsGhOU0 |
+| 777 | `xmas-dog-hat.jpg` | Alsu Vershinina | Unsplash License | https://unsplash.com/photos/a-dog-wearing-a-santa-hat-j7E61Ls6rdw |
+| 779 | `xmas-candles-dark.jpg` | David Monje | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62234131 |
+| 782 | `xmas-ornaments-gold.jpg` | R. G | Unsplash License | https://unsplash.com/photos/golden-christmas-ornament-on-a-snowy-tree-branch-G-HSjbZL0pg |
+| 783, 832 | `xmas-roast.jpg` | Claudio Schwarz | Unsplash License | https://unsplash.com/photos/baked-chicken-fXxsNyiqTio |
+| 785 | `xmas-mulled-wine.jpg` | Anna Kumpan | Unsplash License | https://unsplash.com/photos/a-glass-of-tea-sitting-on-top-of-a-table-75qN2UD5a08 |
+| 787 | `xmas-flatlay.jpg` | Annie Spratt | Unsplash License | https://unsplash.com/photos/christmas-tree-decors-KbaOHcM-N5Q |
+| 790, 841 | `xmas-winter-forest.jpg` | Gérôme Bruneau | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61889441 |
+| 795, 827 | `xmas-straw-star.jpg` | Bernd Dittrich | Unsplash License | https://unsplash.com/photos/christmas-tree-ornaments-with-warm-festive-lights-Xl7n71rkz2g |
+| 796 | `xmas-cocoa.jpg` | Nature Zen | Unsplash License | https://unsplash.com/photos/person-holding-white-ceramic-mug-with-brown-and-white-beans-q-7bNhmWVv4 |
+| 798 | `xmas-office-party.jpg` | AllGo - An App For Plus Size People | Unsplash License | https://unsplash.com/photos/people-sitting-and-toasting-indoors-itAjRl5ykq8 |
+| 799 | `xmas-dinner-table.jpg` | Libby Penner | Unsplash License | https://unsplash.com/photos/white-candles-on-round-table-4CnaFQRDI0A |
+| 803 | `xmas-church.jpg` | Sen Is not a man | Unsplash License | https://unsplash.com/photos/interior-of-a-grand-church-with-stained-glass-windows-yjcvg26itfY |
+| 804 | `nikolaus-boots.jpg` | Cphotos | Unsplash License | https://unsplash.com/photos/a-pair-of-red-socks-fnNppd9YSik |
+| 810 | `xmas-market-night.jpg` | Yuri Krupenin | Unsplash License | https://unsplash.com/photos/christmas-lights-and-ornaments-hanging-outdoors-JJV2fzJ-6OA |
+| 824 | `xmas-fir-snow.jpg` | Aaron Burden | Unsplash License | https://unsplash.com/photos/green-tree-with-snow-selective-photography-IIcj-56W_T8 |
+| 825 | `xmas-door-wreath.jpg` | Joanna Haag | Unsplash License | https://unsplash.com/photos/yellow-door-with-wreath-in-snowy-setting-yTPkbyvw8Bk |
+| 828 | `xmas-sledge.jpg` | Brendan Beale | Unsplash License | https://unsplash.com/photos/man-in-black-jacket-riding-yellow-snow-sled-on-snow-covered-ground-during-daytime-0JxioPoC9S4 |
+| 829 | `xmas-gingerbread.jpg` | Julia Vivcharyk | Unsplash License | https://unsplash.com/photos/a-gingerbread-house-is-on-a-table-with-decorations-SIdRCpDUDP8 |
+| 836 | `xmas-advent-wreath.jpg` | David Abrams | Unsplash License | https://unsplash.com/photos/three-white-candles-sitting-on-top-of-a-table-KUBOcqcImJo |
+| 842 | `xmas-tree-living.jpg` | Frames For Your Heart | Unsplash License | https://unsplash.com/photos/green-christmas-tree-with-baubles--TW-dtkOO60 |
+| 845, 880 | `nye-fireworks.jpg` | Vernon Raineil Cenzon | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62092445 |
+| 848 | `nye-sparklers.jpg` | Bhushan Sadani | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61801045 |
+| 849 | `nye-champagne.jpg` | Sergei Tokarev | Unsplash License | https://unsplash.com/photos/two-glasses-of-champagne-ilxBTfnmzIg |
+| 851 | `nye-planner.jpg` | NordWood Themes | Unsplash License | https://unsplash.com/photos/teal-ceramic-teacup-filled-with-black-liquid-beside-potted-maroon-plant-on-white-table-ha9Jp_eZB7A |
+| 852 | `nye-clover.jpg` | Peter Burdon | Unsplash License | https://unsplash.com/photos/a-single-lucky-shamrock-sits-on-a-surface-5aJi4Dw2_Gs |
+| 855, 884 | `nye-sunrise.jpg` | David Becker | Unsplash License | https://unsplash.com/photos/lone-pine-tree-on-snowy-hill-at-sunrise-8Lp_S_0vfcA |
+| 857, 867 | `nye-confetti.jpg` | Aakash Dhage | Unsplash License | https://unsplash.com/photos/a-bunch-of-balloons-floating-in-the-air-fB3cXQieOhU |
+| 861 | `nye-sparkler-heart.jpg` | Kitty Hutchinson | Unsplash License | https://unsplash.com/photos/a-heart-shaped-sparkler-on-a-black-background--svftXER6mA |
+| 870 | `nye-party-friends.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/silhouettes-of-friends-celebrating-with-sparklers-at-sunset-et4Y5yfsF-A |
+| 885 | `carnival-confetti.jpg` | Damiano Lingauri | Unsplash License | https://unsplash.com/photos/colorful-confetti-against-blue-sky-uW_oj3jOPRg |
+| 887 | `carnival-kid.jpg` | Ernesto Carrazana | Unsplash License | https://unsplash.com/photos/girl-in-black-mini-dress-2rIXZx3-GF8 |
+| 888, 899 | `carnival-masks.jpg` | Fer Troulik | Unsplash License | https://unsplash.com/photos/a-decorative-venetian-mask-with-a-jesters-hat-2947jb7vICU |
+| 889 | `carnival-krapfen.jpg` | Aneta Voborilova | Unsplash License | https://unsplash.com/photos/brown-round-food-on-brown-wooden-table-QwZ6xlYW4ic |
+| 890 | `carnival-parade.jpg` | Gabriel Mihalcea | Unsplash License | https://unsplash.com/photos/people-in-costumes-playing-drums-in-a-nighttime-parade-I-TzY6JcuIQ |
+| 897, 906 | `carnival-facepaint.jpg` | Rajesh Rajput | Unsplash License | https://unsplash.com/photos/young-girl-with-green-butterfly-face-paint-6GvfgV8giOQ |
+| 910 | `carnival-balloons.jpg` | Sofiya Levchenko | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61855165 |
+| 919 | `easter-rabbit.jpg` | Ray Hennessy | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62274158 |
+| 920, 946 | `easter-brunch.jpg` | Kateryna Hliznitsova | Unsplash License | https://unsplash.com/photos/a-table-topped-with-eggs-next-to-a-vase-of-flowers-eIuCJCfRcvI |
+| 924, 952 | `easter-tulips.jpg` | Nadine Gern | Unsplash License | https://unsplash.com/photos/pink-tulips-with-easter-decorations-in-a-vase-YzTxFAC57rA |
+| 925 | `easter-painting.jpg` | Kelly Sikkema | Unsplash License | https://unsplash.com/photos/boy-holding-blue-and-green-painted-egg-shells-k4xoACkQZiw |
+| 928 | `easter-bread.jpg` | melanie boers | Unsplash License | https://unsplash.com/photos/a-loaf-of-bread-on-a-cooling-rack-l8L9EppV320 |
+| 931 | `easter-lamb.jpg` | Rod Long | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62274207 |
+| 934 | `easter-branch.jpg` | Yves Cedric Schulze | Unsplash License | https://unsplash.com/photos/yellow-and-white-round-fruits-on-brown-tree-branch-RKYPRNMCBsY |
+| 935, 939 | `easter-eggs-basket.jpg` | Doriana Popa | Unsplash License | https://unsplash.com/photos/a-basket-filled-with-colorful-speckled-eggs-on-top-of-a-table-guvtC0-h6JA |
+| 942 | `easter-bonfire.jpg` | Colin Lloyd | Unsplash License | https://unsplash.com/photos/time-lapse-photography-of-fireworks-during-night-time-Myt9A6gI3W0 |
+| 944 | `easter-chocolate.jpg` | martin fenton | Unsplash License | https://unsplash.com/photos/chocolate-egg-broken-open-with-cocoa-powder-and-candies-0AyTrI3vNs8 |
+| 951 | `easter-nest-moss.jpg` | Joanna Kosinska | Unsplash License | https://unsplash.com/photos/four-brown-and-black-egg-close-up-photography-TT28vvE-zZ8 |
+| 961, 966 | `valentine-roses.jpg` | Ameen Fahmy | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61813693 |
+| 963 | `valentine-dinner.jpg` | Stefan Johnson | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61664191 |
+| 967 | `valentine-hands.jpg` | Redd Angelo | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61706874 |
+| 969 | `valentine-chocolates.jpg` | Anita Austvika | Unsplash License | https://unsplash.com/photos/a-heart-shaped-box-of-chocolates-on-a-red-background-_dXp2DzONi4 |
+| 973 | `mother-bouquet.jpg` | Jackie Best | Unsplash License | https://unsplash.com/photos/a-woman-holding-a-bouquet-of-flowers-next-to-a-little-girl-qokVuhYGv_w |
+| 975, 976 | `mother-breakfast.jpg` | freestocks.org | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=131376711 |
+| 981 | `father-outdoor.jpg` | Filios Sazeides | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61706315 |
+| 982 | `father-bbq.jpg` | Kirsty TG | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61665788 |
+| 986, 991 | `halloween-pumpkins.jpg` | Beth Teutschmann | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61774246 |
+| 988 | `halloween-costumes.jpg` | Paige Cody | Unsplash License | https://unsplash.com/photos/girl-wearing-black-witch-costume-holding-brown-plant-Es6I-4eHVug |
+| 990 | `halloween-candy.jpg` | Tolgahan Akbulut | Unsplash License | https://unsplash.com/photos/a-white-plate-topped-with-lots-of-halloween-candies-wZHFmk1jvUs |
+| 998 | `martin-lanterns.jpg` | Vida Huang | Unsplash License | https://unsplash.com/photos/a-little-girl-walking-down-a-street-at-night-kLgN3NOjR4c |
+| 1004, 1007 | `harvest-table.jpg` | Scott Webb | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61790754 |
+| 1011, 1017 | `oktoberfest-pretzel.jpg` | Daniel Schludi | Unsplash License | https://unsplash.com/photos/baked-heart-shaped-bread-l5lCxvZfwcQ |
+| 1014 | `oktoberfest-hearts.jpg` | Jens Riesenberg | Unsplash License | https://unsplash.com/photos/heart-shaped-cookies-hanging-from-a-display-iG1fuQEluq0 |
+| 1019 | `thanksgiving-table.jpg` | Megan Watson | Unsplash License | https://unsplash.com/photos/white-ceramic-bowl-with-rice-and-green-vegetable-ZBlGrPvGiHg |
+| 1022 | `unity-gate.jpg` | Dmitry Shyrokoff | Unsplash License | https://unsplash.com/photos/the-brandenburg-gate-stands-proudly-in-berlin-cO3s_QwkAT0 |
+| 1025 | `ramadan-lantern.jpg` | Sachin Mittal | Unsplash License | https://unsplash.com/photos/a-light-from-a-string-rmxB9kCHCwI |
+| 1026 | `eid-dates.jpg` | Berke Citak | Unsplash License | https://unsplash.com/photos/a-bowl-of-food-KIKBaDToxCM |
+| 1031 | `pentecost-peonies.jpg` | Alexandra Seinet | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61811544 |
+| 1033 | `maypole.jpg` | Edelmauswaldgeist | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=97122636 |
+| 1036 | `lunar-lanterns.jpg` | wiroj | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=99449646 |
+| 1037 | `lunar-dumplings.jpg` | Charles Deluvio | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61730339 |
+| 1041 | `diwali-diyas.jpg` | Framedtwinkles | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=146945174 |
+| 1045 | `hanukkah-menorah.jpg` | Evgeni Tcherkasski | Unsplash License | https://unsplash.com/photos/lit-menorah-candles-_1ch9lsvhIo |
+| 1049 | `womens-day-flowers.jpg` | rawpixel.com | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61807491 |
+| 1052 | `anniversary-glasses.jpg` | Frederick Medina | Unsplash License | https://unsplash.com/photos/person-holding-clear-wine-glass-L2NHfwRKu8E |
+| 1053 | `anniversary-couple.jpg` | Junior REIS | Unsplash License | https://unsplash.com/photos/a-man-and-woman-standing-next-to-each-other-near-a-tree-YGXrPe7WvkA |
+
+The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
+licence files; the About page names the main ones.

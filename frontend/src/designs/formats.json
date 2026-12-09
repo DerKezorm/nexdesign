@@ -1,0 +1,318 @@
+{
+ "groups": [
+  "social",
+  "print",
+  "cards",
+  "screen"
+ ],
+ "formats": [
+  {
+   "key": "instagram-post",
+   "group": "social",
+   "width": 1080,
+   "height": 1080,
+   "unit": "px"
+  },
+  {
+   "key": "instagram-portrait",
+   "group": "social",
+   "width": 1080,
+   "height": 1350,
+   "unit": "px"
+  },
+  {
+   "key": "instagram-story",
+   "group": "social",
+   "width": 1080,
+   "height": 1920,
+   "unit": "px"
+  },
+  {
+   "key": "facebook-post",
+   "group": "social",
+   "width": 1200,
+   "height": 630,
+   "unit": "px"
+  },
+  {
+   "key": "facebook-cover",
+   "group": "social",
+   "width": 1640,
+   "height": 624,
+   "unit": "px"
+  },
+  {
+   "key": "facebook-event",
+   "group": "social",
+   "width": 1920,
+   "height": 1005,
+   "unit": "px"
+  },
+  {
+   "key": "linkedin-post",
+   "group": "social",
+   "width": 1200,
+   "height": 627,
+   "unit": "px"
+  },
+  {
+   "key": "linkedin-banner",
+   "group": "social",
+   "width": 1584,
+   "height": 396,
+   "unit": "px"
+  },
+  {
+   "key": "x-post",
+   "group": "social",
+   "width": 1600,
+   "height": 900,
+   "unit": "px"
+  },
+  {
+   "key": "x-header",
+   "group": "social",
+   "width": 1500,
+   "height": 500,
+   "unit": "px"
+  },
+  {
+   "key": "pinterest-pin",
+   "group": "social",
+   "width": 1000,
+   "height": 1500,
+   "unit": "px"
+  },
+  {
+   "key": "youtube-thumbnail",
+   "group": "social",
+   "width": 1280,
+   "height": 720,
+   "unit": "px"
+  },
+  {
+   "key": "youtube-banner",
+   "group": "social",
+   "width": 2560,
+   "height": 1440,
+   "unit": "px"
+  },
+  {
+   "key": "instagram-landscape",
+   "group": "social",
+   "width": 1080,
+   "height": 566,
+   "unit": "px"
+  },
+  {
+   "key": "flyer-a6",
+   "group": "print",
+   "width": 105,
+   "height": 148,
+   "unit": "mm"
+  },
+  {
+   "key": "flyer-a5",
+   "group": "print",
+   "width": 148,
+   "height": 210,
+   "unit": "mm"
+  },
+  {
+   "key": "flyer-dl",
+   "group": "print",
+   "width": 99,
+   "height": 210,
+   "unit": "mm"
+  },
+  {
+   "key": "a4",
+   "group": "print",
+   "width": 210,
+   "height": 297,
+   "unit": "mm"
+  },
+  {
+   "key": "us-letter",
+   "group": "print",
+   "width": 8.5,
+   "height": 11,
+   "unit": "in"
+  },
+  {
+   "key": "poster-a3",
+   "group": "print",
+   "width": 297,
+   "height": 420,
+   "unit": "mm"
+  },
+  {
+   "key": "poster-a2",
+   "group": "print",
+   "width": 420,
+   "height": 594,
+   "unit": "mm"
+  },
+  {
+   "key": "poster-a1",
+   "group": "print",
+   "width": 594,
+   "height": 841,
+   "unit": "mm"
+  },
+  {
+   "key": "poster-a0",
+   "group": "print",
+   "width": 841,
+   "height": 1189,
+   "unit": "mm"
+  },
+  {
+   "key": "roll-up",
+   "group": "print",
+   "width": 850,
+   "height": 2000,
+   "unit": "mm"
+  },
+  {
+   "key": "a4-landscape",
+   "group": "print",
+   "width": 297,
+   "height": 210,
+   "unit": "mm"
+  },
+  {
+   "key": "poster-a3-landscape",
+   "group": "print",
+   "width": 420,
+   "height": 297,
+   "unit": "mm"
+  },
+  {
+   "key": "postcard-a6",
+   "group": "cards",
+   "width": 148,
+   "height": 105,
+   "unit": "mm"
+  },
+  {
+   "key": "card-square",
+   "group": "cards",
+   "width": 148,
+   "height": 148,
+   "unit": "mm"
+  },
+  {
+   "key": "business-card",
+   "group": "cards",
+   "width": 85,
+   "height": 55,
+   "unit": "mm"
+  },
+  {
+   "key": "voucher-dl",
+   "group": "cards",
+   "width": 210,
+   "height": 99,
+   "unit": "mm"
+  },
+  {
+   "key": "certificate-a4",
+   "group": "cards",
+   "width": 297,
+   "height": 210,
+   "unit": "mm"
+  },
+  {
+   "key": "invitation-a6",
+   "group": "cards",
+   "width": 105,
+   "height": 148,
+   "unit": "mm"
+  },
+  {
+   "key": "folded-card-a5",
+   "group": "cards",
+   "width": 210,
+   "height": 148,
+   "unit": "mm"
+  },
+  {
+   "key": "place-card",
+   "group": "cards",
+   "width": 100,
+   "height": 50,
+   "unit": "mm"
+  },
+  {
+   "key": "bookmark",
+   "group": "cards",
+   "width": 50,
+   "height": 150,
+   "unit": "mm"
+  },
+  {
+   "key": "label",
+   "group": "cards",
+   "width": 100,
+   "height": 70,
+   "unit": "mm"
+  },
+  {
+   "key": "presentation-16-9",
+   "group": "screen",
+   "width": 1920,
+   "height": 1080,
+   "unit": "px"
+  },
+  {
+   "key": "presentation-4-3",
+   "group": "screen",
+   "width": 1024,
+   "height": 768,
+   "unit": "px"
+  },
+  {
+   "key": "email-header",
+   "group": "screen",
+   "width": 600,
+   "height": 200,
+   "unit": "px"
+  },
+  {
+   "key": "logo",
+   "group": "screen",
+   "width": 500,
+   "height": 500,
+   "unit": "px"
+  },
+  {
+   "key": "desktop-wallpaper",
+   "group": "screen",
+   "width": 2560,
+   "height": 1440,
+   "unit": "px"
+  },
+  {
+   "key": "phone-wallpaper",
+   "group": "screen",
+   "width": 1170,
+   "height": 2532,
+   "unit": "px"
+  },
+  {
+   "key": "website-banner",
+   "group": "screen",
+   "width": 1920,
+   "height": 600,
+   "unit": "px"
+  },
+  {
+   "key": "video-background",
+   "group": "screen",
+   "width": 1920,
+   "height": 1080,
+   "unit": "px"
+  }
+ ]
+}

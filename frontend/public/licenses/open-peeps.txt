@@ -1,0 +1,7 @@
+Open Peeps by Pablo Stanley (https://www.openpeeps.com)
+
+The illustrations are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Used in nexdesign: the assembled peeps shown on openpeeps.com (fetched 2026-12-08) as graphics of "Elemente",
+turned into paths by frontend/scripts/graphic-sets.py. No attribution is required; it is given anyway.

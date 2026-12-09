@@ -1,0 +1,433 @@
+"""Own images: uploading, "Meine Bilder", the versions a browser draws, deleting with "Rückgängig".
+
+* Allowed are JPG, PNG, WebP, HEIC and SVG up to 50 MB, told apart by their first bytes, not by the name. A file
+  that says it is one of them and cannot be opened is refused as broken; nothing half is ever stored, because a
+  row is written only after the whole file was read and checked.
+* A photo from the iPhone (HEIC, HDR) is turned upright and kept in plain colours: ``full`` holds it as JPG or
+  PNG in full size for the export; the original stays as it came. Every image gets a version of at most 2048
+  pixels for the workbench and a thumbnail for the list, both made again when missing (backups leave
+  them out).
+* An SVG is cleaned before it is kept: no scripts, no event attributes, no embedded pages, no addresses outside the
+  file. It is drawn by the browser as an image, which runs nothing either.
+* An image belongs to the account that uploaded it; its address is a long random id, readable by every signed-in
+  account (it shows in every design it stands in). Deleting only takes it out of "Meine Bilder".
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import logging
+import re
+import secrets
+import sqlite3
+import xml.etree.ElementTree as ET
+from functools import lru_cache
+from typing import Any
+
+from PIL import Image, ImageOps, UnidentifiedImageError
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from ..errors import error
+from ..models import utcnow
+from ..models_media import DesignImage
+from . import backup_hooks
+
+logger = logging.getLogger("nexdesign.images")
+
+MAX_BYTES = 50 * 1024 * 1024
+DISPLAY_SIDE = 2048
+THUMB_SIDE = 320
+NAME_MAX = 255
+#: Large photos are fine (12,000 × 9,000), a decompression bomb is not.
+Image.MAX_IMAGE_PIXELS = 250_000_000
+
+try:  # HEIC from the iPhone
+    import pillow_heif
+
+    pillow_heif.register_heif_opener()
+except ImportError:  # pragma: no cover - the requirement is always there
+    pillow_heif = None
+
+TYPES = {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp", "heic": "image/heic", "svg": "image/svg+xml"}
+_HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1"}
+
+
+def refused(name: str) -> Exception:
+    return error("image_refused", "Only JPG, PNG, WebP, HEIC and SVG up to 50 MB.", 415, name=name)
+
+
+def broken(name: str) -> Exception:
+    return error("image_broken", "The file cannot be opened.", 422, name=name)
+
+
+def kind_of(head: bytes) -> str | None:
+    """The kind of an image by its first bytes, or ``None`` for everything else."""
+    if head.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    if head[4:8] == b"ftyp" and head[8:12] in _HEIF_BRANDS:
+        return "heic"
+    text = head[:4096].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if text.startswith(b"<svg") or ((text.startswith((b"<?xml", b"<!--", b"<!doctype svg"))) and b"<svg" in text):
+        return "svg"
+    return None
+
+
+# ---- SVG ----
+
+_SVG_NS = "http://www.w3.org/2000/svg"
+_XLINK = "{http://www.w3.org/1999/xlink}href"
+_DROP = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video", "canvas", "handler", "listener"}
+_URL = re.compile(r"url\(\s*(['\"]?)(?!#)[^)]*\1\s*\)", re.IGNORECASE)
+_IMPORT = re.compile(r"@import[^;]*;?", re.IGNORECASE)
+_DATA_IMAGE = re.compile(r"^data:image/(png|jpe?g|webp|gif);base64,", re.IGNORECASE)
+
+
+def _local(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def clean_svg(data: bytes, name: str) -> tuple[bytes, int, int]:
+    """The drawing of an SVG without anything that runs or loads, and its size in pixels."""
+    text = data.decode("utf-8", errors="replace")
+    if "<!ENTITY" in text.upper():
+        raise broken(name)
+    ET.register_namespace("", _SVG_NS)
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise broken(name) from exc
+    if _local(root.tag) != "svg":
+        raise broken(name)
+
+    def walk(parent: ET.Element) -> None:
+        for child in list(parent):
+            if not isinstance(child.tag, str) or _local(child.tag) in _DROP:
+                parent.remove(child)
+                continue
+            for key in list(child.attrib):
+                local = _local(key)
+                value = child.attrib[key]
+                if local.startswith("on"):
+                    del child.attrib[key]
+                elif local == "href" or key == _XLINK:
+                    if not (value.startswith("#") or _DATA_IMAGE.match(value)):
+                        del child.attrib[key]
+                elif local == "style" or "url(" in value.lower():
+                    child.attrib[key] = _URL.sub("none", _IMPORT.sub("", value))
+            if _local(child.tag) == "style" and child.text:
+                child.text = _URL.sub("none", _IMPORT.sub("", child.text))
+            walk(child)
+
+    for key in list(root.attrib):
+        if _local(key).startswith("on"):
+            del root.attrib[key]
+    walk(root)
+    width, height = _svg_size(root)
+    root.set("width", _number(width))
+    root.set("height", _number(height))
+    return ET.tostring(root, encoding="utf-8", xml_declaration=False), width, height
+
+
+def _number(value: float) -> str:
+    return str(round(value, 3)).rstrip("0").rstrip(".")
+
+
+def _length(text: str | None) -> float | None:
+    if not text:
+        return None
+    match = re.match(r"^\s*([0-9.]+)\s*(px)?\s*$", text)
+    return float(match.group(1)) if match and float(match.group(1)) > 0 else None
+
+
+def _svg_size(root: ET.Element) -> tuple[int, int]:
+    raw = root.get("viewBox", "").strip()
+    try:
+        box = [float(part) for part in re.split(r"[\s,]+", raw) if part]
+    except ValueError:
+        box = []
+    width = _length(root.get("width"))
+    height = _length(root.get("height"))
+    if len(box) == 4 and box[2] > 0 and box[3] > 0:
+        if width is None and height is None:
+            width, height = box[2], box[3]
+        elif width is None:
+            width = height * box[2] / box[3]
+        elif height is None:
+            height = width * box[3] / box[2]
+    width = width or 512.0
+    height = height or 512.0
+    return max(1, round(width)), max(1, round(height))
+
+
+# ---- Raster ----
+
+
+def _encode(image: Image.Image, side: int | None, fmt: str, quality: int) -> bytes:
+    if side and max(image.size) > side:
+        image = image.copy()
+        image.thumbnail((side, side), Image.Resampling.LANCZOS)
+    out = io.BytesIO()
+    if fmt == "JPEG" and image.mode not in ("RGB", "L"):
+        image = image.convert("RGB")
+    image.save(out, fmt, quality=quality, **({"method": 4} if fmt == "WEBP" else {}))
+    return out.getvalue()
+
+
+def _alpha(image: Image.Image) -> bool:
+    return image.mode in ("RGBA", "LA", "PA") or (image.mode == "P" and "transparency" in image.info)
+
+
+def _open(data: bytes, kind: str, name: str) -> Image.Image:
+    try:
+        image = Image.open(io.BytesIO(data))
+        image.load()
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise broken(name) from exc
+    return image
+
+
+def _raster(data: bytes, kind: str, name: str) -> dict[str, Any]:
+    image = _open(data, kind, name)
+    upright = ImageOps.exif_transpose(image) or image
+    turned = upright.size != image.size or upright is not image
+    if upright.mode not in ("RGB", "RGBA", "L", "LA"):
+        upright = upright.convert("RGBA" if _alpha(upright) else "RGB")
+    alpha = _alpha(upright)
+    full = None
+    full_type = ""
+    if kind == "heic" or turned:
+        full = _encode(upright, None, "PNG" if alpha else "JPEG", 92)
+        full_type = "image/png" if alpha else "image/jpeg"
+    width, height = upright.size
+    return {
+        "width": width,
+        "height": height,
+        "full": full,
+        "full_type": full_type,
+        "display": _encode(upright, DISPLAY_SIDE, "WEBP", 86),
+        "thumb": _encode(upright, THUMB_SIDE, "WEBP", 80),
+    }
+
+
+def _clean_name(name: str) -> str:
+    name = "".join(ch for ch in name if ch.isprintable()).strip() or "Bild"
+    return name[:NAME_MAX]
+
+
+def upload(db: Session, owner: int, name: str, data: bytes, *, hidden: bool = False) -> DesignImage:
+    """Takes in one file; raises ``image_refused`` or ``image_broken``. ``hidden``: a picture made
+    in the workbench, the cut-out of a photo, which draws in designs but stays out of "Meine Bilder"."""
+    from .designs import may_write
+
+    row = make(owner, name, data, hidden=hidden)
+    may_write()
+    db.add(row)
+    db.commit()
+    return row
+
+
+def make(
+    owner: int, name: str, data: bytes, *, source: str = "", credit: str = "", hidden: bool = False,
+    origin: dict[str, Any] | str | None = None,
+) -> DesignImage:
+    """An image row for ``data``, checked like an upload (an SVG cleaned of scripts), not yet added: "Design als Datei"
+    adds every image of a file in one transaction. A hidden one does not show in "Meine
+    Bilder" but draws in designs like any other."""
+    name = _clean_name(name)
+    if len(data) > MAX_BYTES:
+        raise refused(name)
+    kind = kind_of(data[:4096])
+    if kind is None:
+        raise refused(name)
+    if kind == "svg":
+        cleaned, width, height = clean_svg(data, name)
+        made: dict[str, Any] = {"width": width, "height": height, "full": cleaned, "full_type": TYPES["svg"],
+                                "display": None, "thumb": None}
+    else:
+        made = _raster(data, kind, name)
+    now = utcnow()
+    return DesignImage(id=secrets.token_hex(16), owner_id=owner, name=name, kind=kind, size=len(data), original=data,
+                       created_at=now, source=_clean_name(source)[:16] if source else "",
+                       credit="".join(ch for ch in credit if ch.isprintable()).strip()[:200],
+                       deleted_at=now if hidden else None, origin=origin_text(origin), **made)
+
+
+#: The fields of a stock photo's origin, each plain text; addresses only http(s).
+ORIGIN_FIELDS = ("service", "author", "author_url", "license", "license_url", "page_url", "photo_id")
+
+
+def _plain(value: Any, limit: int) -> str:
+    return "".join(ch for ch in str(value or "") if ch.isprintable()).strip()[:limit]
+
+
+def clean_origin(value: Any) -> dict[str, str] | None:
+    """An origin as nexdesign keeps it: known fields, plain text, addresses only http(s); None without a service."""
+    if isinstance(value, str):
+        try:
+            value = json.loads(value) if value else None
+        except ValueError:
+            value = None
+    if not isinstance(value, dict):
+        return None
+    out = {key: _plain(value.get(key), 500 if key.endswith("url") else 200) for key in ORIGIN_FIELDS}
+    if not out["photo_id"]:
+        del out["photo_id"]
+    for key in ("author_url", "license_url", "page_url"):
+        if not re.match(r"^https?://", out[key], re.IGNORECASE):
+            out[key] = ""
+    return out if out["service"] in ("openverse", "pexels", "pixabay", "unsplash") else None
+
+
+def origin_text(value: dict[str, Any] | str | None) -> str:
+    cleaned = clean_origin(value)
+    return json.dumps(cleaned, ensure_ascii=False, separators=(",", ":")) if cleaned else ""
+
+
+def summary(row: DesignImage) -> dict[str, Any]:
+    return {"id": row.id, "name": row.name, "kind": row.kind, "width": row.width, "height": row.height,
+            "source": row.source, "credit": row.credit, "origin": clean_origin(row.origin or ""),
+            "created_at": row.created_at.isoformat()}
+
+
+def listing(db: Session, owner: int, offset: int, limit: int) -> dict[str, Any]:
+    where = (DesignImage.owner_id == owner, DesignImage.deleted_at.is_(None))
+    rows = db.scalars(select(DesignImage).where(*where).order_by(DesignImage.created_at.desc(), DesignImage.id)
+                      .offset(offset).limit(limit))
+    total = db.scalar(select(func.count()).select_from(DesignImage).where(*where)) or 0
+    return {"items": [summary(row) for row in rows], "total": total}
+
+
+def _row(db: Session, image_id: str) -> DesignImage:
+    row = db.get(DesignImage, image_id) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    if row is None:
+        raise error("not_found", "Not found.", 404)
+    return row
+
+
+@lru_cache(maxsize=64)
+def _shipped(image_id: str) -> DesignImage | None:
+    """An image of a built-in template as a row that is never stored; its versions made once."""
+    from . import builtin
+
+    found = builtin.image(image_id)
+    if found is None:
+        return None
+    data, entry = found
+    return make(0, str(entry.get("name") or "Bild"), data, source=str(entry.get("source") or ""),
+                credit=str(entry.get("credit") or ""))
+
+
+def info(db: Session, image_id: str) -> DesignImage:
+    shipped = _shipped(image_id) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    return shipped if shipped is not None else _row(db, image_id)
+
+
+def _shipped_variant(row: DesignImage, which: str) -> tuple[bytes, str]:
+    if row.kind == "svg":
+        return row.full or b"", TYPES["svg"]
+    if which == "original":
+        return row.original, TYPES[row.kind]
+    if which == "full":
+        return (row.full, row.full_type or "image/jpeg") if row.full else (row.original, TYPES[row.kind])
+    if which not in ("display", "thumb"):
+        raise error("not_found", "Not found.", 404)
+    return (row.display if which == "display" else row.thumb) or b"", "image/webp"
+
+
+@lru_cache(maxsize=512)
+def _shipped_bytes(image_id: str, which: str) -> tuple[bytes, str] | None:
+    """One version of an image of a built-in template, kept: a gallery of a hundred photo templates asks for more
+    images than ``_shipped`` keeps whole, and making them again for every tile would take the server's time.
+    Only the bytes of the version stay, a thumbnail some 20 KB, a display version some 300 KB."""
+    shipped = _shipped(image_id)
+    return None if shipped is None else _shipped_variant(shipped, which)
+
+
+def warm_shipped(image_id: str) -> None:
+    """The thumbnail and display version of an image of a built-in template made now, so the first gallery after a
+    start does not wait for them."""
+    for which in ("thumb", "display"):
+        _shipped_bytes(image_id, which)
+
+
+def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
+    """The bytes of a version: ``original``, ``full`` (what the export draws), ``display`` or ``thumb``."""
+    shipped = _shipped_bytes(image_id, which) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    if shipped is not None:
+        return shipped
+    row = _row(db, image_id)
+    if row.kind == "svg":
+        return db.scalar(select(DesignImage.full).where(DesignImage.id == image_id)) or b"", TYPES["svg"]
+    if which == "original":
+        return db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b"", TYPES[row.kind]
+    if which == "full":
+        full = db.scalar(select(DesignImage.full).where(DesignImage.id == image_id))
+        if full:
+            return full, row.full_type or "image/jpeg"
+        return db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b"", TYPES[row.kind]
+    if which not in ("display", "thumb"):
+        raise error("not_found", "Not found.", 404)
+    column = DesignImage.display if which == "display" else DesignImage.thumb
+    data = db.scalar(select(column).where(DesignImage.id == image_id))
+    if not data:
+        # Left out of a backup: made again from the original.
+        original = db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b""
+        made = _raster(original, row.kind, row.name)
+        row.display = made["display"]
+        row.thumb = made["thumb"]
+        db.commit()
+        data = made[which]
+    return data, "image/webp"
+
+
+def delete(db: Session, owner: int, image_id: str) -> None:
+    row = _row(db, image_id)
+    if row.owner_id != owner:
+        raise error("not_found", "Not found.", 404)
+    row.deleted_at = utcnow()
+    db.commit()
+
+
+def restore(db: Session, owner: int, image_id: str) -> DesignImage:
+    row = _row(db, image_id)
+    if row.owner_id != owner:
+        raise error("not_found", "Not found.", 404)
+    row.deleted_at = None
+    db.commit()
+    return row
+
+
+def _counter(db: Session, account_id: int) -> Any:
+    from .account_cleanup import Counts
+
+    count, size = db.execute(
+        select(func.count(), func.coalesce(func.sum(DesignImage.size), 0)).where(DesignImage.owner_id == account_id,
+                                                                                 DesignImage.deleted_at.is_(None))
+    ).one()
+    return Counts(images=int(count), bytes=int(size))
+
+
+@backup_hooks.keep_out
+def _made_again(connection: sqlite3.Connection) -> None:
+    """The smaller versions are made again when missing; a backup leaves them out."""
+    connection.execute("UPDATE design_images SET display = NULL, thumb = NULL")
+
+
+_installed = False
+
+
+def install() -> None:
+    global _installed
+    if _installed:
+        return
+    _installed = True
+    from . import account_cleanup
+
+    account_cleanup.register_counter(_counter)

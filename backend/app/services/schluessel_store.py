@@ -1,0 +1,176 @@
+"""nexdesign's side of the shared key module ``vendor/nexschluessel``: API keys and MCP keys of an account under
+Mein Konto › Verbindungen, the operator's switches under Server › Verbindungen › "Schnittstellen" and the list of every
+key under Server › Konten.
+
+API keys: prefix ``ds_api_``, kind ``api`` in the table ``api_tokens``. MCP keys (module ``mcp``) are made by hand or by
+programs that connected by OAuth: kind ``mcp`` in the same table, prefix ``ds_mcp_``. Both have the levels "Lesen"
+(``read``: search, read, export) and "Schreiben" (``write``: make designs from templates too), like nexnotes. Areas are
+the account's own folders, each with every folder below it (``folder_ids``): a key with areas sees and writes only there
+and sees no shared designs; without areas it reaches what its account reaches. The switches: the interface for members
+(``api_enabled``, on from the start) and MCP (``mcp_enabled``, off on every installation).
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from ..models import TOKEN_API, TOKEN_MCP, ApiToken
+from ..models import Account as AccountRow
+from ..vendor import nexschluessel
+from ..vendor.nexschluessel import ALL_AREAS, Area, Holder, Key, KeyChange, NewKey
+from . import settings_service
+
+CONFIG = nexschluessel.AppConfig(
+    app_name="nexdesign",
+    kinds=(
+        nexschluessel.KeyKind(id=nexschluessel.KIND_API, prefix="ds_api_",
+                              rights=(nexschluessel.RIGHT_READ, nexschluessel.RIGHT_WRITE), areas=True),
+        nexschluessel.KeyKind(id=nexschluessel.KIND_MCP, prefix="ds_mcp_",
+                              rights=(nexschluessel.RIGHT_READ, nexschluessel.RIGHT_WRITE),
+                              switch=nexschluessel.SWITCH_MCP, programs_count=True, areas=True),
+    ),
+    switches=(nexschluessel.SWITCH_API, nexschluessel.SWITCH_MCP),
+    programs=True,
+    mcp_path="/api/mcp",
+)
+
+#: The operator's switches under the names nexdesign stores them by.
+SWITCH_KEYS = {nexschluessel.SWITCH_API: "api_enabled", nexschluessel.SWITCH_MCP: "mcp_enabled"}
+#: The kinds of ``api_tokens`` that are keys of the module.
+KINDS = (TOKEN_API, TOKEN_MCP)
+
+
+def _aware(moment: datetime | None) -> datetime | None:
+    if moment is None:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
+
+
+class SchluesselStore:
+    """``nexschluessel.Store`` over ``api_tokens`` (``kind`` ``api`` and ``mcp``), inside one session."""
+
+    def __init__(self, db: Session) -> None:
+        self.db = db
+
+    @staticmethod
+    def _key(row: ApiToken) -> Key:
+        mcp = row.kind == TOKEN_MCP
+        return Key(
+            id=row.id,
+            account_id=row.account_id,
+            kind=nexschluessel.KIND_MCP if mcp else nexschluessel.KIND_API,
+            name=row.name,
+            right=row.level or nexschluessel.RIGHT_READ,
+            prefix=row.prefix,
+            created_at=_aware(row.created_at),
+            last_used_at=_aware(row.last_used_at),
+            expires_at=_aware(row.expires_at),
+            blocked_at=_aware(row.blocked_at),
+            areas=list(row.folder_ids) if row.folder_ids is not None else None,
+            options={},
+            program=mcp and row.client_id is not None,
+        )
+
+    def _rows(self, *where: object) -> list[Key]:
+        query = select(ApiToken).where(ApiToken.kind.in_(KINDS), *where).order_by(ApiToken.id.desc())
+        return [self._key(row) for row in self.db.scalars(query)]
+
+    def keys_of(self, account_id: object) -> list[Key]:
+        return self._rows(ApiToken.account_id == int(account_id))  # type: ignore[call-overload]
+
+    def all_keys(self) -> list[Key]:
+        return self._rows()
+
+    def key(self, key_id: object) -> Key | None:
+        found = self._rows(ApiToken.id == int(key_id))  # type: ignore[call-overload]
+        return found[0] if found else None
+
+    def key_by_hash(self, token_hash: str) -> Key | None:
+        found = self._rows(ApiToken.token_hash == token_hash)
+        return found[0] if found else None
+
+    def add_key(self, new: NewKey) -> Key:
+        mcp = new.kind == nexschluessel.KIND_MCP
+        row = ApiToken(account_id=int(new.account_id), kind=TOKEN_MCP if mcp else TOKEN_API, name=new.name,  # type: ignore[call-overload]
+                       level=new.right, token_hash=new.token_hash, prefix=new.prefix, created_at=new.created_at,
+                       expires_at=new.expires_at, allow_mcp=False,
+                       folder_ids=[str(area) for area in new.areas] if new.areas is not None else None,
+                       extras={} if mcp else None)
+        self.db.add(row)
+        self.db.flush()
+        return self._key(row)
+
+    def change_key(self, key_id: object, change: KeyChange) -> Key:
+        row = self.db.get(ApiToken, int(key_id))  # type: ignore[call-overload]
+        assert row is not None and row.kind in KINDS
+        if change.name is not None:
+            row.name = change.name
+        if change.right is not None:
+            row.level = change.right
+        if change.areas is not None:
+            row.folder_ids = None if change.areas == ALL_AREAS else [str(area) for area in change.areas]
+        self.db.flush()
+        return self._key(row)
+
+    def remove_key(self, key_id: object) -> None:
+        row = self.db.get(ApiToken, int(key_id))  # type: ignore[call-overload]
+        if row is not None and row.kind in KINDS:
+            if row.kind == TOKEN_MCP:
+                # What an MCP key or a program leaves besides its row: its rights per tool and what it spent.
+                from ..models_mcp import McpSpent, McpToolRight
+
+                self.db.execute(delete(McpToolRight).where(McpToolRight.key_id == row.id))
+                self.db.execute(delete(McpSpent).where(McpSpent.key_id == row.id))
+            self.db.delete(row)
+            self.db.flush()
+
+    def set_blocked(self, key_id: object, when: datetime | None) -> None:
+        row = self.db.get(ApiToken, int(key_id))  # type: ignore[call-overload]
+        if row is not None:
+            row.blocked_at = when
+            self.db.flush()
+
+    def touch(self, key_id: object, when: datetime) -> None:
+        row = self.db.get(ApiToken, int(key_id))  # type: ignore[call-overload]
+        if row is not None:
+            row.last_used_at = when
+            self.db.flush()
+
+    def holder(self, account_id: object) -> Holder | None:
+        row = self.db.get(AccountRow, int(account_id))  # type: ignore[call-overload]
+        if row is None:
+            return None
+        return Holder(id=row.id, name=row.name, display_name=row.display_name or "",
+                      out=row.blocked_at is not None or row.deleted_at is not None)
+
+    def areas_of(self, account_id: object, kind: str) -> list[Area]:
+        """The account's own folders, each by its path ("Kunden / Bäckerei Rot"), in the order of the paths."""
+        from .programs import folder_paths
+
+        paths = folder_paths(self.db, int(account_id))  # type: ignore[call-overload]
+        ordered = sorted(paths.items(), key=lambda item: item[1].casefold())
+        return [Area(id=folder_id, name=path) for folder_id, path in ordered]
+
+    def keys_wait(self, account_id: object) -> bool:
+        """The account owes a second factor, by the rule of the shared account module (``factor.state`` through
+        ``KontenStore.second_factor``, without a session: a provider's check for one sign-in does not count for keys;
+        the emergency hammer asks nothing; a passkey is a factor)."""
+        from ..vendor import nexkonten
+        from .konten_store import KontenStore
+
+        return KontenStore(self.db).second_factor(account_id) == nexkonten.SECOND_FACTOR_REQUIRED  # type: ignore[arg-type]
+
+    def switch(self, name: str) -> bool:
+        return bool(settings_service.get(self.db, SWITCH_KEYS[name]))
+
+    def set_switch(self, name: str, on: bool) -> None:
+        settings_service.save(self.db, {SWITCH_KEYS[name]: bool(on)}, commit=False)
+
+    def commit(self) -> None:
+        self.db.commit()
+
+    def rollback(self) -> None:
+        self.db.rollback()

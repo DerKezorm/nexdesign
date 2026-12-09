@@ -1,0 +1,179 @@
+/**
+ * Saving without a button and waiting when the server is away: every change counts as one that waits; a short pause
+ * after the last one the whole document goes to the server. Without a connection (or with a full disk, or a session that ran out) the changes keep waiting and go by
+ * themselves once the server answers again; "Erneut versuchen" tries at once.
+ *
+ * Every save names the window (its session) and the revision it started from: when somebody else
+ * edits now or has changed the design meanwhile, the waiting changes go into a copy instead (`onLost`).
+ */
+import { ApiError } from '../../api/client'
+import { designsApi } from '../api'
+import type { DesignDocument } from '../model'
+
+export type SaveProblem = null | 'offline' | 'full' | 'session' | 'refused'
+export type SaveState = { waiting: number; sending: boolean; problem: SaveProblem; error: unknown }
+
+const PAUSE_MS = 700
+const RETRY_MS = [3000, 6000, 15000, 30000]
+
+export class Saver {
+  private latest: DesignDocument | null = null
+  private waiting = 0
+  private sending = false
+  private problem: SaveProblem = null
+  private error: unknown = null
+  private timer: number | undefined
+  private tries = 0
+  private flushes: Array<() => void> = []
+  private readonly listeners = new Set<(state: SaveState) => void>()
+  private readonly id: string
+  private readonly session: string
+  private revision: number | undefined
+  private readonly onLost: (doc: DesignDocument, name: string) => void
+  private paused = false
+  /** Set once something from Canva was pasted: every later save marks the design. */
+  private source: 'canva' | undefined
+
+  constructor(id: string, session: string, revision?: number, onLost: (doc: DesignDocument, name: string) => void = () => undefined) {
+    this.id = id
+    this.session = session
+    this.revision = revision
+    this.onLost = onLost
+    window.addEventListener('online', this.retry)
+  }
+
+  /** A new starting point: after restoring a version or getting the design back from somebody else. */
+  rebase(revision: number): void {
+    this.revision = revision
+  }
+
+  /** Something from Canva came in: the design gets the mark with its next save. */
+  markCanva(): void {
+    this.source = 'canva'
+  }
+
+  /** The revision this window's state rests on. */
+  base(): number | undefined {
+    return this.revision
+  }
+
+  /** While the window only looks, nothing goes out (the changes keep waiting for the copy). */
+  pause(paused: boolean): void {
+    this.paused = paused
+    if (!paused && this.waiting) this.schedule(0)
+  }
+
+  dispose(): void {
+    window.removeEventListener('online', this.retry)
+    window.clearTimeout(this.timer)
+    // What still waits goes out once more; the page is gone, so nobody hears the answer.
+    if (this.waiting && this.latest && !this.sending && !this.paused) void designsApi.save(this.id, this.latest, this.session, this.revision, this.source).catch(() => undefined)
+  }
+
+  state(): SaveState {
+    return { waiting: this.waiting, sending: this.sending, problem: this.problem, error: this.error }
+  }
+
+  subscribe(listener: (state: SaveState) => void): () => void {
+    this.listeners.add(listener)
+    return () => this.listeners.delete(listener)
+  }
+
+  /** How many changes wait for the server (the head, the question before leaving, signing out). */
+  pending(): number {
+    return this.waiting
+  }
+
+  change(doc: DesignDocument): void {
+    this.latest = doc
+    this.waiting += 1
+    this.schedule(this.problem ? this.retryDelay() : PAUSE_MS)
+    this.emit()
+  }
+
+  /** Everything out now; resolves once nothing waits or the server cannot be reached. */
+  flush(): Promise<void> {
+    if (!this.waiting) return Promise.resolve()
+    return new Promise((resolve) => {
+      this.flushes.push(resolve)
+      window.clearTimeout(this.timer)
+      if (!this.sending) void this.send()
+    })
+  }
+
+  readonly retry = (): void => {
+    if (!this.waiting) return
+    this.tries = 0
+    window.clearTimeout(this.timer)
+    if (!this.sending) void this.send()
+  }
+
+  private retryDelay(): number {
+    return RETRY_MS[Math.min(this.tries, RETRY_MS.length - 1)]
+  }
+
+  private schedule(delay: number): void {
+    window.clearTimeout(this.timer)
+    this.timer = window.setTimeout(() => {
+      if (!this.sending) void this.send()
+    }, delay)
+  }
+
+  private emit(): void {
+    const state = this.state()
+    for (const listener of [...this.listeners]) listener(state)
+  }
+
+  private settle(): void {
+    const waiting = this.flushes
+    this.flushes = []
+    for (const resolve of waiting) resolve()
+  }
+
+  private async send(): Promise<void> {
+    const doc = this.latest
+    const count = this.waiting
+    if (!doc || !count || this.paused) {
+      this.settle()
+      return
+    }
+    this.sending = true
+    this.emit()
+    try {
+      const saved = await designsApi.save(this.id, doc, this.session, this.revision, this.source)
+      this.revision = saved.revision
+      this.waiting = Math.max(0, this.waiting - count)
+      this.problem = null
+      this.error = null
+      this.tries = 0
+    } catch (error) {
+      this.error = error
+      if (error instanceof ApiError && (error.code === 'design_changed' || error.code === 'design_locked')) {
+        // Somebody else edits now or changed it meanwhile: the changes become a copy, nothing is lost.
+        this.waiting = 0
+        this.problem = null
+        this.error = null
+        this.sending = false
+        this.settle()
+        this.emit()
+        this.onLost(doc, String(error.values.name ?? ''))
+        return
+      }
+      if (error instanceof ApiError) {
+        if (error.status === 507) this.problem = 'full'
+        else if (error.status === 401) this.problem = 'session'
+        else if (error.status >= 500 || error.status === 0) this.problem = 'offline'
+        else this.problem = 'refused'
+      } else {
+        this.problem = 'offline'
+      }
+      this.tries += 1
+    } finally {
+      this.sending = false
+    }
+    if (this.waiting && this.problem && this.problem !== 'refused') this.schedule(this.retryDelay())
+    else if (this.waiting && !this.problem) this.schedule(0)
+    if (!this.waiting || this.problem) this.settle()
+    this.emit()
+  }
+}

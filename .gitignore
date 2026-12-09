@@ -1,0 +1,22 @@
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Backend
+backend/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime data: database, backups, logs, user languages. Never in the repo.
+/data/
+/data-*/
+backend/data/
+backend/data-*/
+.env
+
+# The tool that removes backgrounds fetched by frontend/scripts/fetch-bgtool.mjs
+frontend/public/bgtool/
