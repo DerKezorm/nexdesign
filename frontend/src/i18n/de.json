@@ -1007,6 +1007,10 @@
       "back": "Zurück",
       "next": "Weiter",
       "count": "{{n}} / {{m}}"
+    },
+    "arrived": {
+      "imageGone": "Die Seite oder der Rahmen für das Bild ist nicht mehr da. Das Bild liegt in „Meine Bilder“, von dort kannst du es einfügen.",
+      "elementGone": "Die Seite für das Element ist nicht mehr da. Füge es auf einer anderen Seite noch einmal ein."
     }
   },
   "gallery": {

@@ -1007,6 +1007,10 @@
       "back": "Back",
       "next": "Next",
       "count": "{{n}} / {{m}}"
+    },
+    "arrived": {
+      "imageGone": "The page or frame for the picture is gone. The picture is in “My images”; add it from there.",
+      "elementGone": "The page for this element is gone. Add it again on another page."
     }
   },
   "gallery": {

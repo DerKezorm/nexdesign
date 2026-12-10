@@ -68,6 +68,7 @@ import { EraseOverlay } from './EraseOverlay'
 import { eraseOf } from '../render/erase'
 import { CropEditor, coverCrop } from './CropEditor'
 import { pastedName, uploadOne } from './uploads'
+import { landed, type Aim } from './arrive'
 import type { ImageInfo } from '../api'
 import { ShapesSide } from './ElementsSide'
 import { LINE_PRESETS } from './elements'
@@ -458,6 +459,11 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   const docRef = useRef(doc)
   docRef.current = doc
+  // The page shown and the choice as they are now, for steps that come after a wait (an upload, a font).
+  const pageRef = useRef(pageIndex)
+  pageRef.current = pageIndex
+  const selectionRef = useRef(selection)
+  selectionRef.current = selection
   // An older version open shows on the surface in place of the current state.
   // Proposals of "Texte füllen" stand in the fields until they are taken or discarded.
   const preview = useMemo(() => (filled ? applyFill(doc, filled.asked, filled.answers) : null), [doc, filled])
@@ -499,23 +505,35 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   // ---- History and saving -------------------------------------------------------------------------------------------
 
+  /** One step on the document as it is now (never on the one of an earlier screen: a step after a wait would
+   * otherwise throw away what happened meanwhile). */
   const commit = (given: DesignDocument, after?: { page?: number; selection?: string[] }) => {
+    const base = docRef.current
     // The credit line of stock photos follows the photos on each page.
-    const next = given === doc ? given : ops.numberPages(syncCredits(creditsDropped(doc, given), size, t))
-    if (next === doc || readOnlyRef.current) return
-    const step: Step = { doc, page: pageIndex, selection }
+    const next = given === base ? given : ops.numberPages(syncCredits(creditsDropped(base, given), pagePx(base.format), t))
+    if (next === base || readOnlyRef.current) return
+    const step: Step = { doc: base, page: pageRef.current, selection: selectionRef.current }
+    docRef.current = next
     setHistory((old) => ({ doc: next, past: [...old.past, step].slice(-HISTORY), future: [] }))
-    if (after?.page !== undefined) setPageIndex(after.page)
-    if (after?.selection) setSelection(after.selection)
+    if (after?.page !== undefined) {
+      pageRef.current = after.page
+      setPageIndex(after.page)
+    }
+    if (after?.selection) {
+      selectionRef.current = after.selection
+      setSelection(after.selection)
+    }
     saver.change(next)
   }
   /** Pages from the side part "Vorlagen": on an empty page in its place, otherwise after it (one step). */
   const takeTemplate = (pages: Page[]) => {
-    const made = ops.insertPages(doc, pageIndex, pages)
+    const made = ops.insertPages(docRef.current, pageRef.current, pages)
     if (!made) return showToast(t('workbench.pages.most'))
     commit(made.doc, { page: made.index, selection: [] })
   }
-  const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(doc, pageIndex, () => list), chosen ? { selection: chosen } : undefined)
+  const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(docRef.current, pageRef.current, () => list), chosen ? { selection: chosen } : undefined)
+  /** The elements of the page shown, as they are now. */
+  const elementsNow = (): Element[] => docRef.current.pages[pageRef.current]?.elements ?? []
 
   // ---- Removing backgrounds ------------------------------------------------------------------------------
 
@@ -669,6 +687,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     setPagesOpen(false)
     startTyping(element.id, true)
   }
+
+  const fresh = useRef<{ land: typeof land; landImage: typeof landImage; placeNow: typeof placeNow }>(null!)
 
   /** Changes that wait for fonts take the workbench as it is when they arrive. */
   const later = useRef<{ commit: typeof commit; page: number; readOnly: boolean }>({ commit: () => undefined, page: 0, readOnly: false })
@@ -941,8 +961,29 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   const place = (element: Element) => {
     if (typingId) endTyping()
-    commitElements([...docRef.current.pages[pageIndex].elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
+  }
+
+  /** Where something that loads first is asked for: the page shown, a point on it, the frame there (or chosen). */
+  const aimHere = (at?: { x: number; y: number }, intoFrame = false): Aim => {
+    const list = elementsNow()
+    const chosenNow = list.filter((element) => selectionRef.current.includes(element.id))
+    const found = !intoFrame ? null : at ? ops.frameAtPoint(list, at) : chosenNow.length === 1 && chosenNow[0].type === 'frame' ? { frame: chosenNow[0] } : null
+    return { page: docRef.current.pages[pageRef.current]?.id ?? '', at, frame: found?.frame.id }
+  }
+
+  /** What arrived after a wait lands where it was asked for, on the document as it is then (one step). It is chosen
+   * only on the page shown and not while typing; when its page or frame went meanwhile, nothing changes. */
+  const land = (aim: Aim, element: Element | null, fill?: (frame: Element) => Element, now = false) => {
+    if (readOnlyRef.current) return
+    const made = landed(docRef.current, aim, element, fill)
+    if (!made) return showToast(t(fill ? 'workbench.arrived.imageGone' : 'workbench.arrived.elementGone'))
+    const here = made.index === pageRef.current && (now || !typingId)
+    // While typing, the next letter starts a step of its own (and an empty field goes as a step of its own).
+    if (typingStep.current) typingStep.current = { created: false, stepped: false }
+    commit(made.doc, here ? { selection: [made.chosen] } : undefined)
+    if (here) setPagesOpen(false)
   }
 
   /** The name a shape gets for its outline, as the side part names it. */
@@ -1006,7 +1047,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         if (spec.fields.shape !== 'letters') return place(newFrameOf(spec, name, size, at))
         // Letters take the proportions of their font, once it is there.
         const { letters, font } = lettersOf(spec.fields)
-        void fontsLoaded([{ family: font, bold: false, italic: false, text: letters }]).then(() => place(newFrameOf(spec, name, size, at, lettersRatio(letters, font))))
+        const aim = aimHere(at)
+        void fontsLoaded([{ family: font, bold: false, italic: false, text: letters }]).then(() => fresh.current.land(aim, newFrameOf(spec, name, size, at, lettersRatio(letters, font))))
         return
       }
       case 'grid': {
@@ -1021,12 +1063,14 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       case 'qr':
         return setDialog(<QrDialog colors={colors} onInsert={(link, color) => place(newQr(link, color, t('workbench.qr.title'), size, at))} onClose={() => setDialog(null)} />)
       case 'icon': {
-        const make = () => {
+        const make = (icon: NonNullable<ReturnType<typeof iconByName>>) => newIcon(icon.name, icon.nodes, iconLabel(icon.name), size, at)
+        const ready = iconByName(choice.icon)
+        if (ready) return place(make(ready))
+        const aim = aimHere(at)
+        void loadIcons().then(() => {
           const icon = iconByName(choice.icon)
-          if (icon) place(newIcon(icon.name, icon.nodes, iconLabel(icon.name), size, at))
-        }
-        if (iconByName(choice.icon)) return make()
-        void loadIcons().then(make, () => undefined)
+          if (icon) fresh.current.land(aim, make(icon))
+        }, () => undefined)
         return
       }
       case 'chart': {
@@ -1053,7 +1097,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         const frameName = choice.id.startsWith('frame/') ? t('workbench.shapes.names.frame') : itemName(item, i18n.language)
         const made = madeElement(item, size, frameName, at)
         // A tile that loads its drawing first places it when it comes; a failed load leaves the page as it was.
-        if (made instanceof Promise) void made.then((ready) => ready && place(ready), () => showToast(t('elements.notLoaded')))
+        const aim = aimHere(at)
+        if (made instanceof Promise) void made.then((ready) => ready && fresh.current.land(aim, ready), () => showToast(t('elements.notLoaded')))
         else if (made) place(made)
         return
       }
@@ -1079,43 +1124,44 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   /** The front picture frame under a point of the page. */
   /** The frame under a point, also a cell of a frame with several images (a group). */
-  const frameAt = (at: { x: number; y: number }): { frame: Element; top: Element } | null => ops.frameAtPoint(docRef.current.pages[pageIndex].elements, at)
+  const frameAt = (at: { x: number; y: number }): { frame: Element; top: Element } | null => ops.frameAtPoint(elementsNow(), at)
 
-  const fillFrame = (frame: Element, info: ImageInfo, top: Element = frame) => {
+  /** An image into the frame of ``aim`` or onto its page, on the document as it is now. */
+  const landImage = (info: ImageInfo, aim: Aim, now = false) => {
     const pixels: [number, number] = [info.width, info.height]
-    const patch: Partial<Element> = { image: info.id, pixels, crop: coverCrop(frame, pixels), origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
-    commitElements(
-      ops.patchDeep(elements, frame.id, (element) => {
-        const next: Element = { ...element, ...patch }
-        for (const key of Object.keys(patch)) if (patch[key] === undefined) delete next[key]
-        return next
-      }),
-    )
-    setSelection([top.id])
+    const patch: Partial<Element> = { image: info.id, pixels, origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
+    const fill = (frame: Element): Element => {
+      const next: Element = { ...frame, ...patch, crop: coverCrop(frame, pixels) }
+      for (const key of Object.keys(patch)) if (next[key] === undefined) delete next[key]
+      return next
+    }
+    const element = aim.frame
+      ? null
+      : {
+          ...newImage(info, info.name, pagePx(docRef.current.format), aim.at),
+          pixels,
+          ...(info.source ? { source: info.source, credit: info.credit } : {}),
+          // A stock photo brings its origin and shows its source from the start.
+          ...(info.origin ? { origin: info.origin, showCredit: true } : {}),
+        }
+    land(aim, element, fill, now)
   }
 
   /** An image of "Meine Bilder" onto the page, or into the frame it lands on or that is chosen. */
-  const placeImage = (info: ImageInfo, at?: { x: number; y: number }) => {
-    const found = at ? frameAt(at) : chosen.length === 1 && chosen[0].type === 'frame' ? { frame: chosen[0], top: chosen[0] } : null
-    if (found) return fillFrame(found.frame, info, found.top)
-    const element = newImage(info, info.name, size, at)
-    place({
-      ...element,
-      pixels: [info.width, info.height],
-      ...(info.source ? { source: info.source, credit: info.credit } : {}),
-      // A stock photo brings its origin and shows its source from the start.
-      ...(info.origin ? { origin: info.origin, showCredit: true } : {}),
-    })
+  const placeImage = (info: ImageInfo, at?: { x: number; y: number }) => fresh.current.placeNow(info, at)
+  const placeNow = (info: ImageInfo, at?: { x: number; y: number }) => {
+    if (typingId) endTyping()
+    landImage(info, aimHere(at, true), true)
   }
 
   const uploadFiles = (files: File[], options: { at?: { x: number; y: number }; pasted?: boolean } = {}) => {
     files.forEach((file, index) => {
       const unnamed = !file.name || (options.pasted && /^image\.(png|jpe?g|gif|webp|bmp|tiff?)$/i.test(file.name))
       const name = unnamed ? pastedName(t) : file.name
+      // Meant for the page (and frame) where it was dropped; it lands there once it is up.
+      const aim = aimHere(options.at ? { x: options.at.x + index * offset, y: options.at.y + index * offset } : undefined, true)
       void uploadOne(file, name).then((info) => {
-        if (!info) return
-        const at = options.at ? { x: options.at.x + index * offset, y: options.at.y + index * offset } : undefined
-        placeImage(info, at)
+        if (info) fresh.current.landImage(info, aim)
       })
     })
   }
@@ -1137,7 +1183,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     if (stock) {
       try {
         const { first, done } = takeStock(JSON.parse(stock), id)
-        if (first) done.then((info) => placeImage(info, at), () => showToast(t('photos.notTaken')))
+        const aim = aimHere(at, true)
+        if (first) done.then((info) => fresh.current.landImage(info, aim), () => showToast(t('photos.notTaken')))
       } catch {
         // Not ours.
       }
@@ -1179,6 +1226,9 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [typingId, pageIndex],
   )
+
+  /** The ways of things that arrive after a wait, as this screen has them (a wait ends on a later one). */
+  fresh.current = { land, landImage, placeNow }
 
   const travel = (back: boolean) => {
     const from = back ? history.past : history.future
@@ -1357,7 +1407,10 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
           max={60}
           allowEmpty
           saveLabel={t('designs.save')}
-          save={async (name) => commit(ops.withPage(doc, index, (one) => ({ ...one, name })))}
+          save={async (name) => {
+            const at = docRef.current.pages.findIndex((one) => one.id === doc.pages[index].id)
+            if (at >= 0) commit(ops.withPage(docRef.current, at, (one) => ({ ...one, name })))
+          }}
           onClose={() => setDialog(null)}
         />,
       )
