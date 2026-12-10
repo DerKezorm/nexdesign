@@ -62,7 +62,11 @@ describe('shipped languages', () => {
   })
 
   it('spell English the American way', () => {
-    const british = /\b(colour|centre|centred|licence|grey|favourite|favour|honour|neighbour|harbour|flavour|theatre|metre|litre|jewellery|catalogue|programme|cancelled|cancelling|travelled|travelling|organis\w*|recognis\w*|realis\w*|customis\w*)/i
+    const british =
+      /\b(colour|centre|centred|licence|grey|favourite|favour|honour|neighbour|harbour|flavour|theatre|metre|litre|jewellery|catalogue|analogue|programme|cancelled|cancelling|travelled|travelling)|\b(organi|recogni|reali|customi|apologi|prioriti|summari|minimi|maximi|optimi|visuali|normali|synchroni|authori|initiali|finali|personali|speciali|emphasi|categori|memori|standardi|utili|digiti|centrali|stabili|symboli|characteri|criti|harmoni|moderni|anonymi|saniti)s(e|es|ed|ing|ation|ations)\b/i
+    // The verbs in -ise are caught by their stem, so words that only look alike pass.
+    expect(['Realise it', 'organised', 'Optimisation', 'analogue clock'].filter((text) => !british.test(text))).toEqual([])
+    expect(['realistic', 'Rise', 'promise', 'otherwise', 'exercise', 'turquoise', 'organize'].filter((text) => british.test(text))).toEqual([])
     expect([...english].filter(([, text]) => british.test(text)).map(([key, text]) => `${key}: ${text}`)).toEqual([])
   })
 
@@ -70,8 +74,12 @@ describe('shipped languages', () => {
     // Deckkraft, not Transparenz; Vorlagen, not Galerie; Sicherung, not Backup; waagerecht with an e.
     const replaced = /Transparenz|Galerie|Backup|waagrecht/i
     expect([...german].filter(([, text]) => replaced.test(text)).map(([key, text]) => `${key}: ${text}`)).toEqual([])
-    // "Speichern" keeps the state on the server; "sichern" only makes a file or a copy of it.
-    const keeping = [...german].filter(([, text]) => /\b[Ss]ichern\b|\bgesichert\b/.test(text) && !/Datei|Kopie/.test(text))
+    // "Speichern" keeps the state on the server; "sichern" only makes a file or a copy of it. "sichere" before a noun
+    // is the adjective ("eine sichere Verbindung"), not the verb.
+    const securing = /\b(?:[Ss]ichern|[Ss]icherst|[Ss]ichert|gesichert)\b|\b[Ss]ichere\b(?!\s+[A-ZÄÖÜ])/
+    expect(['Sichere den Stand.', 'Das Design wird gesichert.', 'sichert alles', 'Jetzt sichern'].filter((text) => !securing.test(text))).toEqual([])
+    expect(['eine sichere Verbindung', 'Sicherung', 'sicher', 'Sicherheit'].filter((text) => securing.test(text))).toEqual([])
+    const keeping = [...german].filter(([, text]) => securing.test(text) && !/Datei|Kopie/.test(text))
     expect(keeping.map(([key, text]) => `${key}: ${text}`)).toEqual([])
   })
 
