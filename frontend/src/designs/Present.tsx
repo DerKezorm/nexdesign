@@ -174,6 +174,13 @@ export function Present({ doc, start, onEnd }: { doc: DesignDocument; start: num
     return () => window.clearTimeout(hideTimer.current)
   }, [wake])
 
+  // The presentation takes the focus as a dialog does, and gives it back to where it was when it ends.
+  useEffect(() => {
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    root.current?.focus({ preventScroll: true })
+    return () => before?.focus({ preventScroll: true })
+  }, [])
+
   useEffect(() => {
     let alive = true
     void prepare(doc.pages).then(
@@ -432,7 +439,7 @@ export function Present({ doc, start, onEnd }: { doc: DesignDocument; start: num
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black select-none"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black outline-none select-none"
       style={{ cursor: laser ? 'none' : overLink ? 'pointer' : bar || !touch ? undefined : 'none' }}
       onPointerMove={(event) => {
         if (event.pointerType === 'mouse') wake()
@@ -441,7 +448,8 @@ export function Present({ doc, start, onEnd }: { doc: DesignDocument; start: num
         if (event.pointerType === 'mouse') setOverLink(!!linkUnder(at))
       }}
       onPointerDown={(event) => {
-        swipe.current = { x: event.clientX, y: event.clientY, pointer: event.pointerType }
+        // Only the main button (a finger, a pen, the left mouse button) turns the page; the others do nothing here.
+        swipe.current = event.button === 0 ? { x: event.clientX, y: event.clientY, pointer: event.pointerType } : null
       }}
       onPointerUp={(event) => {
         const from = swipe.current
@@ -458,6 +466,10 @@ export function Present({ doc, start, onEnd }: { doc: DesignDocument; start: num
         else if (from.pointer === 'mouse') go(1)
         else wake()
       }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('workbench.present')}
+      tabIndex={-1}
       data-testid="present"
     >
       <div className="relative" style={{ width: shownWidth, height: shownHeight }}>
