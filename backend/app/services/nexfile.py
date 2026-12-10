@@ -52,6 +52,10 @@ MAX_FONT_FILES = 200
 #: The most entries the archive's directory may list. Python reads the whole directory when it opens an archive; a
 #: file that lists millions of entries would take the memory before any other check.
 MAX_MEMBERS = 2 + MAX_IMAGES + MAX_FONT_FILES + 50
+#: The most bytes the directory may take: 46 for each entry's own record and room for a name and extra fields. The
+#: count the directory's last record gives is not what Python goes by (it reads as many bytes as this size says), so
+#: this keeps the reading small whatever the count says, and the entries are counted once read.
+MAX_DIRECTORY = MAX_MEMBERS * (46 + 256)
 SUFFIX = ".nexdesign"
 KINDS = ("design", "template")
 #: Characters a file name cannot carry on Windows, macOS or Linux.
@@ -232,9 +236,9 @@ def pack(
 # ---- Reading ---------------------------------------------------------------------------------------------------------
 
 
-def _members(stream: IO[bytes]) -> int:
-    """The number of entries the archive's directory says it holds, read from its last record before Python reads the
-    directory itself. An archive in the ZIP64 form (only needed beyond 65,535 entries or 4 GB) is no file of ours."""
+def _directory(stream: IO[bytes]) -> None:
+    """Refuses an archive whose directory is too large, read from its last record before Python reads the directory
+    itself. An archive in the ZIP64 form (only needed beyond 65,535 entries or 4 GB) is no file of ours."""
     stream.seek(0, io.SEEK_END)
     size = stream.tell()
     tail_size = min(size, 22 + 65535)
@@ -246,7 +250,11 @@ def _members(stream: IO[bytes]) -> int:
         raise broken()
     if end >= 20 and tail[end - 20:end - 16] == b"PK\x06\x07":
         raise too_much("entries")
-    return int.from_bytes(tail[end + 10:end + 12], "little")
+    on_disk = int.from_bytes(tail[end + 8:end + 10], "little")
+    listed = int.from_bytes(tail[end + 10:end + 12], "little")
+    directory_size = int.from_bytes(tail[end + 12:end + 16], "little")
+    if max(on_disk, listed) > MAX_MEMBERS or directory_size > MAX_DIRECTORY:
+        raise too_much("entries")
 
 
 def _read_member(archive: zipfile.ZipFile, name: str, limit: int) -> bytes:
@@ -268,16 +276,16 @@ def read(stream: IO[bytes]) -> Opened:
     that wrote it. An older version of the document is brought up to date. ``file_too_large`` for a file that brings
     more than nexdesign opens (``too_much``)."""
     try:
-        members = _members(stream)
+        _directory(stream)
     except OSError:
         raise broken() from None
-    if members > MAX_MEMBERS:
-        raise too_much("entries")
     try:
         archive = zipfile.ZipFile(stream)
     except (zipfile.BadZipFile, OSError, ValueError):
         raise broken() from None
     with archive:
+        if len(archive.infolist()) > MAX_MEMBERS:
+            raise too_much("entries")
         try:
             info = json.loads(_read_member(archive, "info.json", 4 * 1024 * 1024))
         except (ValueError, UnicodeDecodeError, zipfile.BadZipFile, OSError, EOFError):

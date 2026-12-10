@@ -66,3 +66,21 @@ def test_too_many_entries_before_the_archive_is_read(
     assert answer.status_code == 413 and answer.json()["detail"]["reason"] == "entries"
     # Nothing was made of any of them.
     assert client.get("/api/designs").json()["total"] == 1
+
+
+def test_a_directory_that_understates_its_count_is_refused_before_it_is_read(
+    client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        for n in range(5000):
+            archive.writestr(f"x{n}", b"")
+    data = bytearray(out.getvalue())
+    end = data.rfind(b"PK\x05\x06")
+    data[end + 8:end + 12] = (1).to_bytes(2, "little") * 2  # the last record says one entry; the directory holds 5000
+    opened: list[object] = []
+    real = zipfile.ZipFile
+    monkeypatch.setattr(nexfile.zipfile, "ZipFile", lambda *a, **k: opened.append(a) or real(*a, **k))
+    answer = _open(client, bytes(data))
+    assert answer.status_code == 413 and answer.json()["detail"]["reason"] == "entries"
+    assert opened == []
