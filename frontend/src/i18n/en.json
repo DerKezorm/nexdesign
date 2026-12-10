@@ -976,7 +976,9 @@
       "missingImage": "Page {{page}}: the image “{{name}}” is missing; its place stays empty.",
       "missingFont": "Page {{page}}: the font “{{name}}” is missing; the text uses a stand-in font.",
       "missingNext": "Check the connection and try again, or download anyway.",
-      "anyway": "Download anyway"
+      "anyway": "Download anyway",
+      "tooBig2": "At 2× the picture gets larger than the browser can draw. Choose 1× or the print PDF.",
+      "tooBigAll": "In this format a picture gets larger than the browser can draw. Choose the print PDF."
     },
     "table": {
       "pick": "Choose rows and columns",

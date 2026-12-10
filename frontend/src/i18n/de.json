@@ -976,7 +976,9 @@
       "missingImage": "Seite {{page}}: Das Bild „{{name}}“ fehlt, seine Stelle bleibt leer.",
       "missingFont": "Seite {{page}}: Die Schrift „{{name}}“ fehlt, der Text kommt in einer Ersatzschrift.",
       "missingNext": "Prüf die Verbindung und versuch es noch einmal, oder lade trotzdem herunter.",
-      "anyway": "Trotzdem herunterladen"
+      "anyway": "Trotzdem herunterladen",
+      "tooBig2": "In 2× wird das Bild größer, als der Browser zeichnen kann. Nimm 1× oder das Druck-PDF.",
+      "tooBigAll": "In diesem Format wird ein Bild größer, als der Browser zeichnen kann. Nimm das Druck-PDF."
     },
     "table": {
       "pick": "Zeilen und Spalten wählen",

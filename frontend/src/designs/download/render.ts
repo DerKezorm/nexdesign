@@ -105,6 +105,20 @@ export function pixelWidth(format: DesignFormat, size: Size, scale: 1 | 2): numb
   return Math.round((size.width / 96) * 150 * scale)
 }
 
+/** The largest picture a browser draws: its longest side and its pixels. Browsers on iPhone and iPad stop at about
+ * 16.7 million pixels; elsewhere pictures over 60 million pixels fail too (memory), like the print PDF's limit. */
+export function canvasLimits(): { side: number; area: number } {
+  const apple = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  return apple ? { side: 4096 * 4, area: 16_777_216 } : { side: 16_384, area: 60_000_000 }
+}
+
+/** Whether a page as a PNG, JPG or WebP in ``scale`` can be drawn by this browser. */
+export function pictureFits(format: DesignFormat, size: Size, scale: 1 | 2, limits = canvasLimits()): boolean {
+  const width = pixelWidth(format, size, scale)
+  const height = Math.round((width * size.height) / size.width)
+  return width <= limits.side && height <= limits.side && width * height <= limits.area
+}
+
 export function canvas(width: number, height: number): HTMLCanvasElement {
   const one = document.createElement('canvas')
   one.width = Math.max(1, Math.round(width))
