@@ -228,9 +228,11 @@ export function FormatDialog({
           void create({ kind: 'format', format })
         }}
         onKeyDown={(event) => {
-          // Enter on a format makes it at once, as a double click does; the space bar only chooses it.
+          // Enter on a format makes it at once, as a double click does; the space bar only chooses it. With formats
+          // ticked, Enter keeps them and confirms as the button does.
           if (event.key !== 'Enter' || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return
           event.preventDefault()
+          if (many && targets.length) return void create()
           if (many) setTicked([format])
           void create({ kind: 'format', format })
         }}

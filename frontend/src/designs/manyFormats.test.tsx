@@ -126,6 +126,17 @@ describe('the dialog "Format ändern"', () => {
     expect(closed).toBe(1)
   })
 
+  it('keeps the ticks with Enter and makes one copy for each, as the button does', async () => {
+    await click('format-a4')
+    await click('format-flyer-a5')
+    const focused = q('format-presentation-16-9')!
+    await act(async () => focused.focus())
+    await act(async () => focused.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })))
+    await settle()
+    expect(posts.map((post) => post.body.format_key)).toEqual(['a4', 'flyer-a5'])
+    expect(q('format-results-line')!.textContent).toBe('2 Kopien angelegt.')
+  })
+
   it('names a copy the server refused and makes the others', async () => {
     await click('format-a4')
     await click('format-logo')
