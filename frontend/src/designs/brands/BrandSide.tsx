@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { imagesApi, type ImageInfo } from '../api'
+import { useSwatchName } from '../colorWords'
 import { imageUrl } from '../render/assets'
 import { IMAGE_DRAG } from '../workbench/ImagePanels'
 import { dragImage } from '../workbench/dragged'
@@ -86,6 +87,7 @@ export function BrandSide({
   onFont: (family: string) => void
 }) {
   const { t } = useTranslation()
+  const named = useSwatchName()
   const { sets } = useBrandSets()
   const fresh = useNewBrand()
   const use = (set: BrandSet, run: () => void) => {
@@ -117,8 +119,8 @@ export function BrandSide({
                   onClick={() => use(set, () => onColor(color.value))}
                   className="h-7 w-7 shrink-0 rounded-[8px] border border-[#dcdce4] disabled:cursor-not-allowed disabled:opacity-60"
                   style={{ background: color.value }}
-                  aria-label={color.value.toUpperCase()}
-                  title={color.value.toUpperCase()}
+                  aria-label={named(color.value)}
+                  title={named(color.value)}
                   data-testid="brand-side-color"
                 />
               ))}

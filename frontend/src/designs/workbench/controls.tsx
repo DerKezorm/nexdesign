@@ -9,6 +9,7 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { byUse, markUsed, useBrandSets } from '../brands/store'
+import { useSwatchName } from '../colorWords'
 import { parseNumber, shown, type DesignDocument } from '../model'
 import { cssPaint, isGradient, safeColor, samePaint, type Gradient, type Paint } from '../render/paint'
 import { PALETTES, STANDARD } from './colors'
@@ -240,7 +241,7 @@ export function ColorInput({ value, onChange, label, testId }: { value: string; 
   const name = useColorName()
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <label className="relative h-8 w-8 shrink-0 cursor-pointer rounded-[8px] border border-[#dcdce4]" style={{ background: own }} title={label}>
+      <label className="relative h-8 w-8 shrink-0 cursor-pointer rounded-[8px] border border-[#dcdce4] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus" style={{ background: own }} title={label}>
         <input
           type="color"
           aria-label={label}
@@ -335,6 +336,7 @@ export function PaintField({
   const gradient = isGradient(value) ? value : null
   const plain = typeof value === 'string' ? value.toLowerCase() : null
   const calm = useCalm((color) => onChange(color))
+  const named = useSwatchName()
   const ownActive =
     !!plain &&
     plain !== 'none' &&
@@ -370,16 +372,16 @@ export function PaintField({
               {t('brands.section', { name: set.name })}
             </span>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t('brands.section', { name: set.name })} onClickCapture={() => markUsed(set.id)}>
-              {set.colors.map((color) => swatch(color.value, `${set.id}-${color.id}`, color.value.toUpperCase()))}
+              {set.colors.map((color) => swatch(color.value, `${set.id}-${color.id}`, named(color.value)))}
             </div>
           </div>
         ))}
       <div className="flex flex-wrap gap-2" aria-label={t('workbench.paint.inDesign')} role="group">
         {allowNone && swatch('none', 'none', t('workbench.paint.none'))}
-        {colors.map((color) => swatch(color, color, color.toUpperCase()))}
+        {colors.map((color) => swatch(color, color, named(color)))}
         <label
           className={
-            'relative flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-mist-500 text-mist-400 ' +
+            'relative flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-mist-500 text-mist-400 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus ' +
             (ownActive ? 'ring-2 ring-accent-500 ring-offset-2 ring-offset-ink-900' : '')
           }
           title={t('workbench.paint.own')}
@@ -400,7 +402,7 @@ export function PaintField({
       <div className="flex min-w-0 flex-col gap-1.5" data-testid={`${testId}-standard`}>
         <span className="text-[11.5px] font-semibold text-mist-500">{t('styling.colors.standard')}</span>
         <div className="grid grid-cols-[repeat(auto-fill,1.75rem)] gap-2" role="group" aria-label={t('styling.colors.standard')}>
-          {STANDARD.filter((color) => !colors.includes(color)).map((color) => swatch(color, `s-${color}`, color.toUpperCase()))}
+          {STANDARD.filter((color) => !colors.includes(color)).map((color) => swatch(color, `s-${color}`, named(color)))}
         </div>
       </div>
       {photos.length > 0 && (
@@ -408,7 +410,7 @@ export function PaintField({
           <span className="text-[11.5px] font-semibold text-mist-500">{t('styling.colors.photos')}</span>
           {photos.map((photo, index) => (
             <div key={photo.id} className="flex flex-wrap gap-2" role="group" aria-label={t('styling.colors.photo', { n: index + 1 })}>
-              {photo.colors.map((color) => swatch(color, `p${photo.id}-${color}`, color.toUpperCase()))}
+              {photo.colors.map((color) => swatch(color, `p${photo.id}-${color}`, named(color)))}
             </div>
           ))}
         </div>
@@ -439,7 +441,7 @@ export function PaintField({
               <span className="w-[62px] shrink-0 truncate text-[11.5px] text-mist-400" title={t(`styling.palettes.${palette.id}`)}>
                 {t(`styling.palettes.${palette.id}`)}
               </span>
-              <div className="flex gap-1.5">{palette.colors.map((color) => swatch(color, `${palette.id}-${color}`, color.toUpperCase()))}</div>
+              <div className="flex gap-1.5">{palette.colors.map((color) => swatch(color, `${palette.id}-${color}`, named(color)))}</div>
             </div>
           ))}
         </div>

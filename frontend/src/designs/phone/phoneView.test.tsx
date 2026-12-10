@@ -1,6 +1,6 @@
 /**
- * Looking at a design on a phone: the tab carries the design's name, and the templates, which need a tablet, say so
- * instead of leading to the overview without a word.
+ * Looking at a design on a phone: the tab carries the design's name, buttons turn the pages, and the templates, which
+ * need a tablet, say so instead of leading to the overview without a word.
  */
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -42,6 +42,19 @@ describe('a design on a phone', () => {
   it('names the design in the tab', async () => {
     await act(async () => root.render(<MemoryRouter><Phone design={design} doc={doc} /></MemoryRouter>))
     expect(document.title).toBe('Sommerfest · nexdesign')
+  })
+
+  it('turns the pages with buttons, not only by swiping', async () => {
+    await act(async () => root.render(<MemoryRouter><Phone design={design} doc={doc} /></MemoryRouter>))
+    const shown = () => box.querySelector('[data-testid="phone-page"]')!.textContent!.split(' · ')[0]
+    const previous = box.querySelector<HTMLButtonElement>('[data-testid="phone-previous"]')!
+    const next = box.querySelector<HTMLButtonElement>('[data-testid="phone-next"]')!
+    expect([shown(), previous.disabled, previous.getAttribute('aria-label')]).toEqual(['Seite 1 von 3', true, 'Vorherige Seite'])
+    act(() => next.click())
+    act(() => next.click())
+    expect([shown(), next.disabled]).toEqual(['Seite 3 von 3', true])
+    act(() => previous.click())
+    expect(shown()).toBe('Seite 2 von 3')
   })
 })
 

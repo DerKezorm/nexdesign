@@ -548,7 +548,7 @@ export function PagesSide({
             )
           })}
           <label
-            className={'relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-mist-500 text-mist-400 ' + (!SWATCHES.includes(page.background.toLowerCase()) ? 'ring-2 ring-accent-500 ring-offset-2 ring-offset-ink-900' : '')}
+            className={'relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] border border-dashed border-mist-500 text-mist-400 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus ' + (!SWATCHES.includes(page.background.toLowerCase()) ? 'ring-2 ring-accent-500 ring-offset-2 ring-offset-ink-900' : '')}
             title={t('workbench.pages.ownColor')}
             style={!SWATCHES.includes(page.background.toLowerCase()) ? { background: page.background } : undefined}
           >

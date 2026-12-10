@@ -861,6 +861,41 @@
         "#ffffff": "Weiß",
         "#000000": "Schwarz",
         "#14141a": "Schwarz"
+      },
+      "words": {
+        "black": "Schwarz",
+        "darkGray": "Dunkelgrau",
+        "gray": "Grau",
+        "lightGray": "Hellgrau",
+        "white": "Weiß",
+        "brown": "Braun",
+        "beige": "Beige",
+        "olive": "Oliv",
+        "red": "Rot",
+        "lightRed": "Hellrot",
+        "darkRed": "Dunkelrot",
+        "orange": "Orange",
+        "lightOrange": "Hellorange",
+        "darkOrange": "Dunkelorange",
+        "yellow": "Gelb",
+        "lightYellow": "Hellgelb",
+        "lime": "Limettengrün",
+        "lightLime": "Helles Limettengrün",
+        "green": "Grün",
+        "lightGreen": "Hellgrün",
+        "darkGreen": "Dunkelgrün",
+        "teal": "Türkis",
+        "lightTeal": "Helltürkis",
+        "darkTeal": "Dunkeltürkis",
+        "blue": "Blau",
+        "lightBlue": "Hellblau",
+        "darkBlue": "Dunkelblau",
+        "violet": "Violett",
+        "lightViolet": "Hellviolett",
+        "darkViolet": "Dunkelviolett",
+        "pink": "Pink",
+        "lightPink": "Rosa",
+        "darkPink": "Dunkelpink"
       }
     },
     "text": {
@@ -1218,7 +1253,9 @@
     "retry": "Erneut versuchen",
     "templatesTitle": "Vorlagen gibt es ab Tablet-Größe",
     "templatesText": "Die Vorlagen kannst du auf dem Tablet oder Rechner durchsehen und verwenden. Am Handy siehst du deine Designs an.",
-    "toDesigns": "Zu meinen Designs"
+    "toDesigns": "Zu meinen Designs",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite"
   },
   "pwa": {
     "update": "Es gibt eine neue Version von nexdesign.",
@@ -2282,7 +2319,8 @@
       "tooLongVideo": "Ein Video darf höchstens 10 Minuten lang sein. Wähle weniger Seiten oder kürzere Seitendauern.",
       "webm": "Dieser Browser kann kein MP4 erzeugen: Das Video kommt als WebM.",
       "noVideo": "Dieser Browser kann keine Videos erzeugen. Ein GIF geht, Videos gehen in einem neueren Chrome, Edge, Firefox oder Safari.",
-      "progress": "{{n}} %"
+      "progress": "{{n}} %",
+      "progressName": "Datei wird erstellt"
     }
   },
   "movingTemplates": {

@@ -6,7 +6,7 @@
  * editing needs a tablet, and "Link für Gäste kopieren" when the design has such a link. Without a network the page
  * stays and sharing, downloading and copying say so.
  */
-import { ChevronLeft, Download, Link2, MoreHorizontal, PenLine, Share2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Link2, MoreHorizontal, PenLine, Share2 } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
@@ -168,9 +168,33 @@ export function Phone({ design, doc }: { design: DesignFull; doc: DesignDocument
         </div>
       </main>
       {doc.pages.length > 1 && (
-        <p className="m-0 shrink-0 py-2 text-center text-[12.5px] text-mist-400" data-testid="phone-page">
-          {t('workbench.view.page', { n: at + 1, m: doc.pages.length })}
-        </p>
+        <div className="flex shrink-0 items-center justify-center gap-3 py-1">
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-mist-300 hover:bg-ink-800 disabled:opacity-40"
+            aria-label={t('phone.previousPage')}
+            title={t('phone.previousPage')}
+            disabled={at === 0}
+            onClick={() => turn(-1)}
+            data-testid="phone-previous"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden />
+          </button>
+          <p className="m-0 min-w-24 text-center text-[12.5px] text-mist-400" aria-live="polite" data-testid="phone-page">
+            {t('workbench.view.page', { n: at + 1, m: doc.pages.length })}
+          </p>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-mist-300 hover:bg-ink-800 disabled:opacity-40"
+            aria-label={t('phone.nextPage')}
+            title={t('phone.nextPage')}
+            disabled={at === doc.pages.length - 1}
+            onClick={() => turn(1)}
+            data-testid="phone-next"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
       )}
       <footer className="flex shrink-0 gap-2 px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {mayShare(design.level) && (

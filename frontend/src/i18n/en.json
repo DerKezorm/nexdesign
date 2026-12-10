@@ -861,6 +861,41 @@
         "#ffffff": "White",
         "#000000": "Black",
         "#14141a": "Black"
+      },
+      "words": {
+        "black": "Black",
+        "darkGray": "Dark gray",
+        "gray": "Gray",
+        "lightGray": "Light gray",
+        "white": "White",
+        "brown": "Brown",
+        "beige": "Beige",
+        "olive": "Olive",
+        "red": "Red",
+        "lightRed": "Light red",
+        "darkRed": "Dark red",
+        "orange": "Orange",
+        "lightOrange": "Light orange",
+        "darkOrange": "Dark orange",
+        "yellow": "Yellow",
+        "lightYellow": "Light yellow",
+        "lime": "Lime",
+        "lightLime": "Light lime",
+        "green": "Green",
+        "lightGreen": "Light green",
+        "darkGreen": "Dark green",
+        "teal": "Turquoise",
+        "lightTeal": "Light turquoise",
+        "darkTeal": "Dark turquoise",
+        "blue": "Blue",
+        "lightBlue": "Light blue",
+        "darkBlue": "Dark blue",
+        "violet": "Violet",
+        "lightViolet": "Light violet",
+        "darkViolet": "Dark violet",
+        "pink": "Pink",
+        "lightPink": "Light pink",
+        "darkPink": "Dark pink"
       }
     },
     "text": {
@@ -1218,7 +1253,9 @@
     "retry": "Try again",
     "templatesTitle": "Templates need a tablet or larger",
     "templatesText": "You can browse and use the templates on a tablet or computer. On a phone you look at your designs.",
-    "toDesigns": "To my designs"
+    "toDesigns": "To my designs",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   },
   "pwa": {
     "update": "There is a new version of nexdesign.",
@@ -2282,7 +2319,8 @@
       "tooLongVideo": "A video can be 10 minutes long at most. Choose fewer pages or shorter page durations.",
       "webm": "This browser cannot make MP4: the video comes as WebM.",
       "noVideo": "This browser cannot make videos. A GIF works; videos work in a recent Chrome, Edge, Firefox or Safari.",
-      "progress": "{{n}} %"
+      "progress": "{{n}} %",
+      "progressName": "Making the file"
     }
   },
   "movingTemplates": {

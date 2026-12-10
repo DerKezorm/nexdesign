@@ -90,7 +90,7 @@ export function MotionProgress({ part }: { part: number }) {
   const n = Math.round(part * 100)
   return (
     <div className="flex flex-col gap-1" data-testid="download-progress">
-      <div className="h-1.5 overflow-hidden rounded-full bg-ink-800" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={n}>
+      <div className="h-1.5 overflow-hidden rounded-full bg-ink-800" role="progressbar" aria-label={t('motion.download.progressName')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={n}>
         <div className="h-full rounded-full bg-accent-500 transition-[width] duration-150" style={{ width: `${n}%` }} />
       </div>
       <span className="text-xs text-mist-400">{t('motion.download.progress', { n })}</span>

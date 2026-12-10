@@ -91,7 +91,7 @@ export function BackgroundState({ design, element, onOriginal }: { design: strin
     return (
       <div className="flex flex-col gap-2 rounded-[10px] border border-ink-700 bg-ink-850 p-3" role="status" data-testid="bg-working">
         <p className="m-0 text-[13px] font-semibold text-mist-100">{t('background.busy')}</p>
-        <span className="block h-1.5 overflow-hidden rounded-full bg-ink-800" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(cut.part * 100)} data-testid="bg-bar">
+        <span className="block h-1.5 overflow-hidden rounded-full bg-ink-800" role="progressbar" aria-label={t('background.busy')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(cut.part * 100)} data-testid="bg-bar">
           <span className="block h-full bg-accent-500 transition-[width]" style={{ width: `${Math.round(cut.part * 100)}%` }} />
         </span>
         <p className="m-0 text-[12px] leading-[1.45] text-mist-400" data-testid="bg-hint">
