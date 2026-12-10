@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Element, Page } from '../model'
-import { IMAGE_RETRY_MS, IMAGES_KEPT, imageLoaded, imageNow } from '../render/assets'
+import { IMAGE_IN_USE_MS, IMAGE_RETRY_MS, IMAGES_KEPT, imageLoaded, imageNow } from '../render/assets'
 import { missingOf } from './render'
 
 /** Images that load or fail as the test says: ``broken`` ids fail. */
@@ -92,13 +92,41 @@ describe('images that do not come', () => {
     expect(asked.filter((url) => url.includes('lost-2'))).toHaveLength(3)
   })
 
-  it('stay in memory up to a limit', async () => {
+  it('stay in memory up to a limit; the oldest go once they are not drawn any more', async () => {
+    let now = Date.now()
+    vi.useFakeTimers({ now, toFake: ['Date'] })
     for (let n = 0; n < IMAGES_KEPT + 50; n++) await imageLoaded(`many-${n}`, 'thumb')
+    now += IMAGE_IN_USE_MS + 1
+    vi.setSystemTime(now)
+    // Another image comes in: room is made.
+    await imageLoaded('one-more', 'thumb')
     asked.length = 0
     // The newest are still there, the oldest come again.
     imageNow(`many-${IMAGES_KEPT + 49}`, 'thumb')
     expect(asked).toHaveLength(0)
     imageNow('many-0', 'thumb')
     expect(asked).toHaveLength(1)
+  })
+
+  it('stay while they are drawn, however many there are', async () => {
+    vi.useFakeTimers({ now: Date.now(), toFake: ['Date'] })
+    // One picture with more images than the memory holds.
+    for (let n = 0; n < IMAGES_KEPT + 50; n++) await imageLoaded(`wall-${n}`, 'thumb')
+    asked.length = 0
+    for (let n = 0; n < IMAGES_KEPT + 50; n++) imageNow(`wall-${n}`, 'thumb')
+    expect(asked).toHaveLength(0)
+  })
+
+  it('that failed are not asked for again when room is made', async () => {
+    let now = Date.now()
+    vi.useFakeTimers({ now, toFake: ['Date'] })
+    broken = new Set(['lost-3'])
+    await imageLoaded('lost-3', 'display')
+    now += IMAGE_IN_USE_MS + 1
+    vi.setSystemTime(now)
+    for (let n = 0; n < IMAGES_KEPT + 50; n++) await imageLoaded(`room-${n}`, 'thumb')
+    asked.length = 0
+    imageNow('lost-3', 'display')
+    expect(asked).toHaveLength(0)
   })
 })
