@@ -1011,6 +1011,22 @@
     "arrived": {
       "imageGone": "The page or frame for the picture is gone. The picture is in “My images”; add it from there.",
       "elementGone": "The page for this element is gone. Add it again on another page."
+    },
+    "rescue": {
+      "title": "Unsaved changes",
+      "take": "There are changes to this design from {{time}} in this browser that never reached the server.",
+      "copy": "There are changes to this design from {{time}} in this browser that never reached the server. They go into a copy so nothing is overwritten.",
+      "takeGo": "Apply",
+      "copyGo": "Save as a copy",
+      "discard": "Discard",
+      "copied": "The changes are now a copy in My designs."
+    },
+    "leave": {
+      "title": "Not everything is saved yet",
+      "text_one": "{{count}} change is still waiting for the server. If you leave now, it stays in this browser and is offered the next time you open the design.",
+      "text_other": "{{count}} changes are still waiting for the server. If you leave now, they stay in this browser and are offered the next time you open the design.",
+      "stay": "Stay",
+      "go": "Leave anyway"
     }
   },
   "gallery": {

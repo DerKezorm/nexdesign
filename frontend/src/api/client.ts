@@ -68,6 +68,8 @@ type Options = {
   /** Milliseconds until the request is given up (answer included); it then fails like a lost connection
    * (`ApiError` with status 0, code `network`). Left out, it waits as long as the browser does. */
   timeout?: number
+  /** The request may outlive the page (`fetch`'s `keepalive`, for a last save while the window goes). */
+  keepalive?: boolean
 }
 
 const BUSY_TRIES = 3
@@ -103,7 +105,7 @@ async function once<T>(path: string, options: Options): Promise<T> {
   let response: Response
   let data: unknown
   try {
-    response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}), ...(control ? { signal: control.signal } : {}) })
+    response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}), ...(control ? { signal: control.signal } : {}), ...(options.keepalive ? { keepalive: true } : {}) })
     if (response.status === 204) return undefined as T
     if (options.blob && response.ok) return (await response.blob()) as T
     data = await response.json().catch((error: unknown) => {

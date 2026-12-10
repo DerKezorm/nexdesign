@@ -8,7 +8,7 @@
 import { History, Keyboard, MessageSquare, Redo2, Search, Undo2, WifiOff, HardDrive } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom'
 
 import { ApiError } from '../../api/client'
 import { LogoMark } from '../../components/Logo'
@@ -18,6 +18,8 @@ import { problemText } from '../../lib/errors'
 import { isPhoneSize, offlineNow, usePhone } from '../../lib/phone'
 import { useTitle } from '../../lib/title'
 import { onWaiting } from '../../state/account'
+import { useAccountId } from '../../state/auth'
+import { Dialog } from '../../components/Dialog'
 import { designsApi, isOwn, mayShare, versionsApi, type DesignFull, type FormatChoice, type LockState, type Preview, type VersionItem } from '../api'
 import { NameDialog } from '../dialogs'
 import { DownloadDialog } from '../download/DownloadDialog'
@@ -99,6 +101,7 @@ import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, S
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
 import { Saver, type SaveState } from './saver'
+import { browserShelf, KeptChanges, keptKey, rescueChoice, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
 import { shortDate, versionTime } from './versions'
 import { Phone, PhoneOffline, PhoneSkeleton } from './Phone'
@@ -204,6 +207,20 @@ function Loader({ id }: { id: string }) {
   const [lock, setLock] = useState<LockState | null>(null)
   const [tool, setTool] = useState<Tool | null>(null)
   const [session] = useState(newSession)
+  // Changes of an earlier window that never reached the server, kept in this browser (undefined while it looks).
+  const account = useAccountId()
+  const [kept, setKept] = useState<Kept | null | undefined>(undefined)
+  useEffect(() => {
+    let alive = true
+    const done = (found: Kept | null) => alive && setKept((now) => (now === undefined ? found : now))
+    void browserShelf.get(keptKey(account, id)).then(done, () => done(null))
+    // A browser that does not answer does not keep the workbench closed.
+    const timer = window.setTimeout(() => done(null), 3000)
+    return () => {
+      alive = false
+      window.clearTimeout(timer)
+    }
+  }, [id, account])
   useEffect(() => {
     let alive = true
     let timer: number | undefined
@@ -244,10 +261,10 @@ function Loader({ id }: { id: string }) {
     }
   }, [id, session])
   if (design === 'missing') return <Missing />
-  if (!design || !tool || !lock) return <Skeleton />
+  if (!design || !tool || !lock || kept === undefined) return <Skeleton />
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
-  return <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} />
+  return <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} />
 }
 
 /** "Dieses Design gibt es hier nicht mehr": never an empty workbench. */
@@ -300,7 +317,7 @@ function Skeleton() {
   )
 }
 
-function Editor({ design, firstTool, firstLock, session }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string }) {
+function Editor({ design, firstTool, firstLock, session, kept }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Kept | null }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
@@ -426,7 +443,20 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   }, [aiOpen])
 
   const lost = useRef<(doc: DesignDocument, name: string) => void>(() => undefined)
-  const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name)), [id, session, design.revision])
+  // What waits for the server is kept in this browser too, until the server has it.
+  const account = useAccountId()
+  const keeper = useMemo(() => new KeptChanges(keptKey(account, id)), [account, id])
+  const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name), keeper), [id, session, design.revision, keeper])
+  // Kept changes of an earlier window: offered once at the start, taken into the design or as a copy.
+  const [rescue, setRescue] = useState<{ kept: Kept; choice: 'take' | 'copy' } | null>(() => {
+    const choice = rescueChoice(kept, design, firstLock.mode === 'edit')
+    return kept && choice !== 'none' ? { kept, choice } : null
+  })
+  useEffect(() => {
+    // Kept changes the server has already: nothing to offer.
+    if (kept && !rescue) keeper.drop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keeper])
   const save = useSyncExternalStore(
     useCallback((listener: () => void) => saver.subscribe(listener), [saver]),
     useCallback(() => saverSnapshot(saver), [saver]),
@@ -445,13 +475,33 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       event.returnValue = ''
     }
     const back = () => saver.retry()
+    // Out of sight (another app or tab; an iPad asks nothing before it ends a page): what waits is kept and goes
+    // out now. A page that goes sends it once more, as far as the browser lets it.
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') saver.hidden()
+    }
+    const gone = () => saver.last()
     window.addEventListener('beforeunload', leave)
     window.addEventListener('focus', back)
+    document.addEventListener('visibilitychange', hidden)
+    window.addEventListener('pagehide', gone)
     return () => {
       window.removeEventListener('beforeunload', leave)
       window.removeEventListener('focus', back)
+      document.removeEventListener('visibilitychange', hidden)
+      window.removeEventListener('pagehide', gone)
     }
   }, [saver])
+  // Leaving the workbench inside the app (the way back, the browser's "Back") asks while changes wait.
+  const blocker = useBlocker(useCallback(({ currentLocation, nextLocation }: { currentLocation: { pathname: string }; nextLocation: { pathname: string } }) => saver.pending() > 0 && currentLocation.pathname !== nextLocation.pathname, [saver]))
+  const blocked = blocker.state === 'blocked'
+  useEffect(() => {
+    if (blocked) saver.retry()
+  }, [blocked, saver])
+  useEffect(() => {
+    // Saved while the question stands: the way goes on by itself.
+    if (blocked && save.waiting === 0 && !save.sending) blocker.proceed?.()
+  }, [blocked, blocker, save.waiting, save.sending])
   const refused = save.problem === 'refused' ? save.error : null
   useEffect(() => {
     if (refused) showToast(problemText(refused))
@@ -1570,6 +1620,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     void (async () => {
       try {
         await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), lostDoc)
+        if (!saver.pending()) keeper.drop()
         designsChanged()
         showToast(t('workbench.lock.conflict', { name }))
       } catch (error) {
@@ -1607,6 +1658,37 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     } finally {
       setBusy(false)
     }
+  }
+
+  /** Kept changes of an earlier window: into the design (one step), as a copy, or away. Closing the question leaves
+   * it as a band; once the design was changed here, they only go into a copy. */
+  const [rescueBusy, setRescueBusy] = useState(false)
+  const [rescueAsk, setRescueAsk] = useState(true)
+  const rescueTakes = !!rescue && rescue.choice === 'take' && history.past.length === 0 && history.doc === design.document && !readOnly
+  const rescueText = rescue ? t(rescueTakes ? 'workbench.rescue.take' : 'workbench.rescue.copy', { time: versionTime(new Date(rescue.kept.at), new Date(), i18n.language, t, true) }) : ''
+  const takeRescue = async () => {
+    if (!rescue || rescueBusy) return
+    if (rescueTakes) {
+      commit(rescue.kept.doc, { page: 0, selection: [] })
+      setRescue(null)
+      return
+    }
+    setRescueBusy(true)
+    try {
+      await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), rescue.kept.doc)
+      if (!saver.pending()) keeper.drop()
+      designsChanged()
+      showToast(t('workbench.rescue.copied'))
+      setRescue(null)
+    } catch (error) {
+      showToast(problemText(error))
+    } finally {
+      setRescueBusy(false)
+    }
+  }
+  const dropRescue = () => {
+    if (!saver.pending()) keeper.drop()
+    setRescue(null)
   }
 
   const toggleVersions = () => {
@@ -2268,6 +2350,18 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         <Band icon={<WifiOff className="h-4 w-4 shrink-0" aria-hidden />} text={t('workbench.offline')} action={<BandButton onClick={saver.retry} label={t('workbench.retry')} testId="retry" />} />
       )}
       {save.problem === 'full' && <Band icon={<HardDrive className="h-4 w-4 shrink-0" aria-hidden />} text={t('workbench.full')} />}
+      {rescue && !rescueAsk && (
+        <Band
+          text={rescueText}
+          testId="rescue-band"
+          action={
+            <>
+              <BandButton onClick={dropRescue} label={t('workbench.rescue.discard')} testId="rescue-band-drop" />
+              <BandButton onClick={() => void takeRescue()} label={t(rescueTakes ? 'workbench.rescue.takeGo' : 'workbench.rescue.copyGo')} testId="rescue-band-take" />
+            </>
+          }
+        />
+      )}
       <div className="flex min-h-0 flex-1">
         <Toolbar tool={tool} open={showSide} onTool={pickTool} disabled={readOnly} />
         {commentsOpen && !versionsOpen && (
@@ -2803,6 +2897,32 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       )}
       {pageMenu && <PageMenu anchor={pageMenu.anchor} index={pageMenu.index} count={doc.pages.length} guides={hasGuides(doc.pages[pageMenu.index] ?? {})} hidden={isHiddenPage(doc.pages[pageMenu.index] ?? {})} onAction={(action) => pageAction(pageMenu.index, action)} onClose={() => setPageMenu(null)} />}
       {dialog}
+      {rescue && rescueAsk && (
+        <Dialog title={t('workbench.rescue.title')} onClose={() => setRescueAsk(false)} testId="rescue-dialog">
+          <p className="m-0 text-sm leading-normal text-mist-200">{rescueText}</p>
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <button type="button" className="nn-btn nn-btn-ghost" onClick={dropRescue} disabled={rescueBusy} data-testid="rescue-drop">
+              {t('workbench.rescue.discard')}
+            </button>
+            <button type="button" className="nn-btn nn-btn-accent" onClick={() => void takeRescue()} disabled={rescueBusy} data-testid="rescue-take">
+              {t(rescueTakes ? 'workbench.rescue.takeGo' : 'workbench.rescue.copyGo')}
+            </button>
+          </div>
+        </Dialog>
+      )}
+      {blocked && (
+        <Dialog title={t('workbench.leave.title')} onClose={() => blocker.reset?.()} testId="leave-dialog">
+          <p className="m-0 text-sm leading-normal text-mist-200">{t('workbench.leave.text', { count: Math.max(1, save.waiting) })}</p>
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <button type="button" className="nn-btn nn-btn-ghost" onClick={() => blocker.proceed?.()} data-testid="leave-anyway">
+              {t('workbench.leave.go')}
+            </button>
+            <button type="button" className="nn-btn nn-btn-accent" onClick={() => blocker.reset?.()} data-testid="leave-stay">
+              {t('workbench.leave.stay')}
+            </button>
+          </div>
+        </Dialog>
+      )}
       {presenting && (
         <Present
           doc={presented.doc}

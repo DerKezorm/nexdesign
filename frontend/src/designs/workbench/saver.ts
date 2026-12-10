@@ -15,6 +15,11 @@ export type SaveState = { waiting: number; sending: boolean; problem: SaveProble
 
 const PAUSE_MS = 700
 const RETRY_MS = [3000, 6000, 15000, 30000]
+/** Browsers let a request outlive the page only up to 64 KB; a larger document stays kept in the browser. */
+const KEEPALIVE_MAX = 60_000
+
+/** Where waiting changes are kept besides the memory of the page (``rescue.ts``). */
+export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void }
 
 export class Saver {
   private latest: DesignDocument | null = null
@@ -33,12 +38,14 @@ export class Saver {
   private paused = false
   /** Set once something from Canva was pasted: every later save marks the design. */
   private source: 'canva' | undefined
+  private readonly keeper: Keeper | null
 
-  constructor(id: string, session: string, revision?: number, onLost: (doc: DesignDocument, name: string) => void = () => undefined) {
+  constructor(id: string, session: string, revision?: number, onLost: (doc: DesignDocument, name: string) => void = () => undefined, keeper: Keeper | null = null) {
     this.id = id
     this.session = session
     this.revision = revision
     this.onLost = onLost
+    this.keeper = keeper
     window.addEventListener('online', this.retry)
   }
 
@@ -66,8 +73,24 @@ export class Saver {
   dispose(): void {
     window.removeEventListener('online', this.retry)
     window.clearTimeout(this.timer)
-    // What still waits goes out once more; the page is gone, so nobody hears the answer.
-    if (this.waiting && this.latest && !this.sending && !this.paused) void designsApi.save(this.id, this.latest, this.session, this.revision, this.source).catch(() => undefined)
+    this.last()
+  }
+
+  /** The window goes out of sight (another app, another tab): what waits is kept and goes out now. */
+  hidden(): void {
+    if (!this.waiting) return
+    this.keeper?.now()
+    void this.flush()
+  }
+
+  /** The page goes away: what waits is kept in the browser and goes out once more, as far as the browser lets it. */
+  last(): void {
+    if (!this.waiting || !this.latest) return
+    this.keeper?.now()
+    if (this.sending || this.paused) return
+    // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive.
+    const keepalive = JSON.stringify(this.latest).length < KEEPALIVE_MAX
+    void designsApi.save(this.id, this.latest, this.session, this.revision, this.source, keepalive).catch(() => undefined)
   }
 
   state(): SaveState {
@@ -87,6 +110,7 @@ export class Saver {
   change(doc: DesignDocument): void {
     this.latest = doc
     this.waiting += 1
+    this.keeper?.keep(doc, this.revision)
     this.schedule(this.problem ? this.retryDelay() : PAUSE_MS)
     this.emit()
   }
@@ -146,17 +170,22 @@ export class Saver {
       this.problem = null
       this.error = null
       this.tries = 0
+      // The server has everything, or what came meanwhile now rests on the new revision.
+      if (!this.waiting) this.keeper?.drop()
+      else if (this.latest) this.keeper?.keep(this.latest, this.revision)
     } catch (error) {
       this.error = error
       if (error instanceof ApiError && (error.code === 'design_changed' || error.code === 'design_locked')) {
-        // Somebody else edits now or changed it meanwhile: the changes become a copy, nothing is lost.
+        // Somebody else edits now or changed it meanwhile: the changes become a copy, nothing is lost; also not
+        // what was changed while this save was on its way.
+        const newest = this.latest ?? doc
         this.waiting = 0
         this.problem = null
         this.error = null
         this.sending = false
         this.settle()
         this.emit()
-        this.onLost(doc, String(error.values.name ?? ''))
+        this.onLost(newest, String(error.values.name ?? ''))
         return
       }
       if (error instanceof ApiError) {

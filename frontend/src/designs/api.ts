@@ -126,11 +126,12 @@ export const designsApi = {
   reformat: (id: string, body: FormatChoice & { name: string; request_id: string }) =>
     api<DesignSummary>(`/api/designs/${id}/reformat`, { method: 'POST', body }),
   /** Saving the document; one that hangs is given up after a while and tried again by the saver. */
-  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva') =>
+  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', keepalive = false) =>
     api<{ revision: number; updated_at: string; pages: number; source: string }>(`/api/designs/${id}/document`, {
       method: 'PUT',
       body: { document, session, base_revision, ...(source ? { source } : {}) },
       timeout: SAVE_TIMEOUT_MS,
+      keepalive,
     }),
   trash: (id: string) => api<{ id: string }>(`/api/designs/${id}/trash`, { method: 'POST' }),
 

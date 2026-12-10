@@ -1011,6 +1011,22 @@
     "arrived": {
       "imageGone": "Die Seite oder der Rahmen für das Bild ist nicht mehr da. Das Bild liegt in „Meine Bilder“, von dort kannst du es einfügen.",
       "elementGone": "Die Seite für das Element ist nicht mehr da. Füge es auf einer anderen Seite noch einmal ein."
+    },
+    "rescue": {
+      "title": "Nicht gespeicherte Änderungen",
+      "take": "In diesem Browser liegen noch Änderungen an diesem Design von {{time}}, die nicht beim Server angekommen sind.",
+      "copy": "In diesem Browser liegen noch Änderungen an diesem Design von {{time}}, die nicht beim Server angekommen sind. Sie kommen in eine Kopie, damit nichts überschrieben wird.",
+      "takeGo": "Übernehmen",
+      "copyGo": "Als Kopie sichern",
+      "discard": "Verwerfen",
+      "copied": "Die Änderungen liegen jetzt als Kopie in Meine Designs."
+    },
+    "leave": {
+      "title": "Noch nicht alles gespeichert",
+      "text_one": "{{count}} Änderung wartet noch auf den Server. Gehst du jetzt, bleibt sie in diesem Browser und wird dir beim nächsten Öffnen des Designs angeboten.",
+      "text_other": "{{count}} Änderungen warten noch auf den Server. Gehst du jetzt, bleiben sie in diesem Browser und werden dir beim nächsten Öffnen des Designs angeboten.",
+      "stay": "Bleiben",
+      "go": "Trotzdem gehen"
     }
   },
   "gallery": {
