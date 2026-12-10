@@ -1,7 +1,7 @@
 /**
  * "Datei öffnen": one row per file with its facts read
  * from the head of the file before anything is sent ("3 Seiten · 8 Bilder · 2 Schriften · Vorlage"), for a template the
- * choice "Als eigenes Design" (chosen) or "Als Vorlage in die Galerie". A file that is too new, broken or too large
+ * choice "Als eigenes Design" (chosen) or "Als Vorlage für alle". A file that is too new, broken or too large
  * says so in its row and does not hold up the others. "Öffnen" sends the files one after another, each with its own
  * request id, so a double click makes one design per file.
  */
@@ -17,6 +17,7 @@ import { problemText } from '../../lib/errors'
 import { requestId } from '../api'
 import { designsChanged } from '../store'
 import { filesApi, OCCASIONS, type Occasion } from './api'
+import { fileRefusal } from './fileRefusals'
 
 export const FILE_SUFFIX = '.nexdesign'
 export const FILE_MAX = 500 * 1024 * 1024
@@ -99,7 +100,7 @@ export function OpenFilesDialog({ files, folderId, onClose }: { files: File[]; f
     const head = row.head
     if (!isProblem(head)) return ''
     if (head.kind === 'tooNew') return t('gallery.files.tooNew', { file: row.file.name, version: head.version })
-    if (head.kind === 'tooLarge') return t('gallery.files.tooLarge', { file: row.file.name })
+    if (head.kind === 'tooLarge') return t('gallery.files.tooLarge', { file: row.file.name, limit_mb: FILE_MAX / (1024 * 1024) })
     return t('gallery.files.broken', { file: row.file.name })
   }
 
@@ -134,9 +135,7 @@ export function OpenFilesDialog({ files, folderId, onClose }: { files: File[]; f
             ? t('gallery.files.tooNew', { file: row.file.name, version: String((error as ApiError).values.version ?? '') })
             : code === 'file_broken'
               ? t('gallery.files.broken', { file: row.file.name })
-              : code === 'file_too_large'
-                ? t('gallery.files.tooLarge', { file: row.file.name })
-                : problemText(error)
+              : (fileRefusal(error, 'open', row.file.name) ?? problemText(error))
         setRows((now) => now.map((item, at) => (at === index ? { ...item, state: 'failed', problem: text } : item)))
       }
     }

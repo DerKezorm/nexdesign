@@ -70,7 +70,7 @@ describe('accounts and signing in under Konten', () => {
     await i18n.changeLanguage('en')
     await openAccounts()
     const card = box.querySelector('[data-card="accounts-what-you-see"]')!.textContent
-    expect(card).toContain('but never the designs, images and brand sets of others, unless they share them with you or offer them as a template')
+    expect(card).toContain('but never the designs, images and brand sets of others, unless they share them with you or publish them as a template')
   })
 
   it('the question before deleting names designs, folders, images, brand sets, shares and links for guests', async () => {

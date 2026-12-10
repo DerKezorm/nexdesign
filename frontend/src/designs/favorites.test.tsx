@@ -124,7 +124,7 @@ describe('the star', () => {
     await settle()
     expect(calls).toEqual([{ url: '/api/favorites/design/d1', method: 'PUT', body: { favorite: false } }])
     expect(star()!.getAttribute('aria-pressed')).toBe('true')
-    expect(toast).toHaveBeenCalledWith('Favorit nicht gespeichert. Bitte noch einmal versuchen.')
+    expect(toast).toHaveBeenCalledWith('Favorit nicht gespeichert. Versuch es noch einmal.')
   })
 
   it('never opens the tile it sits on', async () => {

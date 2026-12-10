@@ -72,7 +72,14 @@ class RenderError(Exception):
     """The browser could not draw (it is missing, it broke, the job took too long)."""
 
 
-def failed() -> Exception:
+class RenderBusy(RenderError):
+    """As many jobs as the queue takes wait or run already."""
+
+
+def failed(problem: RenderError | None = None) -> Exception:
+    """The answer for a job that was not drawn: ``render_busy`` while the queue is full, else ``render_failed``."""
+    if isinstance(problem, RenderBusy):
+        return error("render_busy", "The server is drawing too many designs at once. Try again in a moment.", 503)
     return error("render_failed", "The design could not be drawn. Try again in a moment.", 503)
 
 
@@ -232,7 +239,7 @@ def _job(call: Callable[[Any], Awaitable[Any]]) -> Any:
         raise RenderError("the page render.html is not built")
     if not _queue.acquire(blocking=False):
         logger.warning("Drawing a design refused: %s jobs wait already", QUEUE)
-        raise RenderError("too many jobs wait")
+        raise RenderBusy("too many jobs wait")
     try:
         browser = _the_browser()
         future = asyncio.run_coroutine_threadsafe(browser.run(call), browser.loop)

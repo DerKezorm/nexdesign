@@ -436,7 +436,7 @@ const culture: ShapeDef[] = [
     ...roof('M6 32Q60 12 114 32V40Q60 22 6 40Z'),
     ...[16, 29, 42, 55, 68, 81, 94].map((x) => arched(x, 48, 10, 22)),
   ]),
-  place('theater', 'Theater', 'Theatre', 100, 92, RED, ['theater', 'buehne', 'oper', 'schauspiel', 'theatre', 'vorhang'], [
+  place('theater', 'Theater', 'Theater', 100, 92, RED, ['theater', 'buehne', 'oper', 'schauspiel', 'theatre', 'vorhang'], [
     rect(6, 26, 88, 64),
     ...roof('M2 30Q50 -2 98 30Z'),
     path('M16 90V50Q16 38 28 38H72Q84 38 84 50V90Z', { f: 'paper', w: 1.5 }),

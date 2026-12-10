@@ -54,10 +54,10 @@ const SHAPES_STATUS: ShapeDef[] = [
     circle(26, 26, 10, { f: 'none', s: 'paper', w: 4.5 }),
     onPaper('M33.5 33.5L43 43', 5.5),
   ], ['pruefung', 'review', 'kontrolle', 'abnahme', 'freigabe', 'status']),
-  item('cancelled', 'Abgebrochen', 'Cancelled', 60, 60, GREY, [
+  item('cancelled', 'Abgebrochen', 'Canceled', 60, 60, GREY, [
     circle(30, 30, 30),
     onPaper('M19 19L41 41M41 19L19 41', 5.5),
-  ], ['abgebrochen', 'cancelled', 'verworfen', 'gestrichen', 'status']),
+  ], ['abgebrochen', 'canceled', 'cancelled', 'verworfen', 'gestrichen', 'status']),
   item('paused', 'Pausiert', 'Paused', 60, 60, ORANGE, [
     circle(30, 30, 30),
     rect(19, 17, 8, 26, { rx: 2, f: 'paper', s: 'none' }),

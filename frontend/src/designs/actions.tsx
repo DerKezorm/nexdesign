@@ -34,6 +34,7 @@ import { save } from './download/choice'
 import { DownloadDialog } from './download/DownloadDialog'
 import { FormatDialog } from './FormatDialog'
 import { filesApi } from './gallery/api'
+import { fileRefusal } from './gallery/fileRefusals'
 import { OfferDialog } from './gallery/TemplateView'
 import { LeaveDialog, ShareFor } from './sharing/Share'
 import { designsChanged } from './store'
@@ -110,7 +111,7 @@ export function useDesignActions() {
       const { blob, name } = await filesApi.fetch(`/api/designs/${design.id}/file`)
       save(blob, name)
     } catch (error) {
-      showToast(problemText(error))
+      showToast(fileRefusal(error, 'save') ?? problemText(error))
     }
   }
 

@@ -1,4 +1,4 @@
-Licences of the libraries that write the moving downloads (MP4, WebM, GIF) in the browser.
+Licenses of the libraries that write the moving downloads (MP4, WebM, GIF) in the browser.
 
 ==== mp4-muxer 5.2.2 ====
 

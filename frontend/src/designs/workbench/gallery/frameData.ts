@@ -19,7 +19,7 @@ export const FRAME_GROUPS: { id: FrameGroupId; name: Named }[] = [
   { id: 'devices', name: { de: 'Geräte', en: 'Devices' } },
   { id: 'paper', name: { de: 'Papier', en: 'Paper' } },
   { id: 'flowers', name: { de: 'Blumen', en: 'Flowers' } },
-  { id: 'blobs', name: { de: 'Farbkleckse', en: 'Blobs of colour' } },
+  { id: 'blobs', name: { de: 'Farbkleckse', en: 'Blobs of color' } },
   { id: 'retro', name: { de: 'Retro und Ornamente', en: 'Retro and ornaments' } },
   { id: 'letters', name: { de: 'Buchstaben und Zahlen', en: 'Letters and numbers' } },
   { id: 'grids', name: { de: 'Raster', en: 'Grids' } },
@@ -443,10 +443,10 @@ for (let i = 1; i <= 12; i++) {
   const w = 100 * Math.max(1, ratio)
   const h = 100 / Math.min(1, ratio)
   if (i <= 6) {
-    parts('blobs', `blob-${i}`, `Klecks ${i}`, `Blob ${i}`, ['klecks', 'fleck', 'blob', 'organisch', 'organic', 'farbe', 'colour'], [w, h], placed(shape, 0, 0, w, h))
+    parts('blobs', `blob-${i}`, `Klecks ${i}`, `Blob ${i}`, ['klecks', 'fleck', 'blob', 'organisch', 'organic', 'farbe', 'color', 'colour'], [w, h], placed(shape, 0, 0, w, h))
   } else {
     const back = blob(i * 7907, 7, 0.24)
-    parts('blobs', `blob-splash-${i - 6}`, `Klecks mit Farbe ${i - 6}`, `Blob with colour ${i - 6}`, ['klecks', 'fleck', 'blob', 'farbe', 'colour', 'bunt', 'colourful'], [w + 16, h + 16], placed(shape, 8, 8, w, h), [{ d: placed(back, 0, 0, w + 16, h + 16), fill: SPLASH[i % SPLASH.length] }])
+    parts('blobs', `blob-splash-${i - 6}`, `Klecks mit Farbe ${i - 6}`, `Blob with color ${i - 6}`, ['klecks', 'fleck', 'blob', 'farbe', 'color', 'colour', 'bunt', 'colorful', 'colourful'], [w + 16, h + 16], placed(shape, 8, 8, w, h), [{ d: placed(back, 0, 0, w + 16, h + 16), fill: SPLASH[i % SPLASH.length] }])
   }
 }
 parts('blobs', 'blob-double', 'Zwei Kleckse', 'Two blobs', ['klecks', 'fleck', 'blob', 'zwei', 'two'], [130, 100], placed(blob(31337, 7, 0.25), 4, 4, 92, 92), [{ d: placed(blob(4242, 6, 0.3), 54, 26, 76, 74), fill: '#a7d8f0' }])

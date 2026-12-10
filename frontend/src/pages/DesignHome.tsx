@@ -1,8 +1,7 @@
 /**
- * "Meine Designs" while there is none: the heading, "Noch kein Design" with its line and
- * the two ways on, "Neues Design" and "Zur Galerie". The section "Vorschläge aus der Galerie" stays away while the
- * gallery is empty. The placeholder for `/` while no feature puts its own page there: the two buttons are shown but
- * locked.
+ * "Meine Designs" while there is none: the heading, "Noch kein Design" with its line and the two ways on, "Neues Design"
+ * and "Zu den Vorlagen". The placeholder for `/` while no feature puts its own page there: the two buttons are shown
+ * but locked.
  */
 import { LayoutTemplate, Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'

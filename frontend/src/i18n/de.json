@@ -70,13 +70,13 @@
   },
   "errors": {
     "account_blocked": "Dieses Konto ist gesperrt. Wende dich an den Betreiber.",
-    "account_locked": "Zu viele falsche Passwörter. Das Konto wartet eine Viertelstunde.",
+    "account_locked": "Zu viele Fehlversuche. Das Konto ist bis zu 15 Minuten gesperrt; versuch es danach noch einmal.",
     "already_set_up": "nexdesign ist schon eingerichtet.",
     "avatar_not_a_picture": "Das ist kein Bild, das nexdesign annimmt (JPEG, PNG, WebP, GIF, HEIC oder AVIF).",
     "avatar_too_large": "Das Bild ist zu groß (höchstens {{max_mb}} MB).",
     "backup_damaged": "Die Sicherung ist beschädigt. Nichts wurde geändert.",
     "backup_invalid": "Das ist keine nexdesign-Sicherung.",
-    "backup_too_new": "Dieses Backup stammt aus einer neueren Version von nexdesign. Aktualisiere zuerst nexdesign.",
+    "backup_too_new": "Diese Sicherung stammt aus einer neueren Version von nexdesign. Aktualisiere zuerst nexdesign.",
     "browser_only": "Das geht nur im Browser.",
     "busy": "nexdesign ist gerade beschäftigt. Versuch es gleich noch einmal.",
     "cannot_block_self": "Dich selbst kannst du nicht sperren.",
@@ -85,28 +85,28 @@
     "client_required": "Die Anfrage sagte nicht, aus welchem Tab sie kam. Lade die Seite neu.",
     "current_password_missing": "Gib dein jetziges Passwort ein.",
     "display_name_empty": "Gib einen Namen ein.",
-    "duration_not_allowed": "Diese Dauer gibt es hier nicht.",
+    "duration_not_allowed": "Diese Dauer gibt es hier nicht. Wähle eine der angebotenen.",
     "email_missing": "Gib deine E-Mail-Adresse ein.",
     "email_taken": "Diese E-Mail-Adresse hat schon ein anderes Konto.",
-    "empty": "Die Datei ist leer.",
+    "empty": "Die Datei ist leer. Wähle eine andere.",
     "fresh_sign_in_required": "Melde dich dafür zuerst noch einmal bei deinem Anbieter an: Das braucht eine Anmeldung aus den letzten {{minutes}} Minuten. Danach kommst du hierher zurück.",
-    "internal_error": "Das hat nicht geklappt.",
+    "internal_error": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal; klappt es wieder nicht, sag dem Betreiber Bescheid.",
     "invalid_account_name": "Ein Anmeldename hat 2 bis 64 Zeichen: Buchstaben ohne Umlaute, Ziffern, Punkt, Bindestrich oder Unterstrich, keine Leerzeichen.",
     "invalid_days": "Bitte eine der angebotenen Laufzeiten wählen.",
     "invalid_email": "Das ist keine E-Mail-Adresse.",
-    "invalid_input": "Die Eingabe ist nicht gültig.",
-    "invalid_role": "Unbekanntes Recht.",
+    "invalid_input": "Eine Angabe passt nicht. Prüf, was du eingegeben hast, und versuch es noch einmal.",
+    "invalid_role": "Diese Rolle gibt es nicht. Wähle Mitglied oder Betreiber.",
     "invalid_url": "Gib eine Adresse an, die mit http:// oder https:// beginnt.",
     "invite_expired": "Diese Einladung ist abgelaufen. Frag nach einer neuen.",
     "invite_invalid": "Die Einladung ist abgelaufen oder schon benutzt.",
     "last_operator": "nexdesign braucht mindestens einen Betreiber.",
     "log_level_from_environment": "Die Stufe des Logs ist mit NEXDESIGN_LOG_LEVEL fest eingestellt.",
-    "mail_failed": "Der Mailserver hat die Mail nicht angenommen.",
-    "mail_off": "Es ist kein Mailserver eingetragen.",
+    "mail_failed": "Der Mailserver hat die Mail nicht angenommen. Der Betreiber kann die Angaben zum Mailserver prüfen.",
+    "mail_off": "Es ist kein Mailserver eingetragen. Der Betreiber kann ihn in den Einstellungen eintragen.",
     "name_taken": "Dieser Name ist vergeben.",
-    "network": "Der Server ist nicht erreichbar.",
+    "network": "Der Server ist nicht erreichbar. Prüf die Verbindung und versuch es noch einmal.",
     "not_found": "Nicht gefunden, oder für dich nicht offen.",
-    "oidc_account": "Dieses Konto meldet sich über den Anbieter an.",
+    "oidc_account": "Dieses Konto meldet sich über den Anbieter an. Passwort und zweiten Faktor verwaltest du dort.",
     "operator_network": "Die Einstellungen des Betreibers sind nur aus dem Heimnetz erreichbar.",
     "operator_only": "Das darf nur der Betreiber.",
     "own_second_factor_first": "Richte zuerst deinen eigenen zweiten Faktor ein, auf deiner Kontoseite.",
@@ -128,7 +128,7 @@
     "second_factor_setup_required": "Richte zuerst deinen zweiten Faktor ein.",
     "second_factor_unavailable": "Der zweite Faktor lässt sich auf dieser Installation nicht prüfen. Bitte den Betreiber, ihn zurückzusetzen.",
     "setup_code_wrong": "Der Einrichtungscode stimmt nicht. Er steht im Log des Servers.",
-    "sign_in_required": "Bitte erst anmelden.",
+    "sign_in_required": "Melde dich zuerst an.",
     "storage_full": "Der Datenordner ist voll. Nichts wurde gespeichert; schaff Platz und versuch es noch einmal.",
     "too_large": "Die Datei ist größer als erlaubt ({{max_mb}} MB).",
     "too_many_attempts": "Zu viele Versuche. Warte einen Moment und versuch es dann noch einmal.",
@@ -143,16 +143,16 @@
     "archive_password_needed": "Diese Sicherung ist verschlüsselt. Gib ihr Passwort ein.",
     "archive_password_short": "Das Passwort der Datei braucht mindestens 8 Zeichen.",
     "archive_password_wrong": "Das Passwort der Sicherung stimmt nicht.",
-    "backup_disk_full": "Der Datenträger ist voll. Die älteren Sicherungen bleiben.",
-    "backup_running": "Es läuft schon eine Sicherung.",
+    "backup_disk_full": "Der Datenträger ist voll. Die älteren Sicherungen bleiben. Schaff Platz und versuch es noch einmal.",
+    "backup_running": "Es läuft schon eine Sicherung. Warte, bis sie fertig ist.",
     "backup_too_large": "Die Datei ist größer als erlaubt.",
     "backup_write_failed": "Die Sicherung ließ sich nicht schreiben. Die älteren Sicherungen bleiben.",
-    "keep_invalid": "Zwischen 1 und 365.",
-    "schedule_invalid": "Aus, jede Nacht, jede Woche oder jeden Monat.",
-    "time_invalid": "Bitte eine Uhrzeit wie 03:00.",
+    "keep_invalid": "Gib eine Zahl von 1 bis 365 ein.",
+    "schedule_invalid": "Wähle, wie oft eine Sicherung läuft: aus, jede Nacht, jede Woche oder jeden Monat.",
+    "time_invalid": "Gib eine Uhrzeit wie 03:00 ein.",
     "restore_options_invalid": "Die Angaben zum Wiederherstellen passen nicht zu dieser Sicherung.",
     "no_offer": "Es gibt keine Adresse zum Übernehmen.",
-    "design_too_large": "Das Design ist zu groß zum Speichern.",
+    "design_too_large": "Das Design ist zu groß zum Speichern. Nimm Seiten oder Elemente heraus oder teil es auf zwei Designs auf.",
     "folder_into_itself": "Ein Ordner kann nicht in sich selbst oder in einen Ordner darin.",
     "folder_name_taken": "Hier gibt es schon einen Ordner mit diesem Namen.",
     "folder_style_unknown": "Dieses Symbol oder diese Farbe gibt es nicht.",
@@ -165,11 +165,11 @@
     "design_changed": "Jemand anderes hat dieses Design inzwischen geändert.",
     "design_locked": "{{name}} bearbeitet dieses Design gerade.",
     "fonts_offline": "Neue Schriften können gerade nicht geladen werden. Schon benutzte gehen weiter.",
-    "image_broken": "„{{name}}“ lässt sich nicht öffnen.",
+    "image_broken": "„{{name}}“ lässt sich nicht öffnen. Die Datei ist wohl beschädigt; versuch es mit einer anderen.",
     "font_refused": "„{{name}}“ geht nicht: nexdesign nimmt TTF, OTF und WOFF2 bis 20 MB.",
-    "image_refused": "„{{name}}“ geht nicht: nexdesign nimmt JPG, PNG, WebP, HEIC und SVG bis 50 MB.",
+    "image_refused": "„{{name}}“ lässt sich nicht hochladen: nexdesign nimmt JPG, PNG, WebP, HEIC und SVG bis {{max_mb}} MB.",
     "file_broken": "Das ist keine nexdesign-Datei oder sie ist beschädigt. Es wurde nichts angelegt.",
-    "file_too_new": "Die Datei stammt aus einer neueren nexdesign-Version ({{version}}). Bitte erst nexdesign aktualisieren.",
+    "file_too_new": "Die Datei stammt aus einer neueren nexdesign-Version ({{version}}). Aktualisiere zuerst nexdesign.",
     "file_too_large": "Die Datei ist größer als {{limit_mb}} MB und lässt sich hier nicht öffnen.",
     "template_gone": "Diese Vorlage gibt es nicht mehr.",
     "occasion_invalid": "Wähle einen der Anlässe.",
@@ -178,13 +178,13 @@
     "not_allowed": "Dafür fehlt dir das Recht.",
     "only_owner": "Das kann nur, wem es gehört.",
     "stock_offline": "Gerade keine Verbindung nach draußen. Stockfotos kommen wieder, sobald sie zurück ist.",
-    "stock_unreachable": "Der Dienst antwortet gerade nicht.",
+    "stock_unreachable": "Der Dienst antwortet gerade nicht. Versuch es später noch einmal.",
     "stock_not_taken": "Das Foto kam nicht an. Versuch es noch einmal.",
     "ai_task_unknown": "Diesen Auftrag gibt es nicht.",
     "ai_language_unknown": "Diese Sprache steht nicht auf der Liste.",
     "ai_text_empty": "Hier ist kein Text, mit dem die KI arbeiten kann.",
     "ai_no_fields": "In diesem Design gibt es noch keine Textfelder.",
-    "render_failed": "Das Design ließ sich gerade nicht zeichnen. Versuch es gleich noch einmal.",
+    "render_failed": "Das Design ließ sich nicht zeichnen. Versuch es gleich noch einmal; klappt es wieder nicht, sag dem Betreiber Bescheid.",
     "pages_invalid": "Diese Seiten gibt es im Design nicht.",
     "export_kind_invalid": "Wähle PNG, JPG oder PDF.",
     "fields_invalid": "Die Angaben zu Texten und Bildern passen nicht.",
@@ -196,7 +196,10 @@
     "comment_empty": "Ein Kommentar braucht einen Text.",
     "comment_too_long": "Ein Kommentar hat höchstens 2.000 Zeichen.",
     "comment_without_page": "Ein Kommentar gehört zu einer Seite.",
-    "too_many_comments": "Dieses Design hat so viele Kommentare, wie es tragen kann. Lösch erledigte."
+    "too_many_comments": "Dieses Design hat so viele Kommentare, wie es tragen kann. Lösch erledigte.",
+    "image_too_many_pixels": "„{{name}}“ hat mehr als {{max_megapixels}} Megapixel. Verkleinere das Bild und lade es noch einmal hoch.",
+    "render_busy": "Der Server zeichnet gerade zu viele Designs auf einmal. Versuch es gleich noch einmal.",
+    "did_not_work": "Das hat nicht geklappt. Versuch es noch einmal; klappt es wieder nicht, sag dem Betreiber Bescheid."
   },
   "mcp": {
     "consentTitle": "Programm verbinden",
@@ -251,7 +254,7 @@
   "server": {
     "mail": "Mail",
     "mailHint": "Für Einladungen, Links zum Zurücksetzen und Bestätigen der Adresse und den Bescheid bei einer neuen Anmeldung. Ohne Mailserver reicht der Link zum Kopieren.",
-    "backupHolds": "Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen der Galerie, Teilen, Links für Gäste und alle Einstellungen.",
+    "backupHolds": "Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen, Teilen, Links für Gäste und alle Einstellungen.",
     "countAccounts_one": "{{count}} Konto",
     "countAccounts_other": "{{count}} Konten",
     "nearlyFull": {
@@ -330,9 +333,9 @@
   "home": {
     "myDesigns": "Meine Designs",
     "empty": "Noch kein Design",
-    "emptyText": "Fang mit einem leeren Format an oder nimm eine Vorlage aus der Galerie.",
+    "emptyText": "Fang mit einem leeren Format an oder nimm eine Vorlage.",
     "newDesign": "Neues Design",
-    "toGallery": "Zur Galerie"
+    "toGallery": "Zu den Vorlagen"
   },
   "formats": {
     "groups": {
@@ -439,7 +442,7 @@
     "searchField": "Designs suchen",
     "path": "Pfad",
     "undo": "Rückgängig",
-    "save": "Sichern",
+    "save": "Speichern",
     "create": "Anlegen",
     "namePlaceholder": "Name des Designs",
     "copyName": "{{name}} (Kopie)",
@@ -512,7 +515,7 @@
       "expand": "Aufklappen",
       "collapse": "Zuklappen",
       "countBoth": "{{here}} direkt in diesem Ordner, {{all}} mit allen Unterordnern",
-      "loadFailed": "Die Ordner ließen sich nicht laden.",
+      "loadFailed": "Die Ordner ließen sich nicht laden. Prüf die Verbindung und lade die Seite neu.",
       "style": "Symbol und Farbe …",
       "styleTitle": "Symbol und Farbe",
       "colors": {
@@ -800,16 +803,17 @@
       "hintMac": "oder hierher ziehen, oder ⌘ + V",
       "mine": "Meine Bilder",
       "empty": "Noch keine Bilder.",
-      "refused": "„{{name}}“ geht nicht: nexdesign nimmt JPG, PNG, WebP, HEIC und SVG bis 50 MB.",
-      "offline": "„{{name}}“ wurde nicht hochgeladen. Die Verbindung ist weg.",
-      "broken": "„{{name}}“ lässt sich nicht öffnen.",
+      "refused": "„{{name}}“ lässt sich nicht hochladen: nexdesign nimmt JPG, PNG, WebP, HEIC und SVG bis {{max_mb}} MB.",
+      "offline": "„{{name}}“ wurde nicht hochgeladen. Die Verbindung ist weg; versuch es noch einmal, sobald sie zurück ist.",
+      "broken": "„{{name}}“ lässt sich nicht öffnen. Die Datei ist wohl beschädigt; versuch es mit einer anderen.",
       "pasted": "Eingefügtes Bild",
       "pastedN": "Eingefügtes Bild {{n}}",
       "deleted": "Bild gelöscht",
       "delete": "Aus „Meine Bilder“ löschen",
       "fromImmich": "aus Immich",
       "credit": "{{service}} · {{author}}",
-      "dismiss": "Meldung schließen"
+      "dismiss": "Meldung schließen",
+      "pixels": "„{{name}}“ hat mehr als {{max_megapixels}} Megapixel. Verkleinere das Bild und lade es noch einmal hoch."
     },
     "image": {
       "title": "Bild",
@@ -976,7 +980,7 @@
       "restore": "Diese Fassung zurückholen",
       "copy": "Als Kopie anlegen",
       "copyName": "{{name}} (Fassung vom {{date}})",
-      "unreadable": "Diese Fassung lässt sich gerade nicht laden."
+      "unreadable": "Diese Fassung lässt sich gerade nicht laden. Versuch es gleich noch einmal."
     },
     "lock": {
       "viewOnly": "Nur ansehen",
@@ -988,7 +992,7 @@
       "download": "Herunterladen …",
       "done": "{{name}} ist fertig. Du kannst jetzt bearbeiten.",
       "trashed": "{{name}} hat dieses Design in den Papierkorb gelegt.",
-      "conflict": "Inzwischen hat {{name}} das Design geändert. Deine Änderungen liegen als Kopie in Meine Designs."
+      "conflict": "Inzwischen hat {{name}} das Design geändert. Deine Änderungen liegen als Kopie in „Meine Designs“."
     },
     "export": {
       "title": "Herunterladen",
@@ -1059,7 +1063,7 @@
       "lineColor": "Farbe der Linien",
       "kinds": {
         "all": "Alle",
-        "horizontal": "Nur waagrecht",
+        "horizontal": "Nur waagerecht",
         "outer": "Nur außen",
         "none": "Keine"
       },
@@ -1083,7 +1087,7 @@
       "takeGo": "Übernehmen",
       "copyGo": "Als Kopie sichern",
       "discard": "Verwerfen",
-      "copied": "Die Änderungen liegen jetzt als Kopie in Meine Designs."
+      "copied": "Die Änderungen liegen jetzt als Kopie in „Meine Designs“."
     },
     "leave": {
       "title": "Noch nicht alles gespeichert",
@@ -1093,7 +1097,7 @@
       "go": "Trotzdem gehen"
     },
     "format": {
-      "changedMeanwhile": "Das Design hat sich währenddessen geändert. Ändere das Format bitte noch einmal."
+      "changedMeanwhile": "Das Design hat sich währenddessen geändert. Ändere das Format noch einmal."
     }
   },
   "gallery": {
@@ -1110,18 +1114,34 @@
       "question": "Diese Datei ist eine Vorlage. Was soll daraus werden?",
       "asDesign": "Als eigenes Design",
       "asDesignHint": "landet in „Meine Designs“",
-      "asTemplate": "Als Vorlage in die Galerie",
-      "asTemplateHint": "sofort für alle Konten sichtbar",
+      "asTemplate": "Als Vorlage für alle",
+      "asTemplateHint": "sofort unter Vorlagen sichtbar",
       "occasionMissing": "Die Datei nennt keinen Anlass, den diese nexdesign-Version kennt; sie öffnet als eigenes Design.",
-      "tooNew": "„{{file}}“ stammt aus einer neueren nexdesign-Version ({{version}}). Bitte erst nexdesign aktualisieren.",
+      "tooNew": "„{{file}}“ stammt aus einer neueren nexdesign-Version ({{version}}). Aktualisiere zuerst nexdesign.",
       "broken": "„{{file}}“ ist keine nexdesign-Datei oder beschädigt. Es wurde nichts angelegt.",
-      "tooLarge": "„{{file}}“ ist größer als 500 MB und lässt sich hier nicht öffnen.",
+      "tooLarge": "„{{file}}“ ist größer als {{limit_mb}} MB und lässt sich hier nicht öffnen.",
       "cancel": "Abbrechen",
       "go": "Öffnen",
       "opening": "Öffnet …",
       "done": "Angelegt",
       "close": "Schließen",
-      "drop": "Zum Öffnen loslassen"
+      "drop": "Zum Öffnen loslassen",
+      "cannotOpen": {
+        "images": "„{{file}}“ bringt mehr als {{max_images}} Bilder mit; nexdesign öffnet höchstens {{max_images}}. Es wurde nichts angelegt.",
+        "fonts": "„{{file}}“ bringt mehr als {{max_font_files}} Schriftdateien mit; nexdesign öffnet höchstens {{max_font_files}}. Es wurde nichts angelegt.",
+        "unpacked": "„{{file}}“ wäre ausgepackt größer als {{max_unpacked_mb}} MB; nexdesign öffnet höchstens {{max_unpacked_mb}} MB. Es wurde nichts angelegt.",
+        "entries": "„{{file}}“ besteht aus zu vielen Teilen und ist wohl beschädigt. Es wurde nichts angelegt."
+      },
+      "cannotSave": {
+        "images": "Das Design hat mehr als {{max_images}} Bilder und lässt sich so nicht als Datei sichern. Nimm Bilder heraus oder teil es auf zwei Designs auf.",
+        "fonts": "Das Design nutzt mehr als {{max_font_files}} Schriftdateien und lässt sich so nicht als Datei sichern. Nimm hochgeladene Schriften heraus und versuch es noch einmal.",
+        "unpacked": "Bilder und Schriften des Designs sind zusammen größer als {{max_unpacked_mb}} MB; so lässt es sich nicht als Datei sichern. Nimm große Bilder heraus oder teil es auf zwei Designs auf."
+      },
+      "cannotSaveTemplate": {
+        "images": "Die Vorlage hat mehr als {{max_images}} Bilder; so viele passen nicht in eine Datei.",
+        "fonts": "Die Vorlage nutzt mehr als {{max_font_files}} Schriftdateien; so viele passen nicht in eine Datei.",
+        "unpacked": "Bilder und Schriften der Vorlage sind zusammen größer als {{max_unpacked_mb}} MB; das passt nicht in eine Datei."
+      }
     },
     "title": "Vorlagen",
     "search": "Vorlagen suchen",
@@ -1169,7 +1189,7 @@
       "canva": "Aus Canva übernommen: darf trotzdem angeboten werden.",
       "cancel": "Abbrechen",
       "go": "Anbieten",
-      "done": "„{{name}}“ steht jetzt in der Galerie."
+      "done": "„{{name}}“ steht jetzt unter Vorlagen."
     },
     "selection": {
       "line": "Auswahl der mitgelieferten Vorlagen: {{picked}} von {{of}} gewählt",
@@ -1322,7 +1342,7 @@
       "key_pixabay": "Schlüssel für Pixabay",
       "key_unsplash": "Schlüssel für Unsplash",
       "ok": "geprüft, an",
-      "refused": "{{service}} kennt diesen Schlüssel nicht.",
+      "refused": "{{service}} kennt diesen Schlüssel nicht. Prüf ihn und trag ihn noch einmal ein.",
       "pending": "{{service}} ist gerade nicht erreichbar. Der Schlüssel ist gespeichert und wird später geprüft.",
       "save": "Speichern",
       "remove": "Entfernen",
@@ -1335,7 +1355,7 @@
     "cancel": "Abbrechen",
     "done": "Hintergrund entfernt.",
     "original": "Original zeigen",
-    "load": "Das Werkzeug kam nicht ganz an.",
+    "load": "Das Werkzeug kam nicht ganz an. Prüf die Verbindung und versuch es noch einmal.",
     "again": "Noch einmal",
     "unsupported": "Dieser Browser kann den Hintergrund nicht entfernen. Nimm einen aktuellen Chrome, Edge, Firefox oder Safari.",
     "empty": "Auf diesem Bild hat nexdesign nichts gefunden, das es freistellen kann.",
@@ -1362,7 +1382,7 @@
     "cancel": "Abbrechen",
     "noFields": "In diesem Design gibt es noch keine Textfelder.",
     "choose": "Wähl ein Textfeld oder markiere Text darin.",
-    "changed": "Der Text hat sich inzwischen geändert.",
+    "changed": "Der Text hat sich inzwischen geändert. Hol mit „Noch einmal“ einen neuen Vorschlag.",
     "toAccount": "Zu Mein Konto › KI"
   },
   "canva": {
@@ -1479,7 +1499,7 @@
     },
     "recent": "Zuletzt verwendet",
     "backTo": "Zurück zu {{name}}",
-    "notLoaded": "Das Element ließ sich nicht laden. Bitte noch einmal versuchen."
+    "notLoaded": "Das Element ließ sich nicht laden. Versuch es noch einmal."
   },
   "charts": {
     "presets": {
@@ -1554,7 +1574,7 @@
     "csv": "CSV-Datei laden …",
     "csvRead": "„{{name}}“ übernommen.",
     "csvCut": "Nur die ersten {{rows}} Zeilen und {{series}} Reihen übernommen.",
-    "csvEmpty": "In der Datei stehen keine Daten.",
+    "csvEmpty": "In der Datei stehen keine Daten. Nimm eine CSV-Datei mit Zeilen und Spalten.",
     "csvTooBig": "Die Datei ist zu groß (höchstens 2 MB).",
     "unit": "Einheit",
     "prefix": "Vor der Zahl",
@@ -2029,7 +2049,7 @@
     "photo": "Bearbeiten",
     "data": "Daten",
     "table": "Tabelle",
-    "opacity": "Transparenz",
+    "opacity": "Deckkraft",
     "animate": "Animieren",
     "pageAnimate": "Seite animieren",
     "position": "Position",
@@ -2131,7 +2151,7 @@
     "add": "„{{name}}“ zu den Favoriten",
     "remove": "„{{name}}“ aus den Favoriten nehmen",
     "filter": "Favoriten",
-    "failed": "Favorit nicht gespeichert. Bitte noch einmal versuchen.",
+    "failed": "Favorit nicht gespeichert. Versuch es noch einmal.",
     "noneTitle": "Noch keine Favoriten",
     "noneDesigns": "Ein Stern an einem Design legt es hier ab.",
     "noneTemplates": "Ein Stern an einer Vorlage legt sie hier ab."
@@ -2317,7 +2337,7 @@
       "resolution": "{{p}}p · {{w}} × {{h}} px",
       "size": "Größe",
       "scale": "{{n}} % · {{w}} × {{h}} px",
-      "transparent": "Transparent",
+      "transparent": "Durchsichtiger Hintergrund",
       "transparentHint": "Ohne den Hintergrund der Seite. Weiche Kanten werden stufig.",
       "length": "Länge {{time}}",
       "tooLongGif": "Ein GIF darf höchstens 60 Sekunden lang sein. Wähle weniger Seiten oder kürzere Seitendauern.",
@@ -2339,6 +2359,6 @@
     "workbenchTitle": "Die Werkbank ließ sich nicht weiter anzeigen",
     "workbenchText": "Lade neu, um weiterzuarbeiten; was noch nicht gespeichert war, wird dir dann angeboten. Oder sichere den zuletzt gezeigten Stand als Kopie.",
     "copy": "Stand als Kopie sichern",
-    "copied": "Der Stand liegt jetzt als „{{name}}“ in Meine Designs."
+    "copied": "Der Stand liegt jetzt als „{{name}}“ in „Meine Designs“."
   }
 }

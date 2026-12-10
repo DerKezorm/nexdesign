@@ -22,6 +22,7 @@ import { PagePreview } from '../Preview'
 import { designsChanged } from '../store'
 import { showToast } from '../toastStore'
 import { filesApi, OCCASIONS, splitTags, templatesApi, type Occasion, type OfferFacts, type TemplateFull } from './api'
+import { fileRefusal } from './fileRefusals'
 
 /** "28. Nov." (and the year when it is another one): the calendar day in the person's time zone. */
 function offeredDay(value: string, lang: string): string {
@@ -79,7 +80,7 @@ export function TemplateView({ id, onClose, onChanged, onFavorite }: {
       const { blob, name } = await filesApi.fetch(`/api/templates/${template.id}/file`)
       save(blob, name)
     } catch (error) {
-      setProblem(problemText(error))
+      setProblem(fileRefusal(error, 'saveTemplate') ?? problemText(error))
     }
   }
 

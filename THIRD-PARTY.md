@@ -3,7 +3,7 @@
 nexdesign itself is under the AGPL-3.0 (`LICENSE`). This lists what it brings along from others and that is not
 fetched by the package managers alone: files that lie in this repository or go into the image as they are.
 
-| What | Where | Authors | Licence | Text |
+| What | Where | Authors | License | Text |
 |---|---|---|---|---|
 | Lucide icons in the interface (`lucide-react`) | in the built frontend | Lucide Contributors, Cole Bemis (Feather) | ISC | `frontend/public/licenses/lucide.txt` |
 | Lucide icons as elements of designs (`lucide-static` 0.546.0: the icons' SVG nodes and tags, a chunk of their own loaded when "Elemente" opens; an icon put on a page is copied into the design) | in the built frontend and in designs | Lucide Contributors, Cole Bemis (Feather) | ISC | `frontend/public/licenses/lucide.txt` |
@@ -17,7 +17,7 @@ These sets lie in the repository as paths (`frontend/src/designs/graphics/data/`
 a graphic put on a page is copied into the design. The other graphics there (gradients, blobs, waves, patterns,
 confetti, tape, seals, labels, frames, brush strokes, arrows) are nexdesign's own, drawn in code.
 
-| What | Where | Authors | Licence | Text |
+| What | Where | Authors | License | Text |
 |---|---|---|---|---|
 | Phosphor Icons, `@phosphor-icons/core` 2.1.1, weights fill and duotone (1,434 icons each) | in the built frontend and in designs | Phosphor Icons | MIT | `frontend/public/licenses/phosphor.txt` |
 | Microsoft Fluent Emoji, flat style, github.com/microsoft/fluentui-emoji at `1ffb34c` (1,577 emoji; those with masks or clipping left out) | in the built frontend and in designs | Microsoft Corporation | MIT | `frontend/public/licenses/fluent-emoji.txt` |
@@ -30,7 +30,7 @@ confetti, tape, seals, labels, frames, brush strokes, arrows) are nexdesign's ow
 Videos and GIFs are made in the browser: the browser's own `VideoEncoder` (WebCodecs) encodes the frames, these
 libraries put them into a file. Each is a chunk of its own, loaded when such a download starts.
 
-| What | Where | Authors | Licence | Text |
+| What | Where | Authors | License | Text |
 |---|---|---|---|---|
 | `mp4-muxer` 5.2.2, the MP4 file around the H.264 frames | in the built frontend | Vanilagy | MIT | `frontend/public/licenses/motion.txt` |
 | `webm-muxer` 5.1.4, the WebM file where the browser writes no H.264 | in the built frontend | Vanilagy | MIT | `frontend/public/licenses/motion.txt` |
@@ -38,7 +38,7 @@ libraries put them into a file. Each is a chunk of its own, loaded when such a d
 
 ## Removing backgrounds in the browser
 
-| What | Where | Authors | Licence |
+| What | Where | Authors | License |
 |---|---|---|---|
 | `@imgly/background-removal` 1.7.0, the tool | in the built frontend (a worker of its own) | IMG.LY GmbH | AGPL-3.0 |
 | onnxruntime-web 1.21.0, runs the model (`ort-wasm-simd-threaded.wasm`/`.mjs`) | `/bgtool/1.7.0/` and the built frontend | Microsoft Corporation | MIT |
@@ -49,7 +49,7 @@ built, checked against their SHA-256, and served by nexdesign itself: a browser 
 
 ## Python packages with a binary inside
 
-| Package | What it does here | Licence |
+| Package | What it does here | License |
 |---|---|---|
 | Pillow | reads and makes pictures (profile pictures) | MIT-CMU |
 | pillow-heif | reads HEIC profile pictures from iPhones; BSD-3-Clause for its own code, the binary wheels are **GPLv2** as a whole, see below | BSD-3-Clause / GPL-2.0 |
@@ -61,7 +61,7 @@ built, checked against their SHA-256, and served by nexdesign itself: a browser 
 
 Its binary wheels, and so the container image, contain:
 
-| Library | Licence |
+| Library | License |
 |---|---|
 | libheif | LGPL-3.0 |
 | libde265 | LGPL-3.0 |
@@ -72,13 +72,13 @@ with an AGPL-3.0 work, and the source of every part is public.
 
 ## Python packages added by features
 
-| Package | What it does here | Licence |
+| Package | What it does here | License |
 |---|---|---|
 | tzdata 2026.6 | the time zones by name, so that every account's own zone counts | Apache-2.0 |
 
 ## Programs in the image
 
-| Program | What it does here | Licence |
+| Program | What it does here | License |
 |---|---|---|
 | gosu (Debian `gosu`) | drops root at the start, so nexdesign runs as `PUID`/`PGID` | Apache-2.0 |
 | curl (Debian `curl`) | the container's health check | curl (MIT-style) |
@@ -483,4 +483,4 @@ page.
 | 1053 | `anniversary-couple.jpg` | Junior REIS | Unsplash License | https://unsplash.com/photos/a-man-and-woman-standing-next-to-each-other-near-a-tree-YGXrPe7WvkA |
 
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
-licence files; the About page names the main ones.
+license files; the About page names the main ones.

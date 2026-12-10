@@ -14,7 +14,7 @@ export const OLD_ACCOUNT_CODES: Readonly<Record<string, string>> = {
   second_factor_expired: 'sign_in_expired',
 }
 
-/** The sentence for a server's error code, in the language of the page; an unknown code gets the general one. The
+/** The sentence for a server's error code, in the language of the page; an unknown code gets the neutral one. The
  * codes of the shared account and post modules bring their sentences with the modules (`account.*`, `mail.error.*`),
  * the same in every nex app. */
 export function errorText(code: string, values: Record<string, unknown> = {}): string {
@@ -24,11 +24,12 @@ export function errorText(code: string, values: Record<string, unknown> = {}): s
   if (account !== 'account.error.unknown' && i18n.exists(account)) return i18n.t(account, values)
   const mail = mailErrorKey(code)
   if (mail !== 'mail.error.unknown' && i18n.exists(mail)) return i18n.t(mail, values)
-  const key = `errors.${code}`
+  // One code, two causes: an image past the size in megabytes or past the megapixels (the server sends the bound).
+  const key = code === 'image_refused' && values.max_megapixels != null ? 'errors.image_too_many_pixels' : `errors.${code}`
   if (i18n.exists(key)) return i18n.t(key, values)
   // The fixed codes of sign-in through a provider bring their sentences with the shared module (`oidc.error.*`).
   const signIn = oidcErrorKey(code)
-  return signIn ? i18n.t(signIn) : i18n.t('errors.internal_error')
+  return signIn ? i18n.t(signIn) : i18n.t('errors.did_not_work')
 }
 
 /** What a way back from a provider says in the address (`?error=`): a fixed sign-in code in the shared module's
@@ -38,7 +39,20 @@ export function signInErrorText(code: string): string {
   return signIn ? i18n.t(signIn) : errorText(code)
 }
 
-/** The sentence for whatever went wrong, with the values the server sent along ("at most {{maximum}} characters"). */
+/** The sentence for whatever went wrong, with the values the server sent along ("at most {{maximum}} characters").
+ * Only a 5xx answer blames the server; an answer below without a code of its own, or no answer at all, does not. */
 export function problemText(error: unknown): string {
-  return error instanceof ApiError ? errorText(error.code, error.values) : errorText('internal_error')
+  if (!(error instanceof ApiError)) return errorText(failureCode(error))
+  if (error.code === 'internal_error' && error.status > 0 && error.status < 500) return errorText('did_not_work')
+  return errorText(error.code, error.values)
+}
+
+/** The code for a failure without an answer from the server: `network` when the connection is gone or the request
+ * ran out of time, `did_not_work` for anything else (an exception in the browser). */
+export function failureCode(error: unknown): string {
+  const lost =
+    (error instanceof TypeError && /fetch|network|load failed/i.test(error.message)) ||
+    (error instanceof DOMException && error.name === 'TimeoutError') ||
+    (typeof navigator !== 'undefined' && navigator.onLine === false)
+  return lost ? 'network' : 'did_not_work'
 }

@@ -371,8 +371,8 @@ def export(db: Session, scope: Scope, design_id: str, kind: str, pages: Any = No
     chosen = _pages(pages, len(doc["pages"]))
     try:
         return renderer.export_file(doc, row.name, chosen, kind, 2 if scale == 2 else 1)
-    except renderer.RenderError:
-        raise renderer.failed() from None
+    except renderer.RenderError as problem:
+        raise renderer.failed(problem) from None
 
 
 def _downloads() -> Path:
@@ -442,8 +442,8 @@ def file_of(db: Session, token: str) -> tuple[str, str, bytes, str]:
             mark = re.sub(r"[^A-Za-z0-9_-]", "-", f"t-{found['id']}-{lang}")[:64]
             data = renderer.kept_picture(mark, 1, found["document"], PREVIEW_WIDTH)
             return f"{found['name']}.jpg", "image/jpeg", data, "private, max-age=300"
-    except renderer.RenderError:
-        raise renderer.failed() from None
+    except renderer.RenderError as problem:
+        raise renderer.failed(problem) from None
     raise not_found()
 
 
@@ -599,8 +599,8 @@ def create_from_template(db: Session, scope: Scope, template_id: str, *, name: A
     if new_texts or placed:
         try:
             doc = renderer.fill(doc, new_texts, placed, lang)
-        except renderer.RenderError:
-            raise renderer.failed() from None
+        except renderer.RenderError as problem:
+            raise renderer.failed(problem) from None
     try:
         row = templates.use(db, scope.account_id, found["id"], lang=lang, request_id=request_id, folder_id=folder,
                             name=clean_text(name).strip() if isinstance(name, str) else None, filled=doc,

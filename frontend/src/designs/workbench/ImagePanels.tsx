@@ -156,7 +156,7 @@ export function ImagesSide({ onFiles, onPick }: { onFiles: (files: File[]) => vo
               </div>
               {row.problem ? (
                 <span className="text-[12px] leading-[1.4] text-bad-500" role="alert" data-testid="upload-problem">
-                  {t(`workbench.images.${row.problem}`, { name: row.name })}
+                  {t(`workbench.images.${row.problem}`, { ...row.limits, name: row.name })}
                 </span>
               ) : (
                 <span className="block h-1 overflow-hidden rounded-full bg-ink-800">

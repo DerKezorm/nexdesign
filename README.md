@@ -151,7 +151,7 @@ cd frontend && npm ci && npm run bgtool && npm run dev    # http://127.0.0.1:569
 Checks: `pytest -q -n 4` and `ruff check .` in `backend`, `npx vitest run`, `npm run lint` and `npm run build` in
 `frontend`.
 
-## Licence
+## License
 
-AGPL-3.0, see `LICENSE`. What nexdesign ships or depends on, with its licence, and the photographers of the photos in
+AGPL-3.0, see `LICENSE`. What nexdesign ships or depends on, with its license, and the photographers of the photos in
 the built-in templates are listed in [THIRD-PARTY.md](THIRD-PARTY.md).

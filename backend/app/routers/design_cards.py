@@ -119,7 +119,7 @@ def design_card_picture(
         name, the_id = row.name, row.id
     try:
         data = renderer.kept_picture(the_id, revision, doc, width)
-    except renderer.RenderError:
-        raise renderer.failed() from None
+    except renderer.RenderError as problem:
+        raise renderer.failed(problem) from None
     return {"type": "image/jpeg", "data": base64.b64encode(data).decode(), "name": name, "updated": updated,
             "pages": len(doc["pages"])}

@@ -8,7 +8,7 @@
   "accounts": {
     "removeNumbers": "{{name}} has {{designs}} in {{folders}}, {{images}} and {{brandSets}}. {{shared}}, {{guestLinks}}.",
     "withdrawn": "Invitation withdrawn.",
-    "privacy": "As the operator you see the name, sign-in, role and the space each account takes, but never the designs, images and brand sets of others, unless they share them with you or offer them as a template.",
+    "privacy": "As the operator you see the name, sign-in, role and the space each account takes, but never the designs, images and brand sets of others, unless they share them with you or publish them as a template.",
     "countDesigns_one": "{{count}} design",
     "countDesigns_other": "{{count}} designs",
     "countFolders_one": "{{count}} folder",
@@ -23,7 +23,7 @@
     "countGuestLinks_other": "{{count}} links for guests stop working"
   },
   "auth": {
-    "backToLogin": "To the sign-in",
+    "backToLogin": "Back to sign-in",
     "code": {
       "back": "Back to the password",
       "label": "Code",
@@ -41,7 +41,7 @@
       "text": "Create your account, then you can start.",
       "textBy": "{{by}} invites you to nexdesign. Create your account, then you can start.",
       "title": "Invitation to nexdesign",
-      "toApp": "To nexdesign"
+      "toApp": "Go to nexdesign"
     },
     "login": {
       "ended": "Your session has ended. Sign in again.",
@@ -70,7 +70,7 @@
   },
   "errors": {
     "account_blocked": "This account is blocked. Ask the operator.",
-    "account_locked": "Too many wrong passwords. The account waits a quarter of an hour.",
+    "account_locked": "Too many failed attempts. The account is locked for up to 15 minutes; try again after that.",
     "already_set_up": "nexdesign is set up already.",
     "avatar_not_a_picture": "That is not a picture nexdesign accepts (JPEG, PNG, WebP, GIF, HEIC or AVIF).",
     "avatar_too_large": "The picture is too large (at most {{max_mb}} MB).",
@@ -85,28 +85,28 @@
     "client_required": "The request did not say which tab sent it. Reload the page.",
     "current_password_missing": "Enter your current password.",
     "display_name_empty": "Enter a name.",
-    "duration_not_allowed": "This duration is not offered.",
+    "duration_not_allowed": "This duration is not offered. Choose one of the offered ones.",
     "email_missing": "Enter your email address.",
     "email_taken": "Another account already uses this email address.",
-    "empty": "The file is empty.",
+    "empty": "The file is empty. Choose another one.",
     "fresh_sign_in_required": "For this, sign in at your provider once more first: this needs a sign-in from the last {{minutes}} minutes. You come back here afterwards.",
-    "internal_error": "That did not work.",
+    "internal_error": "Something went wrong on the server. Try again; if it keeps failing, let the operator know.",
     "invalid_account_name": "A sign-in name has 2 to 64 characters: letters without accents, digits, dot, hyphen or underscore, no spaces.",
     "invalid_days": "Choose one of the offered durations.",
     "invalid_email": "This is not an email address.",
-    "invalid_input": "The input is not valid.",
-    "invalid_role": "Unknown right.",
+    "invalid_input": "Something you entered does not fit. Check your input and try again.",
+    "invalid_role": "There is no such role. Choose Member or Operator.",
     "invalid_url": "Enter an address starting with http:// or https://.",
     "invite_expired": "This invitation has expired. Ask for a new one.",
     "invite_invalid": "The invitation ran out or has been used.",
     "last_operator": "nexdesign needs at least one operator.",
     "log_level_from_environment": "The log level is fixed by NEXDESIGN_LOG_LEVEL.",
-    "mail_failed": "The mail server did not accept the mail.",
-    "mail_off": "No mail server is set up.",
+    "mail_failed": "The mail server did not accept the mail. The operator can check the mail server settings.",
+    "mail_off": "No mail server is set up. The operator can set one up in the settings.",
     "name_taken": "This name is taken.",
-    "network": "The server cannot be reached.",
+    "network": "The server cannot be reached. Check the connection and try again.",
     "not_found": "Not found, or not open to you.",
-    "oidc_account": "This account signs in through the provider.",
+    "oidc_account": "This account signs in through the provider. Manage its password and second factor there.",
     "operator_network": "The operator's settings are open only from the home network.",
     "operator_only": "Only the operator may do this.",
     "own_second_factor_first": "Set up your own second factor first, on your account page.",
@@ -143,16 +143,16 @@
     "archive_password_needed": "This backup is encrypted. Enter its password.",
     "archive_password_short": "The file's password needs at least 8 characters.",
     "archive_password_wrong": "The backup's password is wrong.",
-    "backup_disk_full": "The disk is full. The older backups stay.",
-    "backup_running": "A backup is running already.",
+    "backup_disk_full": "The disk is full. The older backups stay. Free up space and try again.",
+    "backup_running": "A backup is running already. Wait until it is done.",
     "backup_too_large": "The file is larger than allowed.",
     "backup_write_failed": "The backup could not be written. The older backups stay.",
-    "keep_invalid": "Between 1 and 365.",
-    "schedule_invalid": "Off, every night, every week or every month.",
+    "keep_invalid": "Enter a number from 1 to 365.",
+    "schedule_invalid": "Choose how often to back up: off, every night, every week or every month.",
     "time_invalid": "Enter a time such as 03:00.",
     "restore_options_invalid": "The choices for the restore do not fit this backup.",
     "no_offer": "There is no address to take.",
-    "design_too_large": "The design is too large to save.",
+    "design_too_large": "The design is too large to save. Remove pages or elements, or split it into two designs.",
     "folder_into_itself": "A folder cannot go into itself or a folder inside it.",
     "folder_name_taken": "There is already a folder of this name here.",
     "folder_style_unknown": "This symbol or color does not exist.",
@@ -165,11 +165,11 @@
     "design_changed": "Somebody else changed this design meanwhile.",
     "design_locked": "{{name}} is editing this design right now.",
     "fonts_offline": "New fonts cannot be loaded right now. Fonts already used keep working.",
-    "image_broken": "“{{name}}” cannot be opened.",
-    "font_refused": "“{{name}}” does not work: nexdesign takes TTF, OTF and WOFF2 up to 20 MB.",
-    "image_refused": "“{{name}}” does not work: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to 50 MB.",
+    "image_broken": "“{{name}}” cannot be opened. The file is probably damaged; try another one.",
+    "font_refused": "“{{name}}” cannot be used: nexdesign accepts TTF, OTF and WOFF2 up to 20 MB.",
+    "image_refused": "“{{name}}” cannot be uploaded: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to {{max_mb}} MB.",
     "file_broken": "This is not a nexdesign file, or it is damaged. Nothing was created.",
-    "file_too_new": "The file comes from a newer version of nexdesign ({{version}}). Please update nexdesign first.",
+    "file_too_new": "The file comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
     "file_too_large": "The file is larger than {{limit_mb}} MB and cannot be opened here.",
     "template_gone": "This template no longer exists.",
     "occasion_invalid": "Choose one of the occasions.",
@@ -178,29 +178,32 @@
     "not_allowed": "You don't have the right to do that.",
     "only_owner": "Only the owner can do this.",
     "stock_offline": "No connection to the outside right now. Stock photos come back once it returns.",
-    "stock_unreachable": "The service is not answering right now.",
+    "stock_unreachable": "The service is not answering right now. Try again later.",
     "stock_not_taken": "The photo did not arrive. Try again.",
     "ai_task_unknown": "This task does not exist.",
     "ai_language_unknown": "This language is not on the list.",
     "ai_text_empty": "There is no text here for the AI to work on.",
     "ai_no_fields": "This design has no text fields yet.",
-    "render_failed": "The design could not be drawn just now. Try again in a moment.",
+    "render_failed": "The design could not be drawn. Try again in a moment; if it keeps failing, let the operator know.",
     "pages_invalid": "The design has no such pages.",
     "export_kind_invalid": "Choose PNG, JPG or PDF.",
     "fields_invalid": "The texts and images given do not fit.",
     "field_unknown": "The template has no such field.",
     "text_too_long": "A text is too long.",
-    "image_url_refused": "nexdesign fetches no images from internet addresses.",
-    "image_unknown": "There is no such image in My images.",
+    "image_url_refused": "nexdesign does not fetch images from web addresses.",
+    "image_unknown": "There is no such image in “My images”.",
     "origin_refused": "The API is for programs, not for web pages.",
     "comment_empty": "A comment needs some text.",
     "comment_too_long": "A comment has at most 2,000 characters.",
     "comment_without_page": "A comment belongs to a page.",
-    "too_many_comments": "This design has as many comments as it can take. Delete the done ones."
+    "too_many_comments": "This design has as many comments as it can take. Delete resolved ones.",
+    "image_too_many_pixels": "“{{name}}” has more than {{max_megapixels}} megapixels. Make the image smaller and upload it again.",
+    "render_busy": "The server is drawing too many designs at once. Try again in a moment.",
+    "did_not_work": "That did not work. Try again; if it keeps failing, let the operator know."
   },
   "mcp": {
     "consentTitle": "Connect a program",
-    "requestTitle": "A program's request",
+    "requestTitle": "Request from a program",
     "tools": {
       "search_designs": "Search designs",
       "search_templates": "Search templates",
@@ -211,7 +214,7 @@
   },
   "me": {
     "emailDeclined": "nexdesign no longer asks about this address.",
-    "emailTaken": "Address taken.",
+    "emailTaken": "Email address updated.",
     "linked": "Your account is linked to {{name}}.",
     "password": {
       "done": "Password changed. Other browsers and connected devices have to sign in again.",
@@ -235,7 +238,7 @@
     "settings": "Settings"
   },
   "notFound": {
-    "home": "To the start",
+    "home": "Go to the home page",
     "page": "There is no such page."
   },
   "resetNotice": {
@@ -251,7 +254,7 @@
   "server": {
     "mail": "Mail",
     "mailHint": "For invitations, links to reset a password and confirm an address, and the notice of a new sign-in. Without a mail server, the link to copy is enough.",
-    "backupHolds": "Accounts, designs with their versions and trash, folders, My images, brand sets, every font in use, the templates of the gallery, sharing, links for guests and all settings.",
+    "backupHolds": "Accounts, designs with their versions and trash, folders, My images, brand sets, every font in use, the templates, sharing, links for guests and all settings.",
     "countAccounts_one": "{{count}} account",
     "countAccounts_other": "{{count}} accounts",
     "nearlyFull": {
@@ -270,7 +273,7 @@
   "session": {
     "blockedText": "The operator has blocked your account. Nothing more is saved. Ask the operator.",
     "blockedTitle": "Your account is blocked",
-    "leave": "To the sign-in",
+    "leave": "Go to sign-in",
     "signOutAnyway": "Sign out anyway",
     "wait": "Wait",
     "waitingText_one": "{{count}} change is not saved yet. If you sign out now, it is lost.",
@@ -316,23 +319,23 @@
     "dark": "Dark",
     "group": "Appearance",
     "light": "Light",
-    "system": "As the system"
+    "system": "Same as system"
   },
   "emailLink": {
     "title": "Confirm the new address",
     "submit": "Confirm"
   },
   "app": {
-    "home": "To the start",
+    "home": "Go to the home page",
     "mainMenu": "Main menu",
     "openMenu": "Open the menu"
   },
   "home": {
     "myDesigns": "My designs",
     "empty": "No design yet",
-    "emptyText": "Start with an empty format or take a template from the gallery.",
+    "emptyText": "Start with an empty format or pick a template.",
     "newDesign": "New design",
-    "toGallery": "To the gallery"
+    "toGallery": "Browse templates"
   },
   "formats": {
     "groups": {
@@ -445,7 +448,7 @@
     "copyName": "{{name}} (copy)",
     "reformatName": "{{name}} ({{format}})",
     "folderGone": "This folder does not exist, or it is in the trash.",
-    "toMyDesigns": "To My designs",
+    "toMyDesigns": "Go to My designs",
     "places": {
       "templates": "Templates",
       "brandSets": "Brand sets"
@@ -463,10 +466,10 @@
       "sharedOne": "Shared with {{name}}",
       "sharedMany_one": "Shared with {{name}} and {{count}} other",
       "sharedMany_other": "Shared with {{name}} and {{count}} others",
-      "canva": "brought over from Canva"
+      "canva": "imported from Canva"
     },
     "sort": {
-      "label": "Order",
+      "label": "Sort by",
       "updated": "Last changed",
       "created": "Last created",
       "name": "Name"
@@ -477,7 +480,7 @@
       "list": "List"
     },
     "filter": {
-      "label": "Kind",
+      "label": "Type",
       "all": "All"
     },
     "emptyFolder": {
@@ -487,7 +490,7 @@
     "noHits": {
       "title": "Nothing found",
       "text": "No design matches your search.",
-      "reset": "Reset search and filter"
+      "reset": "Clear search and filters"
     },
     "menu": {
       "label": "Menu of {{name}}",
@@ -498,7 +501,7 @@
       "reformat": "Change format …",
       "download": "Download …",
       "asFile": "Save as file",
-      "offerTemplate": "Offer as template …",
+      "offerTemplate": "Publish as template …",
       "trash": "Move to trash"
     },
     "toast": {
@@ -512,7 +515,7 @@
       "expand": "Expand",
       "collapse": "Collapse",
       "countBoth": "{{here}} right in this folder, {{all}} with all subfolders",
-      "loadFailed": "The folders could not be loaded.",
+      "loadFailed": "The folders could not be loaded. Check the connection and reload the page.",
       "style": "Symbol and color …",
       "styleTitle": "Symbol and color",
       "colors": {
@@ -544,8 +547,8 @@
       "title": "Move “{{name}}” to the trash?",
       "with": "With {{folders}} and {{designs}}.",
       "empty": "The folder is empty.",
-      "keep_one": "Everything stays in the trash for {{count}} day and can be brought back from there.",
-      "keep_other": "Everything stays in the trash for {{count}} days and can be brought back from there."
+      "keep_one": "Everything stays in the trash for {{count}} day and can be restored from there.",
+      "keep_other": "Everything stays in the trash for {{count}} days and can be restored from there."
     },
     "trash": {
       "title": "Trash",
@@ -557,18 +560,18 @@
       "nothingText_other": "Deleted designs stay here for {{count}} days.",
       "left_one": "{{count}} day left",
       "left_other": "{{count}} days left",
-      "lastDay": "goes for good today",
+      "lastDay": "will be deleted today",
       "from": "from “{{name}}”",
-      "fromGoneToTop": "from “{{name}}”, which no longer exists: comes back at the top",
-      "goneToTop": "The folder is gone: comes back at the top",
-      "restore": "Bring back",
-      "purgeGo": "Delete for good",
-      "confirmPurge": "Delete for good?",
-      "purgeDesign": "“{{title}}” will be deleted for good.",
-      "purgeFolder": "“{{title}}” will be deleted for good with everything in it.",
+      "fromGoneToTop": "from “{{name}}”, which no longer exists: will be restored to the top level",
+      "goneToTop": "The folder is gone: will be restored to the top level",
+      "restore": "Restore",
+      "purgeGo": "Delete permanently",
+      "confirmPurge": "Delete permanently?",
+      "purgeDesign": "“{{title}}” will be deleted permanently.",
+      "purgeFolder": "“{{title}}” and everything in it will be deleted permanently.",
       "confirmEmpty": "Empty the trash?",
-      "emptyText_one": "{{count}} design will be deleted for good.",
-      "emptyText_other": "{{count}} designs will be deleted for good.",
+      "emptyText_one": "{{count}} design will be deleted permanently.",
+      "emptyText_other": "{{count}} designs will be deleted permanently.",
       "emptyFolders_one": "Plus {{count}} folder.",
       "emptyFolders_other": "Plus {{count}} folders.",
       "final": "This cannot be undone."
@@ -581,8 +584,8 @@
       "now": "Current",
       "places": "Format groups",
       "search": "Search formats",
-      "none": "No format found. Create an own size below.",
-      "own": "Own size",
+      "none": "No format found. Create a custom size below.",
+      "own": "Custom size",
       "width": "Width",
       "height": "Height",
       "unit": "Unit",
@@ -601,11 +604,11 @@
       "allMade_one": "1 copy created.",
       "allMade_other": "{{count}} copies created.",
       "someMade": "{{made}} of {{total}} copies created.",
-      "skipped": "Cancelled, not created.",
+      "skipped": "Canceled, not created.",
       "open": "Open",
       "close": "Done",
       "untouched": "The original stays as it is.",
-      "ownTick": "Own size too"
+      "ownTick": "Custom size too"
     },
     "limits": {
       "title": "Limits",
@@ -711,7 +714,7 @@
       "reformat": "Change format …",
       "reformatHint": "Creates an adapted copy in the new format or changes this design itself, which you can undo.",
       "background": "Page background",
-      "ownColor": "Own color",
+      "ownColor": "Custom color",
       "add": "Add page",
       "overview": "All pages",
       "copy": "Copy page",
@@ -725,14 +728,14 @@
     },
     "grid": "Grid",
     "notFound": {
-      "title": "This design is not here any more",
+      "title": "This design is no longer here",
       "text": "It was deleted or is no longer shared with you.",
-      "back": "To My designs"
+      "back": "Go to My designs"
     },
     "view": {
       "back": "Back",
       "more": "More",
-      "page": "Page {{n}} of {{m}} · swipe to turn"
+      "page": "Page {{n}} of {{m}} · swipe to change pages"
     },
     "shapes": {
       "search": "Search {{number}} elements",
@@ -800,16 +803,17 @@
       "hintMac": "or drag here, or ⌘ + V",
       "mine": "My images",
       "empty": "No images yet.",
-      "refused": "“{{name}}” does not work: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to 50 MB.",
-      "offline": "“{{name}}” was not uploaded. The connection is gone.",
-      "broken": "“{{name}}” cannot be opened.",
+      "refused": "“{{name}}” cannot be uploaded: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to {{max_mb}} MB.",
+      "offline": "“{{name}}” was not uploaded. The connection is gone; try again once it is back.",
+      "broken": "“{{name}}” cannot be opened. The file is probably damaged; try another one.",
       "pasted": "Pasted image",
       "pastedN": "Pasted image {{n}}",
       "deleted": "Image deleted",
       "delete": "Delete from “My images”",
       "fromImmich": "from Immich",
       "credit": "{{service}} · {{author}}",
-      "dismiss": "Close message"
+      "dismiss": "Close message",
+      "pixels": "“{{name}}” has more than {{max_megapixels}} megapixels. Make the image smaller and upload it again."
     },
     "image": {
       "title": "Image",
@@ -835,7 +839,7 @@
     },
     "paint": {
       "color": "Color",
-      "own": "Own color",
+      "own": "Custom color",
       "code": "Color code",
       "gradient": "Gradient",
       "linear": "Linear",
@@ -937,7 +941,7 @@
       "fx": {
         "color": "Color",
         "distance": "Distance",
-        "blur": "Softness",
+        "blur": "Blur",
         "width": "Width",
         "radius": "Corners",
         "padding": "Padding",
@@ -962,7 +966,7 @@
     },
     "history": {
       "title": "Versions",
-      "intro": "Every version can be viewed and brought back. The current state stays as a version.",
+      "intro": "You can view and restore every version. The current state is kept as a version.",
       "now": "Now",
       "nowLine": "{{name}} · current state",
       "today": "Today, {{time}}",
@@ -972,11 +976,11 @@
       "yesterdayLower": "yesterday, {{time}}",
       "band": "Older version from {{time}}",
       "current": "Back to current",
-      "older": "You are looking at an older version. Editing works after bringing it back.",
-      "restore": "Bring back this version",
+      "older": "You are looking at an older version. Restore it to edit it.",
+      "restore": "Restore this version",
       "copy": "Save as copy",
       "copyName": "{{name}} (version of {{date}})",
-      "unreadable": "This version cannot be loaded right now."
+      "unreadable": "This version cannot be loaded right now. Try again in a moment."
     },
     "lock": {
       "viewOnly": "View only",
@@ -988,7 +992,7 @@
       "download": "Download …",
       "done": "{{name}} is done. You can edit now.",
       "trashed": "{{name}} moved this design to the trash.",
-      "conflict": "{{name}} changed the design meanwhile. Your changes are a copy in My designs."
+      "conflict": "{{name}} changed the design in the meantime. Your changes are a copy in “My designs”."
     },
     "export": {
       "title": "Download",
@@ -1000,9 +1004,9 @@
         "pptx": "PowerPoint (PPTX)"
       },
       "hints": {
-        "png": "Image, also see-through",
+        "png": "Image, supports transparency",
         "jpg": "Image, small",
-        "webp": "Image for the web, small, also see-through",
+        "webp": "Image for the web, small, supports transparency",
         "webpMissing": "This browser cannot write it",
         "pdf": "with bleed and marks",
         "pptx": "Text stays editable"
@@ -1016,7 +1020,7 @@
       "pick": "Choose …",
       "page": "Page {{n}}",
       "pageWord": "Page",
-      "zip": "Several pages as images come together in one ZIP file.",
+      "zip": "Several pages as images are packed into one ZIP file.",
       "bleed": "Bleed 3 mm",
       "bleedHint": "Backgrounds run over the edge, so no white strip is left after cutting.",
       "marks": "Crop marks",
@@ -1026,15 +1030,15 @@
       "cancel": "Cancel",
       "go": "Download",
       "making": "Creating …",
-      "failed": "The download did not work. Please try again.",
+      "failed": "The download did not work. Try again.",
       "missingTitle": "Not everything could be loaded:",
       "missingImage": "Page {{page}}: the image “{{name}}” is missing; its place stays empty.",
       "missingFont": "Page {{page}}: the font “{{name}}” is missing; the text uses a stand-in font.",
       "missingNext": "Check the connection and try again, or download anyway.",
       "anyway": "Download anyway",
-      "tooBig2": "At 2× the picture gets larger than the browser can draw. Choose 1× or the print PDF.",
-      "tooBigAll": "In this format a picture gets larger than the browser can draw. Choose the print PDF.",
-      "selectionMaking": "Creating a picture of the selection …",
+      "tooBig2": "At 2× the image gets larger than the browser can draw. Choose 1× or the print PDF.",
+      "tooBigAll": "In this format an image gets larger than the browser can draw. Choose the print PDF.",
+      "selectionMaking": "Creating an image of the selection …",
       "selectionHidden": "The selection is hidden. Show it to download it."
     },
     "table": {
@@ -1044,10 +1048,10 @@
       "cols_one": "{{count}} column",
       "cols_other": "{{count}} columns",
       "insert": "Insert table",
-      "row": "Row {{n}} chosen",
-      "col": "Column {{n}} chosen",
-      "cells_one": "{{count}} cell chosen",
-      "cells_other": "{{count}} cells chosen",
+      "row": "Row {{n}} selected",
+      "col": "Column {{n}} selected",
+      "cells_one": "{{count}} cell selected",
+      "cells_other": "{{count}} cells selected",
       "rowAbove": "Row above",
       "rowBelow": "Row below",
       "colLeft": "Column left",
@@ -1066,14 +1070,14 @@
       "font": "Font"
     },
     "presenting": {
-      "end": "Esc ends",
-      "stop": "End",
+      "end": "Esc to exit",
+      "stop": "Exit",
       "back": "Back",
       "next": "Next",
       "count": "{{n}} / {{m}}"
     },
     "arrived": {
-      "imageGone": "The page or frame for the picture is gone. The picture is in “My images”; add it from there.",
+      "imageGone": "The page or frame for the image is gone. The image is in “My images”; add it from there.",
       "elementGone": "The page for this element is gone. Add it again on another page."
     },
     "rescue": {
@@ -1083,7 +1087,7 @@
       "takeGo": "Apply",
       "copyGo": "Save as a copy",
       "discard": "Discard",
-      "copied": "The changes are now a copy in My designs."
+      "copied": "The changes are now a copy in “My designs”."
     },
     "leave": {
       "title": "Not everything is saved yet",
@@ -1093,7 +1097,7 @@
       "go": "Leave anyway"
     },
     "format": {
-      "changedMeanwhile": "The design changed in the meantime. Please change the format again."
+      "changedMeanwhile": "The design changed in the meantime. Change the format again."
     }
   },
   "gallery": {
@@ -1110,18 +1114,34 @@
       "question": "This file is a template. What should it become?",
       "asDesign": "As my own design",
       "asDesignHint": "goes into “My designs”",
-      "asTemplate": "As a template in the gallery",
-      "asTemplateHint": "visible to all accounts at once",
+      "asTemplate": "As a template for everyone",
+      "asTemplateHint": "visible under Templates right away",
       "occasionMissing": "The file names no occasion this version of nexdesign knows; it opens as your own design.",
-      "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Please update nexdesign first.",
+      "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
       "broken": "“{{file}}” is not a nexdesign file, or it is damaged. Nothing was created.",
-      "tooLarge": "“{{file}}” is larger than 500 MB and cannot be opened here.",
+      "tooLarge": "“{{file}}” is larger than {{limit_mb}} MB and cannot be opened here.",
       "cancel": "Cancel",
       "go": "Open",
       "opening": "Opening …",
       "done": "Created",
       "close": "Close",
-      "drop": "Let go to open"
+      "drop": "Let go to open",
+      "cannotOpen": {
+        "images": "“{{file}}” contains more than {{max_images}} images; nexdesign opens at most {{max_images}}. Nothing was created.",
+        "fonts": "“{{file}}” contains more than {{max_font_files}} font files; nexdesign opens at most {{max_font_files}}. Nothing was created.",
+        "unpacked": "Unpacked, “{{file}}” would take more than {{max_unpacked_mb}} MB; nexdesign opens at most {{max_unpacked_mb}} MB. Nothing was created.",
+        "entries": "“{{file}}” has too many parts and is probably damaged. Nothing was created."
+      },
+      "cannotSave": {
+        "images": "The design has more than {{max_images}} images and cannot be saved as a file like this. Remove images or split it into two designs.",
+        "fonts": "The design uses more than {{max_font_files}} font files and cannot be saved as a file like this. Remove uploaded fonts and try again.",
+        "unpacked": "The images and fonts of the design come to more than {{max_unpacked_mb}} MB, too much for one file. Remove large images or split it into two designs."
+      },
+      "cannotSaveTemplate": {
+        "images": "The template has more than {{max_images}} images, too many for one file.",
+        "fonts": "The template uses more than {{max_font_files}} font files, too many for one file.",
+        "unpacked": "The images and fonts of the template come to more than {{max_unpacked_mb}} MB, too much for one file."
+      }
     },
     "title": "Templates",
     "search": "Search templates",
@@ -1138,18 +1158,18 @@
       "sale": "Sale",
       "gastro": "Food & drink",
       "business": "Business",
-      "sport": "Sport",
+      "sport": "Sports",
       "event": "Events"
     },
-    "ownSize": "Own size",
+    "ownSize": "Custom size",
     "tileLine": "{{format}} · {{occasion}}",
     "by": "by {{name}}",
     "none": "No matching template",
     "noneHint": "Try another word or filter.",
     "viewLine": "{{format}} · {{occasion}}",
     "viewLinePages": "{{format}} · {{n}} pages · {{occasion}}",
-    "offeredBy": "offered by {{name}}, {{date}}",
-    "shipped": "comes with nexdesign",
+    "offeredBy": "published by {{name}}, {{date}}",
+    "shipped": "included with nexdesign",
     "useHint": "Use creates a copy in “My designs”. The template stays as it is.",
     "close": "Close",
     "use": "Use",
@@ -1157,7 +1177,7 @@
     "withdraw": "Withdraw",
     "withdrawn": "Template withdrawn",
     "offer": {
-      "title": "Offer as a template",
+      "title": "Publish as a template",
       "name": "Name",
       "occasion": "Occasion",
       "tags": "Keywords",
@@ -1166,14 +1186,14 @@
       "visible": "All accounts see the template with its images and fonts.",
       "ownPhotos_one": "{{count}} photo comes from your own images.",
       "ownPhotos_other": "{{count}} photos come from your own images.",
-      "canva": "Taken over from Canva: may be offered all the same.",
+      "canva": "Imported from Canva: you can still publish it.",
       "cancel": "Cancel",
-      "go": "Offer",
-      "done": "“{{name}}” is in the gallery now."
+      "go": "Publish",
+      "done": "“{{name}}” is now in Templates."
     },
     "selection": {
-      "line": "Choice of the built-in templates: {{picked}} of {{of}} ticked",
-      "hint": "Tick every template that should stay. It is saved at once.",
+      "line": "Built-in templates to keep: {{picked}} of {{of}} selected",
+      "hint": "Check every template that should stay. Each choice is saved at once.",
       "pick": "Keep"
     },
     "reset": "Clear search and filters"
@@ -1193,28 +1213,28 @@
     "madeWith": "Made with nexdesign",
     "page": "Page {{n}} of {{m}}",
     "goneTitle": "This design is no longer here",
-    "goneText": "The link was revoked or the design deleted. Best ask the person who sent it to you."
+    "goneText": "The link was revoked or the design was deleted. Ask the person who sent it to you."
   },
   "brands": {
     "title": "Brand sets",
     "new": "New brand set",
     "namePlaceholder": "Name of the brand set",
     "empty": "No brand sets yet",
-    "emptyText": "Set up logos, colours and fonts once and use them in every design.",
+    "emptyText": "Set up logos, colors and fonts once and use them in every design.",
     "kind": "Brand set",
     "section": "Brand set “{{name}}”",
     "fromSet": "From the brand set",
     "sharedWith": "shared with {{people}}",
     "person": "{{name}} ({{level}})",
     "logos": "Logos",
-    "colors": "Colours",
+    "colors": "Colors",
     "fonts": "Fonts",
     "add": "Add",
     "removeOne": "Remove “{{name}}”",
     "rename": "Rename",
     "more": "More for “{{name}}”",
     "logo": "Logo",
-    "colorCode": "Colour code",
+    "colorCode": "Color code",
     "google": "Google Fonts",
     "uploaded": "uploaded",
     "cuts_one": "{{count}} style",
@@ -1230,13 +1250,13 @@
     "license": "Only upload fonts you may pass on: everyone with access to this set can use them.",
     "uploading": "Uploading …",
     "trashAsk": "Move “{{name}}” to the trash?",
-    "trashText": "Designs that use its colours, logos and fonts keep them.",
+    "trashText": "Designs that use its colors, logos and fonts keep them.",
     "trashShared_one": "Shared with {{count}} person; it is gone for them as well.",
     "trashShared_other": "Shared with {{count}} people; it is gone for them as well.",
     "trashGo": "Move to the trash",
     "insert": "Insert “{{name}}”",
-    "emptyOnly_one": "{{count}} brand set will be deleted for good.",
-    "emptyOnly_other": "{{count}} brand sets will be deleted for good.",
+    "emptyOnly_one": "{{count}} brand set will be deleted permanently.",
+    "emptyOnly_other": "{{count}} brand sets will be deleted permanently.",
     "emptyAlso_one": "Plus {{count}} brand set.",
     "emptyAlso_other": "Plus {{count}} brand sets."
   },
@@ -1290,12 +1310,12 @@
     "before": "Search for a word, such as “summer party”.",
     "none": "No photos for “{{query}}”.",
     "offline": "No connection to the outside right now. Stock photos come back once it returns.",
-    "failed": "{{service}} is not answering right now. You see hits from {{others}}.",
+    "failed": "{{service}} is not answering right now. Showing results from {{others}}.",
     "failedAll": "{{service}} is not answering right now.",
     "notTaken": "The photo did not arrive. Try again.",
-    "keep": "Into My images",
-    "kept": "Now in My images.",
-    "alreadyKept": "Already in My images.",
+    "keep": "Add to My images",
+    "kept": "Now in “My images”.",
+    "alreadyKept": "Already in “My images”.",
     "publicDomain": "public domain",
     "sources": "Sources",
     "copies": "nexdesign fetches inserted photos at full size and keeps a copy.",
@@ -1305,14 +1325,14 @@
     "origin": {
       "title": "Origin",
       "by": "{{service}} · Photo by {{author}}",
-      "licenseBy": "Licence: {{license}}, credit required",
-      "license_cc0": "Licence: CC0, free",
-      "license_pdm": "Licence: public domain, free",
-      "license_pexels": "Licence: Pexels licence, no credit needed",
-      "license_pixabay": "Licence: Pixabay licence, no credit needed",
-      "license_unsplash": "Licence: Unsplash licence, no credit needed",
+      "licenseBy": "License: {{license}}, credit required",
+      "license_cc0": "License: CC0, free",
+      "license_pdm": "License: public domain, free",
+      "license_pexels": "License: Pexels license, no credit needed",
+      "license_pixabay": "License: Pixabay license, no credit needed",
+      "license_unsplash": "License: Unsplash license, no credit needed",
       "show": "Show the source in the design",
-      "required": "This licence requires credit.",
+      "required": "This license requires credit.",
       "line": "Photo: {{parts}}"
     },
     "card": {
@@ -1322,7 +1342,7 @@
       "key_pixabay": "Key for Pixabay",
       "key_unsplash": "Key for Unsplash",
       "ok": "checked, on",
-      "refused": "{{service}} does not know this key.",
+      "refused": "{{service}} does not recognize this key. Check it and enter it again.",
       "pending": "{{service}} cannot be reached right now. The key is saved and will be checked later.",
       "save": "Save",
       "remove": "Remove",
@@ -1335,11 +1355,11 @@
     "cancel": "Cancel",
     "done": "Background removed.",
     "original": "Show original",
-    "load": "The tool did not arrive in full.",
+    "load": "The tool did not download completely. Check the connection and try again.",
     "again": "Try again",
     "unsupported": "This browser cannot remove the background. Use a current Chrome, Edge, Firefox or Safari.",
-    "empty": "nexdesign found nothing on this picture it could cut out.",
-    "failed": "The picture did not arrive. Try again.",
+    "empty": "nexdesign found nothing in this image it could cut out.",
+    "failed": "The image did not arrive. Try again.",
     "close": "Close"
   },
   "aiTexts": {
@@ -1362,7 +1382,7 @@
     "cancel": "Cancel",
     "noFields": "This design has no text fields yet.",
     "choose": "Pick a text field or mark text in it.",
-    "changed": "The text has changed in the meantime.",
+    "changed": "The text has changed in the meantime. Use “Try again” for a new suggestion.",
     "toAccount": "Go to My account › AI"
   },
   "canva": {
@@ -1375,8 +1395,8 @@
     "shapes_other": "{{count}} shapes",
     "frames_one": "{{count}} picture frame",
     "frames_other": "{{count}} picture frames",
-    "images_one": "{{count}} image stays behind in Canva, a placeholder stands in its place. Drag your own image into it.",
-    "images_other": "{{count}} images stay behind in Canva, placeholders stand in their place. Drag your own images into them.",
+    "images_one": "{{count}} image could not come along from Canva; a placeholder takes its place. Drag your own image into it.",
+    "images_other": "{{count}} images could not come along from Canva; placeholders take their place. Drag your own images into them.",
     "fonts": "Replaced fonts",
     "font": "{{from}} → {{to}}",
     "fontSimilar": "{{from}} → {{to}} (similar)",
@@ -1479,7 +1499,7 @@
     },
     "recent": "Recently used",
     "backTo": "Back to {{name}}",
-    "notLoaded": "The element could not be loaded. Please try again."
+    "notLoaded": "The element could not be loaded. Try again."
   },
   "charts": {
     "presets": {
@@ -1554,7 +1574,7 @@
     "csv": "Load CSV file …",
     "csvRead": "“{{name}}” loaded.",
     "csvCut": "Only the first {{rows}} rows and {{series}} series were loaded.",
-    "csvEmpty": "The file has no data.",
+    "csvEmpty": "The file has no data. Use a CSV file with rows and columns.",
     "csvTooBig": "The file is too large (2 MB at most).",
     "unit": "Unit",
     "prefix": "Before the number",
@@ -1653,7 +1673,7 @@
       },
       "moving": {
         "0": "We are moving!",
-        "1": "From June 1 you will find us at 8 Harbour Street."
+        "1": "From June 1 you will find us at 8 Harbor Street."
       },
       "thanks": {
         "0": "Thank you!",
@@ -1704,7 +1724,7 @@
       "photos": "Colors from photos",
       "photo": "Photo {{n}}",
       "palettes": "Palettes",
-      "standard": "Default colours"
+      "standard": "Default colors"
     },
     "palettes": {
       "lime": "Lime",
@@ -1718,7 +1738,7 @@
     },
     "styles": {
       "title": "Styles",
-      "hint": "Clicking a palette recolors the whole design, each further click mixes the colors anew. A font pair sets headlines and body text.",
+      "hint": "Clicking a palette recolors the whole design; each further click shuffles the colors. A font pair sets headlines and body text.",
       "palettes": "Color palettes",
       "fonts": "Font pairs",
       "pair": "{{heading}} and {{body}}",
@@ -1739,7 +1759,7 @@
     "copy": {
       "button": "Copy style",
       "active": "Pasting style …",
-      "title": "Puts colors, font and effects onto the next element you click (Ctrl+Alt+C copies, Ctrl+Alt+V pastes)",
+      "title": "Applies colors, font and effects to the next element you click (Ctrl+Alt+C copies, Ctrl+Alt+V pastes)",
       "hint": "Click an element to paste the style · Esc to stop",
       "copied": "Style copied. Paste it onto other elements with Ctrl+Alt+V."
     }
@@ -1794,7 +1814,7 @@
       "drop": "Shadow",
       "glow": "Glow",
       "color": "Shadow color",
-      "blur": "Softness",
+      "blur": "Blur",
       "opacity": "Opacity",
       "distance": "Distance",
       "angle": "Direction"
@@ -1810,15 +1830,15 @@
     "align": {
       "toPage": "to the page",
       "toSelection": "to the selection",
-      "spreadX": "Space horizontally",
-      "spreadY": "Space vertically",
+      "spreadX": "Distribute horizontally",
+      "spreadY": "Distribute vertically",
       "spreadHint": "Equal gaps between three or more elements; the first and the last stay where they are.",
       "tidy": "Tidy up",
       "tidyHint": "Lines the elements up in rows with equal gaps, in their order."
     },
     "pageNumber": {
       "title": "Page number",
-      "hint": "Always shows the number of its page, also when you move pages.",
+      "hint": "Always shows the number of its page, even when you move pages.",
       "withCount": "With the total (“1 of 3”)",
       "all": "On every page",
       "this": "On this page only",
@@ -1851,7 +1871,7 @@
       "next": "Next",
       "last": "End of the presentation",
       "noNotes": "No notes for this page.",
-      "keys": "B black · W white · number and Enter jumps · Esc ends"
+      "keys": "B black · W white · number and Enter jumps · Esc exits"
     },
     "link": {
       "title": "Link",
@@ -1868,7 +1888,7 @@
       "marker": "Marker",
       "highlighter": "Highlighter",
       "eraser": "Eraser",
-      "eraserHint": "Wipe over strokes: every stroke it touches goes.",
+      "eraserHint": "Wipe over strokes: every stroke you touch disappears.",
       "size": "Size"
     },
     "guides": {
@@ -1932,7 +1952,7 @@
         "wheel": "Mouse wheel",
         "click": "Click",
         "drag": "Drag",
-        "hover": "Point",
+        "hover": "Hover",
         "digits": "Number"
       },
       "items": {
@@ -1977,12 +1997,12 @@
         "black": "Black screen",
         "white": "White screen",
         "laser": "Laser pointer (keep pressed)",
-        "end": "End"
+        "end": "Exit"
       }
     },
     "erase": {
       "tab": "Eraser",
-      "hint": "Wipe over the photo to make parts of it see-through. Esc ends the eraser.",
+      "hint": "Wipe over the photo to make parts of it transparent. Esc closes the eraser.",
       "erase": "Erase",
       "restore": "Restore",
       "size": "Size",
@@ -2009,7 +2029,7 @@
     "size": "Font size",
     "smaller": "Smaller",
     "larger": "Larger",
-    "textColor": "Text colour",
+    "textColor": "Text color",
     "align": "Alignment: {{now}}",
     "layers": {
       "label": "Which layers",
@@ -2029,7 +2049,7 @@
     "photo": "Edit",
     "data": "Data",
     "table": "Table",
-    "opacity": "Transparency",
+    "opacity": "Opacity",
     "animate": "Animate",
     "pageAnimate": "Animate page",
     "position": "Position",
@@ -2037,17 +2057,17 @@
     "alignChosen": "Align to each other",
     "alignTo": {
       "left": "Align left",
-      "center": "Centre horizontally",
+      "center": "Center horizontally",
       "right": "Align right",
       "top": "Align top",
-      "middle": "Centre vertically",
+      "middle": "Center vertically",
       "bottom": "Align bottom"
     },
     "back": "More tools on the left",
     "onward": "More tools on the right",
     "done": "Done",
     "page": "Page",
-    "background": "Background colour",
+    "background": "Background color",
     "reformat": "Change format",
     "notes": "Notes",
     "lock": "Lock",
@@ -2076,13 +2096,13 @@
     "onElement": "On {{name}}",
     "onPage": "On page {{n}}",
     "page": "Page {{n}}",
-    "gonePage": "Page no longer there",
+    "gonePage": "Page no longer exists",
     "empty": "No comments yet. Pick an element or write about the page.",
-    "allDone": "All done.",
-    "showDone": "Show done ({{count}})",
+    "allDone": "All resolved.",
+    "showDone": "Show resolved ({{count}})",
     "show": "Show on the canvas",
     "answer": "Reply",
-    "resolve": "Done",
+    "resolve": "Resolve",
     "reopen": "Reopen",
     "someone": "Deleted account",
     "edit": "Edit",
@@ -2125,13 +2145,13 @@
     "locked": "Locked: will not be replaced",
     "done_one": "1 match replaced.",
     "done_other": "{{count}} matches replaced.",
-    "doneLocked": "{{count}} replaced, {{locked}} locked ones left."
+    "doneLocked": "{{count}} replaced, {{locked}} locked ones skipped."
   },
   "favorites": {
     "add": "Add “{{name}}” to favorites",
     "remove": "Remove “{{name}}” from favorites",
     "filter": "Favorites",
-    "failed": "Favorite not saved. Please try again.",
+    "failed": "Favorite not saved. Try again.",
     "noneTitle": "No favorites yet",
     "noneDesigns": "Star a design to find it here.",
     "noneTemplates": "Star a template to find it here."
@@ -2148,7 +2168,7 @@
     "transition": "Transition",
     "transitionHint": "How this page follows the one before.",
     "kinds": {
-      "page": "As the page",
+      "page": "Same as page",
       "none": "None",
       "fade": "Fade",
       "rise": "Rise",
@@ -2205,7 +2225,7 @@
       "slow": "Slow",
       "normal": "Normal",
       "fast": "Fast",
-      "custom": "Own"
+      "custom": "Custom"
     },
     "seconds": "Duration",
     "click": "Only on click",
@@ -2237,7 +2257,7 @@
     "bar": "Timeline",
     "barStart": "Start",
     "barEnd": "End",
-    "reset": "Remove own animation",
+    "reset": "Remove custom animation",
     "steps_one": "This page waits for 1 click when presenting.",
     "steps_other": "This page waits for {{count}} clicks when presenting.",
     "duration": "Page duration",
@@ -2254,18 +2274,18 @@
       "circle": "Circle wipe",
       "line": "Line wipe",
       "glide": "Glide",
-      "colorWipe": "Colour wipe",
+      "colorWipe": "Color wipe",
       "flow": "Flow",
       "stack": "Stack",
       "overlay": "Overlay"
     },
-    "glideHint": "What is on both pages glides to its new place, taking size and colour along. Everything else dissolves.",
+    "glideHint": "What is on both pages glides to its new place, taking size and color along. Everything else dissolves.",
     "path": {
-      "title": "Own motion path",
+      "title": "Custom motion path",
       "record": "Record a path",
       "again": "Record again",
       "cancel": "Cancel",
-      "hint": "Then drag the element across the page the way it should move. Your speed comes along.",
+      "hint": "Then drag the element across the page the way it should move. Your speed is kept.",
       "recording": "Drag the element across the page. Hold Shift for a straight line, Esc cancels.",
       "tooShort": "The path is too short. Drag the element a little further.",
       "uses": {
@@ -2280,8 +2300,8 @@
       "handle": "Path point {{n}}"
     },
     "sticker": {
-      "colors": "Colours",
-      "color": "Colour {{n}}",
+      "colors": "Colors",
+      "color": "Color {{n}}",
       "word": "Word",
       "hint": "Moves when playing, presenting and in videos and GIFs. Pictures and PDFs show it still."
     },
@@ -2301,8 +2321,8 @@
       "seconds": "{{s}} s"
     },
     "present": {
-      "auto": "Advance by itself",
-      "autoHint": "Every page moves on after its duration, clicks come by themselves, and at the end it starts again."
+      "auto": "Advance automatically",
+      "autoHint": "Every page moves on after its duration, click steps play automatically, and at the end it starts over."
     },
     "download": {
       "kinds": {
@@ -2317,7 +2337,7 @@
       "resolution": "{{p}}p · {{w}} × {{h}} px",
       "size": "Size",
       "scale": "{{n}} % · {{w}} × {{h}} px",
-      "transparent": "Transparent",
+      "transparent": "Transparent background",
       "transparentHint": "Without the page background. Soft edges become jagged.",
       "length": "Length {{time}}",
       "tooLongGif": "A GIF can be 60 seconds long at most. Choose fewer pages or shorter page durations.",
@@ -2339,6 +2359,6 @@
     "workbenchTitle": "The workbench stopped working",
     "workbenchText": "Reload to keep working; anything not saved yet is offered to you then. Or save the state shown last as a copy.",
     "copy": "Save state as a copy",
-    "copied": "The state is now “{{name}}” in My designs."
+    "copied": "The state is now “{{name}}” in “My designs”."
   }
 }

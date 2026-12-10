@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api", tags=["designs"])
 class FolderIn(BaseModel):
     name: str = Field(max_length=400)
     parent_id: str | None = Field(default=None, max_length=32)
-    #: Symbol (a lucide name of the kit's catalogue) and colour (a key of ``FOLDER_COLORS`` or ``#rrggbb``).
+    #: Symbol (a lucide name of the kit's catalogue) and color (a key of ``FOLDER_COLORS`` or ``#rrggbb``).
     icon: str = Field(default="", max_length=40)
     color: str = Field(default="", max_length=16)
 
@@ -27,7 +27,7 @@ class NameIn(BaseModel):
 
 
 class FolderChangeIn(BaseModel):
-    """Rename, symbol and colour of a folder; what is left out stays."""
+    """Rename, symbol and color of a folder; what is left out stays."""
 
     name: str | None = Field(default=None, max_length=400)
     icon: str | None = Field(default=None, max_length=40)
@@ -101,7 +101,7 @@ def create_folder(payload: FolderIn, account: Account, db: DbSession) -> dict[st
     )
 
 
-@router.patch("/folders/{folder_id}", summary="Rename a folder, or give it a symbol and a colour")
+@router.patch("/folders/{folder_id}", summary="Rename a folder, or give it a symbol and a color")
 def change_folder(folder_id: str, payload: FolderChangeIn, account: Account, db: DbSession) -> dict[str, Any]:
     return _folder_out(
         designs.change_folder(db, account.id, folder_id, name=payload.name, icon=payload.icon, color=payload.color)

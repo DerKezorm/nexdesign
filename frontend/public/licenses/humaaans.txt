@@ -2,8 +2,8 @@ Humaaans by Pablo Stanley (https://www.humaaans.com)
 
 humaaans.com offers the library for free personal and commercial use. The copy used here is
 https://github.com/Calinou/humaaans (commit 818f184, folder "Flat Assets"), whose README reads
-"Copyright © 2019 Pablo Stanley" and licenses it under CC BY 4.0. nexdesign follows that stricter licence:
-attribution to Pablo Stanley, this notice and the licence text below.
+"Copyright © 2019 Pablo Stanley" and licenses it under CC BY 4.0. nexdesign follows that stricter license:
+attribution to Pablo Stanley, this notice and the license text below.
 
 Changes: the SVGs were turned into paths and cropped to their content by frontend/scripts/graphic-sets.py;
 one file with strokes (Home) was left out.

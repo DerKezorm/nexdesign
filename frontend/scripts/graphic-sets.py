@@ -325,7 +325,7 @@ def people(peeps: FilePath | None, humaaans: FilePath | None, out: FilePath) -> 
                 sitting = file.stem.startswith("sitting")
                 en = f"{'Sitting' if sitting else 'Standing'} person {number}"
                 de = f"Person {'sitzend' if sitting else 'stehend'} {number}"
-                words = ["mensch", "menschen", "person", "people", "figur", "figure", "flach", "flat", "bunt", "colourful", "illustration"]
+                words = ["mensch", "menschen", "person", "people", "figur", "figure", "flach", "flat", "bunt", "colorful", "colourful", "illustration"]
                 words += ["sitzen", "sitting", "sitzend"] if sitting else ["stehen", "standing", "stehend"]
             items.append({"id": re.sub(r"[^a-z0-9]+", "-", file.stem.lower()), "en": en, "de": de, "words": words, **g})
         write(out, "humaaans", items)
