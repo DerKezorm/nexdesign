@@ -78,12 +78,18 @@ function useLongPress(open: (point: { x: number; y: number }) => void) {
   }
 }
 
-function Meta({ design }: { design: DesignSummary }) {
+/** "Instagram-Post · vor 3 Stunden": wraps onto a second line in the grid, the whole line is the title where it is cut. */
+function Meta({ design, className }: { design: DesignSummary; className: string }) {
   const { t, i18n } = useTranslation()
   const parts = design.owner ? [t('sharing.by', { name: design.owner }), designFormatName(design)] : [designFormatName(design)]
   if (design.pages > 1) parts.push(t('designs.count.pages', { count: design.pages }))
   parts.push(changedWhen(design.updated_at, i18n.language))
-  return <>{parts.join(' · ')}</>
+  const line = parts.join(' · ')
+  return (
+    <div className={className} title={line} data-testid="tile-meta">
+      {line}
+    </div>
+  )
 }
 
 function Badges({ design }: { design: DesignSummary }) {
@@ -177,9 +183,7 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
           <div className="truncate text-[13.5px] font-semibold text-mist-100" title={design.name}>
             {design.name}
           </div>
-          <div className="truncate text-xs text-mist-500">
-            <Meta design={design} />
-          </div>
+          <Meta design={design} className="truncate text-xs text-mist-500" />
         </div>
         <Badges design={design} />
         {star}
@@ -195,9 +199,7 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
           <div className="truncate text-[13.5px] font-bold text-mist-100" title={design.name}>
             {design.name}
           </div>
-          <div className="truncate text-xs text-mist-500">
-            <Meta design={design} />
-          </div>
+          <Meta design={design} className="line-clamp-2 text-xs leading-snug break-words text-mist-500" />
           <Badges design={design} />
         </div>
         {star}

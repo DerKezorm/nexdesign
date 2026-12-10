@@ -392,20 +392,24 @@ function PhotoEditor({
       )}
       {tab === 'filter' && (
         <>
-          <div className="grid grid-cols-4 gap-1.5">
-            {FILTERS.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={look.filter === filter}
-                onClick={() => onChange({ filter, strength: undefined })}
-                className={'flex min-w-0 flex-col items-center gap-1 rounded-[9px] p-1 text-[11.5px] ' + (look.filter === filter ? 'nn-chosen font-semibold' : 'text-mist-200 hover:bg-ink-800')}
-                data-testid={`filter-${filter}`}
-              >
-                <LookPreview id={id} look={{ ...PLAIN, filter }} />
-                <span className="max-w-full truncate">{t(filter === 'original' || (LEGACY_FILTERS as readonly string[]).includes(filter) ? `workbench.image.filters.${filter}` : `edit.filters.${filter}`)}</span>
-              </button>
-            ))}
+          <div className="grid grid-cols-3 gap-1.5">
+            {FILTERS.map((filter) => {
+              const name = t(filter === 'original' || (LEGACY_FILTERS as readonly string[]).includes(filter) ? `workbench.image.filters.${filter}` : `edit.filters.${filter}`)
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={look.filter === filter}
+                  onClick={() => onChange({ filter, strength: undefined })}
+                  className={'flex min-w-0 flex-col items-center gap-1 rounded-[9px] p-1 text-[11.5px] ' + (look.filter === filter ? 'nn-chosen font-semibold' : 'text-mist-200 hover:bg-ink-800')}
+                  title={name}
+                  data-testid={`filter-${filter}`}
+                >
+                  <LookPreview id={id} look={{ ...PLAIN, filter }} />
+                  <span className="max-w-full text-center leading-tight break-words hyphens-auto">{name}</span>
+                </button>
+              )
+            })}
           </div>
           {look.filter !== 'original' && (
             <LookSlider label={t('edit.photo.strength')} min={0} value={look.strength} onLive={(strength) => onLive({ strength })} onDone={onLiveDone} testId="image-strength" />
@@ -458,7 +462,7 @@ function PhotoEditor({
               data-testid="duotone-none"
             >
               <LookPreview id={id} look={PLAIN} />
-              <span className="max-w-full truncate">{t('edit.photo.duotoneNone')}</span>
+              <span className="max-w-full text-center leading-tight break-words hyphens-auto">{t('edit.photo.duotoneNone')}</span>
             </button>
             {DUOTONES.map((tone, index) => {
               const on = !!duotone && duotone.dark === tone.dark && duotone.light === tone.light

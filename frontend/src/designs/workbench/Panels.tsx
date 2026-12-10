@@ -515,11 +515,11 @@ export function PagesSide({
         <button
           type="button"
           onClick={onReformat}
-          className="flex h-10 items-center gap-2 rounded-[8px] border border-ink-700 bg-ink-850 px-3 text-left text-[13px] text-mist-100"
+          className="flex min-h-10 items-center gap-2 rounded-[8px] border border-ink-700 bg-ink-850 px-3 py-1.5 text-left text-[13px] leading-snug text-mist-100"
           title={formatText}
           data-testid="format-field"
         >
-          <span className="min-w-0 flex-1 truncate">{formatText}</span>
+          <span className="min-w-0 flex-1 break-words">{formatText}</span>
           <ChevronDown className="h-4 w-4 shrink-0 text-mist-500" aria-hidden />
         </button>
       </div>
