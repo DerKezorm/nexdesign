@@ -1578,7 +1578,9 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   }
 
   const addPage = () => {
-    const result = ops.addPage(doc, pageIndex)
+    // A new page is a page change too: typing ends on its own page first.
+    if (typingId) endTyping()
+    const result = ops.addPage(docRef.current, pageRef.current)
     commit(result.doc, { page: result.index, selection: [] })
   }
 
