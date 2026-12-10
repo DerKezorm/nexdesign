@@ -244,15 +244,17 @@ function safeList(raw: string): string[] {
   }
 }
 
-/** "Papierkorb" with its number, at the foot of the sidebar above the account. */
+/** "Papierkorb" with its number: the last of the sidebar's places, under a line, as in the other nex apps. */
 export function SidebarTrash() {
   const { t } = useTranslation()
   const { tree } = useDesignsState()
   return (
-    <NavLink to="/trash" className={look} data-testid="sidebar-trash">
-      <Trash2 className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden />
-      <span className="min-w-0 flex-1 truncate">{t('designs.trash.title')}</span>
-      {tree && tree.trash > 0 && <Count value={tree.trash} />}
-    </NavLink>
+    <div className="mt-3 border-t border-ink-700 pt-2 pb-2">
+      <NavLink to="/trash" className={look} data-testid="sidebar-trash">
+        <Trash2 className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden />
+        <span className="min-w-0 flex-1 truncate">{t('designs.trash.title')}</span>
+        {tree && tree.trash > 0 && <Count value={tree.trash} />}
+      </NavLink>
+    </div>
   )
 }

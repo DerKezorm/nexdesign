@@ -11,7 +11,6 @@
  * - `ACCOUNT_SECTIONS`: cards at the end of Settings › My account › Security.
  * - `SHELL_BANNERS`: bars over every page of the signed-in shell.
  * - `SHELL_PARTS`: things over every page of the signed-in app, beside the page itself.
- * - `SIDEBAR_BOTTOM`: entries at the foot of the sidebar, above the account ("Papierkorb").
  * - `FULL_ROUTES`: signed-in pages without the sidebar around them (the workbench).
  * - `PUBLIC_ROUTES`: pages without an account (the page for guests).
  * - `PHONE_HEAD`: on a phone (`lib/phone.ts`) the head of the shell in place of the sidebar and its button: the
@@ -28,7 +27,6 @@ export const CONNECTION_SECTIONS: Section[] = []
 export const ACCOUNT_SECTIONS: Section[] = []
 export const SHELL_BANNERS: Section[] = []
 export const SHELL_PARTS: Section[] = []
-export const SIDEBAR_BOTTOM: Section[] = []
 export const FULL_ROUTES: FeatureRoute[] = []
 export const PUBLIC_ROUTES: FeatureRoute[] = []
 export const PHONE_HEAD: Section[] = []

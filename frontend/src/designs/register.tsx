@@ -4,7 +4,7 @@
  * pages, "Mit mir geteilt" and the page for guests theirs, the brand sets theirs, the sidebar its places and the trash at its foot, the workbench its page without the sidebar, and the short
  * messages their place over everything. Imported once in `main.tsx` before the first render.
  */
-import { CONNECTION_SECTIONS, FEATURE_ROUTES, FULL_ROUTES, PHONE_HEAD, PUBLIC_ROUTES, SHELL_BANNERS, SHELL_PARTS, SIDEBAR_BOTTOM, SIDEBAR_SECTIONS } from '../extensions'
+import { CONNECTION_SECTIONS, FEATURE_ROUTES, FULL_ROUTES, PHONE_HEAD, PUBLIC_ROUTES, SHELL_BANNERS, SHELL_PARTS, SIDEBAR_SECTIONS } from '../extensions'
 import { InstallCard } from '../pwa/InstallCard'
 import { UpdateBanner } from '../pwa/register'
 import { onSignOut } from '../state/account'
@@ -38,7 +38,7 @@ FEATURE_ROUTES.push(
   { path: 'brands/:id', element: <NotOnPhone><BrandPage /></NotOnPhone> },
 )
 SIDEBAR_SECTIONS.push({ key: 'designs', render: () => <SidebarPlaces /> })
-SIDEBAR_BOTTOM.push({ key: 'trash', render: () => <SidebarTrash /> })
+SIDEBAR_SECTIONS.push({ key: 'trash', render: () => <SidebarTrash /> })
 SHELL_PARTS.push({ key: 'toast', render: () => <ToastHost /> }, { key: 'open-files', render: () => <OpenFilesHost /> })
 PUBLIC_ROUTES.push({ path: 'g/:token', element: <GuestPage /> })
 // On a phone the head with "Suchen" and the own picture instead of the sidebar; the card

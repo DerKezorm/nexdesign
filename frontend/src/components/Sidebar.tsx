@@ -9,7 +9,7 @@ import { LayoutGrid, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
 
-import { SIDEBAR_BOTTOM, SIDEBAR_SECTIONS } from '../extensions'
+import { SIDEBAR_SECTIONS } from '../extensions'
 import { useAuth } from '../state/auth'
 import { Avatar } from './Avatar'
 import { Logo } from './Logo'
@@ -39,9 +39,6 @@ export function Sidebar({ onNavigate, width = 260 }: { onNavigate?: () => void; 
         )}
       </div>
       <div className="border-t border-ink-700 p-2">
-        {SIDEBAR_BOTTOM.map((section) => (
-          <div key={section.key}>{section.render()}</div>
-        ))}
         <NavLink
           to="/settings"
           onClick={onNavigate}
