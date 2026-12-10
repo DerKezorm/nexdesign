@@ -45,6 +45,7 @@ import { blank, listFields, listKind, nextList, plainText, sameList, styleAll, s
 import { useShareTexts } from '../../vendor/nexteilen'
 import { ShareFor } from '../sharing/Share'
 import { designsChanged } from '../store'
+import * as toasts from '../toastStore'
 import { showToast } from '../toastStore'
 import { commentsApi, openCounts, type CommentThread } from '../comments/api'
 import { CommentsSide } from '../comments/CommentsSide'
@@ -88,8 +89,7 @@ import { CHART_PRESETS, chartOf } from '../render/chart'
 import { gridLayout, gridOfSelection, newGrid, relayoutGrid } from './grids'
 import { GridGroup, ShortcutsDialog, ViewOptions } from './RestPanels'
 import { asksForFind, asksForShortcuts, shortcutText, type KeyName } from './shortcuts'
-import { selectionPicture } from './selectionPicture'
-import { deliver } from '../download/choice'
+import { selectionDownloader } from './selectionPicture'
 import { fileName } from '../download/files'
 import { iconLook } from '../render/icons'
 import { bleedOf, safeMargin } from './marks'
@@ -364,6 +364,16 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   const navigate = useNavigate()
   const id = design.id
   useTitle(design.name)
+  // "Auswahl herunterladen" says while the picture is made and when it fails, like the normal download.
+  const [selectionDownload] = useState(() =>
+    selectionDownloader((state) => {
+      const making = i18n.t('workbench.export.selectionMaking')
+      if (state === 'making') showToast(making)
+      else if (state === 'hidden') showToast(i18n.t('workbench.export.selectionHidden'))
+      else if (state === 'failed') showToast(i18n.t('workbench.export.failed'))
+      else if (toasts.current?.text === making) toasts.hideToast()
+    }),
+  )
 
   const [history, setHistory] = useState<History>({ doc: design.document, past: [], future: [] })
   const doc = history.doc
@@ -1945,10 +1955,7 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
 
   const opacityAll = (opacity: number) => commitElements(ops.patch(elements, selection, (element) => (element.locked ? element : { ...element, opacity: Math.min(1, Math.max(0, opacity)) })))
 
-  const downloadSelection = async () => {
-    const blob = await selectionPicture(chosen)
-    if (blob) await deliver(blob, fileName(t('bars.downloadName', { name: design.name })) + '.png', false)
-  }
+  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name: design.name })) + '.png')
 
   const elementAction = (action: ElementAction) => {
     if (readOnlyRef.current && action !== 'copy' && action !== 'download') return

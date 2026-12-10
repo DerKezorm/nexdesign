@@ -982,7 +982,9 @@
       "missingNext": "Prüf die Verbindung und versuch es noch einmal, oder lade trotzdem herunter.",
       "anyway": "Trotzdem herunterladen",
       "tooBig2": "In 2× wird das Bild größer, als der Browser zeichnen kann. Nimm 1× oder das Druck-PDF.",
-      "tooBigAll": "In diesem Format wird ein Bild größer, als der Browser zeichnen kann. Nimm das Druck-PDF."
+      "tooBigAll": "In diesem Format wird ein Bild größer, als der Browser zeichnen kann. Nimm das Druck-PDF.",
+      "selectionMaking": "Die Auswahl wird als Bild erstellt …",
+      "selectionHidden": "Die Auswahl ist ausgeblendet. Blende sie ein, um sie herunterzuladen."
     },
     "table": {
       "pick": "Zeilen und Spalten wählen",
