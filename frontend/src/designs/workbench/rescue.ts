@@ -1,8 +1,11 @@
 /**
- * Changes the server has not confirmed yet are kept in this browser too (IndexedDB), per account and design, until
- * the server has them. When the window goes before that (the tab closed, the app sent away on an iPad and ended
- * there, the connection gone), the next opening of the same design offers them again: taken into the design when
+ * Changes the server has not confirmed yet are kept in this browser too (IndexedDB), per account, design and window,
+ * until the server has them. When the window goes before that (the tab closed, the app sent away on an iPad and ended
+ * there, the connection gone), the next window that edits the same design offers them: taken into the design when
  * nobody changed it meanwhile, otherwise as a copy (never over somebody else's work).
+ *
+ * Every window writes only its own entry. A window that is still open says so with a beat in `localStorage`; its
+ * entry is never offered or deleted by another window, and a window that only looks offers nothing.
  */
 import type { DesignDocument } from '../model'
 
@@ -13,6 +16,8 @@ export type Shelf = {
   get(key: string): Promise<Kept | null>
   put(key: string, kept: Kept): Promise<void>
   delete(key: string): Promise<void>
+  /** Every entry whose key starts with `prefix`. */
+  list(prefix: string): Promise<Array<{ key: string; kept: Kept }>>
 }
 
 const DB_NAME = 'nexdesign-unsaved'
@@ -56,15 +61,77 @@ function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRe
   )
 }
 
+/** The keys from `prefix` on up to the last one that starts with it. */
+function startingWith(prefix: string): IDBKeyRange {
+  return IDBKeyRange.bound(prefix, prefix + '\uffff')
+}
+
 /** The browser's shelf; every way fails quietly (then nothing is kept). */
 export const browserShelf: Shelf = {
   get: (key) => run<Kept>('readonly', (store) => store.get(key) as IDBRequest<Kept>).then((kept) => (kept && kept.doc ? kept : null)),
   put: (key, kept) => run('readwrite', (store) => store.put(kept, key)).then(() => undefined),
   delete: (key) => run('readwrite', (store) => store.delete(key)).then(() => undefined),
+  list: async (prefix) => {
+    const keys = (await run<IDBValidKey[]>('readonly', (store) => store.getAllKeys(startingWith(prefix)))) ?? []
+    const values = (await run<Kept[]>('readonly', (store) => store.getAll(startingWith(prefix)))) ?? []
+    if (keys.length !== values.length) return []
+    return keys.flatMap((key, index) => (typeof key === 'string' && values[index]?.doc ? [{ key, kept: values[index] }] : []))
+  },
 }
 
-export function keptKey(account: number | string | null, design: string): string {
-  return `${account ?? 'nobody'}:${design}`
+/** The entries of one account (`account:`), of one design (`account:design:`), of one window (all three). */
+export function keptKey(account: number | string | null, design?: string, window?: string): string {
+  return [account ?? 'nobody', design, window].filter((part) => part !== undefined).join(':') + (window === undefined ? ':' : '')
+}
+
+/** The window an entry belongs to: the last part of its key. */
+export function windowOf(key: string): string {
+  return key.slice(key.lastIndexOf(':') + 1)
+}
+
+// ---- Which windows are open ------------------------------------------------------------------------------------
+
+const BEAT_PREFIX = 'nexdesign-window:'
+/** How often an open window says so, and after how long without a beat it counts as gone. A tab out of sight may be
+ * woken only once a minute by the browser, so gone means two minutes of silence (or a page that said goodbye). */
+export const BEAT_MS = 20_000
+export const GONE_MS = 120_000
+
+export type Beats = { beat(window: string): void; end(window: string): void; alive(window: string): boolean }
+
+/** The beats in `localStorage`, shared by all tabs of the browser; without it every other window counts as gone. */
+export const browserBeats: Beats = {
+  beat(window) {
+    try {
+      localStorage.setItem(BEAT_PREFIX + window, String(Date.now()))
+    } catch {
+      // Storage full or forbidden: the window counts as gone for the others, which only offer its changes earlier.
+    }
+  },
+  end(window) {
+    try {
+      localStorage.removeItem(BEAT_PREFIX + window)
+    } catch {
+      // As above.
+    }
+  },
+  alive(window) {
+    try {
+      const at = Number(localStorage.getItem(BEAT_PREFIX + window))
+      return at > 0 && Date.now() - at < GONE_MS
+    } catch {
+      return false
+    }
+  },
+}
+
+/** Kept changes of a window that is gone, for the window `self` that edits the design now: the newest one. Entries of
+ * windows still open are theirs alone. */
+export async function offered(shelf: Shelf, account: number | null, design: string, self: string, beats: Beats = browserBeats): Promise<{ key: string; kept: Kept } | null> {
+  const found = await shelf.list(keptKey(account, design))
+  const gone = found.filter(({ key }) => windowOf(key) !== self && !beats.alive(windowOf(key)))
+  gone.sort((a, b) => b.kept.at - a.kept.at)
+  return gone[0] ?? null
 }
 
 /** JSON with sorted keys: two documents with the same content in another order are the same. */
@@ -80,17 +147,17 @@ function stable(value: unknown): string {
 }
 
 /** What to do with what was kept, next to the design as the server has it now: nothing (the server has it), take it
- * into the design (nobody changed it since, and this window edits) or offer it as a copy. */
-export function rescueChoice(kept: Kept | null, server: { document: DesignDocument; revision: number }, editing: boolean): 'none' | 'take' | 'copy' {
+ * into the design (nobody changed it since) or offer it as a copy. A window that only looks offers nothing at all. */
+export function rescueChoice(kept: Kept | null, server: { document: DesignDocument; revision: number }): 'none' | 'take' | 'copy' {
   if (!kept) return 'none'
   if (stable(kept.doc) === stable(server.document)) return 'none'
-  return editing && kept.base === server.revision ? 'take' : 'copy'
+  return kept.base === server.revision ? 'take' : 'copy'
 }
 
 const WRITE_PAUSE_MS = 400
 
-/** The kept state of one design in one window: written a moment after the last change, dropped once the server has
- * everything. */
+/** The kept state of one design in one window (its own entry): written a moment after the last change, dropped once
+ * the server has everything. */
 export class KeptChanges {
   private timer: number | undefined
   private next: Kept | null = null

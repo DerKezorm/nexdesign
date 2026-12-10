@@ -104,7 +104,7 @@ import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, S
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
 import { Saver, type SaveState } from './saver'
-import { browserShelf, KeptChanges, keptKey, rescueChoice, type Kept } from './rescue'
+import { BEAT_MS, browserBeats, browserShelf, KeptChanges, keptKey, offered, rescueChoice, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
 import { shortDate, versionTime } from './versions'
 import { Phone, PhoneOffline, PhoneSkeleton } from './Phone'
@@ -213,20 +213,20 @@ function Loader({ id }: { id: string }) {
   const [session] = useState(newSession)
   // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
   const heldRef = useRef<DesignDocument | null>(null)
-  // Changes of an earlier window that never reached the server, kept in this browser (undefined while it looks).
+  // Changes of a window that is gone and never reached the server, kept in this browser (undefined while it looks).
   const account = useAccountId()
-  const [kept, setKept] = useState<Kept | null | undefined>(undefined)
+  const [kept, setKept] = useState<Offered | null | undefined>(undefined)
   useEffect(() => {
     let alive = true
-    const done = (found: Kept | null) => alive && setKept((now) => (now === undefined ? found : now))
-    void browserShelf.get(keptKey(account, id)).then(done, () => done(null))
+    const done = (found: Offered | null) => alive && setKept((now) => (now === undefined ? found : now))
+    void offered(browserShelf, account, id, session).then(done, () => done(null))
     // A browser that does not answer does not keep the workbench closed.
     const timer = window.setTimeout(() => done(null), 3000)
     return () => {
       alive = false
       window.clearTimeout(timer)
     }
-  }, [id, account])
+  }, [id, account, session])
   useEffect(() => {
     let alive = true
     let timer: number | undefined
@@ -360,7 +360,10 @@ function Skeleton() {
   )
 }
 
-function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Kept | null; heldRef: { current: DesignDocument | null } }) {
+/** Kept changes of a window that is gone: where they lie and what they are. */
+type Offered = { key: string; kept: Kept }
+
+function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Offered | null; heldRef: { current: DesignDocument | null } }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
@@ -495,20 +498,39 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   }, [aiOpen])
 
   const lost = useRef<(doc: DesignDocument, name: string) => void>(() => undefined)
-  // What waits for the server is kept in this browser too, until the server has it.
+  // What waits for the server is kept in this browser too, until the server has it: in this window's own entry.
   const account = useAccountId()
-  const keeper = useMemo(() => new KeptChanges(keptKey(account, id)), [account, id])
+  const keeper = useMemo(() => new KeptChanges(keptKey(account, id, session)), [account, id, session])
   const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name), keeper), [id, session, design.revision, keeper])
-  // Kept changes of an earlier window: offered once at the start, taken into the design or as a copy.
-  const [rescue, setRescue] = useState<{ kept: Kept; choice: 'take' | 'copy' } | null>(() => {
-    const choice = rescueChoice(kept, design, firstLock.mode === 'edit')
-    return kept && choice !== 'none' ? { kept, choice } : null
+  // Kept changes of a window that is gone: offered at the start of a window that edits, taken into the design or as
+  // a copy. A window that only looks offers nothing; the changes wait for the next one that edits.
+  const [rescue, setRescue] = useState<(Offered & { choice: 'take' | 'copy' }) | null>(() => {
+    const choice = kept && firstLock.mode === 'edit' ? rescueChoice(kept.kept, design) : 'none'
+    return kept && choice !== 'none' ? { ...kept, choice } : null
   })
   useEffect(() => {
-    // Kept changes the server has already: nothing to offer.
-    if (kept && !rescue) keeper.drop()
+    // Kept changes the server has already: nothing to offer, the entry goes.
+    if (kept && rescueChoice(kept.kept, design) === 'none') void browserShelf.delete(kept.key)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [keeper])
+  }, [])
+  useEffect(() => {
+    // This window is open: its entry is its own, no other window offers or deletes it.
+    const beat = () => browserBeats.beat(session)
+    const seen = () => document.visibilityState === 'visible' && beat()
+    const away = () => browserBeats.end(session)
+    beat()
+    const timer = window.setInterval(beat, BEAT_MS)
+    window.addEventListener('pageshow', beat)
+    window.addEventListener('pagehide', away)
+    document.addEventListener('visibilitychange', seen)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('pageshow', beat)
+      window.removeEventListener('pagehide', away)
+      document.removeEventListener('visibilitychange', seen)
+      away()
+    }
+  }, [session])
   const save = useSyncExternalStore(
     useCallback((listener: () => void) => saver.subscribe(listener), [saver]),
     useCallback(() => saverSnapshot(saver), [saver]),
@@ -1723,13 +1745,16 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     if (!rescue || rescueBusy) return
     if (rescueTakes) {
       commit(rescue.kept.doc, { page: 0, selection: [] })
+      // Now in this window's own entry; only then the old one goes.
+      keeper.now()
+      void browserShelf.delete(rescue.key)
       setRescue(null)
       return
     }
     setRescueBusy(true)
     try {
       await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), rescue.kept.doc)
-      if (!saver.pending()) keeper.drop()
+      void browserShelf.delete(rescue.key)
       designsChanged()
       showToast(t('workbench.rescue.copied'))
       setRescue(null)
@@ -1740,7 +1765,7 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     }
   }
   const dropRescue = () => {
-    if (!saver.pending()) keeper.drop()
+    if (rescue) void browserShelf.delete(rescue.key)
     setRescue(null)
   }
 
