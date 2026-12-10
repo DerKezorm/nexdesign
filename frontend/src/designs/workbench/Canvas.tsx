@@ -301,8 +301,17 @@ export function Canvas({
     tr.getLayer()?.batchDraw()
   }, [handledKey, elements])
 
+  // Pressed or reached with Tab, the surface has the focus: the workbench's keys act from here. Keys go to the
+  // workbench (application), not to a reading cursor. The same element before and after it is measured.
+  const surfaceProps = {
+    tabIndex: 0,
+    role: 'application',
+    'aria-label': t('workbench.surface'),
+    'data-surface': true,
+    'data-testid': 'canvas',
+  }
   if (!measured || !view) {
-    return <div ref={box} className="absolute inset-0" data-testid="canvas" />
+    return <div ref={box} className="absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus" {...surfaceProps} />
   }
   const scale = view.scale
 
@@ -688,14 +697,11 @@ export function Canvas({
   return (
     <div
       ref={box}
-      className="absolute inset-0 touch-none outline-none select-none"
-      // Pressed, the surface takes the focus from a button or field before: the workbench's keys act from here.
-      tabIndex={-1}
-      data-surface
+      className="absolute inset-0 touch-none outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+      {...surfaceProps}
       onPointerDownCapture={() => {
         if (document.activeElement !== box.current && !box.current?.contains(document.activeElement)) box.current?.focus({ preventScroll: true })
       }}
-      data-testid="canvas"
       style={{ cursor: panKey ? 'grab' : drawing?.tool === 'eraser' ? 'none' : drawing ? 'crosshair' : picking ? 'copy' : undefined }}
       onDragOver={(event) => {
         if (readOnly || !event.dataTransfer.types.some((type) => type.startsWith('application/x-nexdesign') || type === 'Files')) return

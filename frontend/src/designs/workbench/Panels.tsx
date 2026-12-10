@@ -126,6 +126,7 @@ export function ToolSide({
   elements,
   selection,
   onSelect,
+  onRemove,
   onToggle,
   onMoveLayer,
   onBackground,
@@ -134,12 +135,14 @@ export function ToolSide({
   elements: Element[]
   selection: string[]
   onSelect: (ids: string[]) => void
+  /** Entf on a layer in the list: that element goes (a locked one stays). */
+  onRemove: (id: string) => void
   onToggle: (id: string, what: 'hidden' | 'locked') => void
   onMoveLayer: (id: string, index: number) => void
   onBackground: () => void
 }) {
   const { t } = useTranslation()
-  if (tool === 'layers') return <LayersSide elements={elements} selection={selection} onSelect={onSelect} onToggle={onToggle} onMoveLayer={onMoveLayer} onBackground={onBackground} />
+  if (tool === 'layers') return <LayersSide elements={elements} selection={selection} onSelect={onSelect} onRemove={onRemove} onToggle={onToggle} onMoveLayer={onMoveLayer} onBackground={onBackground} />
   return <Side title={t(`workbench.tools.${tool}`)} testId={`side-${tool}`} />
 }
 
@@ -148,6 +151,7 @@ function LayersSide({
   elements,
   selection,
   onSelect,
+  onRemove,
   onToggle,
   onMoveLayer,
   onBackground,
@@ -155,6 +159,7 @@ function LayersSide({
   elements: Element[]
   selection: string[]
   onSelect: (ids: string[]) => void
+  onRemove: (id: string) => void
   onToggle: (id: string, what: 'hidden' | 'locked') => void
   onMoveLayer: (id: string, index: number) => void
   onBackground: () => void
@@ -165,6 +170,16 @@ function LayersSide({
   const [only, setOnly] = useState<'all' | 'overlapping'>('all')
   const near = only === 'overlapping' && selection.length ? overlapping(elements, selection) : null
   const rows = [...elements].reverse().filter((element) => !near || near.has(element.id))
+  // After Entf the focus goes to the layer that took the removed one's place, so one can go on with the keys.
+  const list = useRef<HTMLUListElement>(null)
+  const refocus = useRef<number | null>(null)
+  useEffect(() => {
+    if (refocus.current === null) return
+    const names = list.current?.querySelectorAll<HTMLElement>('[data-layer-name]') ?? []
+    const at = refocus.current
+    refocus.current = null
+    ;(names[Math.min(at, names.length - 1)] ?? list.current?.querySelector<HTMLElement>('[data-testid="layer-background"]'))?.focus()
+  }, [rows.length])
   const drop = (event: DragEvent, row: number) => {
     event.preventDefault()
     setOver(null)
@@ -189,7 +204,7 @@ function LayersSide({
           {t('bars.layers.pick')}
         </p>
       )}
-      <ul className="m-0 flex list-none flex-col gap-0.5 p-0" data-testid="layers">
+      <ul ref={list} className="m-0 flex list-none flex-col gap-0.5 p-0" data-testid="layers">
         {rows.map((element, row) => {
           const chosen = selection.includes(element.id)
           const name = element.type === 'text' ? plainText(textOf(element).paragraphs).replace(/\s+/g, ' ').trim().slice(0, 80) : element.name?.trim()
@@ -216,7 +231,19 @@ function LayersSide({
                 className={'min-w-0 flex-1 truncate py-2 pl-2.5 text-left text-[13px] ' + (element.hidden ? 'text-mist-600' : chosen ? '' : 'text-mist-200')}
                 title={text}
                 aria-pressed={chosen}
+                data-layer-name
                 onClick={(event) => onSelect(event.shiftKey ? (chosen ? selection.filter((id) => id !== element.id) : [...selection, element.id]) : [element.id])}
+                onKeyDown={(event) => {
+                  // The focused layer: Entf removes it, Esc lets go of what is chosen.
+                  if ((event.key === 'Delete' || event.key === 'Backspace') && !element.locked) {
+                    event.preventDefault()
+                    refocus.current = row
+                    onRemove(element.id)
+                  } else if (event.key === 'Escape') {
+                    event.preventDefault()
+                    onSelect([])
+                  }
+                }}
               >
                 {text}
               </button>

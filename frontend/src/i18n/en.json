@@ -625,6 +625,7 @@
       "label": "Rename design",
       "failed": "The name could not be changed. Try again."
     },
+    "surface": "Canvas",
     "saved": "Saved",
     "saving": "Saving …",
     "waiting_one": "1 change waiting",

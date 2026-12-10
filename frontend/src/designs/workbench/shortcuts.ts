@@ -117,10 +117,13 @@ const CONTROLS = [
 /**
  * Whether a key without Ctrl, ⌘ or Alt (T, Entf, the arrows, Enter …) may act on the workbench: only while the focus is
  * on the surface (`data-surface`) or on nothing one can work with. A focused button, link, field, menu or the like keeps
- * its keys, so typing after a click on a name adds nothing and Entf deletes nothing.
+ * its keys, so typing after a click on a name adds nothing and Entf deletes nothing. A control on the surface itself (a
+ * comment's mark, the floating bar) keeps Enter and Space; the other keys still act on what is chosen.
  */
-export function plainKeysFree(focused: EventTarget | null): boolean {
+export function plainKeysFree(focused: EventTarget | null, key = ''): boolean {
   if (!(focused instanceof Element)) return true
-  if (focused.closest('[data-surface]')) return true
-  return !focused.closest(CONTROLS)
+  const surface = focused.closest('[data-surface]')
+  if (!surface) return !focused.closest(CONTROLS)
+  const control = focused.closest(CONTROLS)
+  return !(control && control !== surface && surface.contains(control) && (key === 'Enter' || key === ' '))
 }

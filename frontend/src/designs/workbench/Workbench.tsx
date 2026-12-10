@@ -501,6 +501,44 @@ function Editor({
   const [versionsStamp, setVersionsStamp] = useState(0)
   const [busy, setBusy] = useState(false)
   const [presenting, setPresenting] = useState(false)
+  // Whether the last action came by pointer: after a click that chooses or adds something for the surface, and after
+  // a dialog opened by a click, the workbench's keys act again from the surface. By keyboard the focus stays put.
+  const byPointer = useRef(false)
+  useEffect(() => {
+    const pointer = () => (byPointer.current = true)
+    const key = (event: KeyboardEvent) => {
+      if (!['Shift', 'Control', 'Alt', 'Meta', 'AltGraph'].includes(event.key)) byPointer.current = false
+    }
+    window.addEventListener('pointerdown', pointer, true)
+    window.addEventListener('keydown', key, true)
+    return () => {
+      window.removeEventListener('pointerdown', pointer, true)
+      window.removeEventListener('keydown', key, true)
+    }
+  }, [])
+  /** The focus to the surface after a pointer action, unless somebody types or a dialog or menu holds it. */
+  const toSurface = useCallback((always = false) => {
+    if (!always && !byPointer.current) return
+    const surface = document.querySelector<HTMLElement>('[data-surface]')
+    const at = document.activeElement
+    if (!surface || surface.contains(at)) return
+    if (at instanceof Element && (typing(at) || at.closest('[aria-modal="true"], [role="menu"]'))) return
+    surface.focus({ preventScroll: true })
+  }, [])
+  // Chosen or added by a click (a layer, a shape, an image, a drop): the keys act on it from the surface.
+  useEffect(() => {
+    if (selection.length) toSurface()
+  }, [selection, toSurface])
+  // A dialog or the presentation opened by a click hands the focus to the surface when it closes; opened by a key,
+  // the dialog gives it back to where it was.
+  const openedByPointer = useRef(false)
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    const open = !!dialog || presenting
+    if (open && !wasOpen.current) openedByPointer.current = byPointer.current
+    if (!open && wasOpen.current && openedByPointer.current) toSurface(true)
+    wasOpen.current = open
+  }, [dialog, presenting, toSurface])
   // "Animieren": the side part in place of the properties or "Seiten".
   const [animating, setAnimating] = useState(false)
   // "Bahn aufnehmen": the id of the element whose way is being recorded on the surface.
@@ -720,6 +758,7 @@ function Editor({
     const made = ops.insertPages(docRef.current, pageRef.current, pages)
     if (!made) return showToast(t('workbench.pages.most'))
     commit(made.doc, { page: made.index, selection: [] })
+    toSurface()
   }
   const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(docRef.current, pageRef.current, () => list), chosen ? { selection: chosen } : undefined)
   /** The elements of the page shown, as they are now. */
@@ -2151,7 +2190,7 @@ function Editor({
     const mod = event.ctrlKey || event.metaKey
     const key = event.key.toLowerCase()
     // Keys without Ctrl, ⌘ or Alt act only from the surface or from nothing one can work with ("?" goes everywhere).
-    if (!mod && !event.altKey && !asksForShortcuts(event) && !plainKeysFree(event.target)) return
+    if (!mod && !event.altKey && !asksForShortcuts(event) && !plainKeysFree(event.target, event.key)) return
     if (key === ' ' && !mod) {
       event.preventDefault()
       setPanKey(true)
@@ -2636,6 +2675,12 @@ function Editor({
             onSelect={(ids) => {
               setSelection(ids)
               setOverview(false)
+              toSurface()
+            }}
+            onRemove={(one) => {
+              if (readOnly || previewing) return
+              const left = ops.remove(elements, [one])
+              if (left.length < elements.length) commitElements(left, selection.filter((chosenId) => chosenId !== one))
             }}
             onToggle={toggle}
             onMoveLayer={(one, index) => commitElements(ops.moveTo(elements, one, index))}
