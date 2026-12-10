@@ -104,7 +104,7 @@ import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, S
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
 import { Saver, type SaveState } from './saver'
-import { BEAT_MS, browserBeats, browserShelf, dropAll, KeptChanges, keptKey, offered, rescueChoice, sweep, type Kept } from './rescue'
+import { BEAT_MS, browserBeats, browserShelf, dropAll, goneWindows, KeptChanges, keptKey, offered, rescueChoice, sweep, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
 import { shortDate, versionTime } from './versions'
 import { Phone, PhoneOffline, PhoneSkeleton } from './Phone'
@@ -243,8 +243,12 @@ function Loader({ id }: { id: string }) {
       designsApi.read(id).then(
         (found) => {
           if (!alive) return
+          // A window of this browser that is gone may still hold the lock (it left without a network): it gives the
+          // lock up first, so this window edits and offers what that one kept. Only its own lock goes.
+          const freed = goneWindows(browserShelf, account, id, session).then((windows) => Promise.all(windows.map((window) => versionsApi.release(id, window))))
+          const waited = Promise.race([freed, new Promise((resolve) => window.setTimeout(resolve, 3000))]).catch(() => undefined)
           // Edit or only look; without an answer the window edits, saving takes the lock.
-          versionsApi.open(id, session).then(
+          void waited.then(() => versionsApi.open(id, session)).then(
             (state) => {
               if (!alive) return
               setLock(state)
@@ -409,6 +413,8 @@ function Editor({
   )
 
   const [history, setHistory] = useState<History>({ doc: design.document, past: [], future: [] })
+  // The document as the server gave it last (at the start, or read anew): kept changes go into it only unchanged.
+  const [serverDoc, setServerDoc] = useState(design.document)
   const doc = history.doc
   // "Im Design ändern" changes the format in the design itself: both follow the document.
   const unit = doc.format.unit
@@ -565,7 +571,15 @@ function Editor({
     useCallback(() => saverSnapshot(saver), [saver]),
   )
   // Gone after a crash: what waits stays in this browser and is offered at the next opening, nothing is sent.
-  useEffect(() => () => (crashedRef.current ? saver.crashed() : saver.dispose()), [saver, crashedRef])
+  // The lock ends after the last save has its answer, or that save would take it back for a window that is gone.
+  const lastSave = useRef<Promise<void>>(Promise.resolve())
+  useEffect(
+    () => () => {
+      if (crashedRef.current) saver.crashed()
+      else lastSave.current = saver.dispose()
+    },
+    [saver, crashedRef],
+  )
   useEffect(() => {
     if (firstLock.mode === 'view') saver.pause(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1641,7 +1655,7 @@ function Editor({
 
   const leave = async () => {
     await Promise.race([saver.flush(), new Promise((resolve) => window.setTimeout(resolve, 4000))])
-    if (!saver.pending()) void versionsApi.release(id, session)
+    // The lock ends when the workbench goes, after its last save.
     designsChanged()
     navigate(own ? '/' : '/shared')
   }
@@ -1649,16 +1663,33 @@ function Editor({
   // ---- The lock and versions -----------------------------------------------------------------------------
 
   /** Back to the server's state: after getting the design back from somebody else or losing changes to a copy. */
-  const reload = async () => {
+  const reload = async (): Promise<DesignFull | null> => {
     try {
       const found = await designsApi.read(id)
       setHistory({ doc: found.document, past: [], future: [] })
+      setServerDoc(found.document)
       docRef.current = found.document
       saver.rebase(found.revision)
       setPageIndex((index) => Math.min(index, found.document.pages.length - 1))
+      return found
     } catch {
       // The next sign of life tries again.
+      return null
     }
+  }
+
+  /** This window edits from now on ("Hier bearbeiten", or the lock came back): what a window that is gone kept is
+   * offered now, as at the start of a window that edits. */
+  const offerKept = async (server: DesignFull) => {
+    const found = await offered(browserShelf, account, id, session).catch(() => null)
+    if (!found) return
+    const choice = rescueChoice(found.kept, server)
+    if (choice === 'none') {
+      void browserShelf.delete(found.key)
+      return
+    }
+    setRescue({ ...found, choice })
+    setRescueAsk(true)
   }
 
   const lockRef = useRef(lock)
@@ -1683,7 +1714,8 @@ function Editor({
     }
     if (before.mode === 'view' && next.mode === 'edit') {
       saver.pause(false)
-      await reload()
+      const found = await reload()
+      if (found) void offerKept(found)
       const name = before.holder && !before.holder.same ? before.holder.name : ''
       if (name && !before.trashed_by) showToast(t('workbench.lock.done', { name }))
     }
@@ -1719,10 +1751,9 @@ function Editor({
   }, [id, session, beatEvery])
 
   useEffect(() => {
-    // Leaving the page ends the lock at once; with changes still waiting it ends by itself after 5 minutes.
-    const gone = () => {
-      if (!saver.pending()) void versionsApi.release(id, session)
-    }
+    // Leaving ends the lock, also with changes still waiting ("Trotzdem gehen", no network): they are kept in this
+    // browser and offered by the next window that edits, which must not find the lock held by one that is gone.
+    const gone = () => void versionsApi.release(id, session)
     mounted.set(session, (mounted.get(session) ?? 0) + 1)
     window.addEventListener('pagehide', gone)
     return () => {
@@ -1730,7 +1761,7 @@ function Editor({
       mounted.set(session, (mounted.get(session) ?? 1) - 1)
       // Only when the workbench is really gone, not when React mounts it a second time right away.
       window.setTimeout(() => {
-        if (!mounted.get(session)) gone()
+        if (!mounted.get(session)) void lastSave.current.then(gone)
       }, 0)
     }
   }, [id, session, saver])
@@ -1784,7 +1815,7 @@ function Editor({
    * it as a band; once the design was changed here, they only go into a copy. */
   const [rescueBusy, setRescueBusy] = useState(false)
   const [rescueAsk, setRescueAsk] = useState(true)
-  const rescueTakes = !!rescue && rescue.choice === 'take' && history.past.length === 0 && history.doc === design.document && !readOnly
+  const rescueTakes = !!rescue && rescue.choice === 'take' && history.past.length === 0 && history.doc === serverDoc && !readOnly
   const rescueText = rescue ? t(rescueTakes ? 'workbench.rescue.take' : 'workbench.rescue.copy', { time: versionTime(new Date(rescue.kept.at), new Date(), i18n.language, t, true) }) : ''
   const takeRescue = async () => {
     if (!rescue || rescueBusy) return

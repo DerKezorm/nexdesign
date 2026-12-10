@@ -35,6 +35,8 @@ export class Saver {
   private readonly onLost: (doc: DesignDocument, name: string) => void
   private paused = false
   private stopped = false
+  /** The save on its way, settled or not. */
+  private asking: Promise<unknown> = Promise.resolve()
   /** Set once something from Canva was pasted: every later save marks the design. */
   private source: 'canva' | undefined
   private readonly keeper: Keeper | null
@@ -69,10 +71,11 @@ export class Saver {
     if (!paused && this.waiting) this.schedule(0)
   }
 
-  dispose(): void {
+  /** The workbench goes; resolves once the last save has its answer (or none comes). */
+  dispose(): Promise<void> {
     window.removeEventListener('online', this.retry)
     window.clearTimeout(this.timer)
-    this.last()
+    return this.last()
   }
 
   /** The workbench could draw no more: what waits is kept in the browser (offered at the next opening, where it can
@@ -92,13 +95,15 @@ export class Saver {
   }
 
   /** The page goes away: what waits is kept in the browser and goes out once more, as far as the browser lets it. */
-  last(): void {
-    if (!this.waiting || !this.latest || this.stopped) return
+  last(): Promise<void> {
+    const settled = () => this.asking.then(() => undefined, () => undefined)
+    if (!this.waiting || !this.latest || this.stopped) return settled()
     this.keeper?.now()
-    if (this.sending || this.paused) return
+    if (this.sending || this.paused) return settled()
     // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive (a document too
     // large to outlive the page, say).
-    void designsApi.save(this.id, this.latest, this.session, this.revision, this.source, true).catch(() => undefined)
+    this.asking = designsApi.save(this.id, this.latest, this.session, this.revision, this.source, true)
+    return settled()
   }
 
   state(): SaveState {
@@ -172,7 +177,9 @@ export class Saver {
     this.sending = true
     this.emit()
     try {
-      const saved = await designsApi.save(this.id, doc, this.session, this.revision, this.source)
+      const asking = designsApi.save(this.id, doc, this.session, this.revision, this.source)
+      this.asking = asking
+      const saved = await asking
       this.revision = saved.revision
       this.waiting = Math.max(0, this.waiting - count)
       this.problem = null

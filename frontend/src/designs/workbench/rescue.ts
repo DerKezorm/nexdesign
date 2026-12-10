@@ -134,6 +134,12 @@ export async function offered(shelf: Shelf, account: number | null, design: stri
   return gone[0] ?? null
 }
 
+/** The windows of this browser that kept changes of a design and are gone (no sign of life any more). */
+export async function goneWindows(shelf: Shelf, account: number | null, design: string, self: string, beats: Beats = browserBeats): Promise<string[]> {
+  const found = await shelf.list(keptKey(account, design))
+  return [...new Set(found.map(({ key }) => windowOf(key)))].filter((window) => window && window !== self && !beats.alive(window))
+}
+
 /** JSON with sorted keys: two documents with the same content in another order are the same. */
 function stable(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`
