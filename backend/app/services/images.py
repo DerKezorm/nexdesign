@@ -1,8 +1,9 @@
 """Own images: uploading, "Meine Bilder", the versions a browser draws, deleting with "Rückgängig".
 
-* Allowed are JPG, PNG, WebP, HEIC and SVG up to 50 MB, told apart by their first bytes, not by the name. A file
-  that says it is one of them and cannot be opened is refused as broken; nothing half is ever stored, because a
-  row is written only after the whole file was read and checked.
+* Allowed are JPG, PNG, WebP, HEIC and SVG up to 50 MB (``NEXDESIGN_MAX_IMAGE_MB``) and 120 megapixels
+  (``NEXDESIGN_MAX_IMAGE_MEGAPIXELS``), told apart by their first bytes, not by the name. A file that says it is one
+  of them and cannot be opened is refused as broken; nothing half is ever stored, because a row is written only
+  after the whole file was read and checked.
 * A photo from the iPhone (HEIC, HDR) is turned upright and kept in plain colours: ``full`` holds it as JPG or
   PNG in full size for the export; the original stays as it came. Every image gets a version of at most 2048
   pixels for the workbench and a thumbnail for the list, both made again when missing (backups leave
@@ -29,6 +30,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from ..config import get_settings
 from ..errors import error
 from ..models import utcnow
 from ..models_media import DesignImage
@@ -36,13 +38,13 @@ from . import backup_hooks
 
 logger = logging.getLogger("nexdesign.images")
 
-MAX_BYTES = 50 * 1024 * 1024
+MAX_BYTES = get_settings().max_image_mb * 1024 * 1024
 DISPLAY_SIDE = 2048
 THUMB_SIDE = 320
 NAME_MAX = 255
 #: Large photos are fine (12,000 × 9,000), a decompression bomb is not: an image with more pixels is refused before
 #: it is decoded. A small PNG can say 20,000 × 20,000 and take gigabytes once drawn.
-MAX_PIXELS = 120_000_000
+MAX_PIXELS = get_settings().max_image_megapixels * 1_000_000
 #: Pillow's own wall stands behind ours (it warns above it and refuses above twice as much).
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
@@ -58,7 +60,8 @@ _HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b
 
 
 def refused(name: str) -> Exception:
-    return error("image_refused", "Only JPG, PNG, WebP, HEIC and SVG up to 50 MB.", 415, name=name)
+    return error("image_refused", f"Only JPG, PNG, WebP, HEIC and SVG up to {MAX_BYTES // (1024 * 1024)} MB.", 415,
+                 name=name, max_mb=MAX_BYTES // (1024 * 1024))
 
 
 def broken(name: str) -> Exception:

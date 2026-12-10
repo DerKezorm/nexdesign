@@ -14,6 +14,7 @@ from typing import Any
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
+from .config import get_settings
 from .services import logs
 
 logger = logging.getLogger("nexdesign.api")
@@ -185,23 +186,30 @@ PROGRAM_PATHS = frozenset({"/api/mcp", "/api/oauth/register", "/api/oauth/token"
                            "/api/connect/token", "/api/connect/revoke", "/api/connect/retire"})
 #: Largest body an ordinary request may carry.
 MAX_BODY = 16 * 1024 * 1024
+_MB = 1024 * 1024
+_IMAGE = get_settings().max_image_mb * _MB
+_DESIGN = get_settings().max_design_mb * _MB
 #: Where a larger body is expected, with its own limit checked while streaming. An upload's limit is the operator's
 #: setting, checked by the route while the file arrives; this is only the ceiling above every setting.
 #: Features with uploads add their paths here.
 LARGE_BODIES: dict[str, int] = {
+    # An image into "Meine Bilder"; the route stops at the image limit itself and says it.
+    "/api/images": _IMAGE + _MB,
     # A backup uploaded through the shared module sicherung (Settings, Storage and backups).
     "/api/server/storage/backups/upload": 64 * 1024**3,
     # A .nexdesign file; the route stops at 500 MB itself.
     "/api/files/open": 501 * 1024**2,
     # A design from a template with images sent along as base64: a 50 MB image and some room. MCP
     # stops at its own limit (64 MB, ``services/mcp.py``).
-    "/api/v1/designs": 70 * 1024**2,
+    "/api/v1/designs": max(70 * _MB, _IMAGE * 4 // 3 + 4 * _MB),
     "/api/mcp": 64 * 1024**2,
 }
 #: The same for paths with an id in them.
 LARGE_BODY_PATTERNS: tuple[tuple[re.Pattern[str], int], ...] = (
     # A font file into a brand set; the route stops at 20 MB itself and says why.
     (re.compile(r"^/api/brands/[^/]{1,32}/fonts$"), 21 * 1024**2),
+    # The document of a design from the workbench (saved, copied, adapted), when its limit is set above the ordinary.
+    (re.compile(r"^/api/designs/[^/]{1,32}/(document|copy|adapt)$"), max(MAX_BODY, _DESIGN + _MB)),
 )
 
 

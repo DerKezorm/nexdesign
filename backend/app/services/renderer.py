@@ -49,9 +49,9 @@ logger = logging.getLogger("nexdesign.render")
 #: The made-up origin the built page is served under inside the server's browser; nothing ever resolves it.
 ORIGIN = "http://render.nexdesign.invalid"
 #: Seconds without a job after which the browser ends.
-IDLE_SECONDS = 120
-#: The longest a job may take (a large print PDF of many pages takes a while).
-JOB_SECONDS = 180
+IDLE_SECONDS = get_settings().render_idle_seconds
+#: The longest a job may take, waiting in line included (a large print PDF of many pages takes a while).
+JOB_SECONDS = get_settings().render_timeout_seconds
 #: How many jobs one page serves before it is opened anew (its caches of fonts and images grow).
 PAGE_JOBS = 200
 #: The kinds of files a program may ask for.

@@ -33,6 +33,11 @@ BOUNDS = {
     "argon2_time": (1, 20),
     "argon2_memory_kib": (1024, 4 * 1024 * 1024),
     "argon2_parallelism": (1, 16),
+    "max_image_mb": (1, 1024),
+    "max_image_megapixels": (1, 1000),
+    "max_design_mb": (1, 256),
+    "render_timeout_seconds": (10, 3600),
+    "render_idle_seconds": (10, 86400),
 }
 _COOKIE_SUFFIX = re.compile(r"^[A-Za-z0-9_]{0,32}$")
 #: An app of Apple's: the developer's prefix (ten letters and digits), a dot, the bundle id.
@@ -101,6 +106,16 @@ class Settings(BaseSettings):
     #: Addresses or networks the operator's settings may be changed from, comma separated (e.g. 192.168.0.0/16).
     #: Empty: from anywhere. Behind a reverse proxy only with ``trusted_proxies`` set.
     operator_networks: str = ""
+    #: The largest image file taken in (upload, a design over the API, a .nexdesign file), in MB.
+    max_image_mb: int = 50
+    #: The most pixels an image may have, in millions; more is refused before it is decoded.
+    max_image_megapixels: int = 120
+    #: The largest document of one design, in MB of JSON.
+    max_design_mb: int = 8
+    #: The longest the server's browser may draw for one export or picture, waiting in line included, in seconds.
+    render_timeout_seconds: int = 180
+    #: The server's browser ends after this many seconds without a job.
+    render_idle_seconds: int = 120
     @field_validator("data_dir", "frontend_dist", "locales_dir")
     @classmethod
     def _relative_to_project(cls, value: Path | None) -> Path | None:

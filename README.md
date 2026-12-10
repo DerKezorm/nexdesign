@@ -124,12 +124,21 @@ docker exec -u nexdesign nexdesign python -m app.emergency reset-link <username 
 | `NEXDESIGN_COOKIE_SUFFIX` | Keeps the sign-ins of two instances on one host apart. |
 | `NEXDESIGN_PORT` | The port inside the container (8000). Only for host networking, where it is the port on the host. |
 | `NEXDESIGN_API_DOCS` | `true` serves `/api/docs` and `/api/openapi.json`. |
+| `NEXDESIGN_MAX_IMAGE_MB` | The largest image file taken in (upload, API, `.nexdesign` file), in MB (50). |
+| `NEXDESIGN_MAX_IMAGE_MEGAPIXELS` | The most pixels an image may have, in millions (120); a larger one is refused before it is decoded. |
+| `NEXDESIGN_MAX_DESIGN_MB` | The largest document of one design, in MB (8). |
+| `NEXDESIGN_RENDER_TIMEOUT_SECONDS` | The longest the server's own browser may draw one export or picture for the API, MCP and the other apps, waiting in line included (180). |
+| `NEXDESIGN_RENDER_IDLE_SECONDS` | The server's own browser ends after this many seconds without work (120). |
 | `TZ` | The server's time zone; backups run in it. |
 | `PUID`, `PGID` | Who owns the files in the data folder. |
 
 Photo services, AI providers, sign-in providers, the mail server and connections to Immich and the other nex apps are
 set up in the interface. A variable with a wrong value stops the start with a line in the log that names it and the
 values it takes. So does a data folder that is missing or that nexdesign cannot write to.
+
+`GET /api/health` answers 503 with `problems` when the database does not answer or the data folder is full (less than
+200 MB free), and names `storage_nearly_full` under `warnings` below 1 GB. The container's health check and a monitor
+such as Uptime Kuma see it in the status code.
 
 ## Development
 

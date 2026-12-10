@@ -3,10 +3,13 @@ from __future__ import annotations
 import logging
 import time
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 from pydantic import BaseModel, Field
+from sqlalchemy import text
 
 from .. import __version__
+from ..config import get_settings
+from ..services import storage
 
 router = APIRouter(prefix="/api/health", tags=["health"])
 logger = logging.getLogger("nexdesign.clock")
@@ -23,10 +26,43 @@ class BrowserClockIn(BaseModel):
     now: int = Field(ge=0, le=10**14)
 
 
-@router.get("", summary="Is nexdesign running?")
-def health() -> dict[str, str]:
+def _problems() -> tuple[list[str], list[str]]:
+    """What keeps nexdesign from working (the database does not answer, the data folder is full) and what the operator
+    should see to soon (the data folder nearly full)."""
+    from ..db import SessionLocal
+
+    problems: list[str] = []
+    warnings: list[str] = []
+    try:
+        with SessionLocal() as db:
+            db.execute(text("SELECT count(*) FROM settings")).scalar()
+    except Exception as exc:  # noqa: BLE001  (whatever it is, the database does not answer)
+        logger.error("The health check found the database not answering: %s", type(exc).__name__)
+        problems.append("database")
+    try:
+        room = storage.space(get_settings().data_dir)
+    except OSError:
+        problems.append("storage")
+    else:
+        if room.full:
+            problems.append("storage_full")
+        elif room.nearly_full:
+            warnings.append("storage_nearly_full")
+    return problems, warnings
+
+
+@router.get("", summary="Is nexdesign running? 503 when the database does not answer or the data folder is full")
+def health(response: Response) -> dict[str, object]:
     # ``app`` tells an app that nexdesign answers at this address.
-    return {"status": "ok", "app": "nexdesign", "version": __version__}
+    problems, warnings = _problems()
+    found: dict[str, object] = {"status": "error" if problems else "ok", "app": "nexdesign", "version": __version__}
+    if problems:
+        # A monitor (the container's health check, Uptime Kuma) sees it in the status code.
+        response.status_code = 503
+        found["problems"] = problems
+    if warnings:
+        found["warnings"] = warnings
+    return found
 
 
 @router.get("/clock", summary="The server's time in milliseconds")

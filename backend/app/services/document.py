@@ -29,13 +29,14 @@ import secrets
 from copy import deepcopy
 from typing import Any
 
+from ..config import get_settings
 from ..errors import error
 
 SCHEMA = 1
 #: The most pages a design has.
 MAX_PAGES = 100
 #: The most bytes a stored document takes; far above anything a person makes by hand (500 elements a page).
-MAX_BYTES = 8 * 1024 * 1024
+MAX_BYTES = get_settings().max_design_mb * 1024 * 1024
 #: Groups inside groups, at most this deep.
 MAX_DEPTH = 24
 #: The most elements a tile's preview keeps of the first page.
