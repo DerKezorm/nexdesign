@@ -305,7 +305,7 @@ export function AiSide({
             <span className="text-[12.5px] text-mist-500">{t('aiTexts.fillText')}</span>
             <textarea
               aria-label={t('aiTexts.description')}
-              className="h-16 resize-none rounded-[9px] border-[1.5px] border-ink-600 bg-ink-850 p-2 text-[13px] text-mist-100 outline-none focus:border-accent-500"
+              className="h-16 resize-none rounded-[9px] border-[1.5px] border-ink-600 bg-ink-850 p-2 text-[13px] text-mist-100 outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo"
               value={description}
               maxLength={1000}
               onChange={(event) => setDescription(event.target.value)}

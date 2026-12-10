@@ -222,7 +222,7 @@ function Composer({ label, initial = '', focus, busy, small, onSend, onCancel, t
       </span>
       <textarea
         ref={field}
-        className={(small ? 'min-h-[56px]' : 'min-h-[72px]') + ' resize-y rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 py-2 text-[13px] leading-[1.45] text-mist-100 outline-none placeholder:text-mist-600 focus:border-accent-500'}
+        className={(small ? 'min-h-[56px]' : 'min-h-[72px]') + ' resize-y rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 py-2 text-[13px] leading-[1.45] text-mist-100 outline-none placeholder:text-mist-600 focus:border-focus focus:ring-3 focus:ring-focus-halo'}
         placeholder={t('comments.hint')}
         value={text}
         maxLength={COMMENT_MOST}

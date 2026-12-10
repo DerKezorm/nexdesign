@@ -110,7 +110,7 @@ export function FindSide({ doc, readOnly, focus, onShow, onReplace, onClose }: P
         {!readOnly && (
           <>
             <input
-              className="h-10 min-w-0 rounded-[10px] border border-ink-700 bg-ink-850 px-3 text-sm text-mist-100 outline-none placeholder:text-mist-500 focus:border-accent-500"
+              className="h-10 min-w-0 rounded-[10px] border border-ink-700 bg-ink-850 px-3 text-sm text-mist-100 outline-none placeholder:text-mist-500 focus:border-focus focus:ring-3 focus:ring-focus-halo"
               aria-label={t('find.replace')}
               placeholder={t('find.replace')}
               value={replacement}

@@ -235,7 +235,7 @@ export function FormatDialog({
           void create({ kind: 'format', format })
         }}
         data-testid={testId}
-        className="group min-w-0 rounded-[14px] p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+        className="group min-w-0 rounded-[14px] p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
         <span className="relative block">
           <FormatPicture
@@ -430,7 +430,7 @@ export function FormatDialog({
                     aria-label={t('designs.reformat.ownTick')}
                     title={t('designs.reformat.ownTick')}
                     onClick={() => setOwnTicked((now) => !now)}
-                    className="relative rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                    className="relative rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     data-testid="own-tick"
                   >
                     <FormatPicture

@@ -153,7 +153,7 @@ export function Phone({ design, doc }: { design: DesignFull; doc: DesignDocument
         </button>
       </header>
       <main
-        className="flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden p-4 select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500"
+        className="flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden p-4 select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
         {...gestures.handlers}
         tabIndex={0}
         aria-label={doc.pages.length > 1 ? t('workbench.view.page', { n: at + 1, m: doc.pages.length }) : design.name}

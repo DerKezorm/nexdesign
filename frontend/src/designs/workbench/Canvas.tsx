@@ -37,6 +37,11 @@ const GUIDE = '#06b6d4'
 const MARGIN = '#8b5cf6'
 const BLEED = '#ef4444'
 const SPACING = '#ec4899'
+/** The ground of the distance labels: white text on it reads at 6:1. */
+const SPACING_LABEL = '#be185d'
+/** The dark edge under every lime frame and handle: on a light photo the lime alone is 2:1, the edge 17:1; on a dark one
+ * the lime carries. Some part of the frame reads at 3:1 on any ground. */
+const RIM = '#14141a'
 
 const DRAW: DrawOptions = { quality: 'display', editing: true }
 
@@ -205,6 +210,8 @@ export function Canvas({
   const box = useRef<HTMLDivElement>(null)
   const stage = useRef<Konva.Stage>(null)
   const transformer = useRef<Konva.Transformer>(null)
+  /** A second frame under the transformer's, wider and dark: the selection's double frame. */
+  const rim = useRef<Konva.Transformer>(null)
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null)
   const [guides, setGuides] = useState<{ vertical: number[]; horizontal: number[] }>({ vertical: [], horizontal: [] })
   const [marquee, setMarquee] = useState<Marquee | null>(null)
@@ -289,6 +296,7 @@ export function Canvas({
     const st = stage.current
     if (!tr || !st) return
     const nodes = handledKey ? handledKey.split(',').map((id) => st.findOne('#' + id)).filter((node): node is Konva.Node => !!node) : []
+    rim.current?.nodes(nodes)
     tr.nodes(nodes)
     tr.getLayer()?.batchDraw()
   }, [handledKey, elements])
@@ -816,6 +824,21 @@ export function Canvas({
             ))}
             {outlined.map((element) => (
               <Rect
+                key={`rim${element.id}`}
+                listening={false}
+                x={element.x + element.width / 2}
+                y={element.y + element.height / 2}
+                offsetX={element.width / 2}
+                offsetY={element.height / 2}
+                width={element.width}
+                height={element.height}
+                rotation={element.rotation || 0}
+                stroke={RIM}
+                strokeWidth={3.5 / scale}
+              />
+            ))}
+            {outlined.map((element) => (
+              <Rect
                 key={element.id}
                 listening={false}
                 x={element.x + element.width / 2}
@@ -865,13 +888,14 @@ export function Canvas({
               />
             )}
           </Group>
+          <Transformer ref={rim} listening={false} borderStroke={RIM} borderStrokeWidth={3.5} enabledAnchors={[]} resizeEnabled={false} rotateEnabled={false} ignoreStroke flipEnabled={false} />
           <Transformer
             ref={transformer}
             borderStroke={ACCENT}
             borderStrokeWidth={1.5}
-            anchorStroke={ACCENT}
-            anchorStrokeWidth={2}
-            anchorFill="#ffffff"
+            anchorStroke={RIM}
+            anchorStrokeWidth={1.5}
+            anchorFill={ACCENT}
             anchorSize={anchor}
             anchorCornerRadius={3}
             rotateAnchorOffset={coarse ? 48 : 40}
@@ -894,7 +918,7 @@ export function Canvas({
         <div
           key={`gap${index}`}
           className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-md px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white tabular-nums"
-          style={{ left: view.x + ((gap.x1 + gap.x2) / 2) * scale, top: view.y + ((gap.y1 + gap.y2) / 2) * scale, background: SPACING }}
+          style={{ left: view.x + ((gap.x1 + gap.x2) / 2) * scale, top: view.y + ((gap.y1 + gap.y2) / 2) * scale, background: SPACING_LABEL }}
           data-testid="spacing-label"
         >
           {shown(toUnit(gap.length, unit), i18n.language)}

@@ -24,6 +24,9 @@
   --color-accent-600: #93d42a;
   --color-accent-700: #a3e635;
   --color-accent-wash: rgb(163 230 53 / 0.14);
+  /* Focus: a ring or an edge in this colour, with a soft halo around fields. */
+  --color-focus: #a3e635;
+  --color-focus-halo: rgb(163 230 53 / 0.3);
   --color-highlight: rgb(163 230 53 / 0.3);
   --color-progress: #a3e635;
 
@@ -69,6 +72,9 @@
   --color-accent-600: #74b313;
   --color-accent-700: #84cc16;
   --color-accent-wash: rgb(132 204 22 / 0.14);
+  /* Lime itself is 2:1 on white; the focus takes the deep lime, 5:1 on white and on light photos. */
+  --color-focus: #4d7c0f;
+  --color-focus-halo: rgb(132 204 22 / 0.4);
   --color-highlight: rgb(132 204 22 / 0.3);
   --color-progress: #84cc16;
 
@@ -139,7 +145,7 @@
   }
 
   :focus-visible {
-    @apply outline-accent-600 outline-2 outline-offset-2;
+    @apply outline-focus outline-2 outline-offset-2;
   }
 
   ::selection {
@@ -188,12 +194,12 @@
 
   /* A field: 40 px, 9 px corners, honey edge and ring in focus. */
   .nn-field {
-    @apply h-10 w-full border border-edge bg-ink-900 px-3 text-sm text-mist-100 placeholder:text-mist-600 focus:border-accent-700 focus:outline-none;
+    @apply h-10 w-full border border-edge bg-ink-900 px-3 text-sm text-mist-100 placeholder:text-mist-600 focus:border-focus focus:outline-none;
     border-radius: var(--radius-button);
   }
 
   .nn-field:focus {
-    box-shadow: 0 0 0 3px rgb(138 79 125 / 0.28);
+    box-shadow: 0 0 0 3px var(--color-focus-halo);
   }
 
   /* A locked button stays grey in every state: each variant's hover is `not-disabled:hover:` (not `enabled:`, the
@@ -347,4 +353,13 @@
   100% {
     box-shadow: 0 0 0 2px transparent;
   }
+}
+
+/* The kit's own focus rings and its search field take the focus colour too. Outside any layer, so it wins over the
+   utilities, without touching the kit. */
+:focus-visible {
+  outline-color: var(--color-focus);
+}
+[class*='focus-within:border-[var(--nexui-accent)]']:focus-within {
+  border-color: var(--color-focus);
 }

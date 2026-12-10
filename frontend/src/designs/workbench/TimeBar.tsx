@@ -79,7 +79,7 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
         aria-valuemax={which === 'start' ? tenth(end - BAR_STEP) : page}
         aria-valuenow={value}
         aria-valuetext={`${number(value)} s`}
-        className="absolute top-1/2 z-10 h-5 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none rounded-[4px] border-2 border-accent-500 bg-ink-900 outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+        className="absolute top-1/2 z-10 h-5 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none rounded-[4px] border-2 border-accent-500 bg-ink-900 outline-none focus-visible:ring-2 focus-visible:ring-focus"
         style={{ left: at(value) }}
         onPointerDown={down(which)}
         onPointerMove={move}

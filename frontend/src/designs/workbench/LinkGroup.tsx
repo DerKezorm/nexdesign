@@ -24,7 +24,7 @@ export function LinkGroup({ element, pages, onChange }: { element: Element; page
   return (
     <Group title={t('present.link.title')} testId="link-group">
       <input
-        className={'h-9 rounded-[8px] border bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 ' + (wrong ? 'border-bad-500' : 'border-ink-700 focus:border-accent-500')}
+        className={'h-9 rounded-[8px] border bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 ' + (wrong ? 'border-bad-500' : 'border-ink-700 focus:border-focus focus:ring-3 focus:ring-focus-halo')}
         value={input ?? shown}
         placeholder={t('present.link.placeholder')}
         aria-label={t('present.link.title')}

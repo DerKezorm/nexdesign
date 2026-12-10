@@ -53,7 +53,7 @@ export function NumberField({
   return (
     <label className="flex min-w-0 flex-col gap-1">
       <span className="truncate text-[11.5px] font-semibold text-mist-500">{label}</span>
-      <span className="flex h-9 items-center rounded-[8px] border border-ink-700 bg-ink-850 pr-2 focus-within:border-accent-500">
+      <span className="flex h-9 items-center rounded-[8px] border border-ink-700 bg-ink-850 pr-2 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus-halo">
         <input
           className="h-full min-w-0 flex-1 bg-transparent pl-2.5 text-[13px] text-mist-100 tabular-nums outline-none"
           inputMode="decimal"
@@ -254,7 +254,7 @@ export function ColorInput({ value, onChange, label, testId }: { value: string; 
         />
       </label>
       <input
-        className="h-8 min-w-0 flex-1 rounded-[8px] border border-ink-700 bg-ink-850 px-2 text-[12.5px] text-mist-100 outline-none focus:border-accent-500"
+        className="h-8 min-w-0 flex-1 rounded-[8px] border border-ink-700 bg-ink-850 px-2 text-[12.5px] text-mist-100 outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo"
         aria-label={label}
         value={code ?? name(own)}
         onFocus={(event) => {
@@ -460,7 +460,7 @@ function OwnCode({ value, onChange, testId }: { value: string; onChange: (color:
     <label className="flex items-center gap-2">
       <span className="shrink-0 text-[12px] text-mist-400">{t('workbench.paint.code')}</span>
       <input
-        className="h-8 min-w-0 flex-1 rounded-[8px] border border-ink-700 bg-ink-850 px-2 text-[12.5px] text-mist-100 uppercase outline-none focus:border-accent-500"
+        className="h-8 min-w-0 flex-1 rounded-[8px] border border-ink-700 bg-ink-850 px-2 text-[12.5px] text-mist-100 uppercase outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo"
         value={code ?? value.toUpperCase()}
         placeholder="#RRGGBB"
         onFocus={(event) => {

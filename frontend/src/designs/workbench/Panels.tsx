@@ -101,7 +101,7 @@ function NotesField({ value, onCommit }: { value: string; onCommit: (notes: stri
     <label className="flex flex-col gap-1.5">
       <span className={GROUP_LABEL}>{t('edit.notes.title')}</span>
       <textarea
-        className="min-h-[96px] resize-y rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 py-2 text-[13px] leading-[1.45] text-mist-100 outline-none placeholder:text-mist-600 focus:border-accent-500"
+        className="min-h-[96px] resize-y rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 py-2 text-[13px] leading-[1.45] text-mist-100 outline-none placeholder:text-mist-600 focus:border-focus focus:ring-3 focus:ring-focus-halo"
         placeholder={t('edit.notes.hint')}
         value={draft ?? value}
         maxLength={5000}

@@ -235,7 +235,7 @@ export function LettersGroup({ element, onChange }: { element: Element; onChange
   return (
     <Group title={t('elements.letters.title')} testId="frame-letters">
       <input
-        className="h-9 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none focus:border-accent-500"
+        className="h-9 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo"
         value={draft ?? current.letters}
         maxLength={LETTERS_MAX * 2}
         aria-label={t('elements.letters.title')}
@@ -535,7 +535,7 @@ export function QrProps({ element, elements, colors, onChange }: { element: Elem
       <label className="flex flex-col gap-1">
         <span className="text-[11.5px] font-semibold text-mist-500">{t('workbench.qr.link')}</span>
         <input
-          className="h-9 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none focus:border-accent-500"
+          className="h-9 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo"
           value={input ?? current}
           onChange={(event) => setInput(event.target.value)}
           onBlur={() => {

@@ -177,7 +177,7 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
     onFavorite && design.favorite !== undefined ? <FavoriteStar kind="design" id={design.id} name={design.name} on={design.favorite} onChange={(on) => onFavorite(design, on)} /> : null
   if (view === 'list') {
     return (
-      <div {...common} className="flex cursor-pointer items-center gap-3 border-b border-ink-700 px-2 py-2 hover:bg-ink-850 focus-visible:outline-2 focus-visible:outline-accent-500">
+      <div {...common} className="flex cursor-pointer items-center gap-3 border-b border-ink-700 px-2 py-2 hover:bg-ink-850 focus-visible:outline-2 focus-visible:outline-focus">
         <Thumb design={design} className="h-11 w-16 shrink-0 rounded-md" />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13.5px] font-semibold text-mist-100" title={design.name}>
@@ -192,7 +192,7 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
     )
   }
   return (
-    <div {...common} className="nn-card group cursor-pointer overflow-hidden hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-accent-500">
+    <div {...common} className="nn-card group cursor-pointer overflow-hidden hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-focus">
       <Thumb design={design} className="h-[120px]" />
       <div className="flex items-start gap-1 px-3 py-2.5">
         <div className="min-w-0 flex-1">

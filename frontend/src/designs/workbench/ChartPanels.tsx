@@ -71,7 +71,7 @@ export function IconProps({ element, elements, colors, onChange }: { element: El
   )
 }
 
-const CELL = 'h-7 min-w-0 w-full rounded-[6px] border border-ink-700 bg-ink-850 px-1.5 text-[12px] text-mist-100 outline-none focus:border-accent-500'
+const CELL = 'h-7 min-w-0 w-full rounded-[6px] border border-ink-700 bg-ink-850 px-1.5 text-[12px] text-mist-100 outline-none focus:border-focus focus:ring-3 focus:ring-focus-halo'
 
 type Unit = { prefix: string; suffix: string } | null
 
@@ -357,7 +357,7 @@ function UnitField({ label, value, placeholder, onCommit, testId }: { label: str
     <label className="flex min-w-0 flex-col gap-1">
       <span className="text-[11.5px] font-semibold text-mist-500">{label}</span>
       <input
-        className="h-9 min-w-0 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 focus:border-accent-500"
+        className="h-9 min-w-0 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 focus:border-focus focus:ring-3 focus:ring-focus-halo"
         value={text}
         maxLength={MAX_UNIT}
         placeholder={placeholder}

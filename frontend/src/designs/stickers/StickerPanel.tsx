@@ -75,7 +75,7 @@ export function StickerProps({ element, elements, colors, onChange }: { element:
               if (event.key === 'Enter') commitWord()
               if (event.key === 'Escape') setTyped(word)
             }}
-            className="h-9 min-w-0 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 focus:border-accent-500"
+            className="h-9 min-w-0 rounded-[8px] border border-ink-700 bg-ink-850 px-2.5 text-[13px] text-mist-100 outline-none placeholder:text-mist-600 focus:border-focus focus:ring-3 focus:ring-focus-halo"
             data-testid="sticker-word-input"
           />
         </Group>
