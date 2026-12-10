@@ -284,11 +284,11 @@
     "areas": {
       "services": {
         "title": "Services",
-        "text": ""
+        "text": "Stock photos for every account, and whether the server reaches the internet."
       },
       "ai": {
         "title": "AI",
-        "text": ""
+        "text": "Whether you use AI for your texts, with which service, and what went out."
       }
     },
     "features": "Features for every account",

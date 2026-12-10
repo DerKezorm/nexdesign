@@ -284,11 +284,11 @@
     "areas": {
       "services": {
         "title": "Dienste",
-        "text": ""
+        "text": "Stockfotos für alle Konten und ob der Server ins Internet kommt."
       },
       "ai": {
         "title": "KI",
-        "text": ""
+        "text": "Ob du KI für deine Texte nutzt, mit welchem Dienst, und was dabei hinausging."
       }
     },
     "features": "Funktionen für alle Konten",

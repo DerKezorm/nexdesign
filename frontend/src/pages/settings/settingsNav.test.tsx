@@ -163,6 +163,15 @@ describe('the navigation of the settings', () => {
     await settle()
     expect($('settings-nav-services')!.textContent).toBe('Dienste')
   })
+
+  it('nexdesign\'s own areas say in a line what they hold, like the others', async () => {
+    for (const language of ['de', 'en']) {
+      const words = i18n.getResourceBundle(language, 'translation').settings.areas as Record<string, { text: string }>
+      for (const slug of ['services', 'ai']) expect([language, slug, words[slug].text.length > 20]).toEqual([language, slug, true])
+    }
+    await open('/settings/services')
+    expect(box.textContent).toContain('Stock photos for every account')
+  })
 })
 
 describe('every card in its area', () => {
