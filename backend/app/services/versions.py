@@ -20,7 +20,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from ..errors import error
@@ -170,31 +170,39 @@ def snapshot(db: Session, row: Design) -> DesignVersion | None:
     return version
 
 
+def _hold(db: Session, design_id: str) -> None:
+    """The database's write lock, taken before the lock of the workbench and the revision are read: two saves of one
+    design (or a save and a restore) then run one after the other, never both on the same state. Whatever the
+    request's session still had open ends first, so the next statement starts a transaction that writes."""
+    db.commit()
+    db.execute(update(Design).where(Design.id == design_id).values(revision=Design.revision))
+
+
 def _guard(db: Session, row: Design, me: AccountRow, session: str, base: int | None, now: datetime) -> None:
     lock = db.get(DesignLock, row.id)
     if lock is not None and lock.session != session and _active(lock, now):
         raise error("design_locked", "Somebody else edits this design right now.", 423, name=lock.name)
-    if base is not None and row.revision != base and row.edited_session and row.edited_session != session:
+    # Changes that start from an older revision overwrite nobody's work only when this window made the newer ones.
+    if base is not None and row.revision != base and row.edited_session != session:
         raise error("design_changed", "Somebody else changed this design meanwhile.", 409, name=row.edited_name)
     _take(db, row, me, session, now, lock)
 
 
-def save(db: Session, me: AccountRow, design_id: str, doc: Any, session: str | None, base: int | None,
+def save(db: Session, me: AccountRow, design_id: str, doc: Any, session: str, base: int,
          source: str | None = None) -> Design:
-    """Saving from the workbench: with the window's lock, a version where a session begins."""
+    """Saving from the workbench: only from the window with the lock and on the revision it last saw; a version
+    where a session begins."""
+    session = _session(session)
+    _hold(db, design_id)
     row, _level = designs.reach(db, me.id, design_id, "edit", live=False)
     now = datetime.now(UTC)
-    if session:
-        session = _session(session)
-        _guard(db, row, me, session, base, now)
-        new_session = row.edited_session != session or _aware(row.updated_at) < now - PAUSE
-    else:
-        new_session = _aware(row.updated_at) < now - PAUSE
+    _guard(db, row, me, session, base, now)
+    new_session = row.edited_session != session or _aware(row.updated_at) < now - PAUSE
     if new_session and row.revision > 1:
         snapshot(db, row)
     row.edited_by = me.id
     row.edited_name = me.shown_name
-    row.edited_session = session or ""
+    row.edited_session = session
     return designs.save_document(db, me.id, design_id, doc, source)
 
 
@@ -236,6 +244,7 @@ def read(db: Session, me: AccountRow, design_id: str, version_id: str) -> dict[s
 def restore(db: Session, me: AccountRow, design_id: str, version_id: str, session: str) -> Design:
     """"Diese Fassung zurückholen": the current state stays as a version; twice is once."""
     session = _session(session)
+    _hold(db, design_id)
     row, _level = designs.reach(db, me.id, design_id, "edit")
     version = _version(db, row, version_id)
     now = datetime.now(UTC)

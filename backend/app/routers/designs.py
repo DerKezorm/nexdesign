@@ -63,9 +63,10 @@ class CopyIn(BaseModel):
 
 class DocumentIn(BaseModel):
     document: dict[str, Any]
-    #: The window that saves and the revision its changes start from.
-    session: str | None = Field(default=None, max_length=64)
-    base_revision: int | None = None
+    #: The window that saves and the revision its changes start from; both needed, so that a save never passes the
+    #: lock of another window or overwrites a change it did not see.
+    session: str = Field(min_length=1, max_length=64)
+    base_revision: int = Field(ge=0)
     #: "canva" once something from Canva was pasted; the mark stays for good.
     source: Literal["canva"] | None = None
 

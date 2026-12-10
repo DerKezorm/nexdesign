@@ -179,6 +179,17 @@ def new_client(account: Account | None = None) -> TestClient:
     return client
 
 
+#: The window the tests save from.
+TEST_WINDOW = "tests-window"
+
+
+def save(client: TestClient, design_id: str, doc: dict, base: int | None = None, **extra: object):
+    """Saves ``doc`` as the workbench does: from one window, on the revision the design has now (or ``base``)."""
+    revision = client.get(f"/api/designs/{design_id}").json().get("revision", 0) if base is None else base
+    return client.put(f"/api/designs/{design_id}/document",
+                      json={"document": doc, "session": TEST_WINDOW, "base_revision": revision, **extra})
+
+
 def _operator(client: TestClient) -> Account:
     with SessionLocal() as db:
         row = db.query(Account).filter_by(name="tester").one_or_none()

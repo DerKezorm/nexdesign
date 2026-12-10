@@ -18,7 +18,7 @@ from app.db import SessionLocal
 from app.models import Account, utcnow
 from app.models_brands import BrandSet
 from app.services import brands
-from tests.conftest import PASSWORD, make_account, new_client
+from tests.conftest import PASSWORD, make_account, new_client, save
 
 
 def font_file(family: str = "VereinSans", style: str = "Regular", weight: int = 400, italic: bool = False, *,
@@ -85,7 +85,7 @@ def _design_with(client: TestClient, family: str, color: str, image: str) -> str
          "text": "Sommerfest", "font": family, "size": 24, "color": color},
         {"id": "i1", "type": "image", "x": 10, "y": 80, "width": 100, "height": 80, "rotation": 0, "image": image},
     ]
-    saved = client.put(f"/api/designs/{made['id']}/document", json={"document": doc})
+    saved = save(client, made['id'], doc)
     assert saved.status_code == 200, saved.text
     return made["id"]
 

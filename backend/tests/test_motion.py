@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 from app.models import Account
+from tests.conftest import save
 
 
 def test_page_duration_and_animation_fields_survive_saving_and_copying(client: TestClient,
@@ -19,7 +20,7 @@ def test_page_duration_and_animation_fields_survive_saving_and_copying(client: T
     page["transition"] = {"kind": "line", "speed": "normal", "direction": "left"}
     page["elements"] = [{"id": "e1", "type": "shape", "x": 10, "y": 10, "width": 100, "height": 100, "rotation": 0,
                          "opacity": 1, "animation": animation}]
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     saved = client.get(f"/api/designs/{made['id']}").json()["document"]["pages"][0]
     assert saved["duration"] == 6.5
     assert saved["transition"] == {"kind": "line", "speed": "normal", "direction": "left"}

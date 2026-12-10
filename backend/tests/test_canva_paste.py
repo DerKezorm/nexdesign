@@ -10,6 +10,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from app.models import Account
+from tests.conftest import save
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "src" / "designs" / "workbench"
 
@@ -21,22 +22,22 @@ def _design(client: TestClient) -> tuple[str, dict]:
 
 def test_pasting_from_canva_marks_the_design_for_good(client: TestClient, operator: Account) -> None:
     design_id, doc = _design(client)
-    plain = client.put(f"/api/designs/{design_id}/document", json={"document": doc})
+    plain = save(client, design_id, doc)
     assert plain.status_code == 200 and not plain.json()["source"]
-    marked = client.put(f"/api/designs/{design_id}/document", json={"document": doc, "source": "canva"})
+    marked = save(client, design_id, doc, source="canva")
     assert marked.status_code == 200 and marked.json()["source"] == "canva"
     # The mark stays when everything from Canva is gone again.
     doc["pages"][0]["elements"] = []
-    again = client.put(f"/api/designs/{design_id}/document", json={"document": doc})
+    again = save(client, design_id, doc)
     assert again.json()["source"] == "canva"
     assert client.get(f"/api/designs/{design_id}").json()["source"] == "canva"
     # Only "canva" is a source a save can set.
-    assert client.put(f"/api/designs/{design_id}/document", json={"document": doc, "source": "other"}).status_code == 422
+    assert save(client, design_id, doc, source="other").status_code == 422
 
 
 def test_a_copy_keeps_the_mark(client: TestClient, operator: Account) -> None:
     design_id, doc = _design(client)
-    client.put(f"/api/designs/{design_id}/document", json={"document": doc, "source": "canva"})
+    save(client, design_id, doc, source="canva")
     copy = client.post(f"/api/designs/{design_id}/copy", json={"name": "Kopie"}).json()
     assert client.get(f"/api/designs/{copy['id']}").json()["source"] == "canva"
 

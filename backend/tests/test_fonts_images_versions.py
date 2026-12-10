@@ -144,6 +144,8 @@ def _design(client: TestClient) -> tuple[str, dict[str, Any]]:
 def _save(client: TestClient, design: str, doc: dict[str, Any], session: str, base: int | None = None,
           name: str = "x") -> httpx.Response:
     doc["pages"][0]["name"] = name
+    if base is None:
+        base = client.get(f"/api/designs/{design}").json()["revision"]
     return client.put(f"/api/designs/{design}/document", json={"document": doc, "session": session,
                                                                "base_revision": base})
 

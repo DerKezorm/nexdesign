@@ -18,7 +18,7 @@ from app.models import Account, utcnow
 from app.models_designs import Design, DesignTemplate
 from app.models_media import DesignImage
 from app.services import builtin, images, nexfile
-from tests.conftest import PASSWORD, make_account, new_client
+from tests.conftest import PASSWORD, make_account, new_client, save
 
 
 def _png(width: int = 40, height: int = 30) -> bytes:
@@ -37,7 +37,7 @@ def _design_with_image(client: TestClient, name: str = "Sommerfest") -> tuple[st
         {"id": "e2", "type": "text", "name": "Titel", "x": 10, "y": 200, "width": 300, "height": 60, "rotation": 0,
          "opacity": 1, "font": "Fraunces", "paragraphs": [{"runs": [{"text": "Sommerfest 🎉"}]}]},
     ]
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     return made["id"], image["id"]
 
 

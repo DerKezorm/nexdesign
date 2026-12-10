@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from app.models import Account
 from app.services import document, formats
+from tests.conftest import save
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,7 +58,7 @@ def test_another_format_is_an_adapted_copy_and_the_original_stays(client: TestCl
         {"id": "e3", "type": "shape", "x": 100, "y": 300, "width": 200, "height": 50, "rotation": 30},
     ]
     doc["pages"].append({"id": "p2", "name": "Rückseite", "background": "#000000", "elements": []})
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     copy = client.post(f"/api/designs/{made['id']}/reformat",
                        json={"name": "Flyer (Instagram-Story)", "format_key": "instagram-story"}).json()
     assert copy["pages"] == 2 and (copy["width"], copy["height"], copy["unit"]) == (1080, 1920, "px")
@@ -145,18 +146,18 @@ def test_adapt_in_the_design_itself_and_back(client: TestClient, operator: Accou
     adapted = got.json()["document"]
     assert adapted["format"] == {"key": "a4", "width": 210, "height": 297, "unit": "mm"}
     assert client.get(f"/api/designs/{made['id']}").json()["format_key"] == "instagram-post"
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": adapted}).status_code == 200
+    assert save(client, made['id'], adapted).status_code == 200
     now = client.get(f"/api/designs/{made['id']}").json()
     assert (now["format_key"], now["width"], now["height"], now["unit"], now["format_group"]) == \
         ("a4", 210, 297, "mm", "print")
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     back = client.get(f"/api/designs/{made['id']}").json()
     assert (back["format_key"], back["width"], back["unit"]) == ("instagram-post", 1080, "px")
     own = {**doc, "format": {"key": "", "width": 500, "height": 300, "unit": "px"}}
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": own}).status_code == 200
+    assert save(client, made['id'], own).status_code == 200
     assert client.get(f"/api/designs/{made['id']}").json()["format_group"] == ""
     wrong = {**doc, "format": {"key": "", "width": 5, "height": 300, "unit": "px"}}
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": wrong}).status_code == 422
+    assert save(client, made['id'], wrong).status_code == 422
     assert client.post(f"/api/designs/{made['id']}/adapt", json={"document": doc, "format_key": "tiktok"}) \
         .json()["detail"]["code"] == "invalid_format"
 
@@ -165,11 +166,11 @@ def test_at_most_100_pages(client: TestClient, operator: Account) -> None:
     made = client.post("/api/designs", json={"name": "A4", "format_key": "a4"}).json()
     doc = client.get(f"/api/designs/{made['id']}").json()["document"]
     many = {**doc, "pages": [{"id": f"p{i}", "name": "", "background": "#fff", "elements": []} for i in range(101)]}
-    answer = client.put(f"/api/designs/{made['id']}/document", json={"document": many})
+    answer = save(client, made['id'], many)
     assert answer.json()["detail"] == {"code": "too_many_pages", "message": "A design has at most 100 pages.",
                                        "limit": 100}
     hundred = {**many, "pages": many["pages"][:100]}
-    saved = client.put(f"/api/designs/{made['id']}/document", json={"document": hundred}).json()
+    saved = save(client, made['id'], hundred).json()
     assert saved["pages"] == 100 and saved["revision"] == 2
 
 
@@ -179,19 +180,19 @@ def test_the_server_keeps_fields_it_does_not_know(client: TestClient, operator: 
     doc["pages"][0]["elements"] = [{"id": "g", "type": "group", "x": 1, "y": 2, "width": 3, "height": 4,
                                     "future": {"a": 1}, "children": [{"id": "c", "type": "shape", "x": 0, "y": 0,
                                                                       "width": 3, "height": 4}]}]
-    client.put(f"/api/designs/{made['id']}/document", json={"document": doc})
+    save(client, made['id'], doc)
     again = client.get(f"/api/designs/{made['id']}").json()["document"]
     assert again["pages"][0]["elements"][0]["future"] == {"a": 1}
     broken = {**doc, "pages": [{**doc["pages"][0], "elements": [{"id": "c", "type": "x"}, {"id": "c", "type": "x"}]}]}
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": broken}).status_code == 422
+    assert save(client, made['id'], broken).status_code == 422
 
 
 def test_saving_into_a_design_in_the_trash_still_works(client: TestClient, operator: Account) -> None:
     made = client.post("/api/designs", json={"name": "A4", "format_key": "a4"}).json()
-    doc = client.get(f"/api/designs/{made['id']}").json()["document"]
+    opened = client.get(f"/api/designs/{made['id']}").json()
     client.post(f"/api/designs/{made['id']}/trash")
     assert client.get(f"/api/designs/{made['id']}").status_code == 404
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], opened["document"], base=opened["revision"]).status_code == 200
 
 
 def test_canva5_guides_go_with_the_content_in_another_format() -> None:

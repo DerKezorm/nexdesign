@@ -11,6 +11,7 @@ from app.db import SessionLocal
 from app.models import Account
 from app.models_designs import Design
 from app.services import account_cleanup, designs
+from tests.conftest import save
 
 from .conftest import make_account, new_client
 
@@ -69,7 +70,7 @@ def test_search_sort_filter(client: TestClient, operator: Account) -> None:
     doc = client.get(f"/api/designs/{first['id']}").json()["document"]
     doc["pages"][0]["elements"] = [{"id": "e1", "type": "text", "x": 0, "y": 0, "width": 10, "height": 10,
                                     "text": "Grillwürstchen"}]
-    assert client.put(f"/api/designs/{first['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, first['id'], doc).status_code == 200
     names = lambda **query: [row["name"] for row in client.get("/api/designs", params=query).json()["items"]]
     assert names(q="GRILLWÜRST") == ["Sommerfest"]
     assert names(q="ärg") == ["Ärger"]
@@ -191,6 +192,6 @@ def test_a_full_data_folder_saves_nothing(client: TestClient, operator: Account,
     design = _design(client)
     monkeypatch.setattr(designs.storage, "may_write", lambda path: False)
     doc = client.get(f"/api/designs/{design['id']}").json()["document"]
-    answer = client.put(f"/api/designs/{design['id']}/document", json={"document": doc})
+    answer = save(client, design['id'], doc)
     assert answer.status_code == 507 and answer.json()["detail"]["code"] == "storage_full"
     assert client.post("/api/designs", json={"name": "x", "format_key": "a4"}).status_code == 507

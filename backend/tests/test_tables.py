@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.models import Account
+from tests.conftest import save
 
 TABLE = {
     "id": "t1", "type": "table", "name": "Tabelle", "x": 100, "y": 100, "width": 300, "height": 80, "rotation": 0,
@@ -25,7 +26,7 @@ def test_a_table_is_kept_as_it_is(client: TestClient, operator: Account) -> None
     made = client.post("/api/designs", json={"name": "Herbstkarte", "format_key": "a4"}).json()
     doc = client.get(f"/api/designs/{made['id']}").json()["document"]
     doc["pages"][0]["elements"] = [TABLE]
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     kept = client.get(f"/api/designs/{made['id']}").json()["document"]["pages"][0]["elements"][0]
     assert kept == TABLE
 
@@ -34,7 +35,7 @@ def test_another_format_scales_the_table_with_its_texts(client: TestClient, oper
     made = client.post("/api/designs", json={"name": "Karte", "format_key": "instagram-post"}).json()
     doc = client.get(f"/api/designs/{made['id']}").json()["document"]
     doc["pages"][0]["elements"] = [TABLE]
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     copy = client.post(f"/api/designs/{made['id']}/reformat",
                        json={"name": "Karte (Story)", "format_key": "instagram-story"}).json()
     table = client.get(f"/api/designs/{copy['id']}").json()["document"]["pages"][0]["elements"][0]

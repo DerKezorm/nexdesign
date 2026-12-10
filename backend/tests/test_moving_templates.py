@@ -13,7 +13,7 @@ from app.db import SessionLocal, engine
 from app.models import Account
 from app.models_designs import DesignTemplate
 from app.services import builtin, motion, settings_service, templates
-from tests.conftest import make_account, new_client
+from tests.conftest import make_account, new_client, save
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT.parent / "frontend" / "src" / "designs" / "present" / "motionCases.json"
@@ -105,7 +105,7 @@ def test_an_offered_template_that_moves_says_so(client: TestClient, operator: Ac
     doc["pages"][0]["elements"] = [{"id": "e1", "type": "shape", "x": 10, "y": 10, "width": 100, "height": 100,
                                     "rotation": 0, "opacity": 1, "animation": {"kind": "pop"}}]
     doc["pages"][0]["duration"] = 4
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     still = client.post("/api/designs", json={"name": "Ruhig", "format_key": "instagram-post"}).json()
     offered = client.post("/api/templates", json={"design_id": made["id"], "name": "Clip", "occasion": "club"})
     assert offered.status_code == 201, offered.text
@@ -124,7 +124,7 @@ def test_templates_offered_before_the_column_are_marked_once(client: TestClient,
     made = client.post("/api/designs", json={"name": "Alt", "format_key": "instagram-post"}).json()
     doc = client.get(f"/api/designs/{made['id']}").json()["document"]
     doc["pages"][0]["transition"] = {"kind": "fade"}
-    assert client.put(f"/api/designs/{made['id']}/document", json={"document": doc}).status_code == 200
+    assert save(client, made['id'], doc).status_code == 200
     offered = client.post("/api/templates", json={"design_id": made["id"], "name": "Alt", "occasion": "club"}).json()
     with SessionLocal() as db:
         row = db.get(DesignTemplate, offered["id"])
