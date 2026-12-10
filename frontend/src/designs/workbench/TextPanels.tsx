@@ -179,7 +179,7 @@ function EffectPicture({ type, font, color }: { type: EffectType | 'none'; font:
     draw()
     return onAssets(draw)
   }, [type, font, color])
-  return <canvas ref={ref} width={120} height={72} className="h-[36px] w-[60px]" aria-hidden />
+  return <canvas ref={ref} width={120} height={72} className="h-auto w-[60px] max-w-full" aria-hidden />
 }
 
 /** Sizes show in px for a screen format, in pt for print (mm, in); the field keeps design pixels. */

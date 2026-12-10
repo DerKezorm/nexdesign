@@ -100,7 +100,7 @@ export function Segment<T extends string>({
   label?: string
 }) {
   return (
-    <div className="flex gap-0.5 rounded-[9px] bg-ink-800 p-[3px]" role="group" aria-label={label}>
+    <div className="flex flex-wrap gap-0.5 rounded-[9px] bg-ink-800 p-[3px]" role="group" aria-label={label}>
       {options.map((option) => {
         const on = value !== undefined && value === option.value
         return (
@@ -113,7 +113,7 @@ export function Segment<T extends string>({
             aria-label={option.title}
             onClick={() => onPick(option.value)}
             className={
-              'h-[30px] min-w-0 flex-1 truncate rounded-[7px] px-1 text-[12.5px] not-disabled:hover:bg-ink-900 disabled:cursor-not-allowed disabled:text-mist-600 ' +
+              'h-[30px] min-w-fit flex-1 basis-0 rounded-[7px] px-1 text-[12.5px] whitespace-nowrap not-disabled:hover:bg-ink-900 disabled:cursor-not-allowed disabled:text-mist-600 ' +
               (on ? 'nn-chosen font-semibold' : 'text-mist-200')
             }
             data-testid={`${testPrefix}-${option.value}`}

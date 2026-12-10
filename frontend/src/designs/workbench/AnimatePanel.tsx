@@ -94,14 +94,15 @@ function Preview({ page, size, playing, onDone }: { page: Page; size: { width: n
     tick()
     return () => cancelAnimationFrame(frame)
   }, [page, line, size, playing, width, height, onDone, stamp])
-  return <canvas ref={picture} className="block rounded-[6px] border border-ink-700" style={{ width, height }} role="img" data-testid="animate-preview" data-playing={playing ? 'yes' : 'no'} />
+  // As wide as the panel lets it be: the drawing keeps its pixels, the page only scales it (no sideways scrolling).
+  return <canvas ref={picture} className="block h-auto w-full rounded-[6px] border border-ink-700" style={{ maxWidth: width, aspectRatio: `${width} / ${height}` }} role="img" data-testid="animate-preview" data-playing={playing ? 'yes' : 'no'} />
 }
 
 function Chips<T extends string>({ options, value, onPick, label, testPrefix }: { options: readonly T[]; value: T; onPick: (value: T) => void; label: (value: T) => string; testPrefix: string }) {
   return (
     <div className="grid grid-cols-2 gap-1.5">
       {options.map((option) => (
-        <button key={option} type="button" aria-pressed={value === option} className={CHIP + ' justify-center px-1.5 text-[12.5px] ' + (value === option ? 'nn-chosen font-semibold' : '')} onClick={() => onPick(option)} data-testid={`${testPrefix}-${option}`}>
+        <button key={option} type="button" aria-pressed={value === option} className={CHIP + ' h-auto min-h-8 justify-center px-1.5 py-1 text-center text-[12.5px] leading-tight ' + (value === option ? 'nn-chosen font-semibold' : '')} onClick={() => onPick(option)} data-testid={`${testPrefix}-${option}`}>
           {label(option)}
         </button>
       ))}
@@ -416,7 +417,7 @@ export function AnimatePanel({
         <p className="m-0 text-[12px] leading-[1.4] text-mist-500">{t('motion.oneStyleHint')}</p>
         <div className="grid grid-cols-2 gap-1.5">
           {ONE_STYLES.map((style) => (
-            <button key={style} type="button" className={CHIP + ' justify-center px-1.5 text-[12.5px]'} onClick={() => onDoc(withOneStyle(doc, style, size))} data-testid={`anim-one-${style}`}>
+            <button key={style} type="button" className={CHIP + ' h-auto min-h-8 justify-center px-1.5 py-1 text-center text-[12.5px] leading-tight'} onClick={() => onDoc(withOneStyle(doc, style, size))} data-testid={`anim-one-${style}`}>
               {t(`motion.styles.${style}`)}
             </button>
           ))}
