@@ -41,7 +41,7 @@ import { canRound, cornersOf, cornersPatch } from '../render/corners'
 import { grownForText, hasShapeText, holdsText, shapeTextField, takesText, withShapeText, withoutShapeText } from '../render/shapeText'
 import { lineEnd, swappedEnds } from '../render/lines'
 import { frameSpec, lettersOf } from '../render/frames'
-import { blank, listFields, listKind, nextList, plainText, sameList, styleAll, styleAt, textOf, type TextStyle } from '../render/text'
+import { listFields, listKind, nextList, plainText, sameList, styleAll, styleAt, textOf, type TextStyle } from '../render/text'
 import { useShareTexts } from '../../vendor/nexteilen'
 import { ShareFor } from '../sharing/Share'
 import { designsChanged } from '../store'
@@ -90,6 +90,7 @@ import { gridLayout, gridOfSelection, newGrid, relayoutGrid } from './grids'
 import { GridGroup, ShortcutsDialog, ViewOptions } from './RestPanels'
 import { asksForFind, asksForShortcuts, shortcutText, type KeyName } from './shortcuts'
 import { selectionDownloader } from './selectionPicture'
+import { typingEnd } from './typingEnd'
 import { fileName } from '../download/files'
 import { iconLook } from '../render/icons'
 import { bleedOf, safeMargin } from './marks'
@@ -747,21 +748,17 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     }
     const info = typingStep.current
     typingStep.current = null
-    const element = docRef.current.pages[pageIndex]?.elements.find((candidate) => candidate.id === one)
-    if (takesText(element)) {
-      // A shape typed empty keeps no text; the shape stays.
-      if (holdsText(element) && !hasShapeText(element)) replace(ops.withElements(docRef.current, pageIndex, (list) => ops.patch(list, [one], withoutShapeText)))
-      return
-    }
-    if (!element || !blank(textOf(element).paragraphs)) return
-    // An empty field goes; a new one that never got a letter takes its step with it.
-    if (info?.created && history.past.length) {
+    // The field's own page, also when another page is shown already.
+    const end = typingEnd(docRef.current, one, info?.created === true, history.past.length > 0)
+    if (end.kind === 'clearShapeText') replace(ops.withElements(docRef.current, end.page, (list) => ops.patch(list, [one], withoutShapeText)))
+    else if (end.kind === 'dropStep') {
       const last = history.past[history.past.length - 1]
       setHistory((old) => ({ doc: last.doc, past: old.past.slice(0, -1), future: [] }))
       docRef.current = last.doc
       saver.change(last.doc)
+      selectionRef.current = []
       setSelection([])
-    } else commitElements(ops.remove(docRef.current.pages[pageIndex].elements, [one]), [])
+    } else if (end.kind === 'remove') commit(ops.withElements(docRef.current, end.page, (list) => ops.remove(list, [one])), { selection: [] })
   }
 
   const addText = (kind: ops.TextKind, text = '') => {
@@ -1496,6 +1493,8 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   }
 
   const goPage = (index: number) => {
+    // Typing ends on its own page: an empty field does not stay behind there.
+    if (typingId) endTyping()
     setPageIndex(index)
     setSelection([])
     setOverview(false)
