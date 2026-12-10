@@ -1,4 +1,62 @@
 {
+  "0.2.0": {
+    "lead": "Diese Fassung macht nexdesign verlässlicher: Änderungen überstehen eine wacklige Verbindung, die Werkbank bedient sich leichter, und die Vorlagensuche verzeiht Tippfehler.",
+    "sections": [
+      {
+        "title": "Änderungen gehen nicht verloren",
+        "where": "Ein Design öffnen",
+        "body": "Bleibt das Speichern hängen, bricht nexdesign ab und versucht es erneut. Was noch nicht beim Server ist, liegt zusätzlich in deinem Browser und wird dir beim nächsten Öffnen des Designs angeboten. Verlässt du die Werkbank, während Änderungen warten, fragt nexdesign nach. Ein Bild, das noch hochlädt, überschreibt nichts mehr, was du inzwischen geändert hast."
+      },
+      {
+        "title": "Die Werkbank bleibt",
+        "where": "Ein Design öffnen",
+        "body": "Ein niedriges Fenster oder 200 % Zoom schalten nicht mehr auf die Ansicht fürs Handy; Rückgängig und Auswahl bleiben. Läuft doch etwas schief, siehst du statt einer weißen Fläche eine Seite mit „Neu laden“ und „Stand als Kopie sichern“."
+      },
+      {
+        "title": "Umbenennen im Kopf, Tasten nur auf der Fläche",
+        "where": "Ein Design öffnen › Name im Kopf, Einstellungen › Darstellung › Tastatur",
+        "body": "Ein Klick auf den Namen des Designs benennt es um. Tasten ohne Strg wirken nur noch, wenn die Arbeitsfläche den Fokus hat; du erreichst sie auch mit der Tabulatortaste. Wer T, R, C und L nicht als Kürzel will, nimmt den Haken bei „Tastenkürzel mit einer Taste“ heraus. In „Neues Design“ legt die Eingabetaste auf einem Format gleich an."
+      },
+      {
+        "title": "Besser zu sehen und zu bedienen",
+        "where": "Überall",
+        "body": "Fokus und Auswahlrahmen sind im hellen Modus deutlich zu sehen, Dialoge halten den Fokus, Farbfelder heißen nach ihrer Farbe. Nichts ist mehr abgeschnitten oder scrollt seitlich, und die Leiste über der Auswahl weicht dem Inhalt aus. Am Handy blätterst du mit Knöpfen durch die Seiten."
+      },
+      {
+        "title": "Vorlagen finden",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Die Suche nimmt mehrere Wörter in beliebiger Reihenfolge, deutsch oder englisch, und verzeiht einen Tippfehler: „Weinachten“ findet die Weihnachtsvorlagen. Ohne Treffer setzt ein Knopf Suche und Filter zurück."
+      },
+      {
+        "title": "Herunterladen sagt, was fehlt",
+        "where": "Ein Design öffnen › Herunterladen",
+        "body": "Lädt ein Bild oder eine Schrift nicht, nennt der Dialog Seite und Namen, statt still eine Lücke zu liefern. Bildgrößen, die dein Browser nicht zeichnen kann, sind gesperrt und erklärt. „Auswahl herunterladen“ zeigt, dass es arbeitet."
+      },
+      {
+        "title": "Präsentieren und Bewegung",
+        "where": "Ein Design öffnen › Präsentieren und Ansicht",
+        "body": "Beim Präsentieren blättert nur noch der Linksklick. „Animationen anhalten“ lässt bewegte Sticker und abspielende Vorschauen in diesem Browser stillstehen."
+      },
+      {
+        "title": "Klarere Texte",
+        "where": "Überall",
+        "body": "Fehlermeldungen sagen, was du als Nächstes tun kannst. Begriffe sind einheitlich: Deckkraft, Vorlagen, Speichern. Die englische Oberfläche und die englischen Vorlagen schreiben durchgehend amerikanisch."
+      },
+      {
+        "title": "Für den Betrieb",
+        "where": "Umgebungsvariablen des Containers, /api/health",
+        "operator": true,
+        "body": "Neu hochgeladene Bilder dürfen höchstens 120 Megapixel haben; diese und weitere Grenzen stellst du über Umgebungsvariablen ein, das README nennt sie. /api/health meldet jetzt auch, wenn die Datenbank nicht antwortet oder der Platz knapp wird. Der Server startet schneller, braucht deutlich weniger Arbeitsspeicher, und große Uploads halten andere Anfragen nicht mehr auf."
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": [
+      "Der Knopf „Rückgängig“ beendet das Tippen und bringt ein leer getipptes Textfeld mit einem Klick zurück.",
+      "Listen zeigen „Erneut versuchen“, wenn das Laden scheitert.",
+      "Bilder über 16 MB lassen sich wieder hochladen, bis 50 MB.",
+      "Eine Fassung holst du nur von einem gespeicherten Stand zurück; warten noch Änderungen, sagt nexdesign das."
+    ]
+  },
   "0.1.0": {
     "lead": "Willkommen bei nexdesign. Hier gestaltest du Beiträge, Flyer, Karten, Folien und bewegte Bilder auf deinem eigenen Server, aus einer Vorlage oder auf einer leeren Seite, allein oder mit anderen.",
     "sections": [

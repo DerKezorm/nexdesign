@@ -1,4 +1,62 @@
 {
+  "0.2.0": {
+    "lead": "This version makes nexdesign more dependable: changes survive a shaky connection, the workbench is easier to use, and the template search forgives typos.",
+    "sections": [
+      {
+        "title": "Changes are not lost",
+        "where": "Open a design",
+        "body": "When saving stalls, nexdesign gives up and tries again. What has not reached the server yet is also kept in your browser and offered the next time you open the design. If you leave the workbench while changes are waiting, nexdesign asks first. A picture that is still uploading no longer overwrites what you changed in the meantime."
+      },
+      {
+        "title": "The workbench stays",
+        "where": "Open a design",
+        "body": "A low window or 200% zoom no longer switches to the view for phones; undo and your selection stay. If something does go wrong, you see a page with “Reload” and “Save state as a copy” instead of a white screen."
+      },
+      {
+        "title": "Rename in the header, keys only on the canvas",
+        "where": "Open a design › Name in the header, Settings › Appearance › Keyboard",
+        "body": "Click the design's name to rename it. Keys without Ctrl only work while the canvas has the focus; you reach it with the Tab key too. If you do not want T, R, C and L as shortcuts, clear the checkbox “Shortcuts with a single key”. In “New design”, Enter on a format creates the design right away."
+      },
+      {
+        "title": "Easier to see and to use",
+        "where": "Everywhere",
+        "body": "The focus and the selection frame are clearly visible in light mode, dialogs keep the focus, and color swatches are named after their color. Nothing is cut off or scrolls sideways anymore, and the bar above the selection moves out of the way of the content. On a phone, buttons take you through the pages."
+      },
+      {
+        "title": "Finding templates",
+        "where": "Sidebar › Templates",
+        "body": "The search takes several words in any order, German or English, and forgives a typo: “chrismas” finds the Christmas templates. With no results, one button clears the search and the filters."
+      },
+      {
+        "title": "Downloads say what is missing",
+        "where": "Open a design › Download",
+        "body": "When an image or a font does not load, the dialog names the page and the name instead of quietly leaving a gap. Picture sizes your browser cannot draw are disabled, with the reason. “Download selection” shows that it is working."
+      },
+      {
+        "title": "Presenting and motion",
+        "where": "Open a design › Present and View",
+        "body": "While presenting, only a left click turns the page. “Pause animations” makes moving stickers and playing previews stand still in this browser."
+      },
+      {
+        "title": "Clearer texts",
+        "where": "Everywhere",
+        "body": "Error messages say what you can do next, and the same thing has the same name everywhere. The English interface and the English templates use American spelling throughout."
+      },
+      {
+        "title": "For operators",
+        "where": "Environment variables of the container, /api/health",
+        "operator": true,
+        "body": "Newly uploaded images may have at most 120 megapixels; you set this and other limits with environment variables, listed in the README. /api/health now also reports when the database does not answer or space runs low. The server starts faster, needs far less memory, and large uploads no longer hold up other requests."
+      }
+    ],
+    "smallTitle": "Also",
+    "small": [
+      "The “Undo” button ends typing and brings back a text box you typed empty in one click.",
+      "Lists show “Try again” when loading fails.",
+      "Images over 16 MB can be uploaded again, up to 50 MB.",
+      "A version can only be restored from a saved state; if changes are still waiting, nexdesign says so."
+    ]
+  },
   "0.1.0": {
     "lead": "Welcome to nexdesign. Design posts, flyers, cards, slides and moving pictures on your own server, from a template or a blank page, alone or with others.",
     "sections": [
