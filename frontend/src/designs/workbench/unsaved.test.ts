@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { XhrOverFetch } from '../../api/xhrOverFetch'
 import type { DesignDocument } from '../model'
 import { KeptChanges, keptKey, offered, rescueChoice, type Beats, type Kept, type Shelf } from './rescue'
 import { Saver } from './saver'
@@ -41,6 +42,7 @@ describe('changes that wait for the server', () => {
     const shelf = mapShelf()
     const fake = server()
     vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
     const saver = new Saver('d1', 'wb-1', 3, undefined, new KeptChanges('a:d1:wb-1', shelf))
     saver.change(make('one'))
     await vi.advanceTimersByTimeAsync(500)
@@ -64,6 +66,7 @@ describe('changes that wait for the server', () => {
   it('go out as soon as the window is out of sight', async () => {
     const fake = server()
     vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
     const shelf = mapShelf()
     const saver = new Saver('d1', 'wb-1', 3, undefined, new KeptChanges('a:d1:wb-1', shelf))
     saver.change(make('one'))
@@ -77,6 +80,7 @@ describe('changes that wait for the server', () => {
   it('go into the copy with what was changed while the refused save was on its way', async () => {
     const fake = server()
     vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
     const lost: string[] = []
     const saver = new Saver('d1', 'wb-1', 3, (doc) => lost.push(doc.pages[0].name))
     saver.change(make('one'))

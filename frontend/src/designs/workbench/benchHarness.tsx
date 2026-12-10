@@ -7,6 +7,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { vi } from 'vitest'
 
+import { XhrOverFetch } from '../../api/xhrOverFetch'
 import i18n from '../../i18n'
 import type { LockState } from '../api'
 import type { DesignDocument } from '../model'
@@ -40,6 +41,7 @@ export async function openBench({ document = benchDoc(), revision = 3, mode = 'e
   await i18n.changeLanguage('de')
   vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} })
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
+  vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
   const calls: Call[] = []
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
     const call = { url, method: init.method ?? 'GET', body: init.body ? JSON.parse(String(init.body)) : undefined }

@@ -1,11 +1,14 @@
 /**
  * The server's designs, folders and trash: `backend/app/routers/designs.py`.
  */
-import { api, clientFetch, upload } from '../api/client'
+import { api, clientFetch, send, upload } from '../api/client'
 import type { DesignDocument } from './model'
 
-/** How long one save may take before it counts as lost and waits for the next try. */
-export const SAVE_TIMEOUT_MS = 25_000
+/** A save that stands still this long while it sends is given up (and tried again by the saver). */
+export const SAVE_STALL_MS = 30_000
+/** How long the server may take to answer once the whole document is there. */
+export const SAVE_ANSWER_MS = 60_000
+type SaveAnswer = { revision: number; updated_at: string; pages: number; source: string }
 
 export type Unit = 'px' | 'mm' | 'in'
 
@@ -125,14 +128,15 @@ export const designsApi = {
     api<{ document: DesignDocument }>(`/api/designs/${id}/adapt`, { method: 'POST', body }),
   reformat: (id: string, body: FormatChoice & { name: string; request_id: string }) =>
     api<DesignSummary>(`/api/designs/${id}/reformat`, { method: 'POST', body }),
-  /** Saving the document; one that hangs is given up after a while and tried again by the saver. */
-  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', keepalive = false) =>
-    api<{ revision: number; updated_at: string; pages: number; source: string }>(`/api/designs/${id}/document`, {
-      method: 'PUT',
-      body: { document, session, base_revision, ...(source ? { source } : {}) },
-      timeout: SAVE_TIMEOUT_MS,
-      keepalive,
-    }),
+  /** Saving the document. It is given up only when it stands still (no byte goes out for a while, or no answer once
+   * all is there), never for being long: a large design over a slow line takes its time. The saver tries again. A
+   * last save while the window goes may outlive the page (fetch's keepalive), when the browser lets it. */
+  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', keepalive = false) => {
+    const body = { document, session, base_revision, ...(source ? { source } : {}) }
+    const path = `/api/designs/${id}/document`
+    if (keepalive) return api<SaveAnswer>(path, { method: 'PUT', body, keepalive: true })
+    return send<SaveAnswer>('PUT', path, JSON.stringify(body), { stallMs: SAVE_STALL_MS, answerMs: SAVE_ANSWER_MS })
+  },
   trash: (id: string) => api<{ id: string }>(`/api/designs/${id}/trash`, { method: 'POST' }),
 
   trashList: () => api<{ entries: TrashEntry[]; trash_days: number }>('/api/trash'),

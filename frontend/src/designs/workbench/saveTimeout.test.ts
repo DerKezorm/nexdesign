@@ -1,47 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ApiError, upload, UPLOAD_ANSWER_MS, UPLOAD_STALL_MS } from '../../api/client'
-import { SAVE_TIMEOUT_MS } from '../api'
+import { SAVE_ANSWER_MS, SAVE_STALL_MS } from '../api'
 import type { DesignDocument } from '../model'
 import { Saver } from './saver'
 
 const doc = { schema: 1, format: { key: 'custom', width: 100, height: 100, unit: 'px' }, pages: [{ id: 'p1', name: '', background: '#fff', elements: [] }] } as unknown as DesignDocument
-
-/** A server that never answers, until the request is given up. */
-function hangingFetch(calls: string[]) {
-  return (url: string, init: RequestInit = {}) => {
-    calls.push(url)
-    return new Promise<Response>((_resolve, reject) => {
-      init.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))
-    })
-  }
-}
-
-describe('saving that hangs', () => {
-  beforeEach(() => vi.useFakeTimers())
-  afterEach(() => {
-    vi.useRealTimers()
-    vi.unstubAllGlobals()
-  })
-
-  it('gives the save up after a while and tries again instead of saving for ever', async () => {
-    const calls: string[] = []
-    vi.stubGlobal('fetch', hangingFetch(calls))
-    const saver = new Saver('d1', 'wb-1', 1)
-    saver.change(doc)
-    await vi.advanceTimersByTimeAsync(1000)
-    expect(calls).toHaveLength(1)
-    expect(saver.state().sending).toBe(true)
-    await vi.advanceTimersByTimeAsync(SAVE_TIMEOUT_MS)
-    expect(saver.state().sending).toBe(false)
-    expect(saver.state().problem).toBe('offline')
-    expect(saver.pending()).toBe(1)
-    // The waiting change goes again by itself.
-    await vi.advanceTimersByTimeAsync(7000)
-    expect(calls).toHaveLength(2)
-    saver.dispose()
-  })
-})
 
 class StillXhr {
   static last: StillXhr | null = null
@@ -104,5 +68,53 @@ describe('uploads that stand still', () => {
     expect(xhr.aborted).toBe(false)
     await vi.advanceTimersByTimeAsync(UPLOAD_ANSWER_MS)
     expect(xhr.aborted).toBe(true)
+  })
+})
+
+describe('saving', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.stubGlobal('XMLHttpRequest', StillXhr)
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('goes on for as long as bytes move, however long that takes', async () => {
+    const saver = new Saver('d1', 'wb-1', 1)
+    saver.change(doc)
+    await vi.advanceTimersByTimeAsync(1000)
+    const xhr = StillXhr.last!
+    // A design of some megabytes over a weak line: five minutes, bytes moving all the while.
+    for (let step = 0; step < 20; step++) {
+      await vi.advanceTimersByTimeAsync(15_000)
+      xhr.upload.onprogress?.({ lengthComputable: true, loaded: step, total: 100 })
+    }
+    expect(xhr.aborted).toBe(false)
+    expect(saver.state().sending).toBe(true)
+    // All there: the answer may take its time, but not for ever.
+    xhr.upload.onload?.()
+    await vi.advanceTimersByTimeAsync(SAVE_ANSWER_MS - 1000)
+    expect(xhr.aborted).toBe(false)
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(xhr.aborted).toBe(true)
+    saver.dispose()
+  })
+
+  it('is given up when it stands still and tried again', async () => {
+    const saver = new Saver('d1', 'wb-1', 1)
+    saver.change(doc)
+    await vi.advanceTimersByTimeAsync(1000)
+    const first = StillXhr.last!
+    await vi.advanceTimersByTimeAsync(SAVE_STALL_MS + 10)
+    expect(first.aborted).toBe(true)
+    expect(saver.state().sending).toBe(false)
+    expect(saver.state().problem).toBe('offline')
+    expect(saver.pending()).toBe(1)
+    // The waiting change goes again by itself.
+    await vi.advanceTimersByTimeAsync(7000)
+    expect(StillXhr.last).not.toBe(first)
+    saver.dispose()
   })
 })
