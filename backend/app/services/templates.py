@@ -16,7 +16,7 @@ import json
 import unicodedata
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select, true, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -24,7 +24,7 @@ from ..errors import error
 from ..models import OPERATOR, Account, Setting, utcnow
 from ..models_designs import Design, DesignTemplate
 from ..models_media import DesignImage
-from . import builtin, designs, document, fonts, formats, images, motion
+from . import builtin, designs, document, fonts, formats, images, motion, search_words
 
 OCCASIONS = ("club", "birthday", "family", "wedding", "holiday", "travel", "sale", "gastro", "business", "sport",
              "event")
@@ -202,25 +202,70 @@ def group_of(fmt: dict[str, Any]) -> str:
     return ""
 
 
-def _builtin_matches(item: dict[str, Any], query: str, group: str, occasion: str, animated_only: bool = False) -> bool:
+def _builtin_matches(item: dict[str, Any], group: str, occasion: str, animated_only: bool = False) -> bool:
     if group and item["format_group"] != group:
         return False
     if occasion and item["occasion"] != occasion:
         return False
-    if animated_only and not item["animated"]:
-        return False
-    if query:
-        text = designs.fold("\n".join([item["name"], *item["tags"]]))
+    return not (animated_only and not item["animated"])
+
+
+def _builtin_text(item: builtin.Builtin) -> str:
+    """What a built-in template is found by: its name and words in both languages."""
+    parts: list[str] = []
+    for lang in ("de", "en"):
+        found = builtin.meta(item, lang)
+        parts += [found["name"], *found["tags"]]
+    return designs.fold("\n".join(parts))
+
+
+class _Search:
+    """A search as the gallery asks it: its words, whether it names motion and the words besides, and the words of a
+    vocabulary each of them nearly is."""
+
+    def __init__(self, query: str) -> None:
         folded = designs.fold(query)
-        if folded in text:
-            return True
-        asked, rest = motion.split_query(folded)
-        return asked and item["animated"] and rest in text
-    return True
+        self.words = search_words.WORD.findall(folded)
+        self.motion, rest = motion.split_query(" ".join(self.words))
+        self.rest = rest.split()
+        self.nearby: dict[str, frozenset[str]] = {}
+
+    def learn(self, vocabulary: frozenset[str], known: dict[str, frozenset[str]] | None = None) -> None:
+        """Which words of ``vocabulary`` each searched word nearly is; ``known`` keeps them for the next search."""
+        for word in self.words:
+            if motion.split_query(word)[0]:
+                continue  # "bewegt", "Video": a word for motion is taken as it is
+            found = known.get(word) if known is not None else None
+            if found is None:
+                found = search_words.near(word, vocabulary)
+                if known is not None:
+                    known[word] = found
+            self.nearby[word] = self.nearby.get(word, frozenset()) | found
+
+    def rank(self, text: str, animated: bool) -> int | None:
+        """0: every word is there; 1: every one at least nearly; None: not found. A word for motion finds every
+        template that moves, with the other words as they come."""
+        words = search_words.words_of(text)
+        ranks = [search_words.match(text, words, self.words, self.nearby)]
+        if self.motion and animated:
+            ranks.append(search_words.match(text, words, self.rest, self.nearby))
+        found = [rank for rank in ranks if rank is not None]
+        return min(found) if found else None
 
 
-def _like(text: str) -> str:
-    return "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+# The near words of the built-in vocabulary, per searched word, for the built-in set now loaded.
+_NEAR_BUILTIN: dict[str, frozenset[str]] = {}
+_NEAR_FOR: list[int] = [0]
+
+
+def _builtin_vocabulary(texts: list[str]) -> tuple[frozenset[str], dict[str, frozenset[str]]]:
+    shipped = builtin.all_builtin()
+    if _NEAR_FOR[0] != id(shipped):
+        _NEAR_BUILTIN.clear()
+        _NEAR_FOR[0] = id(shipped)
+    if len(_NEAR_BUILTIN) > 2000:
+        _NEAR_BUILTIN.clear()
+    return frozenset().union(*(search_words.words_of(text) for text in texts)), _NEAR_BUILTIN
 
 
 def gallery(
@@ -250,36 +295,58 @@ def gallery(
         where.append(DesignTemplate.id.in_(favorites.ids_of(viewer, "template")))
     if animated_only:
         where.append(DesignTemplate.animated.is_(True))
-    if query:
-        folded = designs.fold(query)
-        found = DesignTemplate.search_text.like(_like(folded), escape="\\")
-        asked, rest = motion.split_query(folded)
-        if asked:
-            moving = DesignTemplate.search_text.like(_like(rest), escape="\\") if rest else true()
-            found = or_(found, and_(DesignTemplate.animated.is_(True), moving))
-        where.append(found)
     if group:
         where.append(DesignTemplate.format_group == group)
     if occasion:
         where.append(DesignTemplate.occasion == occasion)
-    own_total = int(db.scalar(select(func.count()).select_from(DesignTemplate).where(*where)) or 0)
     is_operator = _is_operator(db, viewer)
     chosen = picks(db) if builtin.SELECTION_PENDING and is_operator else None
     # Filtered by what costs nothing; only the page shown reads its documents and makes its previews.
     shipped = [(item, head) for item, head in ((item, _builtin_head(item, lang)) for item in builtin.all_builtin())
-               if _builtin_matches(head, query, group, occasion, animated_only)
+               if _builtin_matches(head, group, occasion, animated_only)
                and (not favorites_only or item.id in starred)]
-    items: list[dict[str, Any]] = []
     offset = max(offset, 0)
-    if offset < own_total:
-        rows = db.scalars(select(DesignTemplate).where(*where)
-                          .order_by(DesignTemplate.created_at.desc(), DesignTemplate.id).offset(offset).limit(limit))
-        items = [summary(db, row, viewer, operator=is_operator) for row in rows]
-    start = max(0, offset - own_total)
-    items += [_builtin_summary(item, lang, chosen, head)
-              for item, head in shipped[start:start + max(0, limit - len(items))]]
+    items: list[dict[str, Any]] = []
+    search = _Search(query) if query else None
+    if search is not None and search.words:
+        # Every word must turn up, in any order; a typo is forgiven. The exact finds come first, the own templates
+        # before the built-in ones, each newest first as without a search.
+        own_rows = db.execute(select(DesignTemplate.id, DesignTemplate.search_text, DesignTemplate.animated)
+                              .where(*where).order_by(DesignTemplate.created_at.desc(), DesignTemplate.id)).all()
+        texts = [_builtin_text(item) for item, _head in shipped]
+        vocabulary, known = _builtin_vocabulary(texts)
+        search.learn(vocabulary, known)
+        search.learn(frozenset().union(*(search_words.words_of(row.search_text or "") for row in own_rows)))
+        found: list[tuple[int, int, int, Any]] = []
+        for at, row in enumerate(own_rows):
+            rank = search.rank(row.search_text or "", bool(row.animated))
+            if rank is not None:
+                found.append((rank, 0, at, row.id))
+        for at, ((item, head), text) in enumerate(zip(shipped, texts, strict=True)):
+            rank = search.rank(text, item.animated)
+            if rank is not None:
+                found.append((rank, 1, at, (item, head)))
+        found.sort(key=lambda one: one[:3])
+        for _rank, kind, _at, what in found[offset:offset + limit]:
+            if kind == 0:
+                row = db.get(DesignTemplate, what)
+                if row is not None:
+                    items.append(summary(db, row, viewer, operator=is_operator))
+            else:
+                items.append(_builtin_summary(what[0], lang, chosen, what[1]))
+        total = len(found)
+    else:
+        own_total = int(db.scalar(select(func.count()).select_from(DesignTemplate).where(*where)) or 0)
+        if offset < own_total:
+            newest = select(DesignTemplate).where(*where).order_by(DesignTemplate.created_at.desc(), DesignTemplate.id)
+            rows = db.scalars(newest.offset(offset).limit(limit))
+            items = [summary(db, row, viewer, operator=is_operator) for row in rows]
+        start = max(0, offset - own_total)
+        items += [_builtin_summary(item, lang, chosen, head)
+                  for item, head in shipped[start:start + max(0, limit - len(items))]]
+        total = own_total + len(shipped)
     items = [{**item, "favorite": item["id"] in starred} for item in items]
-    answer: dict[str, Any] = {"items": items, "total": own_total + len(shipped)}
+    answer: dict[str, Any] = {"items": items, "total": total}
     if chosen is not None:
         answer["selection"] = {"picked": len([item for item in chosen if builtin.by_id(item)]),
                                "of": len(builtin.all_builtin())}

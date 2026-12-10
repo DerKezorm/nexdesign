@@ -228,6 +228,22 @@ export function GalleryPage() {
         <div className="mt-12 flex flex-col items-center gap-2 text-center" data-testid="gallery-none">
           <h2 className="m-0 text-lg font-semibold text-mist-100">{starred && !query.trim() && !group && !occasion ? t('favorites.noneTitle') : t('gallery.none')}</h2>
           <p className="m-0 text-sm text-mist-400">{starred && !query.trim() && !group && !occasion ? t('favorites.noneTemplates') : t('gallery.noneHint')}</p>
+          {(query.trim() || group || occasion || moving || starred) && (
+            <button
+              type="button"
+              className="nn-btn nn-btn-ghost mt-2"
+              onClick={() => {
+                setQuery('')
+                setGroup('')
+                setOccasion('')
+                setMoving(false)
+                setStarred(false)
+              }}
+              data-testid="gallery-reset"
+            >
+              {t('gallery.reset')}
+            </button>
+          )}
         </div>
       ) : (
         <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4" data-testid="gallery-list" aria-busy={loading || undefined}>

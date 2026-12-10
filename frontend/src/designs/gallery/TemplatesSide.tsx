@@ -99,7 +99,27 @@ export function TemplatesSide({ design, format, onPages, readOnly }: Props) {
             ))}
           </div>
           <div className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2" data-testid="templates-list">
-            {items !== null && !items.length && <p className="m-0 text-[13px] text-mist-400">{t('templatesSide.none')}</p>}
+            {items !== null && !items.length && (
+              <div className="flex flex-col items-start gap-2" data-testid="templates-none">
+                <p className="m-0 text-[13px] text-mist-400">
+                  {t('templatesSide.none')} {(query.trim() || occasion || moving) && t('gallery.noneHint')}
+                </p>
+                {(query.trim() || occasion || moving) && (
+                  <button
+                    type="button"
+                    className="nn-btn nn-btn-ghost h-8 px-3 text-[12.5px]"
+                    onClick={() => {
+                      setQuery('')
+                      setOccasion('')
+                      setMoving(false)
+                    }}
+                    data-testid="templates-reset"
+                  >
+                    {t('gallery.reset')}
+                  </button>
+                )}
+              </div>
+            )}
             {same.length > 0 && <Section title={t('templatesSide.thisFormat')} items={same} busy={busy || !!readOnly} onPick={pick} testId="templates-same" />}
             {other.length > 0 && <Section title={t('templatesSide.otherFormats')} items={other} busy={busy || !!readOnly} onPick={pick} testId="templates-other" />}
           </div>

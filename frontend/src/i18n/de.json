@@ -1171,7 +1171,8 @@
       "line": "Auswahl der mitgelieferten Vorlagen: {{picked}} von {{of}} gewählt",
       "hint": "Setz ein Häkchen an jede Vorlage, die bleiben soll. Gespeichert wird sofort.",
       "pick": "Behalten"
-    }
+    },
+    "reset": "Suche und Filter zurücksetzen"
   },
   "sharing": {
     "guestText": "Wer den Link hat, sieht alle Seiten und kann sie herunterladen, ohne Konto.",

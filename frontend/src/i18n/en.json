@@ -1171,7 +1171,8 @@
       "line": "Choice of the built-in templates: {{picked}} of {{of}} ticked",
       "hint": "Tick every template that should stay. It is saved at once.",
       "pick": "Keep"
-    }
+    },
+    "reset": "Clear search and filters"
   },
   "sharing": {
     "guestText": "Anyone with the link sees every page and can download them, without an account.",
