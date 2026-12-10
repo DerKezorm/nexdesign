@@ -15,8 +15,6 @@ export type SaveState = { waiting: number; sending: boolean; problem: SaveProble
 
 const PAUSE_MS = 700
 const RETRY_MS = [3000, 6000, 15000, 30000]
-/** How often in a row a save goes on from a newer state of this window's own before its changes become a copy. */
-const OWN_REBASES = 3
 
 /** Where waiting changes are kept besides the memory of the page (``rescue.ts``). */
 export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void; sent?(doc: DesignDocument): void }
@@ -37,8 +35,8 @@ export class Saver {
   private readonly onLost: (doc: DesignDocument, name: string) => void
   private paused = false
   private stopped = false
-  /** Saves in a row that found a newer state of this window's own on the server. */
-  private rebased = 0
+  /** The revision the last answer "a newer state of this window's own" named: named twice, nothing moves on. */
+  private ownSeen: number | null = null
   /** The save on its way, settled or not. */
   private asking: Promise<unknown> = Promise.resolve()
   /** Set once something from Canva was pasted: every later save marks the design. */
@@ -69,7 +67,7 @@ export class Saver {
     this.problem = null
     this.error = null
     this.tries = 0
-    this.rebased = 0
+    this.ownSeen = null
     this.keeper?.drop()
     this.settle()
     this.emit()
@@ -210,17 +208,19 @@ export class Saver {
       this.problem = null
       this.error = null
       this.tries = 0
-      this.rebased = 0
+      this.ownSeen = null
       // The server has everything, or what came meanwhile now rests on the new revision.
       if (!this.waiting) this.keeper?.drop()
       else if (this.latest) this.keeper?.keep(this.latest, this.revision)
     } catch (error) {
       this.error = error
       const own = error instanceof ApiError && error.code === 'design_changed' && error.values.mine === true && typeof error.values.revision === 'number'
-      if (own && this.rebased < OWN_REBASES) {
+      // Every such answer names a newer revision (a save of this window landed meanwhile); the same one twice would
+      // mean going round without getting anywhere, and the changes become a copy.
+      if (own && error.values.revision !== this.ownSeen) {
         // A save of this window landed although it seemed to fail (given up while it stood still, or its answer
         // lost): the server holds a state this window sent, and the newest state goes on top of it.
-        this.rebased += 1
+        this.ownSeen = error.values.revision as number
         this.revision = error.values.revision as number
         this.problem = null
         this.error = null

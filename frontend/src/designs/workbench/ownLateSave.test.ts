@@ -77,20 +77,37 @@ describe('a save of this window that landed although it seemed to fail', () => {
     saver.dispose()
   })
 
-  it('does not go round for ever when the server keeps naming newer states of this window', async () => {
+  it('goes on through any number of saves that landed unheard, one after the other', async () => {
+    // A shaky line: the saves land, but five answers in a row are lost before one comes through.
     const fake = server(3)
+    fake.state.lost = 5
+    vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
     const lost = vi.fn()
-    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
-      // Something keeps saving under this window's name: after a few tries the changes become a copy.
-      fake.state.revision += 1
-      return fake.fetcher(url, init)
+    const saver = new Saver('d1', 'wb-1', 3, lost)
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(1000)
+    saver.change(make('two'))
+    await vi.advanceTimersByTimeAsync(200_000)
+    expect(lost).not.toHaveBeenCalled()
+    expect(saver.pending()).toBe(0)
+    expect(fake.state.doc.pages[0].name).toBe('two')
+    saver.dispose()
+  })
+
+  it('becomes a copy when the server names the same state of this window twice: nothing moves on', async () => {
+    const lost = vi.fn()
+    let asked = 0
+    vi.stubGlobal('fetch', async () => {
+      asked += 1
+      return new Response(JSON.stringify({ detail: { code: 'design_changed', message: '', name: '', revision: 9, mine: true } }), { status: 409, headers: { 'Content-Type': 'application/json' } })
     })
     vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
     const saver = new Saver('d1', 'wb-1', 3, lost)
     saver.change(make('one'))
     await vi.advanceTimersByTimeAsync(2000)
     expect(lost).toHaveBeenCalledTimes(1)
-    expect(fake.state.saves.length).toBeLessThanOrEqual(4)
+    expect(asked).toBe(2)
     saver.dispose()
   })
 })
