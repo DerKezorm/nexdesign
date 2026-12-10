@@ -823,7 +823,7 @@ function Editor({
   const addText = (kind: ops.TextKind, text = '') => {
     if (typingId) endTyping()
     const element = ops.newText(kind, size, text)
-    commitElements([...elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
     if (!text) startTyping(element.id, true)
   }
@@ -843,7 +843,7 @@ function Editor({
     if (typingId) endTyping()
     const made = ops.newText(kind, size, '')
     const element = ops.fitText({ ...made, ...styleAll(textOf(made), color ? { font, color } : { font }) })
-    commitElements([...elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
     startTyping(element.id, true)
   }
