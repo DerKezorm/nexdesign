@@ -590,20 +590,22 @@ def _format_of(fmt: dict[str, Any]) -> tuple[dict[str, Any], str]:
     return formats.resolve(fmt["key"] if same else None, fmt["width"], fmt["height"], fmt["unit"])
 
 
-def save_document(db: Session, owner: int, design_id: str, doc: Any, source: str | None = None) -> Design:
+def save_document(db: Session, owner: int, design_id: str, doc: Any, source: str | None = None, *,
+                  checked: bool = False) -> Design:
     """What the workbench changed. A document in another format changes the design's format: "Format ändern › Im
     Design ändern" and its undo. A design put into the trash meanwhile still takes what was waiting. Something pasted
-    from Canva marks the design for good, also once those elements are gone."""
+    from Canva marks the design for good, also once those elements are gone. ``checked``: the caller ran
+    ``document.check`` already."""
     row, _level = reach(db, owner, design_id, "edit", live=False)
-    checked = document.check(doc)
-    fmt = checked["format"]
+    checked_doc = doc if checked else document.check(doc)
+    fmt = checked_doc["format"]
     if (fmt["width"], fmt["height"], fmt["unit"]) != (row.width, row.height, row.unit):
         resolved, group = _format_of(fmt)
         row.format_key, row.format_group = resolved["key"], group
         row.width, row.height, row.unit = resolved["width"], resolved["height"], resolved["unit"]
-        checked["format"] = resolved
+        checked_doc["format"] = resolved
     may_write()
-    _store(row, checked)
+    _store(row, checked_doc)
     if source == "canva":
         row.source = "canva"
     row.revision += 1

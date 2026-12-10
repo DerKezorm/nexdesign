@@ -193,6 +193,8 @@ def save(db: Session, me: AccountRow, design_id: str, doc: Any, session: str, ba
     """Saving from the workbench: only from the window with the lock and on the revision it last saw; a version
     where a session begins."""
     session = _session(session)
+    # The document's own checks need no locked state: done before the lock, which other windows wait for.
+    doc = document.check(doc)
     _hold(db, design_id)
     row, _level = designs.reach(db, me.id, design_id, "edit", live=False)
     now = datetime.now(UTC)
@@ -203,7 +205,7 @@ def save(db: Session, me: AccountRow, design_id: str, doc: Any, session: str, ba
     row.edited_by = me.id
     row.edited_name = me.shown_name
     row.edited_session = session
-    return designs.save_document(db, me.id, design_id, doc, source)
+    return designs.save_document(db, me.id, design_id, doc, source, checked=True)
 
 
 def _preview(text: str) -> Any:

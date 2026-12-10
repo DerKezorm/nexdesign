@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.models import Account
-from app.services import document
+from app.services import designs, document, versions
 
 
 def _design(client: TestClient) -> tuple[str, dict[str, Any]]:
@@ -34,20 +34,20 @@ def test_two_windows_saving_at_once_do_not_both_win(
     client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     design, opened = _design(client)
-    real_check = document.check
+    real_write = designs.save_document
     inside = threading.Event()
     go_on = threading.Event()
     calls: list[int] = []
 
-    def slow_check(doc: Any) -> Any:
+    def slow_write(*args: Any, **kwargs: Any) -> Any:
         calls.append(1)
         if len(calls) == 1:
             # The first window is past its checks and about to write; it waits here.
             inside.set()
             go_on.wait(timeout=10)
-        return real_check(doc)
+        return real_write(*args, **kwargs)
 
-    monkeypatch.setattr(document, "check", slow_check)
+    monkeypatch.setattr(designs, "save_document", slow_write)
     answers: dict[str, int] = {}
 
     def save(window: str) -> None:
@@ -68,3 +68,26 @@ def test_two_windows_saving_at_once_do_not_both_win(
     # The first window saved and holds the lock; the second waited for it and was then told so.
     assert answers == {"a": 200, "b": 423}
     assert client.get(f"/api/designs/{design}").json()["document"]["pages"][0]["name"] == "a"
+
+
+def test_the_document_is_checked_once_and_before_the_lock(
+    client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    design, opened = _design(client)
+    steps: list[str] = []
+    real_check, real_hold = document.check, versions._hold
+
+    def check(doc: Any) -> Any:
+        steps.append("check")
+        return real_check(doc)
+
+    def hold(db: Any, design_id: str) -> None:
+        steps.append("lock")
+        real_hold(db, design_id)
+
+    monkeypatch.setattr(document, "check", check)
+    monkeypatch.setattr(versions, "_hold", hold)
+    answer = client.put(f"/api/designs/{design}/document",
+                        json={"document": opened["document"], "session": "a", "base_revision": opened["revision"]})
+    assert answer.status_code == 200
+    assert steps == ["check", "lock"]
