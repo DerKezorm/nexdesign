@@ -40,8 +40,11 @@ MAX_BYTES = 50 * 1024 * 1024
 DISPLAY_SIDE = 2048
 THUMB_SIDE = 320
 NAME_MAX = 255
-#: Large photos are fine (12,000 × 9,000), a decompression bomb is not.
-Image.MAX_IMAGE_PIXELS = 250_000_000
+#: Large photos are fine (12,000 × 9,000), a decompression bomb is not: an image with more pixels is refused before
+#: it is decoded. A small PNG can say 20,000 × 20,000 and take gigabytes once drawn.
+MAX_PIXELS = 120_000_000
+#: Pillow's own wall stands behind ours (it warns above it and refuses above twice as much).
+Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
 try:  # HEIC from the iPhone
     import pillow_heif
@@ -60,6 +63,11 @@ def refused(name: str) -> Exception:
 
 def broken(name: str) -> Exception:
     return error("image_broken", "The file cannot be opened.", 422, name=name)
+
+
+def too_many_pixels(name: str) -> Exception:
+    return error("image_refused", f"The image has more than {MAX_PIXELS // 1_000_000} megapixels.", 413, name=name,
+                 max_megapixels=MAX_PIXELS // 1_000_000)
 
 
 def kind_of(head: bytes) -> str | None:
@@ -187,8 +195,16 @@ def _alpha(image: Image.Image) -> bool:
 def _open(data: bytes, kind: str, name: str) -> Image.Image:
     try:
         image = Image.open(io.BytesIO(data))
+    except Image.DecompressionBombError as exc:
+        raise too_many_pixels(name) from exc
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as exc:
+        raise broken(name) from exc
+    # Opening reads only the header; the size is known before a single pixel is decoded.
+    if image.width * image.height > MAX_PIXELS:
+        raise too_many_pixels(name)
+    try:
         image.load()
-    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
         raise broken(name) from exc
     return image
 
