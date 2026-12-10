@@ -395,7 +395,10 @@ def warm_shipped(image_id: str) -> None:
 
 def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
     """The bytes of a version: ``original``, ``full`` (what the export draws), ``display`` or ``thumb``."""
-    shipped = _shipped_version(image_id, which) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    from . import builtin
+
+    # Only the images of built-in templates go to their caches: an own image would take a place there for nothing.
+    shipped = _shipped_version(image_id, which) if builtin.is_image(image_id) else None
     if shipped is not None:
         return shipped
     row = _row(db, image_id)

@@ -132,6 +132,11 @@ def _images() -> dict[str, Builtin]:
     return {image_id: template for template in _all() for image_id in template.images}
 
 
+def is_image(image_id: str) -> bool:
+    """Whether the id is that of an image of a built-in template (an own image has an id of the same form)."""
+    return image_id in _images()
+
+
 def image_ids() -> list[str]:
     """The ids of all images of the built-in templates."""
     return list(_images())

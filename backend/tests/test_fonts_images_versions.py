@@ -14,7 +14,7 @@ from PIL import Image
 from app.db import SessionLocal
 from app.models import Account
 from app.models_designs import Design, DesignVersion
-from app.services import fonts, versions
+from app.services import fonts, images, versions
 from tests.conftest import make_account, new_client
 
 # ---- Fonts ---------------------------------------------------------------------------------------------
@@ -91,6 +91,19 @@ def test_upload_and_newest_first(client: TestClient, operator: Account) -> None:
     assert [item["name"] for item in items] == ["zweites ä.png", "erstes.png"]
     thumb = client.get(f"/api/images/{first.json()['id']}/thumb")
     assert thumb.status_code == 200 and thumb.headers["content-type"] == "image/webp"
+
+
+def test_own_images_take_no_place_kept_for_those_of_built_in_templates(client: TestClient,
+                                                                       operator: Account) -> None:
+    """The thumbnails of the built-in templates' images are kept for the gallery; an own image read meanwhile does
+    not push one of them out with an empty place."""
+    made = _upload(client, _png(), "eigen.png").json()
+    images._shipped_thumb.cache_clear()
+    images._shipped_bytes.cache_clear()
+    for which in ("thumb", "display"):
+        assert client.get(f"/api/images/{made['id']}/{which}").status_code == 200
+    assert images._shipped_thumb.cache_info().currsize == 0
+    assert images._shipped_bytes.cache_info().currsize == 0
 
 
 def test_refused_and_broken_files(client: TestClient, operator: Account) -> None:
