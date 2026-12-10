@@ -2,7 +2,12 @@ import { X } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-/** A dialog over the page: Escape and the scrim close it, focus starts inside and comes back afterwards. */
+/** The open dialogs, the one opened last at the end: only it keeps the focus inside. */
+const OPEN: symbol[] = []
+/** What Tab reaches inside the dialog. */
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+/** A dialog over the page: Escape and the scrim close it, focus starts inside, stays inside and comes back afterwards. */
 /** `lead` stands before the title, for a symbol; the title alone names the dialog. */
 /** `huge` is a large panel of fixed height whose children lay out and scroll themselves (the dialog "Neues Design"). */
 export function Dialog({ title, onClose, children, wide = false, medium = false, broad = false, huge = false, lead, testId }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; medium?: boolean; broad?: boolean; huge?: boolean; lead?: ReactNode; testId?: string }) {
@@ -14,6 +19,8 @@ export function Dialog({ title, onClose, children, wide = false, medium = false,
     close.current = onClose
   }, [onClose])
   useEffect(() => {
+    const me = Symbol('dialog')
+    OPEN.push(me)
     const before = document.activeElement as HTMLElement | null
     const first = panel.current?.querySelector<HTMLElement>('input, textarea, select, button:not([data-close])')
     first?.focus()
@@ -22,10 +29,51 @@ export function Dialog({ title, onClose, children, wide = false, medium = false,
         e.stopPropagation()
         close.current()
       }
+      // Tab and Shift+Tab go round inside (aria-modal): from the last to the first and back. A dialog opened over this
+      // one, the kit's too, keeps the focus for itself.
+      if (e.key === 'Tab' && panel.current && OPEN[OPEN.length - 1] === me) {
+        const at = document.activeElement
+        const owner = at instanceof Element ? at.closest('[aria-modal="true"]') : null
+        if (owner && owner !== panel.current) return
+        const all = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+        if (all.length === 0) return
+        const inside = owner === panel.current
+        if (e.shiftKey && (!inside || at === all[0])) {
+          e.preventDefault()
+          all[all.length - 1].focus()
+        } else if (!e.shiftKey && (!inside || at === all[all.length - 1])) {
+          e.preventDefault()
+          all[0].focus()
+        }
+      }
     }
+    // A control the list above cannot tell is hidden (the last one in it never gets the focus): Tab then lands
+    // outside and is brought back to the dialog's first or last control. Only a Tab: a menu the dialog opens beside
+    // itself takes the focus on its own.
+    let tabbing: 'on' | 'back' | null = null
+    const direction = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      tabbing = e.shiftKey ? 'back' : 'on'
+      window.setTimeout(() => (tabbing = null))
+    }
+    const caught = (e: FocusEvent) => {
+      const at = e.target
+      const back = tabbing === 'back'
+      if (!tabbing || OPEN[OPEN.length - 1] !== me || !panel.current || !(at instanceof Element) || panel.current.contains(at) || at.closest('[aria-modal="true"]')) return
+      const all = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+      for (const one of back ? all.reverse() : all) {
+        one.focus()
+        if (document.activeElement === one) return
+      }
+    }
+    window.addEventListener('keydown', direction, true)
+    document.addEventListener('focusin', caught)
     window.addEventListener('keydown', key, true)
     return () => {
       window.removeEventListener('keydown', key, true)
+      window.removeEventListener('keydown', direction, true)
+      document.removeEventListener('focusin', caught)
+      OPEN.splice(OPEN.indexOf(me), 1)
       before?.focus?.()
     }
   }, [])
