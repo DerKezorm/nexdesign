@@ -81,7 +81,8 @@ def test_the_kept_pictures_stay_small(monkeypatch: pytest.MonkeyPatch) -> None:
     folder = get_settings().data_dir / "renders"
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.iterdir():
-        old.unlink()
+        if old.is_file():  # exported downloads keep a folder of their own here
+            old.unlink()
     monkeypatch.setattr(renderer, "KEEP_BYTES", 2500)
     stale = _picture(folder, "a-1-x.jpg", 100, renderer.KEEP_DAYS + 1)
     oldest = _picture(folder, "b-1-x.jpg", 1000, 3)
