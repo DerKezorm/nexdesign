@@ -260,7 +260,9 @@ def restore(db: Session, me: AccountRow, design_id: str, version_id: str, sessio
     db.flush()
     row.edited_by = me.id
     row.edited_name = me.shown_name
-    row.edited_session = session
+    # No window saved this state: a save of this window still on its way (from before) finds a state not its own
+    # and becomes a copy instead of going on top of what was brought back.
+    row.edited_session = ""
     return designs.save_document(db, me.id, design_id, document.upgrade(document.loads(version.document)))
 
 

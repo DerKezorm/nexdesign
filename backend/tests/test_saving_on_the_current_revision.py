@@ -48,3 +48,27 @@ def test_a_conflict_says_when_another_window_saved(client: TestClient, operator:
     late = _save(client, design, opened["document"], "b", base, "von b")
     assert late.status_code == 409
     assert late.json()["detail"]["mine"] is False
+
+
+def test_a_version_brought_back_is_not_this_windows_save(client: TestClient, operator: Account) -> None:
+    """A save of this window still on its way from before "Diese Fassung zurückholen" must not go on top of what was
+    brought back: the conflict does not call that state the window's own."""
+    design, opened = _design(client)
+    # A version from another window first, then this window's own saves.
+    client.post(f"/api/designs/{design}/open", json={"session": "b"})
+    first = _save(client, design, opened["document"], "b", opened["revision"], "eins")
+    client.post(f"/api/designs/{design}/release", json={"session": "b"})
+    client.post(f"/api/designs/{design}/open", json={"session": "a"})
+    second = _save(client, design, opened["document"], "a", first.json()["revision"], "zwei")
+    assert second.status_code == 200
+    version = client.get(f"/api/designs/{design}/versions").json()["items"][0]["id"]
+    brought = client.post(f"/api/designs/{design}/versions/{version}/restore", json={"session": "a"})
+    assert brought.status_code == 200
+    late = _save(client, design, opened["document"], "a", second.json()["revision"], "alt")
+    assert late.status_code == 409
+    assert late.json()["detail"]["mine"] is False
+    # A save of the window on what it brought back is its own again.
+    current = client.get(f"/api/designs/{design}").json()
+    assert _save(client, design, current["document"], "a", current["revision"], "drei").status_code == 200
+    stale = _save(client, design, current["document"], "a", current["revision"], "vier")
+    assert stale.json()["detail"]["mine"] is True

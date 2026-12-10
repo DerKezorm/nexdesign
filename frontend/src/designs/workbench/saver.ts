@@ -59,6 +59,22 @@ export class Saver {
     this.revision = revision
   }
 
+  /** A version was brought back on the server: that is the state now, nothing waits any more (and nothing kept in
+   * this browser stands for this window). */
+  restored(revision: number): void {
+    window.clearTimeout(this.timer)
+    this.revision = revision
+    this.latest = null
+    this.waiting = 0
+    this.problem = null
+    this.error = null
+    this.tries = 0
+    this.rebased = 0
+    this.keeper?.drop()
+    this.settle()
+    this.emit()
+  }
+
   /** Something from Canva came in: the design gets the mark with its next save. */
   markCanva(): void {
     this.source = 'canva'

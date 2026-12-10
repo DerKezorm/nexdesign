@@ -2012,11 +2012,17 @@ function Editor({
     setBusy(true)
     try {
       await saver.flush()
+      // Only from a saved state: what still waits would otherwise go out on top of what was brought back.
+      if (saver.pending()) {
+        const state = saver.state()
+        showToast(state.problem === 'offline' || !state.error ? t('workbench.offline') : problemText(state.error))
+        return
+      }
       const made = await versionsApi.restore(id, older.item.id, session)
       const step: Step = { doc, page: pageIndex, selection: [] }
       setHistory((old) => ({ doc: made.document, past: [...old.past, step].slice(-HISTORY), future: [] }))
       docRef.current = made.document
-      saver.rebase(made.revision)
+      saver.restored(made.revision)
       setOlder(null)
       setPageIndex(0)
       setVersionsStamp((stamp) => stamp + 1)
