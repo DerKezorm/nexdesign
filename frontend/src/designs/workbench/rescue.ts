@@ -9,7 +9,12 @@
  */
 import type { DesignDocument } from '../model'
 
-export type Kept = { doc: DesignDocument; base: number | undefined; at: number }
+/** ``sent``: fingerprints of the states this window sent on ``base`` without hearing that they landed. When the server
+ * holds one of them, a save of this window landed after all and the kept state builds on it. */
+export type Kept = { doc: DesignDocument; base: number | undefined; at: number; sent?: string[] }
+
+/** How many sent states an entry remembers. */
+const SENT_KEPT = 5
 
 /** Where kept changes lie; the browser's IndexedDB, or a map in tests. */
 export type Shelf = {
@@ -152,12 +157,29 @@ function stable(value: unknown): string {
   return JSON.stringify(value)
 }
 
+/** A short mark of a document's content (53 bits of a string hash over its sorted JSON). */
+export function fingerprint(doc: DesignDocument): string {
+  const text = stable(doc)
+  let h1 = 0xdeadbeef
+  let h2 = 0x41c6ce57
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index)
+    h1 = Math.imul(h1 ^ code, 2654435761)
+    h2 = Math.imul(h2 ^ code, 1597334677)
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909)
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909)
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + ':' + text.length
+}
+
 /** What to do with what was kept, next to the design as the server has it now: nothing (the server has it), take it
- * into the design (nobody changed it since) or offer it as a copy. A window that only looks offers nothing at all. */
+ * into the design (nobody changed it since, or the server holds a state this window sent and the kept one builds on
+ * it) or offer it as a copy. A window that only looks offers nothing at all. */
 export function rescueChoice(kept: Kept | null, server: { document: DesignDocument; revision: number }): 'none' | 'take' | 'copy' {
   if (!kept) return 'none'
   if (stable(kept.doc) === stable(server.document)) return 'none'
-  return kept.base === server.revision ? 'take' : 'copy'
+  if (kept.base === server.revision) return 'take'
+  return kept.sent?.includes(fingerprint(server.document)) ? 'take' : 'copy'
 }
 
 /** Kept changes nobody took for this long go. */
@@ -183,6 +205,9 @@ const WRITE_PAUSE_MS = 400
 export class KeptChanges {
   private timer: number | undefined
   private next: Kept | null = null
+  /** The entry as it stands (written or not), and what was sent on its base. */
+  private last: Kept | null = null
+  private sentOn: { base: number | undefined; prints: string[] } = { base: undefined, prints: [] }
   private readonly key: string
   private readonly shelf: Shelf
 
@@ -192,7 +217,23 @@ export class KeptChanges {
   }
 
   keep(doc: DesignDocument, base: number | undefined): void {
-    this.next = { doc, base, at: Date.now() }
+    // States sent on an older base landed (the base moved on): they say nothing about the new one.
+    if (base !== this.sentOn.base) this.sentOn = { base, prints: [] }
+    this.write({ doc, base, at: Date.now(), sent: this.sentOn.prints })
+  }
+
+  /** A state goes to the server on the entry's base; written with the entry. */
+  sent(doc: DesignDocument): void {
+    if (!this.last) return
+    const print = fingerprint(doc)
+    if (this.sentOn.prints.includes(print)) return
+    this.sentOn = { base: this.sentOn.base, prints: [...this.sentOn.prints, print].slice(-SENT_KEPT) }
+    this.write({ ...(this.next ?? this.last), sent: this.sentOn.prints })
+  }
+
+  private write(kept: Kept): void {
+    this.next = kept
+    this.last = kept
     window.clearTimeout(this.timer)
     this.timer = window.setTimeout(() => this.now(), WRITE_PAUSE_MS)
   }
@@ -208,6 +249,8 @@ export class KeptChanges {
   drop(): void {
     window.clearTimeout(this.timer)
     this.next = null
+    this.last = null
+    this.sentOn = { base: undefined, prints: [] }
     void this.shelf.delete(this.key)
   }
 }

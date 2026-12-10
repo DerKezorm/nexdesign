@@ -19,7 +19,7 @@ const RETRY_MS = [3000, 6000, 15000, 30000]
 const OWN_REBASES = 3
 
 /** Where waiting changes are kept besides the memory of the page (``rescue.ts``). */
-export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void }
+export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void; sent?(doc: DesignDocument): void }
 
 export class Saver {
   private latest: DesignDocument | null = null
@@ -102,8 +102,12 @@ export class Saver {
   last(): Promise<void> {
     const settled = () => this.asking.then(() => undefined, () => undefined)
     if (!this.waiting || !this.latest || this.stopped) return settled()
+    if (this.sending || this.paused) {
+      this.keeper?.now()
+      return settled()
+    }
+    this.keeper?.sent?.(this.latest)
     this.keeper?.now()
-    if (this.sending || this.paused) return settled()
     // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive (a document too
     // large to outlive the page, say).
     this.asking = designsApi.save(this.id, this.latest, this.session, this.revision, this.source, true)
@@ -181,6 +185,7 @@ export class Saver {
     this.sending = true
     this.emit()
     try {
+      this.keeper?.sent?.(doc)
       const asking = designsApi.save(this.id, doc, this.session, this.revision, this.source)
       this.asking = asking
       const saved = await asking
