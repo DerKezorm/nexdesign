@@ -218,8 +218,8 @@ def search_designs(db: Session, scope: Scope, query: str = "", offset: int = 0, 
         needle = _like(query.strip())
         where.append(or_(func.nx_fold(Design.name).like(needle, escape="\\"),
                          Design.search_text.like(needle, escape="\\")))
-    base = select(Design).join(Account, Account.id == Design.owner_id).where(*where)
-    total = int(db.scalar(select(func.count()).select_from(base.subquery())) or 0)
+    base = select(Design).options(*designs.WITHOUT_DOCUMENT).join(Account, Account.id == Design.owner_id).where(*where)
+    total = int(db.scalar(select(func.count()).select_from(base.with_only_columns(Design.id).subquery())) or 0)
     rows = db.scalars(base.order_by(Design.updated_at.desc(), Design.id).offset(offset).limit(limit)).all()
     paths = folder_paths(db, scope.account_id)
     starred = favorites.ids(db, scope.account_id, "design")

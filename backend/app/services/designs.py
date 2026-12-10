@@ -23,7 +23,7 @@ from typing import Any
 
 from sqlalchemy import and_, delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 from ..config import get_settings
 from ..db import sort_key
@@ -319,6 +319,11 @@ def _design(db: Session, owner: int, design_id: str, *, live: bool = True) -> De
     return row
 
 
+#: For a list of designs: the whole document (up to 8 MB each) and the words to search stay in the database; a tile
+#: shows the preview. Read anyway, they would be loaded one design at a time.
+WITHOUT_DOCUMENT = (defer(Design.document), defer(Design.search_text))
+
+
 def summary(row: Design, folders: dict[str, str] | None = None,
             badges: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """What a tile and a row of the list show, with the owner's badges of sharing."""
@@ -390,7 +395,8 @@ def list_designs(
         "name": (func.nx_sort(Design.name), Design.id),
     }[sort if sort in SORTS else "updated"]
     total = db.scalar(select(func.count()).select_from(Design).where(*where)) or 0
-    rows = db.scalars(select(Design).where(*where).order_by(*order).offset(max(offset, 0)).limit(limit)).all()
+    rows = db.scalars(select(Design).options(*WITHOUT_DOCUMENT).where(*where).order_by(*order)
+                      .offset(max(offset, 0)).limit(limit)).all()
     names = {row.id: row.name for row in _live_folders(db, owner)} if folder_id is None else {}
     from . import sharing
 
@@ -637,7 +643,8 @@ TRASH_KINDS: dict[str, TrashKind] = {}
 def _entries(db: Session, owner: int) -> tuple[list[Design], list[DesignFolder]]:
     designs = list(
         db.scalars(
-            select(Design).where(Design.owner_id == owner, Design.trashed_at.is_not(None), Design.trash_root.is_(None))
+            select(Design).options(*WITHOUT_DOCUMENT)
+            .where(Design.owner_id == owner, Design.trashed_at.is_not(None), Design.trash_root.is_(None))
         )
     )
     folders = list(

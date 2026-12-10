@@ -183,8 +183,11 @@ def badges(db: Session, design_ids: list[str]) -> dict[str, dict[str, Any]]:
 
 
 def _visible_design_shares(db: Session, account_id: int) -> list[tuple[DesignShare, Design, Account]]:
+    from . import designs
+
     return list(db.execute(
         select(DesignShare, Design, Account)
+        .options(*designs.WITHOUT_DOCUMENT)
         .join(Design, Design.id == DesignShare.design_id)
         .join(Account, Account.id == Design.owner_id)
         .where(DesignShare.account_id == account_id, Design.trashed_at.is_(None), Account.deleted_at.is_(None))
@@ -258,7 +261,8 @@ def shared_folder(db: Session, account_id: int, folder_id: str) -> dict[str, Any
     children = db.scalars(select(DesignFolder).where(DesignFolder.parent_id == folder.id,
                                                      DesignFolder.trashed_at.is_(None))
                           .order_by(func.nx_sort(DesignFolder.name))).all()
-    rows = db.scalars(select(Design).where(Design.folder_id == folder.id, Design.trashed_at.is_(None))
+    rows = db.scalars(select(Design).options(*designs.WITHOUT_DOCUMENT)
+                      .where(Design.folder_id == folder.id, Design.trashed_at.is_(None))
                       .order_by(Design.updated_at.desc())).all()
     owner = db.get(Account, folder.owner_id)
     return {
