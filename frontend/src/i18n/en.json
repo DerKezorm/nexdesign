@@ -606,6 +606,10 @@
       "trash": "Empty the trash after",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days"
+    },
+    "loadFailed": {
+      "title": "The designs could not be loaded",
+      "text": "The server is not answering right now. Check the connection and try again."
     }
   },
   "workbench": {

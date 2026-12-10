@@ -18,6 +18,7 @@ import { useShareTexts } from '../../vendor/nexteilen'
 import { SearchField } from '../../vendor/nexui'
 import { designsApi, type DesignSummary, type FolderLook } from '../api'
 import { FolderMark } from '../FolderMark'
+import { ListProblem } from '../ListProblem'
 import { designFormatName } from '../formats'
 import { PagePreview } from '../Preview'
 import { sharedApi, type SharedDesign } from '../sharing/api'
@@ -170,11 +171,18 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
   const [total, setTotal] = useState<number | null>(() => kept.get(key)?.total ?? null)
   const [loading, setLoading] = useState(true)
   const [offline, setOffline] = useState(false)
+  // The server did not answer while the network is there: said so with "Erneut versuchen".
+  const [failed, setFailed] = useState(false)
+  // Every request has its number; an answer to an older one (words typed on meanwhile) is thrown away.
+  const asked = useRef(0)
   const load = useCallback(
     async (offset: number) => {
+      const ticket = ++asked.current
       setLoading(true)
+      setFailed(false)
       try {
         const found = await fetchPage(offset)
+        if (ticket !== asked.current) return
         setItems((before) => {
           const next = offset === 0 || !before ? found.items : [...before, ...found.items]
           kept.set(key, { items: next, total: found.total })
@@ -183,10 +191,12 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
         setTotal(found.total)
         setOffline(false)
       } catch {
+        if (ticket !== asked.current) return
         setOffline(offlineNow())
+        setFailed(!offlineNow())
         if (offset === 0) setItems((before) => before ?? (offlineNow() ? [] : null))
       } finally {
-        setLoading(false)
+        if (ticket === asked.current) setLoading(false)
       }
     },
     [fetchPage, key],
@@ -199,12 +209,13 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
     const element = sentinel.current
     if (!element) return
     const watcher = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting && !loading && items && total !== null && items.length < total) void load(items.length)
+      if (entries[0]?.isIntersecting && !loading && !failed && items && total !== null && items.length < total) void load(items.length)
     })
     watcher.observe(element)
     return () => watcher.disconnect()
-  }, [items, total, loading, load])
-  return { items, total, loading, offline, retry: () => void load(0), sentinel }
+  }, [items, total, loading, load, failed])
+  const retry = () => void load(failed && items?.length ? items.length : 0)
+  return { items, total, loading, offline, failed, retry, sentinel }
 }
 
 /** "Meine Designs" and an own folder (`folderId`) with its folders above the designs. */
@@ -241,6 +252,7 @@ export function PhoneDesigns({ folderId }: { folderId?: string }) {
         </div>
       )}
       {list.offline && <Offline retry={list.retry} />}
+      {list.failed && <ListProblem busy={list.loading} onRetry={list.retry} />}
       {subfolders.length > 0 && !words && (
         <ul className="m-0 flex list-none flex-col gap-2 px-3 pt-3" data-testid="phone-subfolders">
           {subfolders.map((sub) => (
@@ -256,7 +268,7 @@ export function PhoneDesigns({ folderId }: { folderId?: string }) {
       {!none && (
         <div className={GRID + ' px-3 pt-3'} data-testid="phone-list" aria-busy={list.loading || undefined}>
           {list.items?.map((design) => <Tile key={design.id} design={design} />)}
-          {(list.items === null || (list.loading && list.total !== null && list.items.length < list.total)) && <Placeholders count={list.items === null ? 6 : 2} />}
+          {(list.items === null ? !list.failed : list.loading && list.total !== null && list.items.length < list.total) && <Placeholders count={list.items === null ? 6 : 2} />}
         </div>
       )}
       <div ref={list.sentinel} className="h-4" />
