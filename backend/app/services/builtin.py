@@ -137,6 +137,16 @@ def image_ids() -> list[str]:
     return list(_images())
 
 
+#: How many built-in templates the gallery shows on its first pages (two of 60): their images are made after a start.
+WARM_TEMPLATES = 120
+
+
+def warm_image_ids() -> list[str]:
+    """The images of the built-in templates the gallery shows first, in its order: made after a start, so the first
+    gallery does not wait for them. The rest are made when asked for."""
+    return [image_id for item in _all()[:WARM_TEMPLATES] for image_id in item.images]
+
+
 def image(image_id: str) -> tuple[bytes, dict[str, Any]] | None:
     """The bytes and entry of an image of a built-in template, or None."""
     template = _images().get(image_id)

@@ -155,14 +155,15 @@ def _retry_revocations() -> None:
 
 
 async def _warm_builtin_images(stop: asyncio.Event) -> None:
-    """The versions of the images of the built-in templates, made one after the other in the background after a start:
-    the first gallery would otherwise wait some 0.2 s for each of its photos."""
+    """The thumbnails of the images the gallery shows first, made one after the other in the background after a start:
+    the first gallery would otherwise wait some 0.2 s for each of its photos. Not all of them: the rest is made when
+    asked for, and making every one took minutes."""
     from .services import builtin
     from .services import images as images_service
 
     await asyncio.sleep(2)
     made = 0
-    for image_id in builtin.image_ids():
+    for image_id in builtin.warm_image_ids():
         if stop.is_set():
             return
         try:

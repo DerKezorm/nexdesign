@@ -357,14 +357,23 @@ def test_workbench_side_part_templates_brings_pages_into_an_open_design(client: 
 
 
 def test_images_of_builtin_templates_are_made_ahead_and_kept() -> None:
-    """After a start the versions of the built-in images are made in the background and kept: the first
-    gallery does not wait some 0.2 s for each photo, and a hundred photo templates do not push each other out."""
+    """After a start the thumbnails of the images the gallery shows first are made in the background and kept: the
+    first gallery does not wait some 0.2 s for each photo. Room is there for the thumbnails of every built-in image,
+    so a hundred photo templates do not push each other out, and the warming makes no more than fits."""
     builtin.reset()
     ids = builtin.image_ids()
     assert len(ids) > 64  # more than ``_shipped`` keeps whole
+    warm = builtin.warm_image_ids()
+    first_page = [image_id for item in builtin.all_builtin()[:60] for image_id in item.images]
+    assert first_page and set(first_page) <= set(warm)
+    assert len(warm) < len(ids)
+    assert len(ids) <= images._shipped_thumb.cache_info().maxsize
+    images._shipped_thumb.cache_clear()
     images._shipped_bytes.cache_clear()
     images.warm_shipped(ids[0])
-    assert images._shipped_bytes.cache_info().currsize == 2
+    assert images._shipped_thumb.cache_info().currsize == 1
+    # Only the thumbnail: the larger versions are not made ahead to be pushed out again.
+    assert images._shipped_bytes.cache_info().currsize == 0
     data, kind = images.variant(None, ids[0], "thumb")  # type: ignore[arg-type]  # a built-in one reads no database
-    assert kind == "image/webp" and data and images._shipped_bytes.cache_info().hits >= 1
+    assert kind == "image/webp" and data and images._shipped_thumb.cache_info().hits >= 1
     assert sum(1 for name in builtin.FOLDER.glob("*.nexdesign") if int(name.name.split("-")[0]) < 61) == 0
