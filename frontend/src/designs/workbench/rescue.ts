@@ -154,6 +154,22 @@ export function rescueChoice(kept: Kept | null, server: { document: DesignDocume
   return kept.base === server.revision ? 'take' : 'copy'
 }
 
+/** Kept changes nobody took for this long go. */
+export const KEEP_DAYS = 30
+
+/** Away with the entries of windows that are gone and older than `KEEP_DAYS`, of one account. */
+export async function sweep(shelf: Shelf, account: number | null, beats: Beats = browserBeats, now = Date.now()): Promise<void> {
+  const oldest = now - KEEP_DAYS * 24 * 60 * 60 * 1000
+  const found = await shelf.list(keptKey(account))
+  await Promise.all(found.filter(({ key, kept }) => kept.at < oldest && !beats.alive(windowOf(key))).map(({ key }) => shelf.delete(key)))
+}
+
+/** Away with every entry of one design (it is not there any more) or of one account (it signed out). */
+export async function dropAll(shelf: Shelf, account: number | null, design?: string): Promise<void> {
+  const found = await shelf.list(keptKey(account, design))
+  await Promise.all(found.map(({ key }) => shelf.delete(key)))
+}
+
 const WRITE_PAUSE_MS = 400
 
 /** The kept state of one design in one window (its own entry): written a moment after the last change, dropped once

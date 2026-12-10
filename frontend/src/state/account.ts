@@ -35,6 +35,26 @@ export function currentAccount(): number | null {
   return account ?? null
 }
 
+const signOuts = new Set<(account: number) => void>()
+
+/** `drop` runs when the person signs out on purpose (not when the session ran out), with the account signed out:
+ * what a feature keeps of it in this browser goes then. Returns how to take it back. */
+export function onSignOut(drop: (account: number) => void): () => void {
+  signOuts.add(drop)
+  return () => signOuts.delete(drop)
+}
+
+/** The person signed `id` out on purpose. One store failing does not keep the others. */
+export function signedOut(id: number): void {
+  for (const drop of [...signOuts]) {
+    try {
+      drop(id)
+    } catch {
+      // As with forgetting: the others must still drop theirs.
+    }
+  }
+}
+
 const waiting = new Set<() => number>()
 
 /** `count` says how many changes typed in this tab still wait for the server (offline, say). */

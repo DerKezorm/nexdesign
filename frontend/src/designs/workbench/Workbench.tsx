@@ -104,7 +104,7 @@ import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, S
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
 import { Saver, type SaveState } from './saver'
-import { BEAT_MS, browserBeats, browserShelf, KeptChanges, keptKey, offered, rescueChoice, type Kept } from './rescue'
+import { BEAT_MS, browserBeats, browserShelf, dropAll, KeptChanges, keptKey, offered, rescueChoice, sweep, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
 import { shortDate, versionTime } from './versions'
 import { Phone, PhoneOffline, PhoneSkeleton } from './Phone'
@@ -219,7 +219,11 @@ function Loader({ id }: { id: string }) {
   useEffect(() => {
     let alive = true
     const done = (found: Offered | null) => alive && setKept((now) => (now === undefined ? found : now))
-    void offered(browserShelf, account, id, session).then(done, () => done(null))
+    // Old entries nobody took go first.
+    void sweep(browserShelf, account)
+      .catch(() => undefined)
+      .then(() => offered(browserShelf, account, id, session))
+      .then(done, () => done(null))
     // A browser that does not answer does not keep the workbench closed.
     const timer = window.setTimeout(() => done(null), 3000)
     return () => {
@@ -250,7 +254,11 @@ function Loader({ id }: { id: string }) {
         },
         (error) => {
           if (!alive) return
-          if (error instanceof ApiError && (error.status === 404 || error.status === 403 || error.status === 422)) setDesign('missing')
+          if (error instanceof ApiError && (error.status === 404 || error.status === 403 || error.status === 422)) {
+            setDesign('missing')
+            // Kept changes of a design that is not there any more have nowhere to go.
+            if (error.status === 404) void dropAll(browserShelf, account, id)
+          }
           // No server for now: the placeholders stay and it tries again.
           else timer = window.setTimeout(load, 3000)
         },
@@ -265,7 +273,7 @@ function Loader({ id }: { id: string }) {
       alive = false
       window.clearTimeout(timer)
     }
-  }, [id, session])
+  }, [id, session, account])
   if (design === 'missing') return <Missing />
   if (!design || !tool || !lock || kept === undefined) return <Skeleton />
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
