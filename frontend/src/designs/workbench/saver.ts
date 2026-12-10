@@ -15,6 +15,8 @@ export type SaveState = { waiting: number; sending: boolean; problem: SaveProble
 
 const PAUSE_MS = 700
 const RETRY_MS = [3000, 6000, 15000, 30000]
+/** How often in a row a save goes on from a newer state of this window's own before its changes become a copy. */
+const OWN_REBASES = 3
 
 /** Where waiting changes are kept besides the memory of the page (``rescue.ts``). */
 export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void }
@@ -35,6 +37,8 @@ export class Saver {
   private readonly onLost: (doc: DesignDocument, name: string) => void
   private paused = false
   private stopped = false
+  /** Saves in a row that found a newer state of this window's own on the server. */
+  private rebased = 0
   /** The save on its way, settled or not. */
   private asking: Promise<unknown> = Promise.resolve()
   /** Set once something from Canva was pasted: every later save marks the design. */
@@ -185,12 +189,22 @@ export class Saver {
       this.problem = null
       this.error = null
       this.tries = 0
+      this.rebased = 0
       // The server has everything, or what came meanwhile now rests on the new revision.
       if (!this.waiting) this.keeper?.drop()
       else if (this.latest) this.keeper?.keep(this.latest, this.revision)
     } catch (error) {
       this.error = error
-      if (error instanceof ApiError && (error.code === 'design_changed' || error.code === 'design_locked')) {
+      const own = error instanceof ApiError && error.code === 'design_changed' && error.values.mine === true && typeof error.values.revision === 'number'
+      if (own && this.rebased < OWN_REBASES) {
+        // A save of this window landed although it seemed to fail (given up while it stood still, or its answer
+        // lost): the server holds a state this window sent, and the newest state goes on top of it.
+        this.rebased += 1
+        this.revision = error.values.revision as number
+        this.problem = null
+        this.error = null
+        if (this.latest) this.keeper?.keep(this.latest, this.revision)
+      } else if (error instanceof ApiError && (error.code === 'design_changed' || error.code === 'design_locked')) {
         // Somebody else edits now or changed it meanwhile: the changes become a copy, nothing is lost; also not
         // what was changed while this save was on its way.
         const newest = this.latest ?? doc
@@ -202,16 +216,17 @@ export class Saver {
         this.emit()
         this.onLost(newest, String(error.values.name ?? ''))
         return
-      }
-      if (error instanceof ApiError) {
-        if (error.status === 507) this.problem = 'full'
-        else if (error.status === 401) this.problem = 'session'
-        else if (error.status >= 500 || error.status === 0) this.problem = 'offline'
-        else this.problem = 'refused'
       } else {
-        this.problem = 'offline'
+        if (error instanceof ApiError) {
+          if (error.status === 507) this.problem = 'full'
+          else if (error.status === 401) this.problem = 'session'
+          else if (error.status >= 500 || error.status === 0) this.problem = 'offline'
+          else this.problem = 'refused'
+        } else {
+          this.problem = 'offline'
+        }
+        this.tries += 1
       }
-      this.tries += 1
     } finally {
       this.sending = false
     }

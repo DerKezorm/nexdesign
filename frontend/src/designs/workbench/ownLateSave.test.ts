@@ -1,0 +1,96 @@
+/**
+ * The server takes a save only on its current revision. When this window's own save landed although the window saw
+ * it fail (given up while it stood still, the network gone on the way back), the next try finds a newer revision of
+ * its own: the window goes on from there without bothering anybody. Only a save of somebody else in between makes
+ * the changes a copy.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { XhrOverFetch } from '../../api/xhrOverFetch'
+import type { DesignDocument } from '../model'
+import { Saver } from './saver'
+
+const make = (name: string) => ({ schema: 1, format: { key: 'custom', width: 100, height: 100, unit: 'px' }, pages: [{ id: 'p1', name, background: '#fff', elements: [] }] }) as unknown as DesignDocument
+
+/** A server that checks the revision as the real one does; ``lost`` saves land but their answer never comes. */
+function server(revision: number) {
+  const state = { revision, doc: make('start'), by: 'wb-1', lost: 0, saves: [] as Array<{ base: number; name: string }> }
+  const answer = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+  const fetcher = async (_url: string, init: RequestInit = {}) => {
+    const body = JSON.parse(String(init.body)) as { document: DesignDocument; session: string; base_revision: number }
+    state.saves.push({ base: body.base_revision, name: body.document.pages[0].name })
+    if (body.base_revision !== state.revision) {
+      return answer(409, { detail: { code: 'design_changed', message: '', name: 'Ana', revision: state.revision, mine: state.by === body.session } })
+    }
+    state.revision += 1
+    state.doc = body.document
+    state.by = body.session
+    if (state.lost > 0) {
+      state.lost -= 1
+      throw new TypeError('Failed to fetch')
+    }
+    return answer(200, { revision: state.revision, updated_at: '', pages: 1, source: '' })
+  }
+  return { state, fetcher }
+}
+
+describe('a save of this window that landed although it seemed to fail', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('is built on: the newest state goes on top, no copy', async () => {
+    const fake = server(3)
+    fake.state.lost = 1
+    vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const lost = vi.fn()
+    const saver = new Saver('d1', 'wb-1', 3, lost)
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(800)
+    expect(saver.state().problem).toBe('offline')
+    saver.change(make('two'))
+    await vi.advanceTimersByTimeAsync(8000)
+    expect(lost).not.toHaveBeenCalled()
+    expect(saver.pending()).toBe(0)
+    expect(fake.state.doc.pages[0].name).toBe('two')
+    expect(fake.state.saves.map((save) => save.base)).toEqual([3, 3, 4])
+    expect(saver.base()).toBe(5)
+    saver.dispose()
+  })
+
+  it('becomes a copy when somebody else saved in between, as before', async () => {
+    const fake = server(3)
+    vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const lost = vi.fn()
+    const saver = new Saver('d1', 'wb-1', 3, lost)
+    // Another window saves first.
+    fake.state.revision = 4
+    fake.state.by = 'wb-2'
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(800)
+    expect(lost).toHaveBeenCalledWith(expect.objectContaining({ pages: [expect.objectContaining({ name: 'one' })] }), 'Ana')
+    expect(fake.state.saves).toHaveLength(1)
+    saver.dispose()
+  })
+
+  it('does not go round for ever when the server keeps naming newer states of this window', async () => {
+    const fake = server(3)
+    const lost = vi.fn()
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      // Something keeps saving under this window's name: after a few tries the changes become a copy.
+      fake.state.revision += 1
+      return fake.fetcher(url, init)
+    })
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const saver = new Saver('d1', 'wb-1', 3, lost)
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(lost).toHaveBeenCalledTimes(1)
+    expect(fake.state.saves.length).toBeLessThanOrEqual(4)
+    saver.dispose()
+  })
+})
