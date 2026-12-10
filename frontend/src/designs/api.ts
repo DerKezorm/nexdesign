@@ -9,6 +9,8 @@ export const SAVE_STALL_MS = 30_000
 /** How long the server may take to answer once the whole document is there. */
 export const SAVE_ANSWER_MS = 60_000
 type SaveAnswer = { revision: number; updated_at: string; pages: number; source: string }
+/** Browsers let a request outlive the page only up to 64 KB, counted in bytes of the body (headers aside). */
+export const KEEPALIVE_MAX_BYTES = 60_000
 
 export type Unit = 'px' | 'mm' | 'in'
 
@@ -130,12 +132,14 @@ export const designsApi = {
     api<DesignSummary>(`/api/designs/${id}/reformat`, { method: 'POST', body }),
   /** Saving the document. It is given up only when it stands still (no byte goes out for a while, or no answer once
    * all is there), never for being long: a large design over a slow line takes its time. The saver tries again. A
-   * last save while the window goes may outlive the page (fetch's keepalive), when the browser lets it. */
-  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', keepalive = false) => {
+   * last save while the window goes (``leaving``) may outlive the page (fetch's keepalive) when the browser lets it,
+   * that is when its body is small enough. */
+  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', leaving = false) => {
     const body = { document, session, base_revision, ...(source ? { source } : {}) }
+    const text = JSON.stringify(body)
     const path = `/api/designs/${id}/document`
-    if (keepalive) return api<SaveAnswer>(path, { method: 'PUT', body, keepalive: true })
-    return send<SaveAnswer>('PUT', path, JSON.stringify(body), { stallMs: SAVE_STALL_MS, answerMs: SAVE_ANSWER_MS })
+    if (leaving && new TextEncoder().encode(text).length < KEEPALIVE_MAX_BYTES) return api<SaveAnswer>(path, { method: 'PUT', body, keepalive: true })
+    return send<SaveAnswer>('PUT', path, text, { stallMs: SAVE_STALL_MS, answerMs: SAVE_ANSWER_MS })
   },
   trash: (id: string) => api<{ id: string }>(`/api/designs/${id}/trash`, { method: 'POST' }),
 

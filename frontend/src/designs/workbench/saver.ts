@@ -15,8 +15,6 @@ export type SaveState = { waiting: number; sending: boolean; problem: SaveProble
 
 const PAUSE_MS = 700
 const RETRY_MS = [3000, 6000, 15000, 30000]
-/** Browsers let a request outlive the page only up to 64 KB; a larger document stays kept in the browser. */
-const KEEPALIVE_MAX = 60_000
 
 /** Where waiting changes are kept besides the memory of the page (``rescue.ts``). */
 export type Keeper = { keep(doc: DesignDocument, base: number | undefined): void; now(): void; drop(): void }
@@ -98,9 +96,9 @@ export class Saver {
     if (!this.waiting || !this.latest || this.stopped) return
     this.keeper?.now()
     if (this.sending || this.paused) return
-    // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive.
-    const keepalive = JSON.stringify(this.latest).length < KEEPALIVE_MAX
-    void designsApi.save(this.id, this.latest, this.session, this.revision, this.source, keepalive).catch(() => undefined)
+    // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive (a document too
+    // large to outlive the page, say).
+    void designsApi.save(this.id, this.latest, this.session, this.revision, this.source, true).catch(() => undefined)
   }
 
   state(): SaveState {
