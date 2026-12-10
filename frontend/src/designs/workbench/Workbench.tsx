@@ -669,6 +669,13 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(docRef.current, pageRef.current, () => list), chosen ? { selection: chosen } : undefined)
   /** The elements of the page shown, as they are now. */
   const elementsNow = (): Element[] => docRef.current.pages[pageRef.current]?.elements ?? []
+  /** A change that arrives after a wait (a cut-out, fonts loaded, an answer): a step of its own. While somebody types,
+   * the next letter starts a step of its own too, so ending to type in an empty new field removes that field and
+   * never takes back what arrived. */
+  const commitLate = (next: DesignDocument, after?: { page?: number; selection?: string[] }) => {
+    if (typingStep.current) typingStep.current = { created: false, stepped: false }
+    commit(next, after)
+  }
 
   // ---- Removing backgrounds ------------------------------------------------------------------------------
 
@@ -680,7 +687,7 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     const base = docRef.current
     const index = base.pages.findIndex((one) => one.elements.some((element) => element.id === done.element))
     if (index < 0) return
-    commit(ops.withElements(base, index, (list) => ops.patch(list, [done.element], (element) => ({ ...element, image: done.info.id, original: done.original }))))
+    commitLate(ops.withElements(base, index, (list) => ops.patch(list, [done.element], (element) => ({ ...element, image: done.info.id, original: done.original }))))
   }
   useEffect(() => onCutDone((done) => cutDone.current(done)), [])
   // Closing the design ends what runs for it.
@@ -822,8 +829,8 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   const fresh = useRef<{ land: typeof land; landImage: typeof landImage; placeNow: typeof placeNow }>(null!)
 
   /** Changes that wait for fonts take the workbench as it is when they arrive. */
-  const later = useRef<{ commit: typeof commit; page: number; readOnly: boolean }>({ commit: () => undefined, page: 0, readOnly: false })
-  later.current = { commit, page: pageIndex, readOnly }
+  const later = useRef<{ commit: typeof commit; page: number; readOnly: boolean; typing: boolean }>({ commit: () => undefined, page: 0, readOnly: false, typing: false })
+  later.current = { commit: commitLate, page: pageIndex, readOnly, typing: !!typingId }
 
   /** A ready combination of texts in the middle of the page, its fields chosen together; one step. */
   const addCombo = (combo: Combo, words: string[]) => {
@@ -832,7 +839,8 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
       const now = later.current
       if (now.readOnly) return
       const made = comboElements(combo, size, words)
-      now.commit(ops.withElements(docRef.current, now.page, (list) => [...list, ...made]), { selection: made.map((one) => one.id) })
+      // Chosen only when nobody types meanwhile.
+      now.commit(ops.withElements(docRef.current, now.page, (list) => [...list, ...made]), now.typing ? undefined : { selection: made.map((one) => one.id) })
       setPagesOpen(false)
     })
   }
@@ -1111,9 +1119,7 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     const made = landed(docRef.current, aim, element, fill)
     if (!made) return showToast(t(fill ? 'workbench.arrived.imageGone' : 'workbench.arrived.elementGone'))
     const here = made.index === pageRef.current && (now || !typingId)
-    // While typing, the next letter starts a step of its own (and an empty field goes as a step of its own).
-    if (typingStep.current) typingStep.current = { created: false, stepped: false }
-    commit(made.doc, here ? { selection: [made.chosen] } : undefined)
+    commitLate(made.doc, here ? { selection: [made.chosen] } : undefined)
     if (here) setPagesOpen(false)
   }
 
