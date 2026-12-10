@@ -163,12 +163,15 @@ def pack(
     image_bytes: dict[str, tuple[bytes, dict[str, Any]]] | None = None,
 ) -> bytes:
     """A design (or with ``template`` a template: occasion, tags, description) as the bytes of a ``.nexdesign`` file.
-    Images come from the database, or from ``image_bytes`` (the built-in templates)."""
+    Images come from the database, or from ``image_bytes`` (the built-in templates). A design that would make a file
+    over the bounds ``read`` keeps is refused the same way (``too_much``, ``too_large``): nexdesign writes no file it
+    cannot open again."""
     ids = []
     _image_ids(doc.get("pages"), ids)
     entries: list[dict[str, Any]] = []
     blobs: list[tuple[str, bytes]] = []
     names: dict[str, str] = {}
+    total = 0
     for index, image_id in enumerate(ids, start=1):
         data: bytes | None = None
         meta: dict[str, Any] = {}
@@ -182,6 +185,11 @@ def pack(
                         "source": row.source, "credit": row.credit, "origin": images.clean_origin(row.origin or "")}
         if not data:
             continue  # an image that is gone draws as nothing in the design as well
+        if len(entries) >= MAX_IMAGES:
+            raise too_much("images")
+        total += len(data)
+        if total > MAX_UNPACKED:
+            raise too_much("unpacked")
         local = f"i{index}"
         names[image_id] = local
         entries.append({"id": local, **{key: meta.get(key, "") for key in ("name", "kind", "source", "credit")},
@@ -200,6 +208,11 @@ def pack(
         cuts = []
         for cut in db.scalars(select(BrandFontFile).where(BrandFontFile.font_id == font.id).order_by(BrandFontFile.id)):
             number += 1
+            total += len(cut.data)
+            if number > MAX_FONT_FILES:
+                raise too_much("fonts")
+            if total > MAX_UNPACKED:
+                raise too_much("unpacked")
             cuts.append({"path": f"f{number}", "weight": cut.weight, "style": cut.style, "file_name": cut.file_name})
             blobs.append((f"fonts/f{number}", cut.data))
         if cuts:
@@ -230,6 +243,8 @@ def pack(
                          compress_type=zipfile.ZIP_DEFLATED)
         for path, data in blobs:
             archive.writestr(path, data, compress_type=zipfile.ZIP_STORED)
+    if out.tell() > MAX_BYTES:
+        raise too_large()
     return out.getvalue()
 
 

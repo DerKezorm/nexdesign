@@ -14,6 +14,7 @@ from PIL import Image
 
 from app.models import Account
 from app.services import nexfile
+from tests.conftest import save
 
 
 def _png() -> bytes:
@@ -84,3 +85,30 @@ def test_a_directory_that_understates_its_count_is_refused_before_it_is_read(
     answer = _open(client, bytes(data))
     assert answer.status_code == 413 and answer.json()["detail"]["reason"] == "entries"
     assert opened == []
+
+
+def _design_with_images(client: TestClient, count: int) -> str:
+    made = client.post("/api/designs", json={"name": "Plakat", "format_key": "flyer-a5"}).json()
+    doc = client.get(f"/api/designs/{made['id']}").json()["document"]
+    doc["pages"][0]["elements"] = [
+        {"id": f"e{n}", "type": "image", "name": "Foto", "x": 0, "y": 0, "width": 200, "height": 150, "rotation": 0,
+         "opacity": 1, "image": client.post("/api/images", content=_png(), headers={"X-File-Name": "a.png"}).json()["id"]}
+        for n in range(count)
+    ]
+    assert save(client, made["id"], doc).status_code == 200
+    return made["id"]
+
+
+def test_a_file_nexdesign_writes_opens_again_or_is_not_written(
+    client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(nexfile, "MAX_IMAGES", 2)
+    written = client.get(f"/api/designs/{_design_with_images(client, 2)}/file")
+    assert written.status_code == 200
+    assert _open(client, written.content).status_code == 201
+    refused = client.get(f"/api/designs/{_design_with_images(client, 3)}/file")
+    assert refused.status_code == 413 and refused.json()["detail"]["reason"] == "images"
+
+    monkeypatch.setattr(nexfile, "MAX_UNPACKED", len(_png()) * 2 - 1)
+    refused = client.get(f"/api/designs/{_design_with_images(client, 2)}/file")
+    assert refused.status_code == 413 and refused.json()["detail"]["reason"] == "unpacked"
