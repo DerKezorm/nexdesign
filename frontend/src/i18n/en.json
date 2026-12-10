@@ -971,7 +971,12 @@
       "cancel": "Cancel",
       "go": "Download",
       "making": "Creating …",
-      "failed": "The download did not work. Please try again."
+      "failed": "The download did not work. Please try again.",
+      "missingTitle": "Not everything could be loaded:",
+      "missingImage": "Page {{page}}: the image “{{name}}” is missing; its place stays empty.",
+      "missingFont": "Page {{page}}: the font “{{name}}” is missing; the text uses a stand-in font.",
+      "missingNext": "Check the connection and try again, or download anyway.",
+      "anyway": "Download anyway"
     },
     "table": {
       "pick": "Choose rows and columns",

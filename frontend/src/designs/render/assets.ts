@@ -119,6 +119,20 @@ export function fontReady(family: string, bold: boolean, italic: boolean, text: 
   return false
 }
 
+/** Whether a font can be drawn with (the export asks before it draws): false when the server cannot give it or the
+ * browser could not read it; then the stand-ins draw its texts. */
+export async function fontWorks(one: { family: string; bold: boolean; italic: boolean; text: string }): Promise<boolean> {
+  if (!one.family) return true
+  if (!(await loadFamily(one.family))) return false
+  if (typeof document === 'undefined' || !document.fonts) return true
+  try {
+    const faces = await document.fonts.load(fontString(one.family, 16, one.bold, one.italic), one.text || 'Aa')
+    return faces.length > 0
+  } catch {
+    return false
+  }
+}
+
 /** Waits until every font of a list is there (the export). */
 export async function fontsLoaded(wanted: { family: string; bold: boolean; italic: boolean; text: string }[]): Promise<void> {
   await Promise.all(
@@ -138,17 +152,36 @@ export async function fontsLoaded(wanted: { family: string; bold: boolean; itali
 
 export type Quality = 'display' | 'full' | 'thumb'
 
-type Loaded = { image: HTMLImageElement | null; failed: boolean; promise: Promise<HTMLImageElement | null> }
+type Loaded = { image: HTMLImageElement | null; failed: number; promise: Promise<HTMLImageElement | null> }
 const images = new Map<string, Loaded>()
+/** An image that did not come is asked for again after this long, not with every drawing of the surface. */
+export const IMAGE_RETRY_MS = 30_000
+/** How many images stay in memory; the ones used longest ago go first (and come again when asked for). */
+export const IMAGES_KEPT = 300
+
+function remember(url: string, entry: Loaded): void {
+  images.delete(url)
+  images.set(url, entry)
+  if (images.size <= IMAGES_KEPT) return
+  for (const [key, one] of images) {
+    if (images.size <= IMAGES_KEPT) break
+    // One on its way stays, its callers wait for it.
+    if (one.image || one.failed) images.delete(key)
+  }
+}
 
 export function imageUrl(id: string, quality: Quality): string {
   return `${base}/images/${encodeURIComponent(id)}/${quality}`
 }
 
-function load(url: string, shared = false): Loaded {
+/** The image of ``url``, loading it when it is not there; one that failed comes again after ``IMAGE_RETRY_MS`` or at
+ * once with ``again`` (the export asks once more). */
+function load(url: string, shared = false, again = false): Loaded {
   let found = images.get(url)
+  if (found && found.failed && (again || Date.now() - found.failed >= IMAGE_RETRY_MS)) found = undefined
+  if (found) remember(url, found)
   if (!found) {
-    const entry: Loaded = { image: null, failed: false, promise: Promise.resolve(null) }
+    const entry: Loaded = { image: null, failed: 0, promise: Promise.resolve(null) }
     entry.promise = new Promise((resolve) => {
       const image = new Image()
       image.decoding = 'async'
@@ -163,13 +196,12 @@ function load(url: string, shared = false): Loaded {
         resolve(image)
       }
       image.onerror = () => {
-        entry.failed = true
-        images.delete(url)
+        entry.failed = Date.now()
         resolve(null)
       }
       image.src = url
     })
-    images.set(url, entry)
+    remember(url, entry)
     found = entry
   }
   return found
@@ -185,6 +217,7 @@ export function imageNow(id: string, quality: Quality): HTMLImageElement | null 
   return load(imageUrl(id, quality)).image
 }
 
+/** Waits for an image; one that failed before is asked for once more. Null when it does not come. */
 export function imageLoaded(id: string, quality: Quality): Promise<HTMLImageElement | null> {
-  return load(imageUrl(id, quality)).promise
+  return load(imageUrl(id, quality), false, true).promise
 }

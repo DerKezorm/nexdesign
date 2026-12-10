@@ -4,7 +4,7 @@
  *; what reaches over the edge is cut at the edge of the picture.
  */
 import { boundsOf, type DesignFormat, type Element, type Page } from '../model'
-import { fontsLoaded, imageLoaded } from '../render/assets'
+import { fontName, fontsLoaded, fontWorks, imageLoaded } from '../render/assets'
 import { backgroundOf, drawElement, drawPage, type DrawOptions } from '../render/draw'
 import { chartOf, chartText } from '../render/chart'
 import { canvasPaint } from '../render/paint'
@@ -31,24 +31,62 @@ export function visible(page: Page, size: Size): Element[] {
   })
 }
 
+type FontWanted = { family: string; bold: boolean; italic: boolean; text: string }
+
+/** The fonts one element draws with. */
+function fontsWanted(element: Element): FontWanted[] {
+  if (element.type === 'text') return fontsOf(textOf(element))
+  if (element.type === 'shape' && hasShapeText(element)) return fontsOf(shapeTextFields(element))
+  if (element.type === 'table') return tableFonts(tableOf(element))
+  if (element.type === 'chart') {
+    const chart = chartOf(element)
+    return [{ family: chart.font, bold: false, italic: false, text: chartText(chart) }]
+  }
+  if (element.type === 'frame' && element.shape === 'letters') {
+    const { letters, font } = lettersOf(element)
+    return [{ family: font, bold: false, italic: false, text: letters }]
+  }
+  if (element.type === 'sticker') return stickerFonts(element)
+  return []
+}
+
+/** What could not be loaded for a download: on which page (counted from 1), an image or a font, and its name. */
+export type Missing = { page: number; kind: 'image' | 'font'; name: string }
+
+/**
+ * Asks for every image and font the chosen pages draw with and says what does not come, before anything is drawn:
+ * a picture without it would show an empty place or a stand-in font and still look finished.
+ */
+export async function missingOf(pages: Page[], numbers: number[], size: Size): Promise<Missing[]> {
+  const found: Missing[] = []
+  const seen = new Set<string>()
+  const add = (one: Missing) => {
+    const key = `${one.page}|${one.kind}|${one.name}`
+    if (seen.has(key)) return
+    seen.add(key)
+    found.push(one)
+  }
+  await Promise.all(
+    pages.map(async (page, at) => {
+      const number = numbers[at] ?? at + 1
+      const elements = flat(visible(page, size))
+      await Promise.all(
+        elements.flatMap((element) => [
+          ...(typeof element.image === 'string' && element.image
+            ? [imageLoaded(element.image, 'full').then((image) => !image && add({ page: number, kind: 'image', name: String(element.name ?? '') }))]
+            : []),
+          ...fontsWanted(element).map((one) => fontWorks(one).then((works) => !works && add({ page: number, kind: 'font', name: fontName(one.family) }))),
+        ]),
+      )
+    }),
+  )
+  return found.sort((a, b) => a.page - b.page || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name))
+}
+
 /** Waits for the fonts and the full images of the pages; resolves with the images to draw from. */
 export async function prepare(pages: Page[]): Promise<Map<string, Source>> {
   const elements = pages.flatMap((page) => flat(page.elements))
-  const fonts = elements.flatMap((element) => {
-    if (element.type === 'text') return fontsOf(textOf(element))
-    if (element.type === 'shape' && hasShapeText(element)) return fontsOf(shapeTextFields(element))
-    if (element.type === 'table') return tableFonts(tableOf(element))
-    if (element.type === 'chart') {
-      const chart = chartOf(element)
-      return [{ family: chart.font, bold: false, italic: false, text: chartText(chart) }]
-    }
-    if (element.type === 'frame' && element.shape === 'letters') {
-      const { letters, font } = lettersOf(element)
-      return [{ family: font, bold: false, italic: false, text: letters }]
-    }
-    if (element.type === 'sticker') return stickerFonts(element)
-    return []
-  })
+  const fonts = elements.flatMap(fontsWanted)
   const ids = [...new Set(elements.map((element) => element.image).filter((id): id is string => typeof id === 'string' && !!id))]
   const images = new Map<string, Source>()
   await Promise.all([

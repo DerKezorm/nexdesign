@@ -19,7 +19,7 @@ import { BLEED_MM, canWriteWebp, isCancelled, isPicture, lowPhotos, makeFile, ty
 import { makeGif, makeVideo, Stopped } from './motion'
 import { gifScaleOf, isMotion, MOTION_KINDS, motionLength, qualityOf, useMotionCheck } from './motionChoice'
 import { MotionOptions, MotionProgress } from './MotionOptions'
-import { pixelWidth } from './render'
+import { missingOf, pixelWidth, type Missing } from './render'
 
 const KINDS: Kind[] = ['png', 'jpg', 'webp', 'pdf', 'pptx', ...MOTION_KINDS]
 type Pages = 'all' | 'only' | 'pick'
@@ -46,6 +46,8 @@ export function DownloadDialog({ design, doc: given, page = 0, share = false, on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [part, setPart] = useState<number | null>(null)
+  // Images or fonts that did not come: listed before anything is made, then "Trotzdem herunterladen".
+  const [missing, setMissing] = useState<Missing[] | null>(null)
   const stop = useRef(false)
 
   useEffect(() => {
@@ -75,7 +77,10 @@ export function DownloadDialog({ design, doc: given, page = 0, share = false, on
     return [...picked].filter((index) => index < count).sort((a, b) => a - b)
   }, [doc, count, pages, picked, page, withHidden])
 
-  const change = (patch: Partial<Choice>) => setChoice((old) => ({ ...old, ...patch }))
+  const change = (patch: Partial<Choice>) => {
+    setMissing(null)
+    setChoice((old) => ({ ...old, ...patch }))
+  }
   const hiddenCount = doc ? doc.pages.filter(isHiddenPage).length : 0
   const allCount = withHidden || hiddenCount >= count ? count : count - hiddenCount
   const picture = isPicture(choice.kind)
@@ -91,14 +96,28 @@ export function DownloadDialog({ design, doc: given, page = 0, share = false, on
   const motion = isMotion(choice.kind)
   const motionCheck = useMotionCheck(doc, indices, choice)
   const motionBlocked = motion && (motionCheck.tooLong || motionCheck.container === null || motionCheck.container === 'unknown')
+  useEffect(() => setMissing(null), [indices])
 
-  const go = async () => {
+  const go = async (anyway = false) => {
     if (!doc || busy || !indices.length) return
     setBusy(true)
     setFailed(false)
     stop.current = false
     remember(design.id, choice)
     try {
+      if (!anyway && size) {
+        const lacking = await missingOf(
+          indices.map((index) => doc.pages[index]),
+          indices.map((index) => index + 1),
+          size,
+        )
+        if (stop.current) return
+        if (lacking.length) {
+          setMissing(lacking)
+          return
+        }
+      }
+      setMissing(null)
       const stopped = () => stop.current
       if (motion) setPart(0)
       const made =
@@ -228,6 +247,20 @@ export function DownloadDialog({ design, doc: given, page = 0, share = false, on
             ))}
           </>
         )}
+        {missing && (
+          <div className="rounded-[12px] bg-[rgba(234,88,12,0.10)] px-3.5 py-2.5 text-[13px] leading-[1.45] text-[#b45309]" role="alert" data-testid="download-missing">
+            <p className="m-0 font-semibold">{t('workbench.export.missingTitle')}</p>
+            <ul className="m-0 mt-1 max-h-32 list-disc overflow-y-auto pl-5">
+              {missing.map((one) => (
+                <li key={`${one.page}|${one.kind}|${one.name}`}>{t(one.kind === 'image' ? 'workbench.export.missingImage' : 'workbench.export.missingFont', { page: one.page, name: one.name })}</li>
+              ))}
+            </ul>
+            <p className="m-0 mt-1">{t('workbench.export.missingNext')}</p>
+            <button type="button" className="mt-2 h-[30px] rounded-[8px] border-[1.5px] border-current px-3 text-[12.5px] font-semibold" disabled={busy} onClick={() => void go(false)} data-testid="download-missing-retry">
+              {t('workbench.retry')}
+            </button>
+          </div>
+        )}
         {part !== null && <MotionProgress part={part} />}
         {failed && (
           <p className="m-0 text-[13px] text-bad-500" role="alert" data-testid="download-failed">
@@ -249,8 +282,8 @@ export function DownloadDialog({ design, doc: given, page = 0, share = false, on
         <button type="button" className="nn-btn nn-btn-ghost" onClick={cancel} data-testid="download-cancel">
           {t('workbench.export.cancel')}
         </button>
-        <button type="button" className="nn-btn nn-btn-accent" disabled={!doc || busy || !indices.length || motionBlocked} onClick={() => void go()} data-testid="download-go">
-          {busy ? t('workbench.export.making') : t('workbench.export.go')}
+        <button type="button" className="nn-btn nn-btn-accent" disabled={!doc || busy || !indices.length || motionBlocked} onClick={() => void go(!!missing)} data-testid="download-go">
+          {busy ? t('workbench.export.making') : missing ? t('workbench.export.anyway') : t('workbench.export.go')}
         </button>
       </div>
     </Dialog>

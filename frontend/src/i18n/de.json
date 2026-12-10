@@ -971,7 +971,12 @@
       "cancel": "Abbrechen",
       "go": "Herunterladen",
       "making": "Wird erstellt …",
-      "failed": "Das Herunterladen hat nicht geklappt. Versuch es noch einmal."
+      "failed": "Das Herunterladen hat nicht geklappt. Versuch es noch einmal.",
+      "missingTitle": "Nicht alles ließ sich laden:",
+      "missingImage": "Seite {{page}}: Das Bild „{{name}}“ fehlt, seine Stelle bleibt leer.",
+      "missingFont": "Seite {{page}}: Die Schrift „{{name}}“ fehlt, der Text kommt in einer Ersatzschrift.",
+      "missingNext": "Prüf die Verbindung und versuch es noch einmal, oder lade trotzdem herunter.",
+      "anyway": "Trotzdem herunterladen"
     },
     "table": {
       "pick": "Zeilen und Spalten wählen",
