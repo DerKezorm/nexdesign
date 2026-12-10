@@ -1,0 +1,68 @@
+"""Opening a .nexdesign file has bounds beyond its size: how many images, how much once unpacked, how many entries.
+A file over one of them is refused as too large and says which bound it met."""
+
+from __future__ import annotations
+
+import io
+import json
+import zipfile
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from app.models import Account
+from app.services import nexfile
+
+
+def _png() -> bytes:
+    out = io.BytesIO()
+    Image.new("RGB", (20, 20), (200, 30, 30)).save(out, "PNG")
+    return out.getvalue()
+
+
+def _file(client: TestClient, images: int, *, members: int | None = None, listed: int | None = None) -> bytes:
+    made = client.post("/api/designs", json={"name": "Plakat", "format_key": "flyer-a5"}).json()
+    doc = client.get(f"/api/designs/{made['id']}").json()["document"]
+    entries: list[dict[str, Any]] = [{"id": f"i{n}", "name": f"{n}.png"} for n in range(listed or images)]
+    info = {"format": "nexdesign", "version": 1, "kind": "design", "name": "Plakat", "images": entries}
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        archive.writestr("info.json", json.dumps(info))
+        archive.writestr("document.json", json.dumps(doc))
+        picture = _png()
+        for n in range(images if members is None else members):
+            archive.writestr(f"images/i{n}", picture)
+    return out.getvalue()
+
+
+def _open(client: TestClient, data: bytes) -> Any:
+    return client.post("/api/files/open", content=data)
+
+
+def test_a_file_within_the_bounds_opens(client: TestClient, operator: Account) -> None:
+    answer = _open(client, _file(client, 3))
+    assert answer.status_code == 201, answer.text
+
+
+def test_too_many_images(client: TestClient, operator: Account) -> None:
+    answer = _open(client, _file(client, 0, listed=nexfile.MAX_IMAGES + 1))
+    assert answer.status_code == 413
+    assert answer.json()["detail"]["code"] == "file_too_large" and answer.json()["detail"]["reason"] == "images"
+
+
+def test_too_much_once_unpacked(client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(nexfile, "MAX_UNPACKED", len(_png()) * 2)
+    answer = _open(client, _file(client, 3))
+    assert answer.status_code == 413 and answer.json()["detail"]["reason"] == "unpacked"
+
+
+def test_too_many_entries_before_the_archive_is_read(
+    client: TestClient, operator: Account, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(nexfile, "MAX_MEMBERS", 4)
+    answer = _open(client, _file(client, 1, members=5))
+    assert answer.status_code == 413 and answer.json()["detail"]["reason"] == "entries"
+    # Nothing was made of any of them.
+    assert client.get("/api/designs").json()["total"] == 1

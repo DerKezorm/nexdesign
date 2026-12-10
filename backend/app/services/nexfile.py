@@ -42,8 +42,16 @@ from . import brands, designs, document, images, templates
 FILE_VERSION = 1
 #: The largest file nexdesign opens.
 MAX_BYTES = 500 * 1024 * 1024
-#: The largest part of a file once unpacked: a ZIP bomb stops here.
-MAX_UNPACKED = 2 * MAX_BYTES
+#: The most a file may hold once unpacked. Images travel stored as they are, so a real file unpacks to about its own
+#: size; a ZIP bomb (a few kilobytes that unpack to gigabytes) stops here. All of it is held while the file opens.
+MAX_UNPACKED = 600 * 1024 * 1024
+#: The most images a file may bring; each is checked and made smaller like an upload.
+MAX_IMAGES = 300
+#: The most files of uploaded fonts a file may bring, all families together.
+MAX_FONT_FILES = 200
+#: The most entries the archive's directory may list. Python reads the whole directory when it opens an archive; a
+#: file that lists millions of entries would take the memory before any other check.
+MAX_MEMBERS = 2 + MAX_IMAGES + MAX_FONT_FILES + 50
 SUFFIX = ".nexdesign"
 KINDS = ("design", "template")
 #: Characters a file name cannot carry on Windows, macOS or Linux.
@@ -70,6 +78,18 @@ def too_new(version: str) -> Exception:
 
 def too_large() -> Exception:
     return error("file_too_large", "The file is larger than 500 MB.", 413, limit_mb=MAX_BYTES // (1024 * 1024))
+
+
+def too_much(reason: str) -> Exception:
+    """A file that brings more than nexdesign opens: ``reason`` says what (the page shows the file as too large)."""
+    texts = {
+        "unpacked": f"Unpacked, the file holds more than {MAX_UNPACKED // (1024 * 1024)} MB.",
+        "images": f"The file brings more than {MAX_IMAGES} images.",
+        "fonts": f"The file brings more than {MAX_FONT_FILES} font files.",
+        "entries": f"The file holds more than {MAX_MEMBERS} parts.",
+    }
+    return error("file_too_large", texts[reason], 413, limit_mb=MAX_BYTES // (1024 * 1024), reason=reason,
+                 max_unpacked_mb=MAX_UNPACKED // (1024 * 1024), max_images=MAX_IMAGES, max_font_files=MAX_FONT_FILES)
 
 
 def file_name(name: str) -> str:
@@ -212,6 +232,23 @@ def pack(
 # ---- Reading ---------------------------------------------------------------------------------------------------------
 
 
+def _members(stream: IO[bytes]) -> int:
+    """The number of entries the archive's directory says it holds, read from its last record before Python reads the
+    directory itself. An archive in the ZIP64 form (only needed beyond 65,535 entries or 4 GB) is no file of ours."""
+    stream.seek(0, io.SEEK_END)
+    size = stream.tell()
+    tail_size = min(size, 22 + 65535)
+    stream.seek(size - tail_size)
+    tail = stream.read(tail_size)
+    stream.seek(0)
+    end = tail.rfind(b"PK\x05\x06")
+    if end < 0 or len(tail) < end + 22:
+        raise broken()
+    if end >= 20 and tail[end - 20:end - 16] == b"PK\x06\x07":
+        raise too_much("entries")
+    return int.from_bytes(tail[end + 10:end + 12], "little")
+
+
 def _read_member(archive: zipfile.ZipFile, name: str, limit: int) -> bytes:
     try:
         member = archive.getinfo(name)
@@ -228,7 +265,14 @@ def _read_member(archive: zipfile.ZipFile, name: str, limit: int) -> bytes:
 
 def read(stream: IO[bytes]) -> Opened:
     """A file, checked: ``file_broken`` for anything that is no nexdesign file, ``file_too_new`` with the version
-    that wrote it. An older version of the document is brought up to date."""
+    that wrote it. An older version of the document is brought up to date. ``file_too_large`` for a file that brings
+    more than nexdesign opens (``too_much``)."""
+    try:
+        members = _members(stream)
+    except OSError:
+        raise broken() from None
+    if members > MAX_MEMBERS:
+        raise too_much("entries")
     try:
         archive = zipfile.ZipFile(stream)
     except (zipfile.BadZipFile, OSError, ValueError):
@@ -255,21 +299,29 @@ def read(stream: IO[bytes]) -> Opened:
             raise broken() from None
         opened = Opened(info=info, document=doc)
         entries = info.get("images") if isinstance(info.get("images"), list) else []
+        if len(entries) > MAX_IMAGES:
+            raise too_much("images")
+        uploaded = info.get("uploaded_fonts") if isinstance(info.get("uploaded_fonts"), list) else []
+        font_files = sum(len(entry["files"][:40]) for entry in uploaded[:50]
+                         if isinstance(entry, dict) and isinstance(entry.get("files"), list))
+        if font_files > MAX_FONT_FILES:
+            raise too_much("fonts")
         total = 0
         for entry in entries:
             if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
                 raise broken()
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", entry["id"]):
                 raise broken()
+            if entry["id"] in opened.images:
+                continue  # named twice: read once
             try:
                 data = _read_member(archive, f"images/{entry['id']}", images.MAX_BYTES)
             except (zipfile.BadZipFile, OSError, EOFError):
                 raise broken() from None
             total += len(data)
             if total > MAX_UNPACKED:
-                raise broken()
+                raise too_much("unpacked")
             opened.images[entry["id"]] = (data, entry)
-        uploaded = info.get("uploaded_fonts") if isinstance(info.get("uploaded_fonts"), list) else []
         for entry in uploaded[:50]:
             if not isinstance(entry, dict) or not isinstance(entry.get("family"), str):
                 raise broken()
@@ -285,7 +337,7 @@ def read(stream: IO[bytes]) -> Opened:
                     raise broken() from None
                 total += len(data)
                 if total > MAX_UNPACKED:
-                    raise broken()
+                    raise too_much("unpacked")
                 cuts.append((data, 0, "", clean_text(cut.get("file_name"), 255)))
             opened.fonts[entry["family"]] = (clean_text(entry.get("name"), brands.FONT_NAME_MAX), cuts)
     return opened
