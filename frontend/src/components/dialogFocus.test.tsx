@@ -4,7 +4,7 @@
  */
 import { act, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import i18n from '../i18n'
 import { Dialog } from './Dialog'
@@ -24,6 +24,7 @@ beforeEach(async () => {
 afterEach(() => {
   act(() => root.unmount())
   box.remove()
+  vi.restoreAllMocks()
 })
 
 const show = (node: ReactNode) => act(() => root.render(node))
@@ -74,19 +75,72 @@ describe('dialog focus', () => {
     expect(document.activeElement).toBe(button(i18n.t('common.close')))
   })
 
+  it('goes back from the first to the last control that is shown', () => {
+    // The browser knows what is shown; jsdom does not, so it is told here.
+    Object.defineProperty(HTMLElement.prototype, 'checkVisibility', { configurable: true, value(this: HTMLElement) { return this.style.display !== 'none' } })
+    try {
+      show(
+        <Dialog title="Box" onClose={() => {}}>
+          <button type="button">done</button>
+          <button type="button" style={{ display: 'none' }}>
+            hidden
+          </button>
+        </Dialog>,
+      )
+      button(i18n.t('common.close')).focus()
+      tab(true)
+      expect(document.activeElement).toBe(button('done'))
+    } finally {
+      delete (HTMLElement.prototype as { checkVisibility?: unknown }).checkVisibility
+    }
+  })
+
   it('leaves the focus to a dialog opened over it', () => {
+    const under = (
+      <Dialog title="Under" onClose={() => {}}>
+        <button type="button">under</button>
+      </Dialog>
+    )
+    show(
+      <>
+        {under}
+        <button type="button">outside</button>
+      </>,
+    )
+    // Opened later, over the first one.
+    show(
+      <>
+        {under}
+        <button type="button">outside</button>
+        <Dialog title="Over" onClose={() => {}}>
+          <button type="button">over</button>
+          <button type="button">over too</button>
+        </Dialog>
+      </>,
+    )
+    // A focus outside both comes back to the one on top.
+    button('outside').focus()
+    tab()
+    expect(document.querySelector('[aria-label="Over"]')!.contains(document.activeElement)).toBe(true)
+    // Not the last one: the browser's own Tab goes on from here, the dialog under it takes nothing.
+    button('over').focus()
+    tab()
+    expect(document.activeElement).toBe(button('over'))
+  })
+
+  it('leaves the focus to a dialog of the kit opened over it', () => {
     show(
       <>
         <Dialog title="Under" onClose={() => {}}>
           <button type="button">under</button>
         </Dialog>
-        <Dialog title="Over" onClose={() => {}}>
-          <button type="button">over</button>
-        </Dialog>
+        <div role="dialog" aria-modal="true" aria-label="Kit">
+          <button type="button">kit</button>
+        </div>
       </>,
     )
-    button('over').focus()
+    button('kit').focus()
     tab()
-    expect(document.querySelector('[aria-label="Over"]')!.contains(document.activeElement)).toBe(true)
+    expect(document.activeElement).toBe(button('kit'))
   })
 })

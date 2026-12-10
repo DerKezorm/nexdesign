@@ -6,6 +6,9 @@ import { useTranslation } from 'react-i18next'
 const OPEN: symbol[] = []
 /** What Tab reaches inside the dialog. */
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+/** Whether a control is shown at all: a hidden one (display none, visibility hidden) never takes the focus. */
+const shown = (one: HTMLElement) => (typeof one.checkVisibility === 'function' ? one.checkVisibility({ visibilityProperty: true }) : !one.closest('[hidden]'))
+const reachable = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(shown)
 
 /** A dialog over the page: Escape and the scrim close it, focus starts inside, stays inside and comes back afterwards. */
 /** `lead` stands before the title, for a symbol; the title alone names the dialog. */
@@ -35,7 +38,7 @@ export function Dialog({ title, onClose, children, wide = false, medium = false,
         const at = document.activeElement
         const owner = at instanceof Element ? at.closest('[aria-modal="true"]') : null
         if (owner && owner !== panel.current) return
-        const all = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+        const all = reachable(panel.current)
         if (all.length === 0) return
         const inside = owner === panel.current
         if (e.shiftKey && (!inside || at === all[0])) {
@@ -60,7 +63,7 @@ export function Dialog({ title, onClose, children, wide = false, medium = false,
       const at = e.target
       const back = tabbing === 'back'
       if (!tabbing || OPEN[OPEN.length - 1] !== me || !panel.current || !(at instanceof Element) || panel.current.contains(at) || at.closest('[aria-modal="true"]')) return
-      const all = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+      const all = reachable(panel.current)
       for (const one of back ? all.reverse() : all) {
         one.focus()
         if (document.activeElement === one) return
