@@ -8,13 +8,18 @@ only its own designs in them. Anything the key does not see answers 404 "Not fou
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Annotated, Any
 from urllib.parse import quote
 
-from fastapi import APIRouter, Body, HTTPException, Query, Request, Response
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from pydantic import BaseModel, Field, ValidationError
+from sqlalchemy.orm import Session
 
+from ..db import in_thread
 from ..deps import DbSession
+from ..models import Account as AccountRow
 from ..models import ApiToken
 from ..services import programs
 from ..services.schluessel_store import CONFIG, SchluesselStore
@@ -97,16 +102,34 @@ class FromTemplate(BaseModel):
         default_factory=dict)
 
 
-@router.post("/designs", status_code=201, summary="A new design from a template, with new texts and images")
-def create(request: Request, db: DbSession, body: Annotated[FromTemplate, Body()]) -> dict[str, Any]:
-    scope = _scope(request, db)
+#: The body of ``POST /designs`` in the API description; the route reads it itself, after the key.
+_FROM_TEMPLATE_BODY = {"requestBody": {"required": True, "content": {"application/json": {
+    "schema": FromTemplate.model_json_schema(ref_template="#/components/schemas/{model}")}}}}
+
+
+@router.post("/designs", status_code=201, summary="A new design from a template, with new texts and images",
+             openapi_extra=_FROM_TEMPLATE_BODY)
+async def create(request: Request) -> dict[str, Any]:
+    # The body may carry 70 MB of images: the key is checked before a byte of it is read or parsed.
+    scope = await in_thread(lambda own: _scope(request, own))
+    raw = await request.body()
+    try:
+        body = FromTemplate.model_validate_json(raw or b"null")
+    except ValidationError as problem:
+        raise RequestValidationError(problem.errors(include_url=False, include_context=False)) from None
     pictures = {key: value if isinstance(value, str) else value.model_dump(exclude_none=True)
                 for key, value in body.images.items()}
-    made = programs.create_from_template(db, scope, body.template_id, name=body.name, folder_id=body.folder_id,
-                                         texts=body.texts, pictures=pictures,
-                                         request_id=(request.headers.get("idempotency-key") or "")[:64] or None)
-    db.commit()
-    return made
+    request_id = (request.headers.get("idempotency-key") or "")[:64] or None
+
+    def make(own: Session) -> dict[str, Any]:
+        # The account as a row of this thread's session; the one the key was checked with stayed in its own.
+        mine = replace(scope, account=own.get(AccountRow, scope.account_id))
+        made = programs.create_from_template(own, mine, body.template_id, name=body.name, folder_id=body.folder_id,
+                                             texts=body.texts, pictures=pictures, request_id=request_id)
+        own.commit()
+        return made
+
+    return await in_thread(make)
 
 
 @router.get("/files/{token}", summary="A preview or an exported file behind a link of a search or an export")
