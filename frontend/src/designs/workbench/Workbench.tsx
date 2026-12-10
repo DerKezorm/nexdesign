@@ -1463,14 +1463,15 @@ function Editor({
   /** The ways of things that arrive after a wait, as this screen has them (a wait ends on a later one). */
   fresh.current = { land, landImage, placeNow }
 
-  const travel = (back: boolean) => {
+  /** ``skip``: steps back in one go; the ones in between are dropped (an emptied field is no state to come back to). */
+  const travel = (back: boolean, skip = 1) => {
     const from = back ? history.past : history.future
-    if (!from.length || readOnly) return
-    const step = back ? from[from.length - 1] : from[0]
+    if (from.length < skip || readOnly) return
+    const step = back ? from[from.length - skip] : from[0]
     const here: Step = { doc, page: pageIndex, selection }
     setHistory((old) =>
       back
-        ? { doc: step.doc, past: old.past.slice(0, -1), future: [here, ...old.future] }
+        ? { doc: step.doc, past: old.past.slice(0, -skip), future: [here, ...old.future] }
         : { doc: step.doc, past: [...old.past, here], future: old.future.slice(1) },
     )
     // The workbench goes to the page of the change.
@@ -1483,17 +1484,20 @@ function Editor({
   // "Rückgängig" and "Wiederholen" by button while typing: the typed text becomes its step first, then the workbench
   // goes back (or forward) from there, once the history holds that step. A new field left empty went with its step:
   // that was the going back already.
-  const travelAfterTyping = useRef<boolean | null>(null)
+  // A field there before and typed empty went as a step of its own: one click brings its text back, past the empty
+  // field (`through`), and "Wiederholen" takes it away again.
+  const travelAfterTyping = useRef<{ back: boolean; through: boolean } | null>(null)
   const travelButton = (back: boolean) => {
     if (!typingId) return travel(back)
-    if (endTyping() === 'dropStep' && back) return
-    travelAfterTyping.current = back
+    const end = endTyping()
+    if (end === 'dropStep' && back) return
+    travelAfterTyping.current = { back, through: back && end === 'remove' }
   }
   useEffect(() => {
-    if (travelAfterTyping.current === null || typingId) return
-    const back = travelAfterTyping.current
+    const next = travelAfterTyping.current
+    if (next === null || typingId) return
     travelAfterTyping.current = null
-    travel(back)
+    travel(next.back, next.through && history.past.length > 1 ? 2 : 1)
   })
 
   // ---- What the buttons and keys do ---------------------------------------------------------------------------------

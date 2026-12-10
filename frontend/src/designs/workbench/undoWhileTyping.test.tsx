@@ -6,7 +6,7 @@ import { act, forwardRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { DesignDocument } from '../model'
-import { openBench, type Bench } from './benchHarness'
+import { benchDoc, openBench, type Bench } from './benchHarness'
 
 vi.mock('../../components/SessionDialog', () => ({ SessionDialog: () => null }))
 // The real field needs a browser to measure; this one types what the test says.
@@ -76,5 +76,24 @@ describe('undo by button while typing', () => {
     await act(async () => bench!.find('fake-editor')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true })))
     expect(bench.find('fake-editor')).not.toBeNull()
     expect(texts(await saved(bench))).toEqual(['Hallo'])
+  })
+
+  it('brings the text of a field there before back with one click when it was typed empty; redo takes it away', async () => {
+    const doc = benchDoc()
+    doc.pages[0].elements = [
+      { id: 'e1', type: 'text', name: '', x: 100, y: 100, width: 400, height: 80, rotation: 0, opacity: 1, paragraphs: [{ runs: [{ text: 'Hallo' }] }], style: { font: 'Inter', size: 48, color: '#14141a' } },
+    ] as unknown as DesignDocument['pages'][number]['elements']
+    bench = await openBench({ measured: true, document: doc })
+    await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true, bubbles: true })))
+    await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
+    expect(bench.find('fake-editor')).not.toBeNull()
+    await type(bench, 'Hal')
+    await type(bench, '')
+    await bench.click('undo')
+    expect(bench.find('fake-editor')).toBeNull()
+    expect(texts(await saved(bench))).toEqual(['Hallo'])
+    await bench.click('redo')
+    expect(texts(await saved(bench))).toEqual([])
+    expect((bench.find('redo') as HTMLButtonElement).disabled).toBe(true)
   })
 })
