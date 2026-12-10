@@ -1,7 +1,7 @@
 /**
  * A colour by its word: a swatch is named "Hellblau, #93C5FD" rather than by its code alone. A few dozen plain names:
- * the greys, brown, beige and olive (the dark yellows and limes), and each hue plain, light and dark. The code stays
- * behind the word.
+ * the greys and the blue greys (slate), brown, beige and olive (the dark yellows and limes), and each hue plain, light
+ * and dark; a very light red is "Rosa". The code stays behind the word.
  */
 import { useTranslation } from 'react-i18next'
 
@@ -38,10 +38,13 @@ export function colorWord(hex: string): string | null {
   if (!found) return null
   const { h, s, l } = found
   if (s < 0.12 || l < 0.12 || l > 0.97) return l < 0.12 ? 'black' : l < 0.35 ? 'darkGray' : l < 0.65 ? 'gray' : l < 0.93 ? 'lightGray' : 'white'
+  // A blue hardly coloured is a grey with a tinge of blue (slate).
+  if (s < 0.3 && h >= 190 && h < 260) return l < 0.35 ? 'darkBlueGray' : l > 0.72 ? 'lightBlueGray' : 'blueGray'
   if (h >= 10 && h < 45 && l < 0.4) return 'brown'
   if (h >= 25 && h < 65 && l > 0.65 && s < 0.6) return 'beige'
   if (h >= 45 && h < 95 && l < 0.35) return 'olive'
   const hue = HUES.find(([until]) => h < until)?.[1] ?? 'red'
+  if (hue === 'red' && l > 0.8) return 'lightPink'
   const up = hue[0].toUpperCase() + hue.slice(1)
   return l < 0.35 ? `dark${up}` : l > 0.72 ? `light${up}` : hue
 }
