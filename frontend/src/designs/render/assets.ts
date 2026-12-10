@@ -127,7 +127,19 @@ export async function fontWorks(one: { family: string; bold: boolean; italic: bo
   if (typeof document === 'undefined' || !document.fonts) return true
   try {
     const faces = await document.fonts.load(fontString(one.family, 16, one.bold, one.italic), one.text || 'Aa')
-    return faces.length > 0
+    if (faces.length > 0) return true
+    // No letter of the text lies in the font's ranges (only emoji, say): nothing had to load, which does not make
+    // the font missing. Whether one of its faces comes decides.
+    const own = [...document.fonts].filter((face) => face.family.replace(/^["']|["']$/g, '') === one.family)
+    for (const face of own) {
+      try {
+        await face.load()
+        return true
+      } catch {
+        // The next face.
+      }
+    }
+    return false
   } catch {
     return false
   }

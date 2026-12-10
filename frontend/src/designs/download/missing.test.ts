@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Element, Page } from '../model'
-import { IMAGE_IN_USE_MS, IMAGE_RETRY_MS, IMAGES_KEPT, imageLoaded, imageNow } from '../render/assets'
+import { fontWorks, IMAGE_IN_USE_MS, IMAGE_RETRY_MS, IMAGES_KEPT, imageLoaded, imageNow } from '../render/assets'
 import { missingOf } from './render'
 
 /** Images that load or fail as the test says: ``broken`` ids fail. */
@@ -128,5 +128,27 @@ describe('images that do not come', () => {
     asked.length = 0
     imageNow('lost-3', 'display')
     expect(asked).toHaveLength(0)
+  })
+})
+
+describe('a font whose ranges hold no letter of the text', () => {
+  afterEach(() => {
+    delete (document as { fonts?: unknown }).fonts
+  })
+
+  /** The browser's fonts: loading for a text finds nothing (no letter in any range); a face loads or fails as said. */
+  function fonts(faces: { family: string; loads: boolean }[]) {
+    const list = faces.map((one) => ({ family: one.family, load: () => (one.loads ? Promise.resolve() : Promise.reject(new Error('gone'))) }))
+    Object.defineProperty(document, 'fonts', { configurable: true, value: Object.assign(list, { load: async () => [] }) })
+  }
+
+  it('counts as there when one of its faces comes, as for a text of emoji alone', async () => {
+    fonts([{ family: 'Emoji Free', loads: true }])
+    expect(await fontWorks({ family: 'Emoji Free', bold: false, italic: false, text: '🎉🎈' })).toBe(true)
+  })
+
+  it('counts as missing when none of its faces comes', async () => {
+    fonts([{ family: 'Broken Sans', loads: false }])
+    expect(await fontWorks({ family: 'Broken Sans', bold: false, italic: false, text: '🎉' })).toBe(false)
   })
 })
