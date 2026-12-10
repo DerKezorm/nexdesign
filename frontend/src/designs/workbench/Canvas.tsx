@@ -23,7 +23,7 @@ import { canvasPaint } from '../render/paint'
 import { onLibrary } from '../shapes/registry'
 import { kindKey, moveBy, patch, resized } from './ops'
 import { linkOf } from './links'
-import { guideAt, withGuide, type GuideAxis, type Guides } from './guides'
+import { guideAt, RULER, withGuide, type GuideAxis, type Guides } from './guides'
 import { erasedBy, eraserPath, HIGHLIGHT_OPACITY, penLook, type DrawTool } from './pens'
 import { equalSpacing, gapsAround, gapsBetween, type Gap } from './marks'
 import { ACCENT, zoomedAt, type View } from './view'
@@ -154,7 +154,7 @@ export function Canvas({
   onMark?: (id: string) => void
   /** The small bar over the chosen elements (Werkzeugleisten): given their bounds and the size of the surface in its
    * pixels; it hides while something moves, a frame is drawn or a text is typed. */
-  floating?: (box: { left: number; top: number; right: number; bottom: number }, room: { width: number; height: number }, page: { left: number; top: number; right: number; bottom: number }) => ReactNode
+  floating?: (box: { left: number; top: number; right: number; bottom: number }, room: { width: number; height: number }, page: { left: number; top: number; right: number; bottom: number }, edge: number) => ReactNode
   /** The right mouse button: on an element (chosen first, if it was not) or on the empty page (``null``). */
   onMenu?: (at: { x: number; y: number }, target: string | null) => void
   /** "Ränder anzeigen": the safe margin inside the page edges, in design pixels (an overlay, never exported). */
@@ -931,7 +931,7 @@ export function Canvas({
         </div>
       ))}
       {!typing && badge}
-      {floating && floatBox && floating(floatBox, measured, { left: view.x, top: view.y, right: view.x + size.width * scale, bottom: view.y + size.height * scale })}
+      {floating && floatBox && floating(floatBox, measured, { left: view.x, top: view.y, right: view.x + size.width * scale, bottom: view.y + size.height * scale }, grid ? RULER : 0)}
       {marks &&
         !moving &&
         !live &&

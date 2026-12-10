@@ -48,6 +48,19 @@ describe('floatPlace', () => {
     expect(place).toEqual({ left: 300 - 16 - 200, top: 10, below: false, side: 'left' })
   })
 
+  it('leaves the rulers free along the top and the left', () => {
+    // The left margin is wide enough only when the ruler is not counted.
+    const page = { left: 240, top: 10, right: 700, bottom: 590 }
+    const box = { left: 240, top: 10, right: 700, bottom: 200 }
+    expect(floatPlace(box, room, 200, page).side).toBe('left')
+    const ruled = floatPlace(box, room, 200, page, 20)
+    expect(ruled.side).toBeUndefined()
+    expect(ruled.left).toBeGreaterThanOrEqual(28)
+    // Above an element near the top: not on the top ruler.
+    const near = floatPlace({ left: 300, top: 80, right: 500, bottom: 200 }, room, 200, undefined, 20)
+    expect(near.top).toBeGreaterThanOrEqual(28)
+  })
+
   it('never stands on the chosen element beside it: a small element keeps out of the whole page', () => {
     const page = { left: 250, top: 10, right: 550, bottom: 590 }
     const place = floatPlace({ left: 300, top: 20, right: 340, bottom: 60 }, room, 200, page)

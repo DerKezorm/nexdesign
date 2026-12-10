@@ -661,6 +661,8 @@ export type FloatingBarProps = {
   room: { width: number; height: number }
   /** The page on the surface: beside it the bar covers nothing of the design. */
   page?: Bounds
+  /** What the rulers take along the top and the left, 0 without them. */
+  edge?: number
   group: 'group' | 'ungroup' | null
   locked: boolean
   comments: number
@@ -685,31 +687,33 @@ const FLOAT_SIDE = 16
  * either does it go below the element, and inside at the top when the element fills the whole surface.
  */
 // eslint-disable-next-line react-refresh/only-export-components
-export function floatPlace(box: Bounds, room: FloatingBarProps['room'], width: number, page?: Bounds): { left: number; top: number; below: boolean; side?: 'left' | 'right' } {
+export function floatPlace(box: Bounds, room: FloatingBarProps['room'], width: number, page?: Bounds, edge = 0): { left: number; top: number; below: boolean; side?: 'left' | 'right' } {
+  // ``edge``: the rulers along the top and the left, which the bar leaves free.
+  const low = 8 + edge
   const centre = (box.left + box.right) / 2
-  const left = Math.max(8, Math.min(centre - width / 2, room.width - width - 8))
+  const left = Math.max(low, Math.min(centre - width / 2, room.width - width - 8))
   const above = box.top - FLOAT_GAP - FLOAT_HEIGHT
-  if (above >= 8) return { left, top: above, below: false }
-  const top = Math.max(8, Math.min(box.top, room.height - FLOAT_HEIGHT - 8))
+  if (above >= low) return { left, top: above, below: false }
+  const top = Math.max(low, Math.min(box.top, room.height - FLOAT_HEIGHT - 8))
   const right = Math.max(box.right, page?.right ?? box.right) + FLOAT_SIDE
   if (right + width <= room.width - 8) return { left: right, top, below: false, side: 'right' }
   const leftSide = Math.min(box.left, page?.left ?? box.left) - FLOAT_SIDE - width
-  if (leftSide >= 8) return { left: leftSide, top, below: false, side: 'left' }
+  if (leftSide >= low) return { left: leftSide, top, below: false, side: 'left' }
   // Below there are the rotation handle and the size label: a little more room.
   const below = Math.min(box.bottom + FLOAT_GAP + 28, room.height - FLOAT_HEIGHT - 8)
   // Taller than the surface: inside, at the top.
-  return below > box.bottom ? { left, top: below, below: true } : { left, top: 8, below: false }
+  return below > box.bottom ? { left, top: below, below: true } : { left, top: low, below: false }
 }
 
 /** The small bar right over the chosen element (DESIGN Werkzeugleisten). */
-export function FloatingBar({ box, room, page, group, locked, comments, onGroup, onComment, onLock, onDuplicate, onDelete, onMore }: FloatingBarProps) {
+export function FloatingBar({ box, room, page, edge = 0, group, locked, comments, onGroup, onComment, onLock, onDuplicate, onDelete, onMore }: FloatingBarProps) {
   const { t } = useTranslation()
   const self = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(220)
   useLayoutEffect(() => {
     if (self.current && Math.abs(self.current.offsetWidth - width) > 0.5) setWidth(self.current.offsetWidth)
   }, [width, group, locked, comments, onComment])
-  const place = floatPlace(box, room, width, page)
+  const place = floatPlace(box, room, width, page, edge)
   const small = 'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] text-[13px] font-semibold text-mist-100 hover:bg-ink-800'
   return (
     <div

@@ -2906,11 +2906,12 @@ function Editor({
                 floating={
                   readOnly || previewing || painting || cropId || eraseElement || cellRange
                     ? undefined
-                    : (box, room, pageBox) => (
+                    : (box, room, pageBox, edge) => (
                         <FloatingBar
                           box={box}
                           room={room}
                           page={pageBox}
+                          edge={edge}
                           group={groupState}
                           locked={allLocked}
                           comments={chosen.length === 1 ? (commentCounts.get(chosen[0].id) ?? 0) : 0}
