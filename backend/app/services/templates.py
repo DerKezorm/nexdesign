@@ -224,14 +224,15 @@ class _Search:
     vocabulary each of them nearly is."""
 
     def __init__(self, query: str) -> None:
-        folded = designs.fold(query)
+        folded = search_words.plain(query)
         self.words = search_words.WORD.findall(folded)
         self.motion, rest = motion.split_query(" ".join(self.words))
         self.rest = rest.split()
         self.nearby: dict[str, frozenset[str]] = {}
 
     def learn(self, vocabulary: frozenset[str], known: dict[str, frozenset[str]] | None = None) -> None:
-        """Which words of ``vocabulary`` each searched word nearly is; ``known`` keeps them for the next search."""
+        """Which words of ``vocabulary`` each searched word nearly is; ``known`` keeps them for the next search (only
+        for a vocabulary that is the same for every search)."""
         for word in self.words:
             if motion.split_query(word)[0]:
                 continue  # "bewegt", "Video": a word for motion is taken as it is
@@ -239,6 +240,8 @@ class _Search:
             if found is None:
                 found = search_words.near(word, vocabulary)
                 if known is not None:
+                    if len(known) >= 2000:
+                        known.clear()
                     known[word] = found
             self.nearby[word] = self.nearby.get(word, frozenset()) | found
 
@@ -253,19 +256,26 @@ class _Search:
         return min(found) if found else None
 
 
-# The near words of the built-in vocabulary, per searched word, for the built-in set now loaded.
-_NEAR_BUILTIN: dict[str, frozenset[str]] = {}
-_NEAR_FOR: list[int] = [0]
+class _Shipped:
+    """The search texts of the built-in templates and the words of all of them, made once for the set loaded; and
+    the near words of that whole vocabulary per searched word, the same whatever a search filters by."""
+
+    def __init__(self, items: Any) -> None:
+        self.items = items
+        self.texts = {item.id: search_words.plain(_builtin_text(item)) for item in items}
+        self.vocabulary = frozenset().union(*(search_words.words_of(text) for text in self.texts.values()))
+        self.near: dict[str, frozenset[str]] = {}
 
 
-def _builtin_vocabulary(texts: list[str]) -> tuple[frozenset[str], dict[str, frozenset[str]]]:
-    shipped = builtin.all_builtin()
-    if _NEAR_FOR[0] != id(shipped):
-        _NEAR_BUILTIN.clear()
-        _NEAR_FOR[0] = id(shipped)
-    if len(_NEAR_BUILTIN) > 2000:
-        _NEAR_BUILTIN.clear()
-    return frozenset().union(*(search_words.words_of(text) for text in texts)), _NEAR_BUILTIN
+_SHIPPED: list[_Shipped | None] = [None]
+
+
+def _shipped() -> _Shipped:
+    items = builtin.all_builtin()
+    made = _SHIPPED[0]
+    if made is None or made.items is not items:
+        made = _SHIPPED[0] = _Shipped(items)
+    return made
 
 
 def gallery(
@@ -308,18 +318,22 @@ def gallery(
     offset = max(offset, 0)
     items: list[dict[str, Any]] = []
     search = _Search(query) if query else None
-    if search is not None and search.words:
+    if search is not None and not search.words:
+        # Only punctuation ("!!!"): there is no word to find.
+        total = 0
+    elif search is not None:
         # Every word must turn up, in any order; a typo is forgiven. The exact finds come first, the own templates
         # before the built-in ones, each newest first as without a search.
         own_rows = db.execute(select(DesignTemplate.id, DesignTemplate.search_text, DesignTemplate.animated)
                               .where(*where).order_by(DesignTemplate.created_at.desc(), DesignTemplate.id)).all()
-        texts = [_builtin_text(item) for item, _head in shipped]
-        vocabulary, known = _builtin_vocabulary(texts)
-        search.learn(vocabulary, known)
-        search.learn(frozenset().union(*(search_words.words_of(row.search_text or "") for row in own_rows)))
+        every = _shipped()
+        texts = [every.texts[item.id] for item, _head in shipped]
+        search.learn(every.vocabulary, every.near)
+        own_texts = [search_words.plain(row.search_text or "") for row in own_rows]
+        search.learn(frozenset().union(*(search_words.words_of(text) for text in own_texts)))
         found: list[tuple[int, int, int, Any]] = []
-        for at, row in enumerate(own_rows):
-            rank = search.rank(row.search_text or "", bool(row.animated))
+        for at, (row, text) in enumerate(zip(own_rows, own_texts, strict=True)):
+            rank = search.rank(text, bool(row.animated))
             if rank is not None:
                 found.append((rank, 0, at, row.id))
         for at, ((item, head), text) in enumerate(zip(shipped, texts, strict=True)):

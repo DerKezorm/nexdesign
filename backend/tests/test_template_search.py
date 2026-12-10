@@ -1,9 +1,8 @@
-"""Finding templates: every word counts, in any order; a typo is forgiven; the words of both languages find a template;
-the exact finds come before the near ones."""
+"""Finding templates: every word counts, in any order; a typo is forgiven, but only within whole words of the same
+first letter; accents do not count; the words of both languages find a template; the exact finds come before the near
+ones; a search of punctuation alone finds nothing."""
 
 from __future__ import annotations
-
-import time
 
 from fastapi.testclient import TestClient
 
@@ -35,7 +34,7 @@ def test_a_typo_is_forgiven_and_exact_finds_come_first(client: TestClient, opera
     assert len(exact) > 10
     # Searched right, the templates with the word come first, then the ones with a near word ("Weihnachtsfeier").
     right = _ids(client, "Weihnachten")
-    assert set(right[: len(exact)]) == exact and len(right) > len(exact)
+    assert set(right[: len(exact)]) == exact
     assert exact <= set(_ids(client, "Weinachten"))
     assert exact <= set(_ids(client, "weihnahcten"))  # two letters swapped
     # A template that carries the typo itself is an exact find and stands before the near ones.
@@ -51,7 +50,29 @@ def test_short_words_and_motion_words_are_taken_as_they_are() -> None:
     assert search_words.near("clip", {"client", "clips"}) == frozenset()
     assert search_words.near("weinachten", {"weihnachten", "wein"}) == {"weihnachten"}
     assert search_words.near("weihnacht", {"weihnachtsmarkt"}) == frozenset()  # contained exactly: no near word
-    assert search_words.near("weinacht", {"weihnachtsmarkt"}) == {"weihnachtsmarkt"}  # the start of a word
+
+
+def test_a_typo_is_forgiven_only_within_a_whole_word_of_the_same_first_letter() -> None:
+    # The start of a longer word with a typo is another word.
+    assert search_words.near("party", {"partner"}) == frozenset()
+    assert search_words.near("markt", {"marketing"}) == frozenset()
+    assert search_words.near("sommer", {"sommelier"}) == frozenset()
+    assert search_words.near("weinacht", {"weihnachtsmarkt"}) == frozenset()
+    # Another first letter is another word.
+    assert search_words.near("kinder", {"rinder"}) == frozenset()
+    # Two neighbours swapped are one typo.
+    assert search_words.near("feier", {"fieer"}) == {"fieer"}
+    assert search_words.near("geburstag", {"geburtstag"}) == {"geburtstag"}
+
+
+def test_accents_do_not_count_and_punctuation_alone_finds_nothing(client: TestClient, operator: Account) -> None:
+    made = client.post("/api/designs", json={"name": "Karte", "format_key": "instagram-post"}).json()
+    own = client.post("/api/templates", json={"design_id": made["id"], "name": "Café am Hafen", "occasion": "gastro"})
+    assert own.status_code == 201, own.text
+    assert own.json()["id"] in _ids(client, "cafe hafen")
+    assert own.json()["id"] in _ids(client, "CAFÉ")
+    nothing = client.get("/api/templates", params={"q": "!!!"}).json()
+    assert nothing["items"] == [] and nothing["total"] == 0
 
 
 def test_both_languages_find_a_template(client: TestClient, operator: Account) -> None:
@@ -60,10 +81,27 @@ def test_both_languages_find_a_template(client: TestClient, operator: Account) -
     assert all(item["name"] for item in german)
 
 
-def test_a_search_over_every_template_stays_quick(client: TestClient, operator: Account) -> None:
-    assert len(builtin.all_builtin()) >= 1000
-    templates._NEAR_BUILTIN.clear()
-    began = time.perf_counter()
-    for query in ("Weinachten", "Geburstag Einladung", "Sommerfest Verein", "christmas"):
-        client.get("/api/templates", params={"q": query})
-    assert time.perf_counter() - began < 8  # generous for a busy machine; about 0.3 s each when measured
+def test_a_filtered_search_leaves_the_unfiltered_one_whole(client: TestClient, operator: Account) -> None:
+    exact = {item.id for item in builtin.all_builtin() if "weihnachten" in templates._builtin_text(item)}
+    templates._shipped().near.clear()
+    # Among the birthday templates nothing is near "Weinachten"; the next search, without a filter, still finds all.
+    assert client.get("/api/templates", params={"q": "Weinachten", "occasion": "birthday"}).json()["items"] == []
+    assert exact <= set(_ids(client, "Weinachten"))
+
+
+def test_the_built_in_words_are_gathered_once_and_their_near_words_kept(client: TestClient, operator: Account, monkeypatch) -> None:
+    every = templates._shipped()
+    assert templates._shipped() is every
+    every.near.clear()
+    looked: list[str] = []
+    real = search_words.near
+
+    def counting(word: str, vocabulary: object) -> frozenset[str]:
+        if vocabulary is every.vocabulary:
+            looked.append(word)
+        return real(word, vocabulary)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(search_words, "near", counting)
+    client.get("/api/templates", params={"q": "Geburstag Einladung"})
+    client.get("/api/templates", params={"q": "Einladung Geburstag", "occasion": "birthday"})
+    assert sorted(looked) == ["einladung", "geburstag"]

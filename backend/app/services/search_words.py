@@ -1,7 +1,9 @@
 """Finding templates by words, forgiving: every word of a search must turn up, in any order, and a word with a typo
 ("Weinachten") still finds its word ("Weihnachten"). A word is found exactly when the text contains it (also inside a
-longer word: "geburt" in "Kindergeburtstag"), nearly when a word of the text, or its start, differs by a letter or two.
-Short words are taken as they are: with four letters a typo is mostly another word ("clip", "clie(nt)").
+longer word: "geburt" in "Kindergeburtstag"), nearly when a whole word of the text starts with the same letter and
+differs by a letter or two (a letter left out, added, changed, or two neighbours swapped). Short words are taken as
+they are: with four letters a typo is mostly another word ("clip", "clie(nt)"). Accents do not count: "cafe" finds
+"Café".
 
 No index and no library: the words of a text are a set, and which words of a vocabulary lie near a searched word is
 worked out once per vocabulary and word (``near``), not once per template."""
@@ -9,9 +11,16 @@ worked out once per vocabulary and word (``near``), not once per template."""
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 
 WORD = re.compile(r"\w+")
+
+
+def plain(text: str) -> str:
+    """A folded text without accents, as searches compare it: "Café" is "cafe"."""
+    decomposed = unicodedata.normalize("NFKD", unicodedata.normalize("NFC", text).casefold())
+    return unicodedata.normalize("NFC", "".join(char for char in decomposed if not unicodedata.combining(char)))
 
 
 def words_of(text: str) -> frozenset[str]:
@@ -25,10 +34,10 @@ def allowed(word: str) -> int:
 
 
 def _distance(word: str, other: str, most: int) -> int:
-    """How far ``word`` is from ``other`` or a start of it (a letter left out, added, changed or two swapped), or
-    ``most + 1`` once it is surely further. The end of ``other`` past the word's length costs nothing: a word being
-    typed finds its whole word."""
-    other = other[: len(word) + most]
+    """How many letters ``word`` and ``other`` differ by (one left out, added, changed, or two neighbours swapped),
+    or ``most + 1`` once it is surely more."""
+    if abs(len(word) - len(other)) > most:
+        return most + 1
     previous2: list[int] | None = None
     previous = list(range(len(other) + 1))
     for i in range(1, len(word) + 1):
@@ -41,25 +50,17 @@ def _distance(word: str, other: str, most: int) -> int:
         if min(row) > most:
             return most + 1
         previous2, previous = previous, row
-    # The whole word against the whole of ``other`` or a start of it at least as long as the word less ``most``.
-    return min(previous[max(0, len(word) - most):])
-
-
-def _may_be_near(word: str, other: str) -> bool:
-    """A cheap first look: a typo seldom hits the first two letters at once."""
-    if len(other) < len(word) - allowed(word):
-        return False
-    return word[0] == other[0] or (len(word) > 1 and len(other) > 1 and (word[1] == other[1] or (
-        word[0] == other[1] and word[1] == other[0])))
+    return previous[-1]
 
 
 def near(word: str, vocabulary: Iterable[str]) -> frozenset[str]:
-    """The words of the vocabulary that ``word`` nearly is (not those that contain it exactly)."""
+    """The words of the vocabulary that ``word`` nearly is (not those that contain it exactly): the same first
+    letter, and a letter or two apart as whole words."""
     most = allowed(word)
     if most == 0:
         return frozenset()
     return frozenset(other for other in vocabulary
-                     if word not in other and _may_be_near(word, other) and _distance(word, other, most) <= most)
+                     if other[:1] == word[:1] and word not in other and _distance(word, other, most) <= most)
 
 
 def match(text: str, words: frozenset[str], asked: list[str], nearby: dict[str, frozenset[str]]) -> int | None:
