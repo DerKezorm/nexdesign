@@ -112,6 +112,25 @@ describe('timeline handles', () => {
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChange).toHaveBeenLastCalledWith({ from: 2.6, until: null })
   })
+
+  it('a handle taken beside its middle does not jump: it moves as far as the pointer', () => {
+    const onChange = vi.fn()
+    const root = show({ duration: 10, from: 2, until: null, inSeconds: 0, outSeconds: 0, onChange })
+    const bar = root.querySelector<HTMLElement>('[data-testid="anim-bar"] > div')!
+    bar.getBoundingClientRect = () => ({ left: 0, width: 200, top: 0, height: 24, right: 200, bottom: 24, x: 0, y: 0, toJSON: () => null })
+    const start = root.querySelector<HTMLElement>('[data-testid="anim-bar-start"]')!
+    // The handle's middle is at 40 px (2 s); it is taken 8 px to the right of it and moved by 2 px (0.1 s).
+    act(() => {
+      fireEvent.pointerDown(start, { clientX: 48, pointerId: 1 })
+    })
+    act(() => {
+      fireEvent.pointerMove(start, { clientX: 50, pointerId: 1 })
+    })
+    act(() => {
+      fireEvent.pointerUp(start, { clientX: 50, pointerId: 1 })
+    })
+    expect(onChange).toHaveBeenLastCalledWith({ from: 2.1, until: null })
+  })
 })
 
 describe('"Gleiten"', () => {

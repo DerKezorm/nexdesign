@@ -23,7 +23,8 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
   const { t, i18n } = useTranslation()
   const track = useRef<HTMLDivElement>(null)
   // While a handle is dragged the bar shows the new place; it is stored once, when the handle is let go.
-  const [dragging, setDragging] = useState<{ handle: Handle; start: number; end: number } | null>(null)
+  // ``grip``: how far beside the handle's middle it was taken hold of, so it does not jump there at the first move.
+  const [dragging, setDragging] = useState<{ handle: Handle; start: number; end: number; grip: number } | null>(null)
   const page = Math.max(BAR_STEP, tenth(duration))
   const start = dragging ? dragging.start : Math.min(from ?? 0, page - BAR_STEP)
   const end = dragging ? dragging.end : Math.min(until ?? page, page)
@@ -42,11 +43,13 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
     event.preventDefault()
     event.currentTarget.setPointerCapture?.(event.pointerId)
     event.currentTarget.focus()
-    setDragging({ handle, start, end })
+    const box = track.current?.getBoundingClientRect()
+    const middle = box && box.width > 0 ? box.left + ((handle === 'start' ? start : end) / page) * box.width : event.clientX
+    setDragging({ handle, start, end, grip: event.clientX - middle })
   }
   const move = (event: PointerEvent<HTMLDivElement>) => {
     if (!dragging) return
-    setDragging({ handle: dragging.handle, ...moved(dragging.handle, secondsAt(event.clientX), dragging) })
+    setDragging({ ...dragging, ...moved(dragging.handle, secondsAt(event.clientX - dragging.grip), dragging) })
   }
   const up = () => {
     if (!dragging) return
