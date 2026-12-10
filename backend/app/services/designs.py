@@ -900,13 +900,19 @@ def save_prefs(db: Session, owner: int, changes: dict[str, str]) -> DesignPrefs:
 
 def counts(db: Session, owner: int) -> tuple[int, int, int]:
     """Designs and folders an account has (live and in the trash: deleting the account takes both) and the bytes of
-    their documents."""
+    their documents, the earlier versions of them included."""
+    from ..models_designs import DesignVersion
+
     designs, size = db.execute(
         select(func.count(), func.coalesce(func.sum(func.length(Design.document) + func.length(Design.preview)), 0))
         .where(Design.owner_id == owner)
     ).one()
+    kept = db.scalar(
+        select(func.coalesce(func.sum(func.length(DesignVersion.document) + func.length(DesignVersion.preview)), 0))
+        .join(Design, Design.id == DesignVersion.design_id).where(Design.owner_id == owner)
+    )
     folders = db.scalar(select(func.count()).select_from(DesignFolder).where(DesignFolder.owner_id == owner))
-    return int(designs), int(folders or 0), int(size)
+    return int(designs), int(folders or 0), int(size) + int(kept or 0)
 
 
 _installed = False

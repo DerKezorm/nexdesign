@@ -426,11 +426,16 @@ def restore(db: Session, owner: int, image_id: str) -> DesignImage:
 def _counter(db: Session, account_id: int) -> Any:
     from .account_cleanup import Counts
 
-    count, size = db.execute(
-        select(func.count(), func.coalesce(func.sum(DesignImage.size), 0)).where(DesignImage.owner_id == account_id,
-                                                                                 DesignImage.deleted_at.is_(None))
-    ).one()
-    return Counts(images=int(count), bytes=int(size))
+    # The number is that of "Meine Bilder" (the question before deleting the account names them). The room is every
+    # image the account owns: one taken out of "Meine Bilder" or never in it (a cut-out, an image of a design from a
+    # file or a template) stays for the designs that show it, with all its versions.
+    count = db.scalar(select(func.count()).select_from(DesignImage).where(DesignImage.owner_id == account_id,
+                                                                          DesignImage.deleted_at.is_(None)))
+    size = db.scalar(select(func.coalesce(func.sum(
+        func.length(DesignImage.original) + func.coalesce(func.length(DesignImage.full), 0)
+        + func.coalesce(func.length(DesignImage.display), 0) + func.coalesce(func.length(DesignImage.thumb), 0)), 0))
+        .where(DesignImage.owner_id == account_id))
+    return Counts(images=int(count or 0), bytes=int(size or 0))
 
 
 @backup_hooks.keep_out

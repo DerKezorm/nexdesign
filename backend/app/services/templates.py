@@ -632,6 +632,16 @@ def _account_purged(db: Session, account_id: int) -> None:
 _installed = False
 
 
+def _counter(db: Session, account_id: int) -> Any:
+    """The room the templates an account offered take (their images are the account's and counted there)."""
+    from .account_cleanup import Counts
+
+    size = db.scalar(select(func.coalesce(func.sum(func.length(DesignTemplate.document)
+                                                   + func.length(DesignTemplate.preview)), 0))
+                     .where(DesignTemplate.owner_id == account_id))
+    return Counts(bytes=int(size or 0))
+
+
 def install() -> None:
     global _installed
     if _installed:
@@ -642,3 +652,4 @@ def install() -> None:
     account_cleanup.on_deleted(_account_deleted)
     account_cleanup.on_restored(_account_restored)
     account_cleanup.on_purged(_account_purged)
+    account_cleanup.register_counter(_counter)
