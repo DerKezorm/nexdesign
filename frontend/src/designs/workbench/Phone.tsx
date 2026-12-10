@@ -14,6 +14,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Dialog } from '../../components/Dialog'
 import { Menu } from '../../components/Menu'
 import { offlineNow } from '../../lib/phone'
+import { useTitle } from '../../lib/title'
 import { makeShareApi } from '../../vendor/nexteilen'
 import { mayShare, type DesignFull } from '../api'
 import { DownloadDialog } from '../download/DownloadDialog'
@@ -92,6 +93,8 @@ function useGestures(turn: (by: number) => void) {
 export function Phone({ design, doc }: { design: DesignFull; doc: DesignDocument }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  // The tab says which design it is, as the workbench does.
+  useTitle(design.name)
   const [index, setIndex] = useState(0)
   const [more, setMore] = useState<HTMLElement | null>(null)
   const [dialog, setDialog] = useState<ReactNode>(null)
