@@ -471,7 +471,8 @@ def _copy_images(db: Session, viewer: int, doc: dict[str, Any], shipped: builtin
         if shipped is not None and image_id in shipped.images:
             data, entry = shipped.images[image_id]
             row = images.make(viewer, str(entry.get("name") or "Bild"), data, source=str(entry.get("source") or ""),
-                              credit=str(entry.get("credit") or ""), hidden=True, origin=entry.get("origin"))
+                              credit=str(entry.get("credit") or ""), hidden=True, origin=entry.get("origin"),
+                              stored=True)
         else:
             source = db.get(DesignImage, image_id) if len(image_id) == 32 else None
             if source is None:

@@ -378,7 +378,7 @@ def _add_images(db: Session, owner: int, opened: Opened) -> dict[str, str]:
         try:
             row = images.make(owner, clean_text(entry.get("name"), images.NAME_MAX) or "Bild", data,
                               source=clean_text(entry.get("source"), 16), credit=clean_text(entry.get("credit"), 200),
-                              hidden=True, origin=entry.get("origin"))
+                              hidden=True, origin=entry.get("origin"), stored=True)
         except HTTPException:
             raise broken() from None
         db.add(row)

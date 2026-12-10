@@ -45,8 +45,12 @@ NAME_MAX = 255
 #: Large photos are fine (12,000 × 9,000), a decompression bomb is not: an image with more pixels is refused before
 #: it is decoded. A small PNG can say 20,000 × 20,000 and take gigabytes once drawn.
 MAX_PIXELS = get_settings().max_image_megapixels * 1_000_000
+#: The bound for an image nexdesign already keeps (made smaller again after a backup left those versions out) or that
+#: comes back in a file nexdesign wrote: earlier versions let Pillow's wall decide, which refused only above 500
+#: megapixels. What was taken in then is never lost to the newer bound for uploads.
+STORED_PIXELS = max(500_000_000, MAX_PIXELS)
 #: Pillow's own wall stands behind ours (it warns above it and refuses above twice as much).
-Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+Image.MAX_IMAGE_PIXELS = STORED_PIXELS
 
 try:  # HEIC from the iPhone
     import pillow_heif
@@ -68,9 +72,10 @@ def broken(name: str) -> Exception:
     return error("image_broken", "The file cannot be opened.", 422, name=name)
 
 
-def too_many_pixels(name: str) -> Exception:
-    return error("image_refused", f"The image has more than {MAX_PIXELS // 1_000_000} megapixels.", 413, name=name,
-                 max_megapixels=MAX_PIXELS // 1_000_000)
+def too_many_pixels(name: str, limit: int | None = None) -> Exception:
+    limit = MAX_PIXELS if limit is None else limit
+    return error("image_refused", f"The image has more than {limit // 1_000_000} megapixels.", 413, name=name,
+                 max_megapixels=limit // 1_000_000)
 
 
 def kind_of(head: bytes) -> str | None:
@@ -195,16 +200,16 @@ def _alpha(image: Image.Image) -> bool:
     return image.mode in ("RGBA", "LA", "PA") or (image.mode == "P" and "transparency" in image.info)
 
 
-def _open(data: bytes, kind: str, name: str) -> Image.Image:
+def _open(data: bytes, kind: str, name: str, limit: int) -> Image.Image:
     try:
         image = Image.open(io.BytesIO(data))
     except Image.DecompressionBombError as exc:
-        raise too_many_pixels(name) from exc
+        raise too_many_pixels(name, limit) from exc
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as exc:
         raise broken(name) from exc
     # Opening reads only the header; the size is known before a single pixel is decoded.
-    if image.width * image.height > MAX_PIXELS:
-        raise too_many_pixels(name)
+    if image.width * image.height > limit:
+        raise too_many_pixels(name, limit)
     try:
         image.load()
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
@@ -212,8 +217,8 @@ def _open(data: bytes, kind: str, name: str) -> Image.Image:
     return image
 
 
-def _raster(data: bytes, kind: str, name: str) -> dict[str, Any]:
-    image = _open(data, kind, name)
+def _raster(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
+    image = _open(data, kind, name, limit)
     upright = ImageOps.exif_transpose(image) or image
     turned = upright.size != image.size or upright is not image
     if upright.mode not in ("RGB", "RGBA", "L", "LA"):
@@ -254,11 +259,12 @@ def upload(db: Session, owner: int, name: str, data: bytes, *, hidden: bool = Fa
 
 def make(
     owner: int, name: str, data: bytes, *, source: str = "", credit: str = "", hidden: bool = False,
-    origin: dict[str, Any] | str | None = None,
+    origin: dict[str, Any] | str | None = None, stored: bool = False,
 ) -> DesignImage:
     """An image row for ``data``, checked like an upload (an SVG cleaned of scripts), not yet added: "Design als Datei"
     adds every image of a file in one transaction. A hidden one does not show in "Meine
-    Bilder" but draws in designs like any other."""
+    Bilder" but draws in designs like any other. ``stored``: an image nexdesign took in before (from one of its own
+    files or the built-in templates), held to ``STORED_PIXELS`` instead of the bound for new uploads."""
     name = _clean_name(name)
     if len(data) > MAX_BYTES:
         raise refused(name)
@@ -270,7 +276,7 @@ def make(
         made: dict[str, Any] = {"width": width, "height": height, "full": cleaned, "full_type": TYPES["svg"],
                                 "display": None, "thumb": None}
     else:
-        made = _raster(data, kind, name)
+        made = _raster(data, kind, name, STORED_PIXELS if stored else MAX_PIXELS)
     now = utcnow()
     return DesignImage(id=secrets.token_hex(16), owner_id=owner, name=name, kind=kind, size=len(data), original=data,
                        created_at=now, source=_clean_name(source)[:16] if source else "",
@@ -398,7 +404,7 @@ def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
     if not data:
         # Left out of a backup: made again from the original.
         original = db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b""
-        made = _raster(original, row.kind, row.name)
+        made = _raster(original, row.kind, row.name, STORED_PIXELS)
         row.display = made["display"]
         row.thumb = made["thumb"]
         db.commit()
