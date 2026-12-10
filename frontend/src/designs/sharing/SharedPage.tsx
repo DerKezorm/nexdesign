@@ -82,7 +82,9 @@ function DesktopShared() {
   const actions = useDesignActions()
   const [designs, setDesigns] = useState<SharedDesign[] | null>(null)
   const [folders, setFolders] = useState<FolderEntry[]>([])
-  const [head, setHead] = useState<(FolderLook & { name: string; owner: string; level: Level; path: { id: string; name: string }[] }) | null>(null)
+  // The head belongs to the folder it was read for: when the next folder fails, the one before does not show on.
+  const [read, setHead] = useState<(FolderLook & { id: string; name: string; owner: string; level: Level; path: { id: string; name: string }[] }) | null>(null)
+  const head = read && read.id === folderId ? read : null
   const [missing, setMissing] = useState(false)
   // Not loaded for another reason than a share that is gone (the connection, the server).
   const [failed, setFailed] = useState(false)
@@ -101,7 +103,7 @@ function DesktopShared() {
       if (folderId) {
         const found = await sharedApi.folder(folderId)
         if (ticket !== asked.current) return
-        setHead({ name: found.folder.name, icon: found.folder.icon, color: found.folder.color, owner: found.folder.owner, level: found.folder.level, path: found.path })
+        setHead({ id: found.folder.id, name: found.folder.name, icon: found.folder.icon, color: found.folder.color, owner: found.folder.owner, level: found.folder.level, path: found.path })
         setFolders(found.folders)
         setDesigns(found.designs)
       } else {
@@ -121,6 +123,7 @@ function DesktopShared() {
 
   useEffect(() => {
     setDesigns(null)
+    setFolders([])
     void load()
   }, [load])
 

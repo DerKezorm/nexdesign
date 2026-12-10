@@ -12,6 +12,7 @@ import type { DesignSummary, FolderTree } from './api'
 import { DesignsPage } from './DesignsPage'
 import { GalleryPage } from './gallery/GalleryPage'
 import { PhoneDesigns } from './phone/PhoneHome'
+import { SharedPage } from './sharing/SharedPage'
 import { refreshTree } from './store'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -52,6 +53,7 @@ let box: HTMLDivElement
 let root: Root
 // What a list request gets; a function may hold the answer back.
 let lists: (url: string) => Promise<Response> | Response
+let shared: (url: string) => Promise<Response> | Response = () => answer({ designs: [], folders: [] })
 
 beforeEach(async () => {
   localStorage.clear()
@@ -66,6 +68,7 @@ beforeEach(async () => {
   vi.stubGlobal('fetch', async (url: string) => {
     if (url.startsWith('/api/folders')) return answer(TREE)
     if (url.startsWith('/api/designs') || url.startsWith('/api/templates')) return lists(url)
+    if (url.startsWith('/api/shared')) return shared(url)
     return answer({})
   })
   await refreshTree()
@@ -94,6 +97,7 @@ async function show(path: string): Promise<void> {
           <Route path="/folder/:id" element={<DesignsPage />} />
           <Route path="/templates" element={<GalleryPage />} />
           <Route path="/phone" element={<PhoneDesigns />} />
+          <Route path="/shared/folder/:id" element={<SharedPage />} />
         </Routes>
       </MemoryRouter>,
     ),
@@ -178,5 +182,27 @@ describe('my designs on a phone', () => {
     expect(asked[0]).toContain('offset=0')
     expect(box.textContent).toContain('Neues Plakat')
     expect(box.textContent).not.toContain('Altes Plakat')
+  })
+})
+
+describe('a shared folder', () => {
+  const look = { icon: '', color: '' }
+  it('shows neither the head nor the folders of the one before when the next one fails', async () => {
+    shared = (url) =>
+      url.endsWith('/club')
+        ? answer({
+            folder: { id: 'club', name: 'Verein', level: 'view', owner: 'Ana', ...look },
+            path: [{ id: 'club', name: 'Verein' }],
+            folders: [{ id: 'youth', name: 'Jugend', designs_total: 0, ...look }],
+            designs: [],
+          })
+        : answer({ detail: { code: 'internal' } }, 500)
+    await show('/shared/folder/club')
+    expect(box.querySelector('h1')!.textContent).toBe('Verein')
+    await act(async () => box.querySelector<HTMLAnchorElement>('a[href="/shared/folder/youth"]')!.click())
+    await settle()
+    expect(problem()).not.toBeNull()
+    expect(box.querySelector('h1')!.textContent).not.toBe('Verein')
+    expect(box.querySelector('[data-testid="shared-folders"]')).toBeNull()
   })
 })
