@@ -3,6 +3,7 @@ may see it, and to anyone else exactly like a picture that is not there."""
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -23,7 +24,8 @@ router = APIRouter(prefix="/api", tags=["accounts"])
 async def set_avatar(request: Request, account: Account, db: DbSession) -> dict[str, Any]:
     data = await request.body()
     try:
-        picture = avatars.make(data)
+        # Decoding a photo takes a moment; the other requests go on meanwhile.
+        picture = await asyncio.to_thread(avatars.make, data)
     except avatars.AvatarError as exc:
         raise error(exc.code, exc.message, 422, max_mb=avatars.MAX_BYTES // (1024 * 1024)) from exc
     row = db.get(AccountRow, account.id)

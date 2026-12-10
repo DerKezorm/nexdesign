@@ -10,6 +10,7 @@ from urllib.parse import unquote
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, Field
 
+from ..db import in_thread
 from ..deps import Account, DbSession
 from ..services import brands
 
@@ -84,7 +85,8 @@ async def upload_font(brand_id: str, request: Request, account: Account, db: DbS
         body.extend(chunk)
         if len(body) > brands.FONT_MAX_BYTES:
             raise brands.font_refused(name)
-    return brands.upload_font(db, account.id, brand_id, name, bytes(body))
+    owner, data = account.id, bytes(body)
+    return await in_thread(lambda own: brands.upload_font(own, owner, brand_id, name, data))
 
 
 @router.post("/{brand_id}/use", status_code=204, summary="The workbench took something from the set")

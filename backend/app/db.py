@@ -6,10 +6,11 @@ Renaming or dropping never happens automatically.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from enum import Enum
 from typing import Any
 
@@ -97,6 +98,18 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False
 def get_db() -> Iterator[Session]:
     with SessionLocal() as session:
         yield session
+
+
+async def in_thread[T](work: Callable[[Session], T]) -> T:
+    """``work`` in a worker thread with a session of its own: decoding an image or reading an archive would otherwise
+    stop every other request while it runs. The session of the request stays in its own thread; no session is used
+    by two threads."""
+
+    def run() -> T:
+        with SessionLocal() as session:
+            return work(session)
+
+    return await asyncio.to_thread(run)
 
 
 def init_db() -> None:

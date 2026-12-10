@@ -10,6 +10,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from ..db import in_thread
 from ..deps import Account, DbSession
 from ..services import designs, nexfile, templates
 
@@ -135,7 +136,6 @@ def design_file(design_id: str, account: Account, db: DbSession) -> Response:
 async def open_file(
     request: Request,
     account: Account,
-    db: DbSession,
     mode: Literal["design", "template"] = Query("design"),
     folder_id: str | None = Query(None, max_length=32),
     request_id: str | None = Query(None, max_length=64),
@@ -153,5 +153,7 @@ async def open_file(
         if not total:
             raise nexfile.broken()
         spool.seek(0)
-        return nexfile.open_file(db, account.id, account.shown_name, spool, mode=mode, folder_id=folder_id or None,
-                                 request_id=request_id or None)
+        owner, owner_name = account.id, account.shown_name
+        return await in_thread(lambda own: nexfile.open_file(own, owner, owner_name, spool, mode=mode,
+                                                             folder_id=folder_id or None,
+                                                             request_id=request_id or None))

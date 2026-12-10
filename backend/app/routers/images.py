@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Query, Request, Response
 
+from ..db import in_thread
 from ..deps import Account, DbSession
 from ..errors import error
 from ..services import images
@@ -19,7 +20,7 @@ SVG_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
 
 
 @router.post("", status_code=201, summary="Upload one image (the body is the file; its name in X-File-Name)")
-async def upload(request: Request, account: Account, db: DbSession, hidden: bool = Query(False)) -> dict[str, Any]:
+async def upload(request: Request, account: Account, hidden: bool = Query(False)) -> dict[str, Any]:
     from urllib.parse import unquote
 
     name = unquote(request.headers.get("x-file-name", ""))[:1000] or "Bild"
@@ -33,7 +34,8 @@ async def upload(request: Request, account: Account, db: DbSession, hidden: bool
             raise images.refused(name)
     if not body:
         raise error("image_broken", "The file cannot be opened.", 422, name=name)
-    return images.summary(images.upload(db, account.id, name, bytes(body), hidden=hidden))
+    owner, data = account.id, bytes(body)
+    return await in_thread(lambda own: images.summary(images.upload(own, owner, name, data, hidden=hidden)))
 
 
 @router.get("", summary="Meine Bilder, newest first")
