@@ -123,9 +123,13 @@ describe('a folder in the sidebar', () => {
     await show()
     const count = (name: string) => rowOf(name).querySelector('[data-testid="sidebar-folder-count"]')!
     expect(count('Einladungen').textContent).toBe('0')
-    expect(count('Einladungen').getAttribute('title')).toBeNull()
-    const verein = rowOf('Verein').querySelector('[data-testid="sidebar-folder-count"]')!
-    expect(verein.getAttribute('title')).toBe('2 direkt in diesem Ordner, 5 mit allen Unterordnern')
+    // The meaning reaches the pointer through the link's title (the number hides while hovered) and a screen reader
+    // through words of its own (the number itself is hidden from it).
+    const link = (name: string) => rowOf(name).querySelector<HTMLAnchorElement>('[data-testid="sidebar-folder"]')!
+    expect(link('Einladungen').title).toBe('Einladungen\n0 Designs')
+    expect(link('Verein').title).toBe('Verein\n2 direkt in diesem Ordner, 5 mit allen Unterordnern')
+    expect(count('Verein').getAttribute('aria-hidden')).toBe('true')
+    expect(link('Verein').textContent).toContain('2 direkt in diesem Ordner, 5 mit allen Unterordnern')
   })
 
   it('opens its menu from "…", with "Symbol und Farbe …" after "Umbenennen"', async () => {

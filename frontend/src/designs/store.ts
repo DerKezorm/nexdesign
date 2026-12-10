@@ -2,6 +2,7 @@
  * What every place of the designs shares: the folder tree with its numbers (sidebar, folder pages, dialogs) and a
  * counter that goes up whenever designs changed, so that open lists load again.
  */
+import type { TFunction } from 'i18next'
 import { useSyncExternalStore } from 'react'
 
 import { onAccountChange } from '../state/account'
@@ -102,4 +103,10 @@ export function indent(depth: number): number {
 /** The designs right in the folder, and in brackets all of them with its subfolders: only when that says more. */
 export function countLabel(folder: Pick<Folder, 'designs' | 'designs_total'>): string {
   return folder.designs_total !== folder.designs ? `${folder.designs} (${folder.designs_total})` : String(folder.designs)
+}
+
+/** What the count of a folder says in words, for the folder's title and for a screen reader: "2 Designs", or "2 direkt
+ * in diesem Ordner, 5 mit allen Unterordnern" when the subfolders add designs. */
+export function countWords(folder: Pick<Folder, 'designs' | 'designs_total'>, t: TFunction): string {
+  return folder.designs_total !== folder.designs ? t('designs.folders.countBoth', { here: folder.designs, all: folder.designs_total }) : t('designs.count.designs', { count: folder.designs })
 }

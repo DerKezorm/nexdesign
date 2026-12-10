@@ -25,7 +25,7 @@ import { PagePreview } from './Preview'
 import { ShareFor } from './sharing/Share'
 import { FavoriteStar } from './FavoriteStar'
 import { DRAG_DESIGN, DRAG_FOLDER } from './places'
-import { children, countLabel, pathOf, useDesignsState } from './store'
+import { children, countLabel, countWords, pathOf, useDesignsState } from './store'
 import { changedWhen } from './when'
 
 const PAGE = 60
@@ -260,18 +260,16 @@ function FolderTile({ folder, onMenu }: { folder: Folder; onMenu: (folder: Folde
         event.preventDefault()
         onMenu(folder, { x: event.clientX, y: event.clientY })
       }}
-      className="nn-card flex items-center gap-2.5 px-3 py-3 hover:bg-ink-800"
-      title={folder.name}
+      className="nn-card relative flex items-center gap-2.5 px-3 py-3 hover:bg-ink-800"
+      title={`${folder.name}\n${countWords(folder, t)}`}
       data-testid="folder-tile"
     >
       <FolderMark folder={folder} size={20} fallback="var(--color-accent-400)" />
       <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-mist-100">{folder.name}</span>
-      <span
-        className="text-xs text-mist-500 tabular-nums"
-        title={folder.designs_total !== folder.designs ? t('designs.folders.countBoth', { here: folder.designs, all: folder.designs_total }) : undefined}
-      >
+      <span aria-hidden className="text-xs text-mist-500 tabular-nums" data-testid="folder-tile-count">
         {countLabel(folder)}
       </span>
+      <span className="sr-only">{countWords(folder, t)}</span>
     </Link>
   )
 }

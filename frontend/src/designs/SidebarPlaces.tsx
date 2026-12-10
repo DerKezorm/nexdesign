@@ -17,7 +17,7 @@ import { designsApi, type Folder } from './api'
 import { FolderMark } from './FolderMark'
 import { FormatDialog } from './FormatDialog'
 import { requestOpen } from './gallery/OpenFiles'
-import { children, countLabel, designsChanged, indent, useDesignsState } from './store'
+import { children, countLabel, countWords, designsChanged, indent, useDesignsState } from './store'
 import { DRAG_DESIGN, DRAG_FOLDER, useOpenFolder } from './places'
 import { showToast } from './toastStore'
 
@@ -104,8 +104,10 @@ function FolderRow({ folder, depth, open, toggle, onMenu }: { folder: Folder; de
         )}
         <NavLink
           to={`/folder/${folder.id}`}
-          className="flex h-full min-w-0 flex-1 items-center gap-1.5 outline-offset-[-2px]"
-          title={folder.name}
+          className="relative flex h-full min-w-0 flex-1 items-center gap-1.5 outline-offset-[-2px]"
+          // The count's meaning: in the title for the pointer (the number hides while hovered), in words for a screen
+          // reader.
+          title={`${folder.name}\n${countWords(folder, t)}`}
           draggable
           onDragStart={(event) => event.dataTransfer.setData(DRAG_FOLDER, folder.id)}
           data-testid="sidebar-folder"
@@ -115,10 +117,12 @@ function FolderRow({ folder, depth, open, toggle, onMenu }: { folder: Folder; de
           <span
             aria-hidden
             className={'shrink-0 text-xs tabular-nums group-focus-within:hidden group-hover:hidden pointer-coarse:hidden ' + (chosen ? 'text-accent-400' : 'text-mist-500')}
-            title={folder.designs_total !== folder.designs ? t('designs.folders.countBoth', { here: folder.designs, all: folder.designs_total }) : undefined}
             data-testid="sidebar-folder-count"
           >
             {countLabel(folder)}
+          </span>
+          <span className="sr-only" data-testid="sidebar-folder-count-words">
+            {countWords(folder, t)}
           </span>
         </NavLink>
         <button
