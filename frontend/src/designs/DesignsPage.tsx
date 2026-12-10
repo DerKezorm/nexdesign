@@ -120,6 +120,9 @@ function Thumb({ design, className }: { design: DesignSummary; className: string
   )
 }
 
+/** The tile shows the focus of its link (the link itself draws none: its area is the whole tile). */
+const FOCUSED = 'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus'
+
 export function DesignItem({ design, view, onMenu, onFavorite }: {
   design: DesignSummary
   view: View
@@ -128,7 +131,6 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
   onFavorite?: (design: DesignSummary, on: boolean) => void
 }) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const more = useRef<HTMLButtonElement>(null)
   const press = useLongPress((point) => onMenu(design, point))
   const common = {
@@ -145,17 +147,22 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
     onPointerMove: press.onPointerMove,
     onPointerUp: press.onPointerUp,
     onPointerCancel: press.onPointerCancel,
-    onClick: () => {
-      if (!press.fired.current) navigate(`/design/${design.id}`)
-    },
-    onKeyDown: (event: React.KeyboardEvent) => {
-      if (event.key === 'Enter') navigate(`/design/${design.id}`)
-    },
-    role: 'link',
-    tabIndex: 0,
     'data-testid': 'design-tile',
-    'aria-label': design.name,
   }
+  // The name is the link; its area spreads over the whole tile (``after:inset-0``), so a click anywhere opens the
+  // design, while the star and the menu lie above it as buttons of their own beside the link, not inside it.
+  const name = (className: string) => (
+    <Link
+      to={`/design/${design.id}`}
+      draggable={false}
+      className={className + " block outline-none after:absolute after:inset-0 after:content-['']"}
+      title={design.name}
+      onClick={(event) => press.fired.current && event.preventDefault()}
+      data-testid="tile-link"
+    >
+      {design.name}
+    </Link>
+  )
   const menuButton = (
     <button
       ref={more}
@@ -177,33 +184,33 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
     onFavorite && design.favorite !== undefined ? <FavoriteStar kind="design" id={design.id} name={design.name} on={design.favorite} onChange={(on) => onFavorite(design, on)} /> : null
   if (view === 'list') {
     return (
-      <div {...common} className="flex cursor-pointer items-center gap-3 border-b border-ink-700 px-2 py-2 hover:bg-ink-850 focus-visible:outline-2 focus-visible:outline-focus">
+      <div {...common} className={'relative flex cursor-pointer items-center gap-3 border-b border-ink-700 px-2 py-2 hover:bg-ink-850 ' + FOCUSED}>
         <Thumb design={design} className="h-11 w-16 shrink-0 rounded-md" />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[13.5px] font-semibold text-mist-100" title={design.name}>
-            {design.name}
-          </div>
+          {name('truncate text-[13.5px] font-semibold text-mist-100')}
           <Meta design={design} className="truncate text-xs text-mist-500" />
         </div>
         <Badges design={design} />
-        {star}
-        {menuButton}
+        <span className="relative z-10 flex items-center">
+          {star}
+          {menuButton}
+        </span>
       </div>
     )
   }
   return (
-    <div {...common} className="nn-card group cursor-pointer overflow-hidden hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-focus">
+    <div {...common} className={'nn-card group relative cursor-pointer overflow-hidden hover:bg-ink-800 ' + FOCUSED}>
       <Thumb design={design} className="h-[120px]" />
       <div className="flex items-start gap-1 px-3 py-2.5">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[13.5px] font-bold text-mist-100" title={design.name}>
-            {design.name}
-          </div>
+          {name('truncate text-[13.5px] font-bold text-mist-100')}
           <Meta design={design} className="line-clamp-2 text-xs leading-snug break-words text-mist-500" />
           <Badges design={design} />
         </div>
-        {star}
-        {menuButton}
+        <span className="relative z-10 flex items-start">
+          {star}
+          {menuButton}
+        </span>
       </div>
     </div>
   )

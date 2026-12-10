@@ -124,8 +124,16 @@ export function PageStrip({
             onClick={() => onPage(at)}
             onContextMenu={(event) => {
               event.preventDefault()
-              onMenu(at, { x: event.clientX, y: event.clientY })
+              // From the keyboard (the menu key) the event has no place of its own: the menu hangs at the tile.
+              onMenu(at, event.clientX === 0 && event.clientY === 0 ? event.currentTarget : { x: event.clientX, y: event.clientY })
             }}
+            onKeyDown={(event) => {
+              if ((event.key === 'F10' && event.shiftKey) || event.key === 'ContextMenu') {
+                event.preventDefault()
+                onMenu(at, event.currentTarget)
+              }
+            }}
+            aria-keyshortcuts="Shift+F10"
             aria-label={isHiddenPage(page) ? t('rest.hide.label', { page: pageLabel(page, at) }) : pageLabel(page, at)}
             aria-current={at === index && !overview ? 'page' : undefined}
             title={isHiddenPage(page) ? t('rest.hide.label', { page: pageLabel(page, at) }) : pageLabel(page, at)}

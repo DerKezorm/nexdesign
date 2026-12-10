@@ -91,7 +91,7 @@ function FolderRow({ folder, depth, open, toggle, onMenu }: { folder: Folder; de
         {kids.length > 0 ? (
           <button
             type="button"
-            className="flex h-5 w-3.5 shrink-0 items-center justify-center rounded text-mist-500 hover:text-mist-100"
+            className="-mx-[5px] flex h-6 w-6 shrink-0 items-center justify-center rounded text-mist-500 hover:text-mist-100"
             aria-label={isOpen ? t('designs.folders.collapse') : t('designs.folders.expand')}
             aria-expanded={isOpen}
             onClick={() => toggle(folder.id)}

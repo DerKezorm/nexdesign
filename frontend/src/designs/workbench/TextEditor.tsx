@@ -6,6 +6,7 @@
  * is set as text, never as markup.
  */
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import type { Element } from '../model'
 import { fontStack } from '../render/assets'
@@ -157,6 +158,7 @@ export const TextEditor = forwardRef<
     onCanva?: () => void
   }
 >(function TextEditor({ element, view, onChange, onSelection, onDone, onTab, onCanva }, handle) {
+  const { t } = useTranslation()
   const root = useRef<HTMLDivElement>(null)
   const fields = useRef<TextFields>(textOf(element))
   const range = useRef<{ start: number; end: number }>({ start: 0, end: 0 })
@@ -291,6 +293,7 @@ export const TextEditor = forwardRef<
       spellCheck
       role="textbox"
       aria-multiline="true"
+      aria-label={t('rest.keys.items.editText')}
       data-testid="text-editor"
       className="nd-text-editor absolute top-0 left-0 outline-none"
       style={{

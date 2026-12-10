@@ -79,7 +79,7 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
         aria-valuemax={which === 'start' ? tenth(end - BAR_STEP) : page}
         aria-valuenow={value}
         aria-valuetext={`${number(value)} s`}
-        className="absolute top-1/2 z-10 h-5 w-3 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none rounded-[4px] border-2 border-accent-500 bg-ink-900 outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        className="group absolute top-1/2 z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center outline-none"
         style={{ left: at(value) }}
         onPointerDown={down(which)}
         onPointerMove={move}
@@ -87,7 +87,10 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
         onPointerCancel={up}
         onKeyDown={key(which)}
         data-testid={`anim-bar-${which}`}
-      />
+      >
+        {/* The handle looks slim; the place to take hold of it is 24 px square. */}
+        <span className="h-5 w-3 rounded-[4px] border-2 border-accent-500 bg-ink-900 group-focus-visible:ring-2 group-focus-visible:ring-focus" />
+      </div>
     )
   }
   return (
