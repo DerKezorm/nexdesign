@@ -616,6 +616,10 @@
     }
   },
   "workbench": {
+    "rename": {
+      "label": "Design umbenennen",
+      "failed": "Der Name ließ sich nicht ändern. Versuch es noch einmal."
+    },
     "saved": "Gespeichert",
     "saving": "Speichert …",
     "waiting_one": "1 Änderung wartet",

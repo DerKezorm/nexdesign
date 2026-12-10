@@ -22,7 +22,7 @@ import { onWaiting } from '../../state/account'
 import { useAccountId } from '../../state/auth'
 import { Dialog } from '../../components/Dialog'
 import { CrashPage, ErrorBoundary } from '../../components/ErrorBoundary'
-import { designsApi, isOwn, mayShare, versionsApi, type DesignFull, type FormatChoice, type LockState, type Preview, type VersionItem } from '../api'
+import { designsApi, isOwn, mayEdit, mayShare, versionsApi, type DesignFull, type FormatChoice, type LockState, type Preview, type VersionItem } from '../api'
 import { NameDialog } from '../dialogs'
 import { DownloadDialog } from '../download/DownloadDialog'
 import { FormatDialog } from '../FormatDialog'
@@ -46,6 +46,7 @@ import { useShareTexts } from '../../vendor/nexteilen'
 import { ShareFor } from '../sharing/Share'
 import { designsChanged } from '../store'
 import * as toasts from '../toastStore'
+import { DesignName } from './DesignName'
 import { showToast } from '../toastStore'
 import { commentsApi, openCounts, type CommentThread } from '../comments/api'
 import { CommentsSide } from '../comments/CommentsSide'
@@ -400,7 +401,9 @@ function Editor({
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
-  useTitle(design.name)
+  // The name as the head shows it: renaming there changes it at once, the server hears it after.
+  const [name, setName] = useState(design.name)
+  useTitle(name)
   // "Auswahl herunterladen" says while the picture is made and when it fails, like the normal download.
   const [selectionDownload] = useState(() =>
     selectionDownloader((state) => {
@@ -1645,7 +1648,7 @@ function Editor({
     setDialog(
       <FormatDialog
         mode="reformat"
-        source={{ id, name: design.name }}
+        source={{ id, name: name }}
         current={doc.format}
         onInDesign={readOnly ? undefined : inDesign}
         onClose={() => setDialog(null)}
@@ -1770,7 +1773,7 @@ function Editor({
   lost.current = (lostDoc: DesignDocument, name: string) => {
     void (async () => {
       try {
-        await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), lostDoc)
+        await designsApi.copy(id, t('designs.copyName', { name: name }), newSession(), lostDoc)
         if (!saver.pending()) keeper.drop()
         designsChanged()
         showToast(t('workbench.lock.conflict', { name }))
@@ -1801,7 +1804,7 @@ function Editor({
     if (busy) return
     setBusy(true)
     try {
-      const made = await designsApi.copy(id, t('designs.copyName', { name: design.name }), copyRequest.current)
+      const made = await designsApi.copy(id, t('designs.copyName', { name: name }), copyRequest.current)
       designsChanged()
       navigate(`/design/${made.id}`)
     } catch (error) {
@@ -1829,7 +1832,7 @@ function Editor({
     }
     setRescueBusy(true)
     try {
-      await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), rescue.kept.doc)
+      await designsApi.copy(id, t('designs.copyName', { name: name }), newSession(), rescue.kept.doc)
       void browserShelf.delete(rescue.key)
       designsChanged()
       showToast(t('workbench.rescue.copied'))
@@ -1957,7 +1960,7 @@ function Editor({
     setBusy(true)
     try {
       const date = shortDate(new Date(older.item.created_at), new Date(), i18n.language)
-      const made = await versionsApi.copy(id, older.item.id, t('workbench.history.copyName', { name: design.name, date }), older.request)
+      const made = await versionsApi.copy(id, older.item.id, t('workbench.history.copyName', { name: name, date }), older.request)
       designsChanged()
       navigate(`/design/${made.id}`)
     } catch (error) {
@@ -1970,7 +1973,7 @@ function Editor({
   /** "Herunterladen": what the surface shows, an older version too. */
   const openDownload = () => {
     if (typingId) endTyping()
-    setDialog(<DownloadDialog design={design} doc={older ? older.doc : docRef.current} page={pageIndex} onClose={() => setDialog(null)} />)
+    setDialog(<DownloadDialog design={{ ...design, name }} doc={older ? older.doc : docRef.current} page={pageIndex} onClose={() => setDialog(null)} />)
   }
 
   /** "Tastenkürzel": the shortcuts of the workbench and of presenting. */
@@ -1980,7 +1983,7 @@ function Editor({
   /** "Teilen …": for the owner and whoever manages it. */
   const openShare = () => {
     if (typingId) endTyping()
-    setDialog(<ShareFor kind="design" id={design.id} name={design.name} onClose={() => setDialog(null)} onLeave={() => navigate('/shared')} />)
+    setDialog(<ShareFor kind="design" id={design.id} name={name} onClose={() => setDialog(null)} onLeave={() => navigate('/shared')} />)
   }
 
   /** "Präsentieren": from the page shown, back to the page shown last. */
@@ -2055,7 +2058,18 @@ function Editor({
 
   const opacityAll = (opacity: number) => commitElements(ops.patch(elements, selection, (element) => (element.locked ? element : { ...element, opacity: Math.min(1, Math.max(0, opacity)) })))
 
-  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name: design.name })) + '.png')
+  const rename = (next: string) => {
+    const before = name
+    setName(next)
+    designsApi.rename(id, next).then(
+      (saved) => setName(saved?.name || next),
+      () => {
+        setName(before)
+        showToast(t('workbench.rename.failed'))
+      },
+    )
+  }
+  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name: name })) + '.png')
 
   const elementAction = (action: ElementAction) => {
     if (readOnlyRef.current && action !== 'copy' && action !== 'download') return
@@ -2434,9 +2448,7 @@ function Editor({
           <span className="text-mist-600" aria-hidden>
             /
           </span>
-          <span className="min-w-0 truncate text-[14.5px] font-bold text-mist-100" title={design.name} data-testid="design-name">
-            {design.name}
-          </span>
+          <DesignName name={name} editable={mayEdit(design.level) && !readOnly} onRename={rename} />
         </nav>
         <span className="shrink-0 text-[12.5px] text-mist-400" role="status" data-testid="save-state">
           {stateText}
