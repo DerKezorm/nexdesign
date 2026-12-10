@@ -3,10 +3,11 @@
  * waited stays in this browser and is offered at the next opening. The crash page keeps the state shown last as a
  * copy on request.
  */
+import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { DesignDocument } from '../model'
-import { openBench, type Bench } from './benchHarness'
+import { json, openBench, type Bench } from './benchHarness'
 import type { Kept } from './rescue'
 
 vi.mock('../../components/SessionDialog', () => ({ SessionDialog: () => null }))
@@ -57,5 +58,21 @@ describe('a workbench that can draw no more', () => {
     const copy = bench.calls.find((call) => call.url.endsWith('/copy'))
     expect((copy?.body as { document: DesignDocument }).document.pages).toHaveLength(1)
     expect(bench.find('workbench-crash-text')!.textContent).toContain('Fest (Kopie)')
+  })
+
+  it('names the copy after the name the head shows, renamed or not', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    bench = await openBench({ answer: (call) => (call.method === 'PATCH' ? json({ id: 'd1', name: (call.body as { name: string }).name }) : undefined) })
+    await bench.click('design-name')
+    const field = bench.find('design-name-field') as HTMLInputElement
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, 'Sommerfest')
+      field.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await act(async () => field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
+    await bench.wait()
+    await bench.click('page-add')
+    await bench.click('crash-copy')
+    expect(bench.find('workbench-crash-text')!.textContent).toContain('Sommerfest (Kopie)')
   })
 })

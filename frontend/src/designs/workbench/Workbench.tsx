@@ -218,6 +218,8 @@ function Loader({ id }: { id: string }) {
   const [session] = useState(newSession)
   // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
   const heldRef = useRef<DesignDocument | null>(null)
+  // The name as renamed in the head, for the copy of the crash page.
+  const nameRef = useRef('')
   // Set once the workbench could draw no more: then nothing goes to the server (the state may be what broke it).
   const crashedRef = useRef(false)
   // Changes of a window that is gone and never reached the server, kept in this browser (undefined while it looks).
@@ -294,15 +296,15 @@ function Loader({ id }: { id: string }) {
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
   return (
-    <ErrorBoundary onCrash={() => (crashedRef.current = true)} fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
-      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} crashedRef={crashedRef} singleKeys={singleKeys} />
+    <ErrorBoundary onCrash={() => (crashedRef.current = true)} fallback={() => <WorkbenchCrash design={design} name={nameRef.current || design.name} heldRef={heldRef} />}>
+      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} nameRef={nameRef} crashedRef={crashedRef} singleKeys={singleKeys} />
     </ErrorBoundary>
   )
 }
 
 /** The workbench could not be drawn on: "Neu laden" (what was not saved is offered then) or the state shown last as
  * a copy, "{Name} (Kopie)". */
-function WorkbenchCrash({ design, heldRef }: { design: DesignFull; heldRef: { current: DesignDocument | null } }) {
+function WorkbenchCrash({ design, name, heldRef }: { design: DesignFull; name: string; heldRef: { current: DesignDocument | null } }) {
   const { t } = useTranslation()
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState<string | null>(null)
@@ -312,10 +314,10 @@ function WorkbenchCrash({ design, heldRef }: { design: DesignFull; heldRef: { cu
     setBusy(true)
     setProblem('')
     try {
-      const name = t('designs.copyName', { name: design.name })
-      await designsApi.copy(design.id, name, newSession(), heldRef.current)
+      const copyName = t('designs.copyName', { name })
+      await designsApi.copy(design.id, copyName, newSession(), heldRef.current)
       designsChanged()
-      setDone(name)
+      setDone(copyName)
     } catch (error) {
       setProblem(problemText(error))
     } finally {
@@ -393,6 +395,7 @@ function Editor({
   session,
   kept,
   heldRef,
+  nameRef,
   crashedRef,
   singleKeys = true,
 }: {
@@ -402,6 +405,8 @@ function Editor({
   session: string
   kept: Offered | null
   heldRef: { current: DesignDocument | null }
+  /** Where the crash page finds the name as renamed. */
+  nameRef?: { current: string }
   crashedRef: { current: boolean }
   /** The shortcuts of one letter (T, R, C, L), as the account chose them. */
   singleKeys?: boolean
@@ -412,6 +417,9 @@ function Editor({
   // The name as the head shows it: renaming there changes it at once, the server hears it after.
   const [name, setName] = useState(design.name)
   useTitle(name)
+  useEffect(() => {
+    if (nameRef) nameRef.current = name
+  }, [name, nameRef])
   // "Auswahl herunterladen" says while the picture is made and when it fails, like the normal download.
   const [selectionDownload] = useState(() =>
     selectionDownloader((state) => {
@@ -1778,13 +1786,13 @@ function Editor({
   }, [id, session, saver])
 
   /** The waiting changes could not go into the design: they land as a copy, the workbench follows the server. */
-  lost.current = (lostDoc: DesignDocument, name: string) => {
+  lost.current = (lostDoc: DesignDocument, who: string) => {
     void (async () => {
       try {
-        await designsApi.copy(id, t('designs.copyName', { name: name }), newSession(), lostDoc)
+        await designsApi.copy(id, t('designs.copyName', { name }), newSession(), lostDoc)
         if (!saver.pending()) keeper.drop()
         designsChanged()
-        showToast(t('workbench.lock.conflict', { name }))
+        showToast(t('workbench.lock.conflict', { name: who }))
       } catch (error) {
         showToast(problemText(error))
       }
@@ -1812,7 +1820,7 @@ function Editor({
     if (busy) return
     setBusy(true)
     try {
-      const made = await designsApi.copy(id, t('designs.copyName', { name: name }), copyRequest.current)
+      const made = await designsApi.copy(id, t('designs.copyName', { name }), copyRequest.current)
       designsChanged()
       navigate(`/design/${made.id}`)
     } catch (error) {
@@ -1840,7 +1848,7 @@ function Editor({
     }
     setRescueBusy(true)
     try {
-      await designsApi.copy(id, t('designs.copyName', { name: name }), newSession(), rescue.kept.doc)
+      await designsApi.copy(id, t('designs.copyName', { name }), newSession(), rescue.kept.doc)
       void browserShelf.delete(rescue.key)
       designsChanged()
       showToast(t('workbench.rescue.copied'))
@@ -1968,7 +1976,7 @@ function Editor({
     setBusy(true)
     try {
       const date = shortDate(new Date(older.item.created_at), new Date(), i18n.language)
-      const made = await versionsApi.copy(id, older.item.id, t('workbench.history.copyName', { name: name, date }), older.request)
+      const made = await versionsApi.copy(id, older.item.id, t('workbench.history.copyName', { name, date }), older.request)
       designsChanged()
       navigate(`/design/${made.id}`)
     } catch (error) {
@@ -2077,7 +2085,7 @@ function Editor({
       },
     )
   }
-  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name: name })) + '.png')
+  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name })) + '.png')
 
   const elementAction = (action: ElementAction) => {
     if (readOnlyRef.current && action !== 'copy' && action !== 'download') return
