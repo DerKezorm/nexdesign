@@ -4,6 +4,7 @@ filter by it. Nobody else sees another account's favourites."""
 from __future__ import annotations
 
 from sqlalchemy import Select, delete, select
+from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.orm import Session
 
 from ..errors import error
@@ -53,6 +54,8 @@ def mark(db: Session, account_id: int, kind: str, item_id: str, on: bool) -> boo
         from . import designs
 
         designs.may_write()
-        db.add(Favorite(account_id=account_id, kind=kind, item_id=item_id))
+        # Two clicks on the star at once both find no star; the second insert is then a star that is already there.
+        db.execute(insert(Favorite).values(account_id=account_id, kind=kind, item_id=item_id)
+                   .on_conflict_do_nothing())
         db.commit()
     return True

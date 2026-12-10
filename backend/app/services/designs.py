@@ -533,10 +533,16 @@ def copy_design(db: Session, owner: int, design_id: str, name: str, request_id: 
     changes of a window that lost the design to somebody else land in the copy. A design in the
     trash can still be copied from the workbench that has it open."""
     row, _level = reach(db, owner, design_id, live=False)
-    doc = document.loads(row.document) if doc_in is None else document.check(doc_in)
+    group = row.format_group
+    if doc_in is None:
+        doc = document.loads(row.document)
+    else:
+        # The workbench's own state may be in another format ("Im Design ändern"): its format as a save takes it.
+        doc = document.check(doc_in)
+        doc["format"], group = _format_of(doc["format"])
     for page in doc["pages"]:
         page["id"] = document.new_id("p")
-    return _copy(db, row, name=name, doc=doc, group=row.format_group, request_id=request_id, owner=owner)
+    return _copy(db, row, name=name, doc=doc, group=group, request_id=request_id, owner=owner)
 
 
 def reformat_design(
@@ -569,6 +575,15 @@ def adapted(db: Session, owner: int, design_id: str, doc: Any, format_key: str |
     return document.adapt(checked, fmt)
 
 
+def _format_of(fmt: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """The format a document of the workbench names, and its group: a predefined one only when its size is that
+    format's, else an own size (``invalid_size`` outside the bounds)."""
+    known = formats.by_key(fmt["key"]) if fmt.get("key") else None
+    same = known is not None and (known["width"], known["height"], known["unit"]) == \
+        (fmt["width"], fmt["height"], fmt["unit"])
+    return formats.resolve(fmt["key"] if same else None, fmt["width"], fmt["height"], fmt["unit"])
+
+
 def save_document(db: Session, owner: int, design_id: str, doc: Any, source: str | None = None) -> Design:
     """What the workbench changed. A document in another format changes the design's format: "Format ändern › Im
     Design ändern" and its undo. A design put into the trash meanwhile still takes what was waiting. Something pasted
@@ -577,10 +592,7 @@ def save_document(db: Session, owner: int, design_id: str, doc: Any, source: str
     checked = document.check(doc)
     fmt = checked["format"]
     if (fmt["width"], fmt["height"], fmt["unit"]) != (row.width, row.height, row.unit):
-        known = formats.by_key(fmt["key"]) if fmt.get("key") else None
-        same = known is not None and (known["width"], known["height"], known["unit"]) == \
-            (fmt["width"], fmt["height"], fmt["unit"])
-        resolved, group = formats.resolve(fmt["key"] if same else None, fmt["width"], fmt["height"], fmt["unit"])
+        resolved, group = _format_of(fmt)
         row.format_key, row.format_group = resolved["key"], group
         row.width, row.height, row.unit = resolved["width"], resolved["height"], resolved["unit"]
         checked["format"] = resolved

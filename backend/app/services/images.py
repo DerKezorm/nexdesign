@@ -150,7 +150,7 @@ def _number(value: float) -> str:
 def _length(text: str | None) -> float | None:
     if not text:
         return None
-    match = re.match(r"^\s*([0-9.]+)\s*(px)?\s*$", text)
+    match = re.match(r"^\s*([0-9]+(?:\.[0-9]*)?|\.[0-9]+)\s*(px)?\s*$", text)
     return float(match.group(1)) if match and float(match.group(1)) > 0 else None
 
 

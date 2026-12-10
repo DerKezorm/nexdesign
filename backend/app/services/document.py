@@ -58,6 +58,12 @@ def page_px(fmt: dict[str, Any]) -> tuple[float, float]:
     return fmt["width"] * factor, fmt["height"] * factor
 
 
+def _within_bounds(fmt: dict[str, Any]) -> bool:
+    """A page no smaller and no larger than an own size may be: nothing divides by a page of no width."""
+    low, high = BOUNDS[fmt["unit"]]
+    return low <= fmt["width"] <= high and low <= fmt["height"] <= high
+
+
 def size_ok(width: float, height: float, unit: str) -> bool:
     low, high = BOUNDS[unit]
     if unit == "px" and (width != int(width) or height != int(height)):
@@ -126,6 +132,7 @@ def check(document: Any) -> dict[str, Any]:
         or not _number(fmt.get("width"))
         or not _number(fmt.get("height"))
         or not isinstance(fmt.get("key", ""), str)
+        or not _within_bounds(fmt)
     ):
         raise _invalid()
     pages = document.get("pages")
