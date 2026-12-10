@@ -4,7 +4,7 @@
  * the shortcuts of one letter in the workbench (kept in the account's design preferences).
  */
 import { Keyboard } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { authApi } from '../../api/client'
@@ -47,20 +47,35 @@ export function AppearanceArea() {
 }
 
 /** "Tastenkürzel mit einer Taste": T, R, C and L in the workbench; on until switched off, on every device. */
-function KeysCard() {
+export function KeysCard() {
   const { t } = useTranslation()
   const [on, setOn] = useState<boolean | null>(null)
   const [problem, setProblem] = useState('')
+  // Clicked twice quickly: only the answer to the last click counts; a refusal puts back what the server has.
+  const turn = useRef(0)
+  const kept = useRef(true)
   useEffect(() => {
-    designsApi.prefs().then((prefs) => setOn(prefs.single_keys !== false), (error: unknown) => setProblem(problemText(error)))
+    designsApi.prefs().then(
+      (prefs) => {
+        kept.current = prefs.single_keys !== false
+        if (turn.current === 0) setOn(kept.current)
+      },
+      (error: unknown) => setProblem(problemText(error)),
+    )
   }, [])
   const change = (value: boolean) => {
+    const mine = ++turn.current
     setProblem('')
     setOn(value)
     designsApi.savePrefs({ single_keys: value }).then(
-      (saved) => setOn(saved.single_keys !== false),
+      (saved) => {
+        if (mine !== turn.current) return
+        kept.current = saved.single_keys !== false
+        setOn(kept.current)
+      },
       (error: unknown) => {
-        setOn(!value)
+        if (mine !== turn.current) return
+        setOn(kept.current)
         setProblem(problemText(error))
       },
     )
