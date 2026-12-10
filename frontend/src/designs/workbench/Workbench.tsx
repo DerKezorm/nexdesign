@@ -104,6 +104,7 @@ import { PEN_START, type DrawTool, type PenSetting } from './pens'
 import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, SHAPE_DRAG, ShapeProps, StrokeProps, type ShapeChoice } from './ShapePanels'
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
+import { leaveAnswer } from './leaveAnswer'
 import { Saver, type SaveState } from './saver'
 import { BEAT_MS, browserBeats, browserShelf, dropAll, goneWindows, KeptChanges, keptKey, offered, rescueChoice, sweep, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
@@ -675,10 +676,11 @@ function Editor({
   useEffect(() => {
     if (blocked) saver.retry()
   }, [blocked, saver])
+  const answerLeave = useMemo(() => leaveAnswer(), [])
   useEffect(() => {
     // Saved while the question stands: the way goes on by itself.
-    if (blocked && save.waiting === 0 && !save.sending) blocker.proceed?.()
-  }, [blocked, blocker, save.waiting, save.sending])
+    if (blocked && save.waiting === 0 && !save.sending) answerLeave(blocker, true)
+  }, [blocked, blocker, save.waiting, save.sending, answerLeave])
   const refused = save.problem === 'refused' ? save.error : null
   useEffect(() => {
     if (refused) showToast(problemText(refused))
@@ -3176,13 +3178,13 @@ function Editor({
         </Dialog>
       )}
       {blocked && (
-        <Dialog title={t('workbench.leave.title')} onClose={() => blocker.reset?.()} testId="leave-dialog">
+        <Dialog title={t('workbench.leave.title')} onClose={() => answerLeave(blocker, false)} testId="leave-dialog">
           <p className="m-0 text-sm leading-normal text-mist-200">{t('workbench.leave.text', { count: Math.max(1, save.waiting) })}</p>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
-            <button type="button" className="nn-btn nn-btn-ghost" onClick={() => blocker.proceed?.()} data-testid="leave-anyway">
+            <button type="button" className="nn-btn nn-btn-ghost" onClick={() => answerLeave(blocker, true)} data-testid="leave-anyway">
               {t('workbench.leave.go')}
             </button>
-            <button type="button" className="nn-btn nn-btn-accent" onClick={() => blocker.reset?.()} data-testid="leave-stay">
+            <button type="button" className="nn-btn nn-btn-accent" onClick={() => answerLeave(blocker, false)} data-testid="leave-stay">
               {t('workbench.leave.stay')}
             </button>
           </div>
