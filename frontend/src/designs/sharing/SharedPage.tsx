@@ -189,7 +189,7 @@ function DesktopShared() {
         </div>
       )}
 
-      {failed && designs === null && <ListProblem onRetry={() => void load()} />}
+      {failed && designs === null && <ListProblem kind="shared" onRetry={() => void load()} />}
       {!empty && !(failed && designs === null) && (
         <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4" data-testid="shared-designs" aria-busy={designs === null || undefined}>
           {designs === null ? <Skeletons view="tiles" count={6} /> : designs.map((design) => (

@@ -147,6 +147,7 @@ describe('the gallery', () => {
   it('offers another try when the server fails', async () => {
     lists = () => answer({ detail: { code: 'internal' } }, 500)
     await show('/templates')
+    expect(problem()!.textContent).toContain('Die Vorlagen ließen sich nicht laden')
     expect(problem()!.textContent).toContain('Erneut versuchen')
   })
 })
@@ -201,7 +202,7 @@ describe('a shared folder', () => {
     expect(box.querySelector('h1')!.textContent).toBe('Verein')
     await act(async () => box.querySelector<HTMLAnchorElement>('a[href="/shared/folder/youth"]')!.click())
     await settle()
-    expect(problem()).not.toBeNull()
+    expect(problem()!.textContent).toContain('Die geteilten Designs ließen sich nicht laden')
     expect(box.querySelector('h1')!.textContent).not.toBe('Verein')
     expect(box.querySelector('[data-testid="shared-folders"]')).toBeNull()
   })

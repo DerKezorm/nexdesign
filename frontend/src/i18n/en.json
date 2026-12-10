@@ -608,7 +608,9 @@
       "days_other": "{{count}} days"
     },
     "loadFailed": {
-      "title": "The designs could not be loaded",
+      "designs": "The designs could not be loaded",
+      "templates": "The templates could not be loaded",
+      "shared": "The shared designs could not be loaded",
       "text": "The server is not answering right now. Check the connection and try again."
     }
   },
@@ -2276,7 +2278,7 @@
     "title": "Something went wrong here",
     "text": "This page could not be shown. Reload it; everything saved is kept.",
     "reload": "Reload",
-    "workbenchTitle": "The workbench could not go on",
+    "workbenchTitle": "The workbench stopped working",
     "workbenchText": "Reload to keep working; anything not saved yet is offered to you then. Or save the state shown last as a copy.",
     "copy": "Save state as a copy",
     "copied": "The state is now “{{name}}” in My designs."

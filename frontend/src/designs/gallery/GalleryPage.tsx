@@ -237,7 +237,7 @@ export function GalleryPage() {
           {(firstLoad || (loading && total !== null && items.length < total)) && <Skeletons count={firstLoad ? 8 : 4} />}
         </div>
       )}
-      {failedAt !== null && <ListProblem busy={loading} onRetry={() => void load(failedAt).catch(() => undefined)} />}
+      {failedAt !== null && <ListProblem kind="templates" busy={loading} onRetry={() => void load(failedAt).catch(() => undefined)} />}
       <div ref={sentinel} className="h-4" />
       {open && (
         <TemplateView
