@@ -35,6 +35,8 @@ export class Saver {
   private readonly onLost: (doc: DesignDocument, name: string) => void
   private paused = false
   private stopped = false
+  /** The workbench went: nothing is planned any more, only the one last save goes out. */
+  private closed = false
   /** The revision the last answer "a newer state of this window's own" named: named twice, nothing moves on. */
   private ownSeen: number | null = null
   /** The save on its way, settled or not. */
@@ -91,6 +93,7 @@ export class Saver {
 
   /** The workbench goes; resolves once the last save has its answer (or none comes). */
   dispose(): Promise<void> {
+    this.closed = true
     window.removeEventListener('online', this.retry)
     window.clearTimeout(this.timer)
     return this.last()
@@ -116,16 +119,21 @@ export class Saver {
   last(): Promise<void> {
     const settled = () => this.asking.then(() => undefined, () => undefined)
     if (!this.waiting || !this.latest || this.stopped) return settled()
-    if (this.sending || this.paused) {
-      this.keeper?.now()
-      return settled()
-    }
+    this.keeper?.now()
+    if (this.paused) return settled()
+    // A save on its way answers first (it may name a newer revision of this window's own); then the last one goes.
+    if (this.sending) return settled().then(() => this.finalSave())
+    return this.finalSave()
+  }
+
+  /** The one save that goes as the window goes, with what still waits; nobody hears its answer (the page may be gone),
+   * the kept copy covers a save that does not arrive (a document too large to outlive the page, say). */
+  private finalSave(): Promise<void> {
+    if (!this.waiting || !this.latest || this.stopped) return Promise.resolve()
     this.keeper?.sent?.(this.latest)
     this.keeper?.now()
-    // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive (a document too
-    // large to outlive the page, say).
     this.asking = designsApi.save(this.id, this.latest, this.session, this.revision, this.source, true)
-    return settled()
+    return this.asking.then(() => undefined, () => undefined)
   }
 
   state(): SaveState {
@@ -152,7 +160,7 @@ export class Saver {
 
   /** Everything out now; resolves once nothing waits or the server cannot be reached. */
   flush(): Promise<void> {
-    if (!this.waiting) return Promise.resolve()
+    if (!this.waiting || this.closed) return Promise.resolve()
     return new Promise((resolve) => {
       this.flushes.push(resolve)
       window.clearTimeout(this.timer)
@@ -161,7 +169,7 @@ export class Saver {
   }
 
   readonly retry = (): void => {
-    if (!this.waiting) return
+    if (!this.waiting || this.closed) return
     this.tries = 0
     window.clearTimeout(this.timer)
     if (!this.sending) void this.send()
@@ -173,6 +181,7 @@ export class Saver {
 
   private schedule(delay: number): void {
     window.clearTimeout(this.timer)
+    if (this.closed) return
     this.timer = window.setTimeout(() => {
       if (!this.sending) void this.send()
     }, delay)

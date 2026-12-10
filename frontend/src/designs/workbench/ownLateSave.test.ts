@@ -111,3 +111,55 @@ describe('a save of this window that landed although it seemed to fail', () => {
     saver.dispose()
   })
 })
+
+describe('a save on its way when the workbench goes', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  /** Saves whose answers the test hands out one by one. */
+  function held() {
+    const waiting: Array<(response: Response) => void> = []
+    const bases: number[] = []
+    vi.stubGlobal('fetch', (_url: string, init: RequestInit = {}) => {
+      bases.push((JSON.parse(String(init.body)) as { base_revision: number }).base_revision)
+      return new Promise<Response>((resolve) => waiting.push(resolve))
+    })
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const answer = (status: number, body: unknown) => waiting.shift()!(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }))
+    return { bases, answer }
+  }
+
+  it('sends one last save on the revision it names, and is done only after that answer', async () => {
+    const fake = held()
+    const saver = new Saver('d1', 'wb-1', 3)
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(800)
+    let done = false
+    void saver.dispose().then(() => (done = true))
+    fake.answer(409, { detail: { code: 'design_changed', message: '', name: '', revision: 4, mine: true } })
+    await vi.advanceTimersByTimeAsync(10)
+    expect(fake.bases).toEqual([3, 4])
+    expect(done).toBe(false)
+    fake.answer(200, { revision: 5, updated_at: '', pages: 1, source: '' })
+    await vi.advanceTimersByTimeAsync(10)
+    expect(done).toBe(true)
+    await vi.advanceTimersByTimeAsync(120_000)
+    expect(fake.bases).toEqual([3, 4])
+  })
+
+  it('plans nothing more when that save fails: one last try, no more', async () => {
+    const fake = held()
+    const saver = new Saver('d1', 'wb-1', 3)
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(800)
+    void saver.dispose()
+    fake.answer(503, { detail: { code: 'internal' } })
+    await vi.advanceTimersByTimeAsync(10)
+    fake.answer(503, { detail: { code: 'internal' } })
+    await vi.advanceTimersByTimeAsync(120_000)
+    expect(fake.bases).toEqual([3, 3])
+  })
+})
