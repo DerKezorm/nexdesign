@@ -500,7 +500,7 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
   const lost = useRef<(doc: DesignDocument, name: string) => void>(() => undefined)
   // What waits for the server is kept in this browser too, until the server has it: in this window's own entry.
   const account = useAccountId()
-  const keeper = useMemo(() => new KeptChanges(keptKey(account, id, session)), [account, id, session])
+  const keeper = useMemo(() => new KeptChanges(keptKey(account, id, session), browserShelf), [account, id, session])
   const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name), keeper), [id, session, design.revision, keeper])
   // Kept changes of a window that is gone: offered at the start of a window that edits, taken into the design or as
   // a copy. A window that only looks offers nothing; the changes wait for the next one that edits.

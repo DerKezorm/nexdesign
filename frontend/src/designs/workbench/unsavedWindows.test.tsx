@@ -2,6 +2,7 @@
  * Kept changes belong to the window that wrote them: a window that edits offers those of a window that is gone, a
  * window that only looks offers nothing, and an entry of a window still open is never offered or deleted.
  */
+import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { benchDoc, openBench, type Bench } from './benchHarness'
@@ -57,5 +58,36 @@ describe('kept changes of another window', () => {
     expect(bench.find('rescue-dialog')).toBeNull()
     expect(bench.find('rescue-band')).toBeNull()
     expect([...shelf.items.keys()]).toEqual(['nobody:d1:wb-gone'])
+  })
+})
+
+describe('kept changes offered', () => {
+  it('stay apart while the person works on, until "Als Kopie sichern" decides', async () => {
+    keep('wb-gone', 'unsaved')
+    bench = await openBench()
+    // The question closed: a band stays.
+    await act(async () => bench!.find('rescue-dialog')!.querySelector<HTMLButtonElement>('[data-close]')!.click())
+    expect(bench.find('rescue-band')).not.toBeNull()
+    // Working on, saved.
+    await bench.click('page-add')
+    await bench.wait(1200)
+    expect(bench.calls.some((call) => call.url.endsWith('/document') && call.method === 'PUT')).toBe(true)
+    expect(shelf.items.get('nobody:d1:wb-gone')?.doc.pages[0].name).toBe('unsaved')
+    // Now the person decides.
+    await bench.click('rescue-band-take')
+    await bench.wait(10)
+    const copy = bench.calls.find((call) => call.url.endsWith('/copy'))
+    expect((copy?.body as { document: { pages: { name: string }[] } }).document.pages[0].name).toBe('unsaved')
+    expect(shelf.items.has('nobody:d1:wb-gone')).toBe(false)
+  })
+
+  it('is taken into this window\'s own entry before the old one goes', async () => {
+    keep('wb-gone', 'unsaved')
+    bench = await openBench()
+    await bench.click('rescue-take')
+    await bench.wait(10)
+    const own = [...shelf.items].filter(([key]) => key !== 'nobody:d1:wb-gone')
+    expect(own.map(([, kept]) => kept.doc.pages[0].name)).toEqual(['unsaved'])
+    expect(shelf.items.has('nobody:d1:wb-gone')).toBe(false)
   })
 })
