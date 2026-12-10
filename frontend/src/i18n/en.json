@@ -1136,6 +1136,11 @@
         "images": "The design has more than {{max_images}} images and cannot be saved as a file like this. Remove images or split it into two designs.",
         "fonts": "The design uses more than {{max_font_files}} font files and cannot be saved as a file like this. Remove uploaded fonts and try again.",
         "unpacked": "The images and fonts of the design come to more than {{max_unpacked_mb}} MB, too much for one file. Remove large images or split it into two designs."
+      },
+      "cannotSaveTemplate": {
+        "images": "The template has more than {{max_images}} images, too many for one file.",
+        "fonts": "The template uses more than {{max_font_files}} font files, too many for one file.",
+        "unpacked": "The images and fonts of the template come to more than {{max_unpacked_mb}} MB, too much for one file."
       }
     },
     "title": "Templates",

@@ -35,6 +35,11 @@ describe('fileRefusal', () => {
     )
   })
 
+  it('names a template too large for one file without asking to take anything out', () => {
+    const images = new ApiError(413, 'file_too_large', { ...limits, reason: 'images' })
+    expect(fileRefusal(images, 'saveTemplate')).toBe('The template has more than 300 images, too many for one file.')
+  })
+
   it('leaves every other problem to the general sentence', () => {
     expect(fileRefusal(new ApiError(422, 'file_broken'), 'open', 'x.nexdesign')).toBeNull()
     expect(fileRefusal(new ApiError(413, 'file_too_large', { reason: 'something new' }), 'save')).toBeNull()

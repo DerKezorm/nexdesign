@@ -1136,6 +1136,11 @@
         "images": "Das Design hat mehr als {{max_images}} Bilder und lässt sich so nicht als Datei sichern. Nimm Bilder heraus oder teil es auf zwei Designs auf.",
         "fonts": "Das Design nutzt mehr als {{max_font_files}} Schriftdateien und lässt sich so nicht als Datei sichern. Nimm hochgeladene Schriften heraus und versuch es noch einmal.",
         "unpacked": "Bilder und Schriften des Designs sind zusammen größer als {{max_unpacked_mb}} MB; so lässt es sich nicht als Datei sichern. Nimm große Bilder heraus oder teil es auf zwei Designs auf."
+      },
+      "cannotSaveTemplate": {
+        "images": "Die Vorlage hat mehr als {{max_images}} Bilder; so viele passen nicht in eine Datei.",
+        "fonts": "Die Vorlage nutzt mehr als {{max_font_files}} Schriftdateien; so viele passen nicht in eine Datei.",
+        "unpacked": "Bilder und Schriften der Vorlage sind zusammen größer als {{max_unpacked_mb}} MB; das passt nicht in eine Datei."
       }
     },
     "title": "Vorlagen",

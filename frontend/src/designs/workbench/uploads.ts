@@ -90,7 +90,10 @@ export async function uploadOne(file: Blob, name: string): Promise<ImageInfo | n
     const status = error instanceof ApiError ? error.status : 0
     const values = error instanceof ApiError ? error.values : {}
     if (code === 'image_refused' && values.max_megapixels != null) update(key, { problem: 'pixels', limits: values })
-    else if (code === 'image_refused' || status === 413 || status === 415) update(key, { problem: 'refused', limits: { max_mb: MAX_BYTES / (1024 * 1024), ...values } })
+    // Only the image route's own refusal names the bound for images; the guard in front of every route names its own.
+    else if (code === 'image_refused' || status === 413 || status === 415) {
+      update(key, { problem: 'refused', limits: { max_mb: MAX_BYTES / (1024 * 1024), ...(code === 'image_refused' ? values : {}) } })
+    }
     else update(key, { problem: code === 'image_broken' || status === 422 ? 'broken' : 'offline' })
     return null
   }

@@ -80,7 +80,7 @@ export function TemplateView({ id, onClose, onChanged, onFavorite }: {
       const { blob, name } = await filesApi.fetch(`/api/templates/${template.id}/file`)
       save(blob, name)
     } catch (error) {
-      setProblem(fileRefusal(error, 'save') ?? problemText(error))
+      setProblem(fileRefusal(error, 'saveTemplate') ?? problemText(error))
     }
   }
 
