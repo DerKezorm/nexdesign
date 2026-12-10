@@ -163,3 +163,45 @@ describe('a save on its way when the workbench goes', () => {
     expect(fake.bases).toEqual([3, 3])
   })
 })
+
+describe('a workbench that was taken down and set up again with the same saver', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('saves again: what is changed afterwards goes out by itself', async () => {
+    const fake = server(3)
+    vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const saver = new Saver('d1', 'wb-1', 3)
+    await saver.dispose()
+    saver.open()
+    saver.change(make('one'))
+    await vi.advanceTimersByTimeAsync(800)
+    expect(fake.state.doc.pages[0].name).toBe('one')
+    expect(saver.pending()).toBe(0)
+  })
+
+  it('sends what waited while it was down, and listens for the connection again', async () => {
+    const fake = server(3)
+    fake.state.lost = 1
+    vi.stubGlobal('fetch', fake.fetcher)
+    vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
+    const saver = new Saver('d1', 'wb-1', 3)
+    saver.pause(true)
+    saver.change(make('one'))
+    await saver.dispose()
+    saver.pause(false)
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(fake.state.saves).toEqual([])
+    saver.open()
+    await vi.advanceTimersByTimeAsync(800)
+    expect(saver.state().problem).toBe('offline')
+    window.dispatchEvent(new Event('online'))
+    await vi.advanceTimersByTimeAsync(50)
+    expect(fake.state.doc.pages[0].name).toBe('one')
+    expect(saver.pending()).toBe(0)
+  })
+})

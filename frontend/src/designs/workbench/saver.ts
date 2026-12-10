@@ -91,6 +91,15 @@ export class Saver {
     if (!paused && this.waiting) this.schedule(0)
   }
 
+  /** The workbench is there: also after it was taken down and set up again with the same saver, as a development
+   * build does once with every effect. What waits goes out as before. */
+  open(): void {
+    if (!this.closed) return
+    this.closed = false
+    window.addEventListener('online', this.retry)
+    if (this.waiting && !this.sending) this.schedule(this.problem ? this.retryDelay() : PAUSE_MS)
+  }
+
   /** The workbench goes; resolves once the last save has its answer (or none comes). */
   dispose(): Promise<void> {
     this.closed = true

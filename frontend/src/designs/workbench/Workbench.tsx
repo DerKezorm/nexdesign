@@ -630,13 +630,15 @@ function Editor({
   // Gone after a crash: what waits stays in this browser and is offered at the next opening, nothing is sent.
   // The lock ends after the last save has its answer, or that save would take it back for a window that is gone.
   const lastSave = useRef<Promise<void>>(Promise.resolve())
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    saver.open()
+    return () => {
+      // The value at the moment the workbench goes is the one that counts.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       if (crashedRef.current) saver.crashed()
       else lastSave.current = saver.dispose()
-    },
-    [saver, crashedRef],
-  )
+    }
+  }, [saver, crashedRef])
   useEffect(() => {
     if (firstLock.mode === 'view') saver.pause(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
