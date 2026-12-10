@@ -167,7 +167,7 @@
     "fonts_offline": "New fonts cannot be loaded right now. Fonts already used keep working.",
     "image_broken": "“{{name}}” cannot be opened. The file is probably damaged; try another one.",
     "font_refused": "“{{name}}” cannot be used: nexdesign accepts TTF, OTF and WOFF2 up to 20 MB.",
-    "image_refused": "“{{name}}” does not work: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to 50 MB.",
+    "image_refused": "“{{name}}” cannot be uploaded: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to {{max_mb}} MB.",
     "file_broken": "This is not a nexdesign file, or it is damaged. Nothing was created.",
     "file_too_new": "The file comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
     "file_too_large": "The file is larger than {{limit_mb}} MB and cannot be opened here.",
@@ -184,7 +184,7 @@
     "ai_language_unknown": "This language is not on the list.",
     "ai_text_empty": "There is no text here for the AI to work on.",
     "ai_no_fields": "This design has no text fields yet.",
-    "render_failed": "The design could not be drawn just now. Try again in a moment.",
+    "render_failed": "The design could not be drawn. Try again in a moment; if it keeps failing, let the operator know.",
     "pages_invalid": "The design has no such pages.",
     "export_kind_invalid": "Choose PNG, JPG or PDF.",
     "fields_invalid": "The texts and images given do not fit.",
@@ -196,7 +196,9 @@
     "comment_empty": "A comment needs some text.",
     "comment_too_long": "A comment has at most 2,000 characters.",
     "comment_without_page": "A comment belongs to a page.",
-    "too_many_comments": "This design has as many comments as it can take. Delete resolved ones."
+    "too_many_comments": "This design has as many comments as it can take. Delete resolved ones.",
+    "image_too_many_pixels": "“{{name}}” has more than {{max_megapixels}} megapixels. Make the image smaller and upload it again.",
+    "render_busy": "The server is drawing too many designs at once. Try again in a moment."
   },
   "mcp": {
     "consentTitle": "Connect a program",
@@ -800,7 +802,7 @@
       "hintMac": "or drag here, or ⌘ + V",
       "mine": "My images",
       "empty": "No images yet.",
-      "refused": "“{{name}}” does not work: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to 50 MB.",
+      "refused": "“{{name}}” cannot be uploaded: nexdesign takes JPG, PNG, WebP, HEIC and SVG up to {{max_mb}} MB.",
       "offline": "“{{name}}” was not uploaded. The connection is gone; try again once it is back.",
       "broken": "“{{name}}” cannot be opened. The file is probably damaged; try another one.",
       "pasted": "Pasted image",
@@ -809,7 +811,8 @@
       "delete": "Delete from “My images”",
       "fromImmich": "from Immich",
       "credit": "{{service}} · {{author}}",
-      "dismiss": "Close message"
+      "dismiss": "Close message",
+      "pixels": "“{{name}}” has more than {{max_megapixels}} megapixels. Make the image smaller and upload it again."
     },
     "image": {
       "title": "Image",
@@ -1115,13 +1118,24 @@
       "occasionMissing": "The file names no occasion this version of nexdesign knows; it opens as your own design.",
       "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
       "broken": "“{{file}}” is not a nexdesign file, or it is damaged. Nothing was created.",
-      "tooLarge": "“{{file}}” is larger than 500 MB and cannot be opened here.",
+      "tooLarge": "“{{file}}” is larger than {{limit_mb}} MB and cannot be opened here.",
       "cancel": "Cancel",
       "go": "Open",
       "opening": "Opening …",
       "done": "Created",
       "close": "Close",
-      "drop": "Let go to open"
+      "drop": "Let go to open",
+      "cannotOpen": {
+        "images": "“{{file}}” contains more than {{max_images}} images, more than nexdesign opens. Nothing was created.",
+        "fonts": "“{{file}}” contains more than {{max_font_files}} font files, more than nexdesign opens. Nothing was created.",
+        "unpacked": "Unpacked, “{{file}}” would take more than {{max_unpacked_mb}} MB, more than nexdesign opens. Nothing was created.",
+        "entries": "“{{file}}” has too many parts and is probably damaged. Nothing was created."
+      },
+      "cannotSave": {
+        "images": "The design has more than {{max_images}} images and cannot be saved as a file like this. Remove images or split it into two designs.",
+        "fonts": "The design uses more than {{max_font_files}} font files and cannot be saved as a file like this. Remove uploaded fonts and try again.",
+        "unpacked": "The images and fonts of the design come to more than {{max_unpacked_mb}} MB, too much for one file. Remove large images or split it into two designs."
+      }
     },
     "title": "Templates",
     "search": "Search templates",

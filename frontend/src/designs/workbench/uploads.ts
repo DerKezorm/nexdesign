@@ -6,7 +6,14 @@
 import { ApiError } from '../../api/client'
 import { imagesApi, type ImageInfo } from '../api'
 
-export type UploadRow = { key: number; name: string; part: number; problem: null | 'refused' | 'offline' | 'broken' }
+/** `limits`: the bounds a refused file went past (`max_mb`, `max_megapixels`), for its sentence. */
+export type UploadRow = {
+  key: number
+  name: string
+  part: number
+  problem: null | 'refused' | 'pixels' | 'offline' | 'broken'
+  limits?: Record<string, unknown>
+}
 
 const MAX_BYTES = 50 * 1024 * 1024
 const TYPES = /\.(jpe?g|png|webp|heic|heif|svg)$/i
@@ -69,7 +76,7 @@ export async function uploadOne(file: Blob, name: string): Promise<ImageInfo | n
   rows = [...rows, { key, name, part: 0, problem: null }]
   emit()
   if (!accepted(file, name)) {
-    update(key, { problem: 'refused' })
+    update(key, { problem: 'refused', limits: { max_mb: MAX_BYTES / (1024 * 1024) } })
     return null
   }
   // A name without an ending the server can read the kind from: the bytes decide anyway.
@@ -81,7 +88,10 @@ export async function uploadOne(file: Blob, name: string): Promise<ImageInfo | n
   } catch (error) {
     const code = error instanceof ApiError ? error.code : ''
     const status = error instanceof ApiError ? error.status : 0
-    update(key, { problem: code === 'image_refused' || status === 413 || status === 415 ? 'refused' : code === 'image_broken' || status === 422 ? 'broken' : 'offline' })
+    const values = error instanceof ApiError ? error.values : {}
+    if (code === 'image_refused' && values.max_megapixels != null) update(key, { problem: 'pixels', limits: values })
+    else if (code === 'image_refused' || status === 413 || status === 415) update(key, { problem: 'refused', limits: { max_mb: MAX_BYTES / (1024 * 1024), ...values } })
+    else update(key, { problem: code === 'image_broken' || status === 422 ? 'broken' : 'offline' })
     return null
   }
 }

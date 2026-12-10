@@ -62,9 +62,13 @@ def test_a_job_beyond_the_queue_is_refused_at_once(stand_in: list[str], monkeypa
         return "drawn"
 
     started = time.monotonic()
-    with pytest.raises(renderer.RenderError):
+    with pytest.raises(renderer.RenderError) as refused:
         renderer._job(quick)
     assert time.monotonic() - started < 1
+    # A full queue answers with a code of its own, so the page can say "busy" instead of "broken".
+    busy = renderer.failed(refused.value)
+    assert (busy.status_code, busy.detail["code"]) == (503, "render_busy")
+    assert renderer.failed(renderer.RenderError("it broke")).detail["code"] == "render_failed"
     renderer._queue.release()
     assert renderer._job(quick) == "drawn"
 

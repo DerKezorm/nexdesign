@@ -81,16 +81,17 @@ def too_new(version: str) -> Exception:
 
 
 def too_large() -> Exception:
-    return error("file_too_large", "The file is larger than 500 MB.", 413, limit_mb=MAX_BYTES // (1024 * 1024))
+    limit = MAX_BYTES // (1024 * 1024)
+    return error("file_too_large", f"The file is larger than {limit} MB.", 413, limit_mb=limit)
 
 
 def too_much(reason: str) -> Exception:
     """A file that brings more than nexdesign opens: ``reason`` says what (the page shows the file as too large)."""
     texts = {
-        "unpacked": f"Unpacked, the file holds more than {MAX_UNPACKED // (1024 * 1024)} MB.",
-        "images": f"The file brings more than {MAX_IMAGES} images.",
-        "fonts": f"The file brings more than {MAX_FONT_FILES} font files.",
-        "entries": f"The file holds more than {MAX_MEMBERS} parts.",
+        "unpacked": f"Unpacked, the file would take more than {MAX_UNPACKED // (1024 * 1024)} MB.",
+        "images": f"The file contains more than {MAX_IMAGES} images.",
+        "fonts": f"The file contains more than {MAX_FONT_FILES} font files.",
+        "entries": f"The file has more than {MAX_MEMBERS} parts.",
     }
     return error("file_too_large", texts[reason], 413, limit_mb=MAX_BYTES // (1024 * 1024), reason=reason,
                  max_unpacked_mb=MAX_UNPACKED // (1024 * 1024), max_images=MAX_IMAGES, max_font_files=MAX_FONT_FILES)

@@ -24,7 +24,8 @@ export function errorText(code: string, values: Record<string, unknown> = {}): s
   if (account !== 'account.error.unknown' && i18n.exists(account)) return i18n.t(account, values)
   const mail = mailErrorKey(code)
   if (mail !== 'mail.error.unknown' && i18n.exists(mail)) return i18n.t(mail, values)
-  const key = `errors.${code}`
+  // One code, two causes: an image past the size in megabytes or past the megapixels (the server sends the bound).
+  const key = code === 'image_refused' && values.max_megapixels != null ? 'errors.image_too_many_pixels' : `errors.${code}`
   if (i18n.exists(key)) return i18n.t(key, values)
   // The fixed codes of sign-in through a provider bring their sentences with the shared module (`oidc.error.*`).
   const signIn = oidcErrorKey(code)
