@@ -96,7 +96,7 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
   return (
     <div className="flex flex-col gap-1" data-testid="anim-bar">
       <span className="text-[11.5px] font-semibold text-mist-400">{t('motion.bar')}</span>
-      <div ref={track} className="relative mx-1.5 h-6">
+      <div ref={track} className="relative mx-3 h-6">
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-ink-800" />
         <div className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-accent-500/35" style={{ left: at(start), width: `calc(${at(end)} - ${at(start)})` }} data-testid="anim-bar-range">
           {inPart > 0 && <div className="absolute inset-y-0 left-0 rounded-l-full bg-accent-500" style={{ width: `${(inPart / Math.max(BAR_STEP, end - start)) * 100}%` }} />}
@@ -105,7 +105,7 @@ export function TimeBar({ duration, from, until, inSeconds, outSeconds, onChange
         {handle('start')}
         {handle('end')}
       </div>
-      <div className="mx-1.5 flex justify-between text-[11px] tabular-nums text-mist-500">
+      <div className="mx-3 flex justify-between text-[11px] tabular-nums text-mist-500">
         <span>0 s</span>
         <span data-testid="anim-bar-times">
           {number(start)} – {number(end)} s
