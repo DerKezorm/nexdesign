@@ -107,3 +107,20 @@ export function shortcutText(keys: (KeyName | string)[], mac: boolean, word: (na
 export function asksForFind(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'altKey'>): boolean {
   return (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'f'
 }
+
+/** What takes keys of its own when it has the focus: a key pressed there belongs to it, not to the workbench. */
+const CONTROLS = [
+  'button', 'a[href]', 'input', 'select', 'textarea', 'summary', 'iframe', '[contenteditable]:not([contenteditable="false"])',
+  ...['button', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'tab', 'checkbox', 'radio', 'switch', 'slider', 'spinbutton', 'combobox', 'listbox', 'menu', 'menubar', 'textbox', 'tree', 'treeitem', 'grid', 'gridcell', 'dialog', 'alertdialog', 'toolbar'].map((role) => `[role="${role}"]`),
+].join(', ')
+
+/**
+ * Whether a key without Ctrl, ⌘ or Alt (T, Entf, the arrows, Enter …) may act on the workbench: only while the focus is
+ * on the surface (`data-surface`) or on nothing one can work with. A focused button, link, field, menu or the like keeps
+ * its keys, so typing after a click on a name adds nothing and Entf deletes nothing.
+ */
+export function plainKeysFree(focused: EventTarget | null): boolean {
+  if (!(focused instanceof Element)) return true
+  if (focused.closest('[data-surface]')) return true
+  return !focused.closest(CONTROLS)
+}

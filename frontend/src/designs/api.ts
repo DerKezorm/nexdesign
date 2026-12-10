@@ -97,7 +97,8 @@ export type TrashEntry =
 
 export type Sort = 'updated' | 'created' | 'name'
 export type View = 'tiles' | 'list'
-export type Prefs = { sort: Sort; view: View; tool: string }
+/** `single_keys`: the workbench's shortcuts of one letter; on unless switched off (missing from an older server: on). */
+export type Prefs = { sort: Sort; view: View; tool: string; single_keys?: boolean }
 
 /** A format by its key or an own size. */
 export type FormatChoice = { format_key: string | null; width?: number; height?: number; unit?: Unit }

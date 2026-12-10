@@ -75,6 +75,11 @@ class PrefsIn(BaseModel):
     sort: str | None = Field(default=None, max_length=16)
     view: str | None = Field(default=None, max_length=8)
     tool: str | None = Field(default=None, max_length=16)
+    single_keys: bool | None = None
+
+
+def _prefs_out(row: Any) -> dict[str, Any]:
+    return {"sort": row.sort, "view": row.view, "tool": row.tool, "single_keys": row.single_keys is not False}
 
 
 def _folder_out(row: Any) -> dict[str, Any]:
@@ -249,12 +254,10 @@ def empty_trash(account: Account, db: DbSession) -> dict[str, int]:
 
 
 @router.get("/design-prefs")
-def read_prefs(account: Account, db: DbSession) -> dict[str, str]:
-    row = designs.prefs(db, account.id)
-    return {"sort": row.sort, "view": row.view, "tool": row.tool}
+def read_prefs(account: Account, db: DbSession) -> dict[str, Any]:
+    return _prefs_out(designs.prefs(db, account.id))
 
 
 @router.put("/design-prefs")
-def save_prefs(payload: PrefsIn, account: Account, db: DbSession) -> dict[str, str]:
-    row = designs.save_prefs(db, account.id, payload.model_dump(exclude_none=True))
-    return {"sort": row.sort, "view": row.view, "tool": row.tool}
+def save_prefs(payload: PrefsIn, account: Account, db: DbSession) -> dict[str, Any]:
+    return _prefs_out(designs.save_prefs(db, account.id, payload.model_dump(exclude_none=True)))

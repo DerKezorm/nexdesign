@@ -677,7 +677,13 @@ export function Canvas({
   return (
     <div
       ref={box}
-      className="absolute inset-0 touch-none select-none"
+      className="absolute inset-0 touch-none outline-none select-none"
+      // Pressed, the surface takes the focus from a button or field before: the workbench's keys act from here.
+      tabIndex={-1}
+      data-surface
+      onPointerDownCapture={() => {
+        if (document.activeElement !== box.current && !box.current?.contains(document.activeElement)) box.current?.focus({ preventScroll: true })
+      }}
       data-testid="canvas"
       style={{ cursor: panKey ? 'grab' : drawing?.tool === 'eraser' ? 'none' : drawing ? 'crosshair' : picking ? 'copy' : undefined }}
       onDragOver={(event) => {

@@ -89,7 +89,7 @@ import { iconByName, iconLabel, loadIcons } from './iconData'
 import { CHART_PRESETS, chartOf } from '../render/chart'
 import { gridLayout, gridOfSelection, newGrid, relayoutGrid } from './grids'
 import { GridGroup, ShortcutsDialog, ViewOptions } from './RestPanels'
-import { asksForFind, asksForShortcuts, shortcutText, type KeyName } from './shortcuts'
+import { asksForFind, asksForShortcuts, plainKeysFree, shortcutText, type KeyName } from './shortcuts'
 import { selectionDownloader } from './selectionPicture'
 import { typingEnd } from './typingEnd'
 import { fileName } from '../download/files'
@@ -214,6 +214,7 @@ function Loader({ id }: { id: string }) {
   const [design, setDesign] = useState<DesignFull | null | 'missing'>(null)
   const [lock, setLock] = useState<LockState | null>(null)
   const [tool, setTool] = useState<Tool | null>(null)
+  const [singleKeys, setSingleKeys] = useState(true)
   const [session] = useState(newSession)
   // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
   const heldRef = useRef<DesignDocument | null>(null)
@@ -276,7 +277,11 @@ function Loader({ id }: { id: string }) {
     }
     load()
     designsApi.prefs().then(
-      (prefs) => alive && setTool((TOOLS as readonly string[]).includes(prefs.tool) ? (prefs.tool as Tool) : 'templates'),
+      (prefs) => {
+        if (!alive) return
+        setTool((TOOLS as readonly string[]).includes(prefs.tool) ? (prefs.tool as Tool) : 'templates')
+        setSingleKeys(prefs.single_keys !== false)
+      },
       () => alive && setTool('templates'),
     )
     return () => {
@@ -290,7 +295,7 @@ function Loader({ id }: { id: string }) {
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
   return (
     <ErrorBoundary onCrash={() => (crashedRef.current = true)} fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
-      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} crashedRef={crashedRef} />
+      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} crashedRef={crashedRef} singleKeys={singleKeys} />
     </ErrorBoundary>
   )
 }
@@ -389,6 +394,7 @@ function Editor({
   kept,
   heldRef,
   crashedRef,
+  singleKeys = true,
 }: {
   design: DesignFull
   firstTool: Tool
@@ -397,6 +403,8 @@ function Editor({
   kept: Offered | null
   heldRef: { current: DesignDocument | null }
   crashedRef: { current: boolean }
+  /** The shortcuts of one letter (T, R, C, L), as the account chose them. */
+  singleKeys?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
@@ -2134,6 +2142,8 @@ function Editor({
     if (typing(event.target) || dialog || pageMenu || elementMenu || presenting) return
     const mod = event.ctrlKey || event.metaKey
     const key = event.key.toLowerCase()
+    // Keys without Ctrl, ⌘ or Alt act only from the surface or from nothing one can work with ("?" goes everywhere).
+    if (!mod && !event.altKey && !asksForShortcuts(event) && !plainKeysFree(event.target)) return
     if (key === ' ' && !mod) {
       event.preventDefault()
       setPanKey(true)
@@ -2198,8 +2208,8 @@ function Editor({
     if (key === 'delete' || key === 'backspace') return run(removeChosen)
     // "Sperren" (Alt+Shift+L, by the key's place).
     if (event.altKey && event.shiftKey && event.code === 'KeyL') return run(() => chosen.length && lockAll())
-    // Quick elements with one letter: T text, R rectangle, C circle, L line.
-    if (!event.altKey && !event.shiftKey && ['t', 'r', 'c', 'l'].includes(key)) {
+    // Quick elements with one letter: T text, R rectangle, C circle, L line; unless the account switched them off.
+    if (singleKeys && !event.altKey && !event.shiftKey && ['t', 'r', 'c', 'l'].includes(key)) {
       return run(() => {
         if (key === 't') addText('body')
         else if (key === 'l') pickShape({ kind: 'line', arrow: false })

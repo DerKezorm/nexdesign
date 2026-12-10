@@ -180,7 +180,7 @@ describe('every card in its area', () => {
   it.each([
     ['profile', ['profile', 'sign-out']],
     ['security', ['security']],
-    ['appearance', ['appearance']],
+    ['appearance', ['appearance', 'keys']],
     ['connections', ['api-keys', 'ai-tools']],
     ['notifications', ['notify-ways', 'sharing']],
     ['general', ['limits', 'features', 'languages']],

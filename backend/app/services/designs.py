@@ -881,7 +881,7 @@ def prefs(db: Session, owner: int) -> DesignPrefs:
     return row or DesignPrefs(account_id=owner, sort="updated", view="tiles", tool="")
 
 
-def save_prefs(db: Session, owner: int, changes: dict[str, str]) -> DesignPrefs:
+def save_prefs(db: Session, owner: int, changes: dict[str, Any]) -> DesignPrefs:
     row = db.get(DesignPrefs, owner)
     if row is None:
         row = DesignPrefs(account_id=owner, sort="updated", view="tiles", tool="")
@@ -893,6 +893,8 @@ def save_prefs(db: Session, owner: int, changes: dict[str, str]) -> DesignPrefs:
         if value not in allowed:
             raise error("invalid_input", "The input is not valid.", 422, fields=[key])
         setattr(row, key, value)
+    if changes.get("single_keys") is not None:
+        row.single_keys = bool(changes["single_keys"])
     db.commit()
     return row
 

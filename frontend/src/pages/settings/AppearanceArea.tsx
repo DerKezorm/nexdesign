@@ -1,8 +1,11 @@
 /**
- * My account › Appearance (plan "Einstellungen", "Darstellung"): for nexdesign so far only the card "Aussehen" of every
- * app (konten's `AppearanceCard`: light, dark, as the system, at the account on every device).
+ * My account › Appearance (plan "Einstellungen", "Darstellung"): the card "Aussehen" of every app (konten's
+ * `AppearanceCard`: light, dark, as the system, at the account on every device), then nexdesign's own "Tastatur" with
+ * the shortcuts of one letter in the workbench (kept in the account's design preferences).
  */
-import { useState } from 'react'
+import { Keyboard } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { authApi } from '../../api/client'
 import { problemText } from '../../lib/errors'
@@ -10,7 +13,8 @@ import { applyMode } from '../../lib/theme'
 import { useAuth } from '../../state/auth'
 import { AppearanceCard } from '../../vendor/nexkonten/AccountCards'
 import { themeOf } from '../../vendor/nexkonten/konten'
-import { Notice } from '../../vendor/nexui'
+import { designsApi } from '../../designs/api'
+import { Card, CheckboxRow, Notice } from '../../vendor/nexui'
 
 /**
  * Light, dark or as the system, at the account on every device: shown at once, saved at the account
@@ -37,6 +41,34 @@ export function AppearanceArea() {
         }}
       />
       {problem && <Notice tone="danger">{problem}</Notice>}
+      <KeysCard />
     </>
+  )
+}
+
+/** "Tastenkürzel mit einer Taste": T, R, C and L in the workbench; on until switched off, on every device. */
+function KeysCard() {
+  const { t } = useTranslation()
+  const [on, setOn] = useState<boolean | null>(null)
+  const [problem, setProblem] = useState('')
+  useEffect(() => {
+    designsApi.prefs().then((prefs) => setOn(prefs.single_keys !== false), (error: unknown) => setProblem(problemText(error)))
+  }, [])
+  const change = (value: boolean) => {
+    setProblem('')
+    setOn(value)
+    designsApi.savePrefs({ single_keys: value }).then(
+      (saved) => setOn(saved.single_keys !== false),
+      (error: unknown) => {
+        setOn(!value)
+        setProblem(problemText(error))
+      },
+    )
+  }
+  return (
+    <Card id="keys" icon={Keyboard} title={t('settings.keys.title')}>
+      {on !== null && <CheckboxRow label={t('settings.keys.single')} hint={t('settings.keys.singleHint')} checked={on} onChange={change} testId="single-keys" />}
+      {problem && <Notice tone="danger">{problem}</Notice>}
+    </Card>
   )
 }

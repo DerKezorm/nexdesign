@@ -296,7 +296,12 @@
       "noServer": "Auf diesem Server ist noch kein Mailserver eingerichtet; bis dahin kommt keine Mail.",
       "noAddress": "Dein Konto hat keine Mail-Adresse; trag sie unter Profil ein, dann kommt die Mail."
     },
-    "keyAreas": "Ordner"
+    "keyAreas": "Ordner",
+    "keys": {
+      "title": "Tastatur",
+      "single": "Tastenkürzel mit einer Taste",
+      "singleHint": "In der Werkbank legen T, R, C und L Text, Rechteck, Kreis und Linie an. Entf, Pfeiltasten, Eingabe und Esc wirken weiter auf das Gewählte."
+    }
   },
   "setup": {
     "folder": "Datenordner {{path}}",

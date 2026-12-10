@@ -141,6 +141,9 @@ class DesignPrefs(Base):
     #: The mail "X hat Y mit dir geteilt": on unless the person switched it off under
     #: My account › Notifications.
     share_mail: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    #: The workbench's shortcuts of one letter (T, R, C, L): on unless the person switched them off under
+    #: My account › Appearance.
+    single_keys: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
 
 
 class DesignTemplate(Base):

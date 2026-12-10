@@ -296,7 +296,12 @@
       "noServer": "This server has no mail server yet; until it has one, no mail goes out.",
       "noAddress": "Your account has no mail address; add it under Profile and the mail will come."
     },
-    "keyAreas": "folders"
+    "keyAreas": "folders",
+    "keys": {
+      "title": "Keyboard",
+      "single": "Shortcuts with a single key",
+      "singleHint": "In the workbench T, R, C and L add a text, rectangle, circle and line. Delete, the arrow keys, Enter and Esc keep working on the selection."
+    }
   },
   "setup": {
     "folder": "Data folder {{path}}",

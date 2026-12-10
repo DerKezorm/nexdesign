@@ -174,10 +174,20 @@ def test_another_accounts_design_is_not_there(client: TestClient, operator: Acco
 
 
 def test_sort_and_view_follow_the_account(client: TestClient, operator: Account) -> None:
-    assert client.get("/api/design-prefs").json() == {"sort": "updated", "view": "tiles", "tool": ""}
+    assert client.get("/api/design-prefs").json() == {"sort": "updated", "view": "tiles", "tool": "", "single_keys": True}
     client.put("/api/design-prefs", json={"sort": "name", "view": "list"})
     assert client.get("/api/design-prefs").json()["view"] == "list"
     assert client.put("/api/design-prefs", json={"sort": "random"}).status_code == 422
+
+
+def test_the_one_letter_shortcuts_are_on_until_switched_off(client: TestClient, operator: Account) -> None:
+    client.put("/api/design-prefs", json={"tool": "text"})
+    assert client.get("/api/design-prefs").json()["single_keys"] is True
+    assert client.put("/api/design-prefs", json={"single_keys": False}).json()["single_keys"] is False
+    # Other choices leave it as it is.
+    client.put("/api/design-prefs", json={"view": "list"})
+    assert client.get("/api/design-prefs").json() == {"sort": "updated", "view": "list", "tool": "text", "single_keys": False}
+    assert client.put("/api/design-prefs", json={"single_keys": True}).json()["single_keys"] is True
 
 
 def test_the_accounts_side_counts_designs_and_folders(client: TestClient, operator: Account) -> None:
