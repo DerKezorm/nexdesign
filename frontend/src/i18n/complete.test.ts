@@ -61,6 +61,20 @@ describe('shipped languages', () => {
     expect([...german].filter(([key, text]) => /Fassung/.test(text) && !own(key))).toEqual([])
   })
 
+  it('spell English the American way', () => {
+    const british = /\b(colour|centre|centred|licence|grey|favourite|favour|honour|neighbour|harbour|flavour|theatre|metre|litre|jewellery|catalogue|programme|cancelled|cancelling|travelled|travelling|organis\w*|recognis\w*|realis\w*|customis\w*)/i
+    expect([...english].filter(([, text]) => british.test(text)).map(([key, text]) => `${key}: ${text}`)).toEqual([])
+  })
+
+  it('use one German word for one thing', () => {
+    // Deckkraft, not Transparenz; Vorlagen, not Galerie; Sicherung, not Backup; waagerecht with an e.
+    const replaced = /Transparenz|Galerie|Backup|waagrecht/i
+    expect([...german].filter(([, text]) => replaced.test(text)).map(([key, text]) => `${key}: ${text}`)).toEqual([])
+    // "Speichern" keeps the state on the server; "sichern" only makes a file or a copy of it.
+    const keeping = [...german].filter(([, text]) => /\b[Ss]ichern\b|\bgesichert\b/.test(text) && !/Datei|Kopie/.test(text))
+    expect(keeping.map(([key, text]) => `${key}: ${text}`)).toEqual([])
+  })
+
   it('never speak of boards, spaces or another app', () => {
     // nexdesign has no areas of its own; nextasks' areas ("Bereiche und Listen" in its card) are nextasks' word.
     const foreign = [...german, ...english].filter(([key, text]) => /\bboards?\b|Whiteboard|nexcanvas/i.test(text) || (/\bBereich/i.test(text) && !key.startsWith('nextasks.')))

@@ -76,7 +76,7 @@
     "avatar_too_large": "Das Bild ist zu groß (höchstens {{max_mb}} MB).",
     "backup_damaged": "Die Sicherung ist beschädigt. Nichts wurde geändert.",
     "backup_invalid": "Das ist keine nexdesign-Sicherung.",
-    "backup_too_new": "Dieses Backup stammt aus einer neueren Version von nexdesign. Aktualisiere zuerst nexdesign.",
+    "backup_too_new": "Diese Sicherung stammt aus einer neueren Version von nexdesign. Aktualisiere zuerst nexdesign.",
     "browser_only": "Das geht nur im Browser.",
     "busy": "nexdesign ist gerade beschäftigt. Versuch es gleich noch einmal.",
     "cannot_block_self": "Dich selbst kannst du nicht sperren.",
@@ -251,7 +251,7 @@
   "server": {
     "mail": "Mail",
     "mailHint": "Für Einladungen, Links zum Zurücksetzen und Bestätigen der Adresse und den Bescheid bei einer neuen Anmeldung. Ohne Mailserver reicht der Link zum Kopieren.",
-    "backupHolds": "Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen der Galerie, Teilen, Links für Gäste und alle Einstellungen.",
+    "backupHolds": "Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen, Teilen, Links für Gäste und alle Einstellungen.",
     "countAccounts_one": "{{count}} Konto",
     "countAccounts_other": "{{count}} Konten",
     "nearlyFull": {
@@ -330,9 +330,9 @@
   "home": {
     "myDesigns": "Meine Designs",
     "empty": "Noch kein Design",
-    "emptyText": "Fang mit einem leeren Format an oder nimm eine Vorlage aus der Galerie.",
+    "emptyText": "Fang mit einem leeren Format an oder nimm eine Vorlage.",
     "newDesign": "Neues Design",
-    "toGallery": "Zur Galerie"
+    "toGallery": "Zu den Vorlagen"
   },
   "formats": {
     "groups": {
@@ -439,7 +439,7 @@
     "searchField": "Designs suchen",
     "path": "Pfad",
     "undo": "Rückgängig",
-    "save": "Sichern",
+    "save": "Speichern",
     "create": "Anlegen",
     "namePlaceholder": "Name des Designs",
     "copyName": "{{name}} (Kopie)",
@@ -1059,7 +1059,7 @@
       "lineColor": "Farbe der Linien",
       "kinds": {
         "all": "Alle",
-        "horizontal": "Nur waagrecht",
+        "horizontal": "Nur waagerecht",
         "outer": "Nur außen",
         "none": "Keine"
       },
@@ -1110,8 +1110,8 @@
       "question": "Diese Datei ist eine Vorlage. Was soll daraus werden?",
       "asDesign": "Als eigenes Design",
       "asDesignHint": "landet in „Meine Designs“",
-      "asTemplate": "Als Vorlage in die Galerie",
-      "asTemplateHint": "sofort für alle Konten sichtbar",
+      "asTemplate": "Als Vorlage für alle",
+      "asTemplateHint": "sofort für alle Konten unter Vorlagen sichtbar",
       "occasionMissing": "Die Datei nennt keinen Anlass, den diese nexdesign-Version kennt; sie öffnet als eigenes Design.",
       "tooNew": "„{{file}}“ stammt aus einer neueren nexdesign-Version ({{version}}). Bitte erst nexdesign aktualisieren.",
       "broken": "„{{file}}“ ist keine nexdesign-Datei oder beschädigt. Es wurde nichts angelegt.",
@@ -1169,7 +1169,7 @@
       "canva": "Aus Canva übernommen: darf trotzdem angeboten werden.",
       "cancel": "Abbrechen",
       "go": "Anbieten",
-      "done": "„{{name}}“ steht jetzt in der Galerie."
+      "done": "„{{name}}“ steht jetzt unter Vorlagen."
     },
     "selection": {
       "line": "Auswahl der mitgelieferten Vorlagen: {{picked}} von {{of}} gewählt",
@@ -2029,7 +2029,7 @@
     "photo": "Bearbeiten",
     "data": "Daten",
     "table": "Tabelle",
-    "opacity": "Transparenz",
+    "opacity": "Deckkraft",
     "animate": "Animieren",
     "pageAnimate": "Seite animieren",
     "position": "Position",
@@ -2317,7 +2317,7 @@
       "resolution": "{{p}}p · {{w}} × {{h}} px",
       "size": "Größe",
       "scale": "{{n}} % · {{w}} × {{h}} px",
-      "transparent": "Transparent",
+      "transparent": "Durchsichtiger Hintergrund",
       "transparentHint": "Ohne den Hintergrund der Seite. Weiche Kanten werden stufig.",
       "length": "Länge {{time}}",
       "tooLongGif": "Ein GIF darf höchstens 60 Sekunden lang sein. Wähle weniger Seiten oder kürzere Seitendauern.",

@@ -14,7 +14,7 @@ import { AuthProvider } from '../../state/auth'
 
 const GIB = 1024 ** 3
 const HOLDS_DE =
-  'Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen der Galerie, Teilen, Links für Gäste und alle Einstellungen.'
+  'Konten, Designs mit Fassungen und Papierkorb, Ordner, Meine Bilder, Marken-Sets, alle benutzten Schriften, die Vorlagen, Teilen, Links für Gäste und alle Einstellungen.'
 const OFFLINE_DE = 'Gerade keine Verbindung nach draußen. Google Fonts, Stockfotos und die Update-Prüfung pausieren; alles andere geht weiter.'
 
 let free = 9e11

@@ -251,7 +251,7 @@
   "server": {
     "mail": "Mail",
     "mailHint": "For invitations, links to reset a password and confirm an address, and the notice of a new sign-in. Without a mail server, the link to copy is enough.",
-    "backupHolds": "Accounts, designs with their versions and trash, folders, My images, brand sets, every font in use, the templates of the gallery, sharing, links for guests and all settings.",
+    "backupHolds": "Accounts, designs with their versions and trash, folders, My images, brand sets, every font in use, the templates, sharing, links for guests and all settings.",
     "countAccounts_one": "{{count}} account",
     "countAccounts_other": "{{count}} accounts",
     "nearlyFull": {
@@ -330,9 +330,9 @@
   "home": {
     "myDesigns": "My designs",
     "empty": "No design yet",
-    "emptyText": "Start with an empty format or take a template from the gallery.",
+    "emptyText": "Start with an empty format or pick a template.",
     "newDesign": "New design",
-    "toGallery": "To the gallery"
+    "toGallery": "Browse templates"
   },
   "formats": {
     "groups": {
@@ -1110,8 +1110,8 @@
       "question": "This file is a template. What should it become?",
       "asDesign": "As my own design",
       "asDesignHint": "goes into “My designs”",
-      "asTemplate": "As a template in the gallery",
-      "asTemplateHint": "visible to all accounts at once",
+      "asTemplate": "As a template for everyone",
+      "asTemplateHint": "visible to every account under Templates at once",
       "occasionMissing": "The file names no occasion this version of nexdesign knows; it opens as your own design.",
       "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Please update nexdesign first.",
       "broken": "“{{file}}” is not a nexdesign file, or it is damaged. Nothing was created.",
@@ -1169,7 +1169,7 @@
       "canva": "Imported from Canva: you can still publish it.",
       "cancel": "Cancel",
       "go": "Publish",
-      "done": "“{{name}}” is in the gallery now."
+      "done": "“{{name}}” is now in Templates."
     },
     "selection": {
       "line": "Built-in templates to keep: {{picked}} of {{of}} selected",
@@ -2029,7 +2029,7 @@
     "photo": "Edit",
     "data": "Data",
     "table": "Table",
-    "opacity": "Transparency",
+    "opacity": "Opacity",
     "animate": "Animate",
     "pageAnimate": "Animate page",
     "position": "Position",
@@ -2317,7 +2317,7 @@
       "resolution": "{{p}}p · {{w}} × {{h}} px",
       "size": "Size",
       "scale": "{{n}} % · {{w}} × {{h}} px",
-      "transparent": "Transparent",
+      "transparent": "Transparent background",
       "transparentHint": "Without the page background. Soft edges become jagged.",
       "length": "Length {{time}}",
       "tooLongGif": "A GIF can be 60 seconds long at most. Choose fewer pages or shorter page durations.",
