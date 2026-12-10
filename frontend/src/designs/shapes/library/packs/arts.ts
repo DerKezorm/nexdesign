@@ -320,7 +320,7 @@ const arts: ShapeDef[] = [
     path('M21 30C18 12 30 8 40 10C50 8 62 12 59 30C56 22 50 18 40 19C30 18 24 22 21 30Z', { f: 'soft' }),
     mark('M32 33Q34.5 31 37 33M43 33Q45.5 31 48 33M40 34V40M36 44Q40 46 44 44', 1.5),
   ], ['bueste', 'skulptur', 'statue', 'museum', 'bust', 'kunst']),
-  item('theater-masks', 'Theatermasken', 'Theatre masks', 110, 88, SAND, [
+  item('theater-masks', 'Theatermasken', 'Theater masks', 110, 88, SAND, [
     ...mask(74, 40, 14, false),
     ...mask(36, 50, -12, true),
   ], ['theater', 'masken', 'schauspiel', 'drama', 'komoedie', 'masks']),

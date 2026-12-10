@@ -23,7 +23,7 @@ _PAGE = {
 }
 _ID = {"type": "string", "minLength": 1, "maxLength": 64}
 #: Optional: only what the person marked with a star.
-_FAVORITES = {"favorites": {"type": "boolean", "description": "Only those the person marked as favourites."}}
+_FAVORITES = {"favorites": {"type": "boolean", "description": "Only those the person marked as favorites."}}
 _ANIMATED = {"animated": {"type": "boolean", "description": "Only templates that move (animations, page durations)."}}
 
 
@@ -88,7 +88,7 @@ TOOLS: tuple[nexmcp.Tool, ...] = (
         level="read",
         description=("Search the person's designs (own ones and, for a key without folders, those shared with them) by "
                      "words in the name or on the design, newest change first. Each comes with name, format, number "
-                     "of pages, folder, whether it is a favourite and a link to a preview picture."),
+                     "of pages, folder, whether it is a favorite and a link to a preview picture."),
         input_schema={"type": "object", "properties": {**_PAGE, **_FAVORITES}, "additionalProperties": False},
         run=_search_designs,
     ),
@@ -97,7 +97,7 @@ TOOLS: tuple[nexmcp.Tool, ...] = (
         group="read",
         level="read",
         description=("Search the templates of the gallery by words in the name or tags. Each comes with name, format, "
-                     "number of pages, occasion, tags, whether it is a favourite, whether it moves (animated) and a "
+                     "number of pages, occasion, tags, whether it is a favorite, whether it moves (animated) and a "
                      "link to a preview picture."),
         input_schema={"type": "object", "properties": {**_PAGE, **_FAVORITES, **_ANIMATED},
                       "additionalProperties": False},

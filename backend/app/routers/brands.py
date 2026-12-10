@@ -1,4 +1,4 @@
-"""Brand sets: the sets an account sees, a set with its logos, colours and fonts, uploading fonts, the
+"""Brand sets: the sets an account sees, a set with its logos, colors and fonts, uploading fonts, the
 trash and "used last". Sharing goes through the module's routes (``/api/sharing/brand/…``). The logic lives in
 ``services/brands.py``."""
 
@@ -41,7 +41,7 @@ def create(payload: NameIn, account: Account, db: DbSession) -> dict[str, Any]:
     return brands.create(db, account.id, payload.name)
 
 
-@router.get("/{brand_id}", summary="One brand set with its logos, colours and fonts")
+@router.get("/{brand_id}", summary="One brand set with its logos, colors and fonts")
 def read(brand_id: str, account: Account, db: DbSession, response: Response) -> dict[str, Any]:
     response.headers["Cache-Control"] = "private, no-cache"
     return brands.get(db, account.id, brand_id)
@@ -52,7 +52,7 @@ def rename(brand_id: str, payload: NameIn, account: Account, db: DbSession) -> d
     return brands.rename(db, account.id, brand_id, payload.name)
 
 
-@router.post("/{brand_id}/items", summary="Add a logo (image id), a colour (#rrggbb) or a Google font")
+@router.post("/{brand_id}/items", summary="Add a logo (image id), a color (#rrggbb) or a Google font")
 def add_item(brand_id: str, payload: ItemIn, account: Account, db: DbSession) -> dict[str, Any]:
     return brands.add_item(db, account.id, brand_id, payload.kind, payload.value)
 

@@ -601,7 +601,7 @@
       "allMade_one": "1 copy created.",
       "allMade_other": "{{count}} copies created.",
       "someMade": "{{made}} of {{total}} copies created.",
-      "skipped": "Cancelled, not created.",
+      "skipped": "Canceled, not created.",
       "open": "Open",
       "close": "Done",
       "untouched": "The original stays as it is.",
@@ -1200,21 +1200,21 @@
     "new": "New brand set",
     "namePlaceholder": "Name of the brand set",
     "empty": "No brand sets yet",
-    "emptyText": "Set up logos, colours and fonts once and use them in every design.",
+    "emptyText": "Set up logos, colors and fonts once and use them in every design.",
     "kind": "Brand set",
     "section": "Brand set “{{name}}”",
     "fromSet": "From the brand set",
     "sharedWith": "shared with {{people}}",
     "person": "{{name}} ({{level}})",
     "logos": "Logos",
-    "colors": "Colours",
+    "colors": "Colors",
     "fonts": "Fonts",
     "add": "Add",
     "removeOne": "Remove “{{name}}”",
     "rename": "Rename",
     "more": "More for “{{name}}”",
     "logo": "Logo",
-    "colorCode": "Colour code",
+    "colorCode": "Color code",
     "google": "Google Fonts",
     "uploaded": "uploaded",
     "cuts_one": "{{count}} style",
@@ -1230,7 +1230,7 @@
     "license": "Only upload fonts you may pass on: everyone with access to this set can use them.",
     "uploading": "Uploading …",
     "trashAsk": "Move “{{name}}” to the trash?",
-    "trashText": "Designs that use its colours, logos and fonts keep them.",
+    "trashText": "Designs that use its colors, logos and fonts keep them.",
     "trashShared_one": "Shared with {{count}} person; it is gone for them as well.",
     "trashShared_other": "Shared with {{count}} people; it is gone for them as well.",
     "trashGo": "Move to the trash",
@@ -1305,14 +1305,14 @@
     "origin": {
       "title": "Origin",
       "by": "{{service}} · Photo by {{author}}",
-      "licenseBy": "Licence: {{license}}, credit required",
-      "license_cc0": "Licence: CC0, free",
-      "license_pdm": "Licence: public domain, free",
-      "license_pexels": "Licence: Pexels licence, no credit needed",
-      "license_pixabay": "Licence: Pixabay licence, no credit needed",
-      "license_unsplash": "Licence: Unsplash licence, no credit needed",
+      "licenseBy": "License: {{license}}, credit required",
+      "license_cc0": "License: CC0, free",
+      "license_pdm": "License: public domain, free",
+      "license_pexels": "License: Pexels license, no credit needed",
+      "license_pixabay": "License: Pixabay license, no credit needed",
+      "license_unsplash": "License: Unsplash license, no credit needed",
       "show": "Show the source in the design",
-      "required": "This licence requires credit.",
+      "required": "This license requires credit.",
       "line": "Photo: {{parts}}"
     },
     "card": {
@@ -1653,7 +1653,7 @@
       },
       "moving": {
         "0": "We are moving!",
-        "1": "From June 1 you will find us at 8 Harbour Street."
+        "1": "From June 1 you will find us at 8 Harbor Street."
       },
       "thanks": {
         "0": "Thank you!",
@@ -1704,7 +1704,7 @@
       "photos": "Colors from photos",
       "photo": "Photo {{n}}",
       "palettes": "Palettes",
-      "standard": "Default colours"
+      "standard": "Default colors"
     },
     "palettes": {
       "lime": "Lime",
@@ -2009,7 +2009,7 @@
     "size": "Font size",
     "smaller": "Smaller",
     "larger": "Larger",
-    "textColor": "Text colour",
+    "textColor": "Text color",
     "align": "Alignment: {{now}}",
     "layers": {
       "label": "Which layers",
@@ -2037,17 +2037,17 @@
     "alignChosen": "Align to each other",
     "alignTo": {
       "left": "Align left",
-      "center": "Centre horizontally",
+      "center": "Center horizontally",
       "right": "Align right",
       "top": "Align top",
-      "middle": "Centre vertically",
+      "middle": "Center vertically",
       "bottom": "Align bottom"
     },
     "back": "More tools on the left",
     "onward": "More tools on the right",
     "done": "Done",
     "page": "Page",
-    "background": "Background colour",
+    "background": "Background color",
     "reformat": "Change format",
     "notes": "Notes",
     "lock": "Lock",
@@ -2254,12 +2254,12 @@
       "circle": "Circle wipe",
       "line": "Line wipe",
       "glide": "Glide",
-      "colorWipe": "Colour wipe",
+      "colorWipe": "Color wipe",
       "flow": "Flow",
       "stack": "Stack",
       "overlay": "Overlay"
     },
-    "glideHint": "What is on both pages glides to its new place, taking size and colour along. Everything else dissolves.",
+    "glideHint": "What is on both pages glides to its new place, taking size and color along. Everything else dissolves.",
     "path": {
       "title": "Own motion path",
       "record": "Record a path",
@@ -2280,8 +2280,8 @@
       "handle": "Path point {{n}}"
     },
     "sticker": {
-      "colors": "Colours",
-      "color": "Colour {{n}}",
+      "colors": "Colors",
+      "color": "Color {{n}}",
       "word": "Word",
       "hint": "Moves when playing, presenting and in videos and GIFs. Pictures and PDFs show it still."
     },
