@@ -1,7 +1,7 @@
 /**
  * "Datei öffnen": one row per file with its facts read
  * from the head of the file before anything is sent ("3 Seiten · 8 Bilder · 2 Schriften · Vorlage"), for a template the
- * choice "Als eigenes Design" (chosen) or "Als Vorlage in die Galerie". A file that is too new, broken or too large
+ * choice "Als eigenes Design" (chosen) or "Als Vorlage für alle". A file that is too new, broken or too large
  * says so in its row and does not hold up the others. "Öffnen" sends the files one after another, each with its own
  * request id, so a double click makes one design per file.
  */

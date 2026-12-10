@@ -1115,7 +1115,7 @@
       "asDesign": "Als eigenes Design",
       "asDesignHint": "landet in „Meine Designs“",
       "asTemplate": "Als Vorlage für alle",
-      "asTemplateHint": "sofort für alle Konten unter Vorlagen sichtbar",
+      "asTemplateHint": "sofort unter Vorlagen sichtbar",
       "occasionMissing": "Die Datei nennt keinen Anlass, den diese nexdesign-Version kennt; sie öffnet als eigenes Design.",
       "tooNew": "„{{file}}“ stammt aus einer neueren nexdesign-Version ({{version}}). Aktualisiere zuerst nexdesign.",
       "broken": "„{{file}}“ ist keine nexdesign-Datei oder beschädigt. Es wurde nichts angelegt.",

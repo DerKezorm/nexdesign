@@ -1115,7 +1115,7 @@
       "asDesign": "As my own design",
       "asDesignHint": "goes into “My designs”",
       "asTemplate": "As a template for everyone",
-      "asTemplateHint": "visible to every account under Templates right away",
+      "asTemplateHint": "visible under Templates right away",
       "occasionMissing": "The file names no occasion this version of nexdesign knows; it opens as your own design.",
       "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
       "broken": "“{{file}}” is not a nexdesign file, or it is damaged. Nothing was created.",
