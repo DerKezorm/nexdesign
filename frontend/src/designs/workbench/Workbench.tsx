@@ -2113,13 +2113,21 @@ function Editor({
 
   const opacityAll = (opacity: number) => commitElements(ops.patch(elements, selection, (element) => (element.locked ? element : { ...element, opacity: Math.min(1, Math.max(0, opacity)) })))
 
+  // Renamed twice quickly: only the answer to the last renaming counts; a refusal puts back the name the server has.
+  const renameTurn = useRef(0)
+  const serverName = useRef({ turn: 0, name: design.name })
   const rename = (next: string) => {
-    const before = name
+    const turn = ++renameTurn.current
     setName(next)
     designsApi.rename(id, next).then(
-      (saved) => setName(saved?.name || next),
+      (saved) => {
+        if (turn > serverName.current.turn) serverName.current = { turn, name: saved?.name || next }
+        if (turn === renameTurn.current) setName(serverName.current.name)
+        designsChanged()
+      },
       () => {
-        setName(before)
+        if (turn !== renameTurn.current) return
+        setName(serverName.current.name)
         showToast(t('workbench.rename.failed'))
       },
     )

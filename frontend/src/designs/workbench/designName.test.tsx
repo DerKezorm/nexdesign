@@ -5,6 +5,8 @@
 import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import * as store from '../store'
+import * as toasts from '../toastStore'
 import { benchDoc, json, openBench, type Bench } from './benchHarness'
 
 vi.mock('../../components/SessionDialog', () => ({ SessionDialog: () => null }))
@@ -13,6 +15,7 @@ let bench: Bench | null = null
 afterEach(() => {
   bench?.close()
   bench = null
+  vi.restoreAllMocks()
 })
 
 async function type(field: HTMLInputElement, text: string, key: string) {
@@ -51,12 +54,38 @@ describe('renaming the design in the head of the workbench', () => {
     expect(renames()).toEqual([])
   })
 
-  it('puts the old name back when the server refuses', async () => {
+  it('puts the old name back when the server refuses, and says so', async () => {
+    const toast = vi.spyOn(toasts, 'showToast')
     bench = await openBench({ answer: (call) => (call.method === 'PATCH' ? json({ detail: { code: 'nope', message: 'no' } }, 500) : undefined) })
     await bench.click('design-name')
     await type(bench.find('design-name-field') as HTMLInputElement, 'Neu', 'Enter')
     await bench.wait(20)
     expect(bench.find('design-name')!.textContent).toBe('Fest')
+    expect(toast.mock.calls.map(([text]) => text)).toEqual(['Der Name ließ sich nicht ändern. Versuch es noch einmal.'])
+  })
+
+  it('keeps the last of two quick renamings when the first answer comes late, and tells the lists', async () => {
+    const changed = vi.spyOn(store, 'designsChanged')
+    const late: (() => void)[] = []
+    bench = await openBench({
+      answer: (call) => {
+        if (call.method !== 'PATCH') return undefined
+        const name = (call.body as { name: string }).name
+        const answer = json({ id: 'd1', name })
+        // The first answer waits until the second is there.
+        return name === 'Erst' ? new Promise<Response>((done) => late.push(() => done(answer))) : answer
+      },
+    })
+    await bench.click('design-name')
+    await type(bench.find('design-name-field') as HTMLInputElement, 'Erst', 'Enter')
+    await bench.click('design-name')
+    await type(bench.find('design-name-field') as HTMLInputElement, 'Zweit', 'Enter')
+    await bench.wait(20)
+    late.forEach((go) => go())
+    await bench.wait(20)
+    expect(bench.find('design-name')!.textContent).toBe('Zweit')
+    expect(document.title).toBe('Zweit · nexdesign')
+    expect(changed).toHaveBeenCalledTimes(2)
   })
 
   it('is only text for an account that may only look', async () => {
