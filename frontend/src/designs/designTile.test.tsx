@@ -53,6 +53,10 @@ describe('a design tile', () => {
       expect([links[0].textContent, links[0].getAttribute('href')]).toEqual(['Sommerfest', '/design/d1'])
       expect(links[0].querySelectorAll('button')).toHaveLength(0)
       expect(tile.querySelectorAll('button')).toHaveLength(2)
+      // The link lies over the whole tile: its title carries the line under the name, which is cut in the list.
+      const meta = tile.querySelector('[data-testid="tile-meta"]')!.textContent!
+      expect(meta).toContain('Instagram')
+      expect(links[0].getAttribute('title')).toBe(`Sommerfest\n${meta}`)
       await act(async () => (links[0] as HTMLElement).click())
       expect(box.querySelector('[data-testid="opened"]')).not.toBeNull()
     })

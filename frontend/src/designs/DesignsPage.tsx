@@ -5,6 +5,7 @@
 import { FolderPlus, LayoutGrid, LayoutTemplate, List, MoreHorizontal, Plus, Share2, Star } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 
 import { NotFound } from '../components/NotFound'
@@ -78,16 +79,21 @@ function useLongPress(open: (point: { x: number; y: number }) => void) {
   }
 }
 
-/** "Instagram-Post · vor 3 Stunden": wraps onto a second line in the grid, the whole line is the title where it is cut. */
-function Meta({ design, className }: { design: DesignSummary; className: string }) {
-  const { t, i18n } = useTranslation()
+/** "Instagram-Post · vor 3 Stunden". */
+function metaLine(design: DesignSummary, t: TFunction, language: string): string {
   const parts = design.owner ? [t('sharing.by', { name: design.owner }), designFormatName(design)] : [designFormatName(design)]
   if (design.pages > 1) parts.push(t('designs.count.pages', { count: design.pages }))
-  parts.push(changedWhen(design.updated_at, i18n.language))
-  const line = parts.join(' · ')
+  parts.push(changedWhen(design.updated_at, language))
+  return parts.join(' · ')
+}
+
+/** The line under the name: wraps onto a second line in the grid; where it is cut, the link's title holds it whole
+ * (the link lies over the whole tile, a title of the line itself would never show). */
+function Meta({ design, className }: { design: DesignSummary; className: string }) {
+  const { t, i18n } = useTranslation()
   return (
-    <div className={className} title={line} data-testid="tile-meta">
-      {line}
+    <div className={className} data-testid="tile-meta">
+      {metaLine(design, t, i18n.language)}
     </div>
   )
 }
@@ -130,7 +136,7 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
   /** The star changed (favourites); without it the tile shows no star. */
   onFavorite?: (design: DesignSummary, on: boolean) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const more = useRef<HTMLButtonElement>(null)
   const press = useLongPress((point) => onMenu(design, point))
   const common = {
@@ -155,8 +161,9 @@ export function DesignItem({ design, view, onMenu, onFavorite }: {
     <Link
       to={`/design/${design.id}`}
       draggable={false}
-      className={className + " block outline-none after:absolute after:inset-0 after:content-['']"}
-      title={design.name}
+      // A long press opens the tile's menu: Safari's own link preview and callout on iPhone and iPad stay away.
+      className={className + " block outline-none [-webkit-touch-callout:none] select-none after:absolute after:inset-0 after:content-['']"}
+      title={`${design.name}\n${metaLine(design, t, i18n.language)}`}
       onClick={(event) => press.fired.current && event.preventDefault()}
       data-testid="tile-link"
     >
