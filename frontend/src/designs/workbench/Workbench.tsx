@@ -2,8 +2,9 @@
  * The workbench: one design on its own page,
  * without the sidebar. The head with the way back, the saving state and the buttons; the tools on the left, the surface
  * in the middle with the pages under it, the properties on the right (there "Seiten" while nothing is chosen). Under
- * 1100 px the side parts fold away and come when a tool or an element is chosen; under 768 × 600 the phone's "Ansehen"
- * shows instead. Every step goes into the history and, a moment later, to the server (`Saver`).
+ * 1100 px the side parts fold away and come when a tool or an element is chosen; a smaller window scrolls the whole
+ * workbench. On a phone (the device, not the size of the window) "Ansehen" shows instead. Every step goes into the
+ * history and, a moment later, to the server (`Saver`).
  */
 import { History, Keyboard, MessageSquare, Redo2, Search, Undo2, WifiOff, HardDrive } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
@@ -15,7 +16,7 @@ import { LogoMark } from '../../components/Logo'
 import type { MenuAnchor } from '../../components/Menu'
 import { SessionDialog } from '../../components/SessionDialog'
 import { problemText } from '../../lib/errors'
-import { isPhoneSize, offlineNow, usePhone } from '../../lib/phone'
+import { offlineNow, phoneDevice } from '../../lib/phone'
 import { useTitle } from '../../lib/title'
 import { onWaiting } from '../../state/account'
 import { useAccountId } from '../../state/auth'
@@ -151,8 +152,9 @@ function typing(target: EventTarget | null): boolean {
 
 export function Workbench() {
   const { id = '' } = useParams()
-  // On a phone only "Ansehen", without a lock; a window that grows gets the workbench.
-  const phone = usePhone()
+  // On a phone only "Ansehen", without a lock. Decided once by the device: resizing or zooming a window never takes an
+  // open workbench (its history, its choice) away.
+  const [phone] = useState(phoneDevice)
   return phone ? <PhoneLoader key={id} id={id} /> : <Loader key={id} id={id} />
 }
 
@@ -414,7 +416,6 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
   const [fromCanva, setFromCanva] = useState<{ report: CanvaReport; ids: string[] } | null>(null)
   const [coarse] = useState(coarsePointer)
   const windowSize = useWindowSize()
-  const phone = isPhoneSize(windowSize.width, windowSize.height)
   const wide = windowSize.width >= 1100
 
   useEffect(() => {
@@ -1903,7 +1904,7 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
 
   const downloadSelection = async () => {
     const blob = await selectionPicture(chosen)
-    if (blob) await deliver(blob, fileName(t('bars.downloadName', { name: design.name })) + '.png', phone)
+    if (blob) await deliver(blob, fileName(t('bars.downloadName', { name: design.name })) + '.png', false)
   }
 
   const elementAction = (action: ElementAction) => {
@@ -1961,7 +1962,7 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
   const keys = useRef<(event: KeyboardEvent) => void>(() => undefined)
   keys.current = (event: KeyboardEvent) => {
     // "Suchen und ersetzen" (Ctrl/⌘+F): also from a field and while only looking; the browser's own search stays away.
-    if (asksForFind(event) && !dialog && !presenting && !phone) {
+    if (asksForFind(event) && !dialog && !presenting) {
       event.preventDefault()
       openFind()
       return
@@ -2090,7 +2091,6 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
 
   // ---- The screen -----------------------------------------------------------------------------------------------------
 
-  if (phone) return <Phone design={design} doc={doc} />
 
   const one = chosen.length === 1 ? chosen[0] : null
   // "Eigene Bewegungsbahn": recording on the surface, or the way of the chosen element with its handles. Switching
@@ -2266,7 +2266,7 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
 
   return (
     <PhotoColorsContext.Provider value={photoColors}>
-    <div className="flex h-dvh min-h-[600px] flex-col bg-ink-950 text-mist-100" data-testid="workbench">
+    <div className="flex h-dvh min-h-[600px] min-w-[768px] flex-col bg-ink-950 text-mist-100" data-testid="workbench">
       <header className="flex h-[60px] shrink-0 items-center gap-3 border-b border-ink-700 bg-ink-900 px-4">
         <LogoMark size={30} />
         <nav className="flex min-w-0 items-center gap-2 text-[13px]">
@@ -2466,7 +2466,7 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
           />
         )}
         <main className="flex min-w-0 flex-1 flex-col">
-          {!overview && !phone && (
+          {!overview && (
             <ContextBar
               readOnly={readOnly || previewing || !!cropId || !!eraseElement}
               chosen={chosen}

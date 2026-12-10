@@ -1,9 +1,9 @@
 /**
- * Where the phone begins (a phone across gets "Ansehen", an iPad the workbench), and where a
+ * Where the phone begins (a phone across gets "Ansehen", an iPad and a small window on a computer the workbench), and where a
  * downloaded file goes on a phone: the system's share menu where the browser has one, else a download;
  * a share the person cancels downloads nothing.
  */
-import { isPhoneSize } from '../../lib/phone'
+import { isPhoneDevice, isPhoneSize, phoneDevice } from '../../lib/phone'
 import { deliver } from '../download/choice'
 
 const blob = new Blob(['x'], { type: 'image/png' })
@@ -32,6 +32,30 @@ describe('the phone', () => {
     expect(isPhoneSize(767, 1024)).toBe(true)
     expect(isPhoneSize(768, 1024)).toBe(false)
     expect(isPhoneSize(1024, 768)).toBe(false)
+  })
+
+  it('a phone is the device, not the window: a finger only and a short side under 600, upright and across', () => {
+    // iPhone and a small Android phone, upright and across: the screen keeps its short side.
+    expect(isPhoneDevice({ coarse: true, fine: false, shortSide: 390 })).toBe(true)
+    expect(isPhoneDevice({ coarse: true, fine: false, shortSide: 360 })).toBe(true)
+    // iPad mini and iPad: the workbench.
+    expect(isPhoneDevice({ coarse: true, fine: false, shortSide: 744 })).toBe(false)
+    expect(isPhoneDevice({ coarse: true, fine: false, shortSide: 820 })).toBe(false)
+    // A computer with a mouse, in a low window or at 200 % zoom (the screen seems half as big): the workbench.
+    expect(isPhoneDevice({ coarse: false, fine: true, shortSide: 540 })).toBe(false)
+    // A laptop with a touch screen has its trackpad too.
+    expect(isPhoneDevice({ coarse: true, fine: true, shortSide: 500 })).toBe(false)
+  })
+
+  it('a computer stays a computer however small its window is', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(any-pointer: fine)', media: query }))
+    vi.stubGlobal('screen', { width: 1920, height: 1080 })
+    vi.stubGlobal('innerWidth', 500)
+    vi.stubGlobal('innerHeight', 400)
+    expect(phoneDevice()).toBe(false)
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)', media: query }))
+    vi.stubGlobal('screen', { width: 844, height: 390 })
+    expect(phoneDevice()).toBe(true)
   })
 
   it('on a phone the file goes to the share menu of the system, not into a download', async () => {
