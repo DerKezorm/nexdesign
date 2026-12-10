@@ -182,9 +182,11 @@ def _guard(db: Session, row: Design, me: AccountRow, session: str, base: int | N
     lock = db.get(DesignLock, row.id)
     if lock is not None and lock.session != session and _active(lock, now):
         raise error("design_locked", "Somebody else edits this design right now.", 423, name=lock.name)
-    # Changes that start from an older revision overwrite nobody's work only when this window made the newer ones.
-    if base is not None and row.revision != base and row.edited_session != session:
-        raise error("design_changed", "Somebody else changed this design meanwhile.", 409, name=row.edited_name)
+    # Only on the state the server has now, also from the same window: a save that was given up and arrives late must
+    # not overwrite the newer one sent after it. The window learns the revision there is now and whether it made it.
+    if base is not None and row.revision != base:
+        raise error("design_changed", "Somebody else changed this design meanwhile.", 409, name=row.edited_name,
+                    revision=row.revision, mine=row.edited_session == session)
     _take(db, row, me, session, now, lock)
 
 
