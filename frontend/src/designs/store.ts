@@ -99,6 +99,7 @@ export function indent(depth: number): number {
 }
 
 /** The number of a folder, as in nexnotes: its own designs, with subfolders also all designs below in brackets. */
-export function countLabel(folder: Folder, hasChildren: boolean): string {
-  return hasChildren ? `${folder.designs} (${folder.designs_total})` : String(folder.designs)
+/** The designs right in the folder, and in brackets all of them with its subfolders: only when that says more. */
+export function countLabel(folder: Pick<Folder, 'designs' | 'designs_total'>): string {
+  return folder.designs_total !== folder.designs ? `${folder.designs} (${folder.designs_total})` : String(folder.designs)
 }

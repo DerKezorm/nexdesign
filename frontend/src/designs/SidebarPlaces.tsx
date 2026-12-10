@@ -115,9 +115,10 @@ function FolderRow({ folder, depth, open, toggle, onMenu }: { folder: Folder; de
           <span
             aria-hidden
             className={'shrink-0 text-xs tabular-nums group-focus-within:hidden group-hover:hidden pointer-coarse:hidden ' + (chosen ? 'text-accent-400' : 'text-mist-500')}
+            title={folder.designs_total !== folder.designs ? t('designs.folders.countBoth', { here: folder.designs, all: folder.designs_total }) : undefined}
             data-testid="sidebar-folder-count"
           >
-            {countLabel(folder, kids.length > 0)}
+            {countLabel(folder)}
           </span>
         </NavLink>
         <button

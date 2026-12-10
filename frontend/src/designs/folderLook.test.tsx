@@ -110,7 +110,22 @@ describe('a folder in the sidebar', () => {
     const count = (name: string) => rowOf(name).querySelector('[data-testid="sidebar-folder-count"]')!.textContent
     expect(count('Verein')).toBe('2 (5)')
     expect(count('Einladungen')).toBe('0')
-    expect(countLabel(TREE.folders[1], false)).toBe('3')
+    expect(countLabel(TREE.folders[1])).toBe('3')
+  })
+
+  it('names the second number only when the subfolders add designs, and says what the two mean', async () => {
+    expect(countLabel({ designs: 2, designs_total: 5 })).toBe('2 (5)')
+    // "Einladungen" gets an empty subfolder: its count stays "0", not "0 (0)".
+    const withEmpty = { ...TREE, folders: [...TREE.folders, folder('cards', 'Karten', 'plain', 0, 0)] }
+    vi.stubGlobal('fetch', async () => answer(withEmpty))
+    await refreshTree()
+    await i18n.changeLanguage('de')
+    await show()
+    const count = (name: string) => rowOf(name).querySelector('[data-testid="sidebar-folder-count"]')!
+    expect(count('Einladungen').textContent).toBe('0')
+    expect(count('Einladungen').getAttribute('title')).toBeNull()
+    const verein = rowOf('Verein').querySelector('[data-testid="sidebar-folder-count"]')!
+    expect(verein.getAttribute('title')).toBe('2 direkt in diesem Ordner, 5 mit allen Unterordnern')
   })
 
   it('opens its menu from "…", with "Symbol und Farbe …" after "Umbenennen"', async () => {

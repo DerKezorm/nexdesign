@@ -24,7 +24,7 @@ import { PagePreview } from './Preview'
 import { ShareFor } from './sharing/Share'
 import { FavoriteStar } from './FavoriteStar'
 import { DRAG_DESIGN, DRAG_FOLDER } from './places'
-import { children, pathOf, useDesignsState } from './store'
+import { children, countLabel, pathOf, useDesignsState } from './store'
 import { changedWhen } from './when'
 
 const PAGE = 60
@@ -236,7 +236,7 @@ export function Skeletons({ view, count = 8 }: { view: View; count?: number }) {
 }
 
 function FolderTile({ folder, onMenu }: { folder: Folder; onMenu: (folder: Folder, anchor: HTMLElement | { x: number; y: number }) => void }) {
-  const count = folder.designs === folder.designs_total ? String(folder.designs) : `${folder.designs} (${folder.designs_total})`
+  const { t } = useTranslation()
   return (
     <Link
       to={`/folder/${folder.id}`}
@@ -252,7 +252,12 @@ function FolderTile({ folder, onMenu }: { folder: Folder; onMenu: (folder: Folde
     >
       <FolderMark folder={folder} size={20} fallback="var(--color-accent-400)" />
       <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-mist-100">{folder.name}</span>
-      <span className="text-xs text-mist-500 tabular-nums">{count}</span>
+      <span
+        className="text-xs text-mist-500 tabular-nums"
+        title={folder.designs_total !== folder.designs ? t('designs.folders.countBoth', { here: folder.designs, all: folder.designs_total }) : undefined}
+      >
+        {countLabel(folder)}
+      </span>
     </Link>
   )
 }

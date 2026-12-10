@@ -506,6 +506,7 @@
       "namePlaceholder": "Name of the folder",
       "expand": "Expand",
       "collapse": "Collapse",
+      "countBoth": "{{here}} right in this folder, {{all}} with all subfolders",
       "loadFailed": "The folders could not be loaded.",
       "style": "Symbol and color …",
       "styleTitle": "Symbol and color",

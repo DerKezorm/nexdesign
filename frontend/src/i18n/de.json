@@ -506,6 +506,7 @@
       "namePlaceholder": "Name des Ordners",
       "expand": "Aufklappen",
       "collapse": "Zuklappen",
+      "countBoth": "{{here}} direkt in diesem Ordner, {{all}} mit allen Unterordnern",
       "loadFailed": "Die Ordner ließen sich nicht laden.",
       "style": "Symbol und Farbe …",
       "styleTitle": "Symbol und Farbe",
