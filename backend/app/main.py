@@ -78,6 +78,7 @@ from .services import (
 from .services import brands as brands_service
 from .services import designs as designs_service
 from .services import images as images_service
+from .services import renderer as renderer_service
 from .services import sharing as sharing_service
 from .services import templates as templates_service
 from .services import versions as versions_service
@@ -313,6 +314,7 @@ versions_service.install()
 templates_service.install()
 sharing_service.install()
 brands_service.install()
+renderer_service.install()
 # The shared module immich: what nexdesign takes from Immich.
 immich_store.configure()
 

@@ -15,7 +15,12 @@ A file made here is the file the person gets in the browser.
 - **Development:** ``NEXDESIGN_RENDER_PAGE`` names the page of a running Vite (``http://localhost:5690/render.html``)
   instead of the built one; the routes of the server are answered the same way.
 - **Pictures are kept** under ``<data_dir>/renders`` per design, revision and kind, so a note that asks again or a list
-  of previews draws nothing new; a new revision leaves the older pictures of the design behind (``forget``).
+  of previews draws nothing new; a new revision leaves the older pictures of the design behind (``forget``). The
+  folder stays small: pictures not asked for in ``KEEP_DAYS`` go, and beyond ``KEEP_BYTES`` the longest unused first
+  (``prune``, every hour and after each new picture).
+- **A queue of its own:** every job holds the thread that asked for it until it is done; at most ``QUEUE`` jobs wait
+  or run at once, a further one is refused at once (503, "try again in a moment"), so waiting exports never take all
+  the threads that answer the other requests.
 """
 
 from __future__ import annotations
@@ -28,6 +33,7 @@ import logging
 import mimetypes
 import os
 import re
+import secrets
 import threading
 import time
 from collections.abc import Awaitable, Callable
@@ -50,6 +56,12 @@ JOB_SECONDS = 180
 PAGE_JOBS = 200
 #: The kinds of files a program may ask for.
 KINDS = ("png", "jpg", "pdf")
+#: The most jobs that wait or run at once.
+QUEUE = 8
+#: Kept pictures nobody asked for in this many days go.
+KEEP_DAYS = 30
+#: The most the kept pictures may take together; beyond it the longest unused go first.
+KEEP_BYTES = 256 * 1024 * 1024
 
 _FONT_FILE = re.compile(r"^/api/fonts/file/(\d+)$")
 _UPLOADED = re.compile(r"^/api/fonts/uploaded/([A-Za-z0-9_-]{1,64})/(\d+)$")
@@ -192,9 +204,11 @@ class _Browser:
                 page = await self._page()
                 self.jobs += 1
                 return await call(page)
-            except Exception:
-                # A broken page or browser starts anew with the next job.
-                await self._stop()
+            except BaseException:
+                # A broken page or browser starts anew with the next job. So does one whose job ran out of time (it is
+                # cancelled, which is no ``Exception``): its page may still be drawing, and every later job would wait
+                # behind that drawing until it ran out of time as well.
+                await asyncio.shield(self._stop())
                 raise
             finally:
                 self.last = time.monotonic()
@@ -202,6 +216,7 @@ class _Browser:
 
 _browser: _Browser | None = None
 _start = threading.Lock()
+_queue = threading.BoundedSemaphore(QUEUE)
 
 
 def _the_browser() -> _Browser:
@@ -215,14 +230,20 @@ def _the_browser() -> _Browser:
 def _job(call: Callable[[Any], Awaitable[Any]]) -> Any:
     if not available():
         raise RenderError("the page render.html is not built")
-    browser = _the_browser()
-    future = asyncio.run_coroutine_threadsafe(browser.run(call), browser.loop)
+    if not _queue.acquire(blocking=False):
+        logger.warning("Drawing a design refused: %s jobs wait already", QUEUE)
+        raise RenderError("too many jobs wait")
     try:
-        return future.result(JOB_SECONDS)
-    except Exception as exc:
-        future.cancel()
-        logger.warning("Drawing a design failed kind=%s", type(exc).__name__)
-        raise RenderError(str(exc)[:300]) from exc
+        browser = _the_browser()
+        future = asyncio.run_coroutine_threadsafe(browser.run(call), browser.loop)
+        try:
+            return future.result(JOB_SECONDS)
+        except Exception as exc:
+            future.cancel()
+            logger.warning("Drawing a design failed kind=%s", type(exc).__name__)
+            raise RenderError(str(exc)[:300]) from exc
+    finally:
+        _queue.release()
 
 
 def stop() -> None:
@@ -302,15 +323,78 @@ def kept_picture(design_id: str, revision: int, doc: dict[str, Any], width: int)
     folder = _folder()
     mark = hashlib.sha256(f"{revision}:{width}".encode()).hexdigest()[:16]
     path = folder / f"{design_id}-{revision}-{mark}.jpg"
-    if path.is_file():
-        return path.read_bytes()
+    kept = _read_kept(path)
+    if kept is not None:
+        return kept
     data = picture(doc, width)
     folder.mkdir(parents=True, exist_ok=True)
     forget(design_id, keep=revision)
-    temporary = path.with_suffix(".part")
+    # A name of its own per writer: two requests for the same picture never write into one half-written file.
+    temporary = path.with_name(f"{path.name}.{secrets.token_hex(6)}.part")
     temporary.write_bytes(data)
     temporary.replace(path)
+    prune()
     return data
+
+
+def _read_kept(path: Path) -> bytes | None:
+    """A kept picture, marked as used now (the oldest unused go first); None when there is none."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    try:
+        os.utime(path)
+    except OSError:
+        pass
+    return data
+
+
+def prune(now: float | None = None) -> int:
+    """Kept pictures go: those not asked for in ``KEEP_DAYS``, then the longest unused beyond ``KEEP_BYTES``, and
+    files a writer left half done. Answers how many went."""
+    folder = _folder()
+    if not folder.is_dir():
+        return 0
+    now = time.time() if now is None else now
+    gone = 0
+    kept: list[tuple[float, int, Path]] = []
+    for found in folder.iterdir():
+        try:
+            stat = found.stat()
+        except OSError:
+            continue
+        if found.suffix == ".part":
+            if now - stat.st_mtime > 3600:
+                found.unlink(missing_ok=True)
+                gone += 1
+        elif found.suffix == ".jpg":
+            if now - stat.st_mtime > KEEP_DAYS * 86400:
+                found.unlink(missing_ok=True)
+                gone += 1
+            else:
+                kept.append((stat.st_mtime, stat.st_size, found))
+    total = sum(size for _used, size, _path in kept)
+    for _used, size, found in sorted(kept):
+        if total <= KEEP_BYTES:
+            break
+        found.unlink(missing_ok=True)
+        total -= size
+        gone += 1
+    return gone
+
+
+_installed = False
+
+
+def install() -> None:
+    global _installed
+    if _installed:
+        return
+    _installed = True
+    from . import cleanup
+
+    cleanup.register("renders", prune, every=3600)
 
 
 def forget(design_id: str, keep: int | None = None) -> None:
