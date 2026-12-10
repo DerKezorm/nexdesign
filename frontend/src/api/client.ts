@@ -65,6 +65,9 @@ type Options = {
   headers?: Record<string, string>
   /** The browser's HTTP cache for this request (`fetch`'s `cache`); left out, the browser decides. */
   cache?: RequestCache
+  /** Milliseconds until the request is given up (answer included); it then fails like a lost connection
+   * (`ApiError` with status 0, code `network`). Left out, it waits as long as the browser does. */
+  timeout?: number
 }
 
 const BUSY_TRIES = 3
@@ -95,12 +98,26 @@ async function once<T>(path: string, options: Options): Promise<T> {
     headers['Content-Type'] = 'application/json'
     body = JSON.stringify(options.body)
   }
-  const response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}) })
-  if (response.status === 204) return undefined as T
-  if (options.blob && response.ok) return (await response.blob()) as T
-  const data = await response.json().catch(() => null)
+  const control = options.timeout ? new AbortController() : null
+  const timer = control ? window.setTimeout(() => control.abort(), options.timeout) : undefined
+  let response: Response
+  let data: unknown
+  try {
+    response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}), ...(control ? { signal: control.signal } : {}) })
+    if (response.status === 204) return undefined as T
+    if (options.blob && response.ok) return (await response.blob()) as T
+    data = await response.json().catch((error: unknown) => {
+      if (control?.signal.aborted) throw error
+      return null
+    })
+  } catch (error) {
+    if (control?.signal.aborted) throw new ApiError(0, 'network', { timeout: true })
+    throw error
+  } finally {
+    window.clearTimeout(timer)
+  }
   if (!response.ok) {
-    const detail = data?.detail
+    const detail = (data as { detail?: Record<string, unknown> } | null)?.detail
     if (detail && typeof detail === 'object' && typeof detail.code === 'string') {
       const { code, message: _message, ...values } = detail
       if (response.status === 401 && (code === 'sign_in_required' || code === 'account_blocked')) window.dispatchEvent(new CustomEvent(SIGNED_OUT_EVENT, { detail: { code } }))
@@ -111,7 +128,13 @@ async function once<T>(path: string, options: Options): Promise<T> {
   return data as T
 }
 
-/** An upload with progress (fetch cannot report it): resolves with the server's answer. */
+/** How long an upload may stand still while it sends (no byte goes out) before it is given up. */
+export const UPLOAD_STALL_MS = 60_000
+/** How long the server may take to answer once every byte is there (reading a large photo takes a while). */
+export const UPLOAD_ANSWER_MS = 180_000
+
+/** An upload with progress (fetch cannot report it): resolves with the server's answer. A long upload is never cut
+ * off for being long, only one that stands still; it then fails like a lost connection. */
 export function upload<T>(path: string, query: Record<string, string | number>, file: Blob, onProgress?: (part: number) => void, headers: Record<string, string> = {}): Promise<T> {
   const url = new URL(path, window.location.origin)
   for (const [key, value] of Object.entries(query)) url.searchParams.set(key, String(value))
@@ -121,8 +144,25 @@ export function upload<T>(path: string, query: Record<string, string | number>, 
     request.setRequestHeader('X-Nexdesign-Client', tabId())
     request.setRequestHeader('Accept', 'application/json')
     for (const [key, value] of Object.entries(headers)) request.setRequestHeader(key, value)
+    let timer: number | undefined
+    let stalled = false
+    const watch = (ms: number) => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        stalled = true
+        request.abort()
+      }, ms)
+    }
     request.upload.onprogress = (event) => {
+      watch(UPLOAD_STALL_MS)
       if (event.lengthComputable && onProgress) onProgress(event.loaded / event.total)
+    }
+    // Everything is sent: now the answer may take its time.
+    request.upload.onload = () => watch(UPLOAD_ANSWER_MS)
+    request.onloadend = () => window.clearTimeout(timer)
+    request.onabort = () => {
+      window.clearTimeout(timer)
+      reject(new ApiError(0, 'network', stalled ? { timeout: true } : {}))
     }
     request.onload = () => {
       let data: unknown = null
@@ -136,6 +176,7 @@ export function upload<T>(path: string, query: Record<string, string | number>, 
       reject(new ApiError(request.status, typeof detail?.code === 'string' ? detail.code : 'internal_error', (detail as Record<string, unknown>) ?? {}))
     }
     request.onerror = () => reject(new ApiError(0, 'network'))
+    watch(UPLOAD_STALL_MS)
     request.send(file)
   })
 }
