@@ -1206,7 +1206,10 @@
     "copyLink": "Copy guest link",
     "copied": "Guest link copied.",
     "offline": "No connection. What has loaded stays readable.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "templatesTitle": "Templates need a tablet or larger",
+    "templatesText": "You can browse and use the templates on a tablet or computer. On a phone you look at your designs.",
+    "toDesigns": "To my designs"
   },
   "pwa": {
     "update": "There is a new version of nexdesign.",

@@ -1206,7 +1206,10 @@
     "copyLink": "Link für Gäste kopieren",
     "copied": "Link für Gäste kopiert.",
     "offline": "Keine Verbindung. Schon Geladenes bleibt lesbar.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "templatesTitle": "Vorlagen gibt es ab Tablet-Größe",
+    "templatesText": "Die Vorlagen kannst du auf dem Tablet oder Rechner durchsehen und verwenden. Am Handy siehst du deine Designs an.",
+    "toDesigns": "Zu meinen Designs"
   },
   "pwa": {
     "update": "Es gibt eine neue Version von nexdesign.",

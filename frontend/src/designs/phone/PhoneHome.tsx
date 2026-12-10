@@ -416,9 +416,27 @@ export function PhoneShared({ folderId }: { folderId?: string }) {
   )
 }
 
-/** Pages a phone does not have: templates, own pictures, brand sets, the trash lead to the overview. */
-export function NotOnPhone({ children: page }: { children: ReactNode }) {
+/**
+ * Pages a phone does not have: own pictures, brand sets, the trash lead to the overview. The templates, which a link
+ * from elsewhere may well open on a phone, say instead that they need a tablet, with the way back.
+ */
+export function NotOnPhone({ children: page, saying }: { children: ReactNode; saying?: 'templates' }) {
   const phone = usePhone()
+  if (phone && saying) return <PhoneNotHere what={saying} />
   if (phone) return <Navigate to="/" replace />
   return <>{page}</>
+}
+
+function PhoneNotHere({ what }: { what: 'templates' }) {
+  const { t } = useTranslation()
+  useTitle(t('gallery.title'))
+  return (
+    <div className="flex flex-col items-center gap-3 px-6 pt-16 text-center" role="status" data-testid={`phone-no-${what}`}>
+      <h2 className="m-0 text-lg font-semibold text-mist-100">{t('phone.templatesTitle')}</h2>
+      <p className="m-0 max-w-xs text-sm text-mist-400">{t('phone.templatesText')}</p>
+      <Link to="/" className="nn-btn nn-btn-ghost min-h-11" data-testid="phone-to-designs">
+        {t('phone.toDesigns')}
+      </Link>
+    </div>
+  )
 }
