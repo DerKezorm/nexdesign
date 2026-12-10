@@ -311,7 +311,7 @@ export function Canvas({
     'data-testid': 'canvas',
   }
   if (!measured || !view) {
-    return <div ref={box} className="absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus" {...surfaceProps} />
+    return <div ref={box} className="absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus" {...surfaceProps} />
   }
   const scale = view.scale
 
@@ -697,7 +697,7 @@ export function Canvas({
   return (
     <div
       ref={box}
-      className="absolute inset-0 touch-none outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+      className="absolute inset-0 touch-none outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       {...surfaceProps}
       onPointerDownCapture={() => {
         if (document.activeElement !== box.current && !box.current?.contains(document.activeElement)) box.current?.focus({ preventScroll: true })
@@ -841,6 +841,8 @@ export function Canvas({
                 rotation={element.rotation || 0}
                 stroke={RIM}
                 strokeWidth={3.5 / scale}
+                // Locked: dashed like the lime line on it, the gaps stay open ("gestrichelt = gesperrt").
+                dash={element.locked ? [4 / scale, 3 / scale] : undefined}
               />
             ))}
             {outlined.map((element) => (
