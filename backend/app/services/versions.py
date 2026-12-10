@@ -20,7 +20,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from ..errors import error
@@ -270,32 +270,53 @@ def copy(db: Session, me: AccountRow, design_id: str, version_id: str, name: str
     return designs._copy(db, row, name=name, doc=doc, group=row.format_group, request_id=request_id, owner=me.id)
 
 
+#: How many versions one short write transaction deletes while thinning.
+THIN_BATCH = 50
+
+
+def _thinned(rows: list[tuple[str, datetime]], now: datetime) -> list[str]:
+    """Of one design's versions (id, time; newest first) those that go."""
+    seen: set[tuple[str, Any]] = set()
+    going: list[str] = []
+    for version_id, created_at in rows:
+        moment = _aware(created_at)
+        age = now - moment
+        if age <= timedelta(days=7):
+            continue
+        if age <= timedelta(days=30):
+            key: tuple[str, Any] = ("day", moment.date())
+        elif age <= timedelta(days=365):
+            key = ("week", tuple(moment.isocalendar())[:2])
+        else:
+            going.append(version_id)
+            continue
+        if key in seen:
+            going.append(version_id)
+        else:
+            seen.add(key)
+    return going
+
+
 def thin(db: Session, now: datetime | None = None) -> int:
-    """7 days every version, up to 30 days the newest of a day, up to a year the newest of a week."""
+    """7 days every version, up to 30 days the newest of a day, up to a year the newest of a week.
+
+    What goes is decided from the ids and times alone (no document is read) and deleted in small steps, each its own
+    short transaction: saving in the workbench never waits long behind it."""
     now = now or datetime.now(UTC)
     gone = 0
-    for (design_id,) in db.execute(select(DesignVersion.design_id).distinct()).all():
-        seen: set[tuple[str, Any]] = set()
-        for version in db.scalars(select(DesignVersion).where(DesignVersion.design_id == design_id)
-                                  .order_by(DesignVersion.created_at.desc())):
-            moment = _aware(version.created_at)
-            age = now - moment
-            if age <= timedelta(days=7):
-                continue
-            if age <= timedelta(days=30):
-                key: tuple[str, Any] = ("day", moment.date())
-            elif age <= timedelta(days=365):
-                key = ("week", tuple(moment.isocalendar())[:2])
-            else:
-                db.delete(version)
-                gone += 1
-                continue
-            if key in seen:
-                db.delete(version)
-                gone += 1
-            else:
-                seen.add(key)
+    design_ids = list(db.scalars(select(DesignVersion.design_id).distinct()))
     db.commit()
+    for design_id in design_ids:
+        rows = [(row.id, row.created_at) for row in db.execute(
+            select(DesignVersion.id, DesignVersion.created_at).where(DesignVersion.design_id == design_id)
+            .order_by(DesignVersion.created_at.desc()))]
+        db.commit()
+        going = _thinned(rows, now)
+        for start in range(0, len(going), THIN_BATCH):
+            batch = going[start:start + THIN_BATCH]
+            db.execute(delete(DesignVersion).where(DesignVersion.id.in_(batch)))
+            db.commit()
+            gone += len(batch)
     return gone
 
 
