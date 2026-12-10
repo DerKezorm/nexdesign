@@ -7,14 +7,16 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import i18n from '../../../i18n'
 import { newId, type Element } from '../../model'
-import { reducedMotion } from '../../present/animation'
 import { onAssets } from '../../render/assets'
 import { drawSticker, STICKER_GROUPS, allStickers, stickerElement, type StickerDef } from '../../stickers'
 import { registerSection, type GalleryItem } from '../gallery'
+import { useMotionStopped } from '../../stillMotion'
 
 export function StickerPicture({ def, size = 56 }: { def: StickerDef; size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(false)
+  // "Animationen anhalten" (or the system's wish for less motion): the sticker stands still.
+  const still = useMotionStopped()
   const [stamp, setStamp] = useState(0)
   useEffect(() => onAssets(() => setStamp((n) => n + 1)), [])
   const word = def.word ? (i18n.language?.startsWith('de') ? def.word.de : def.word.en) : undefined
@@ -36,7 +38,7 @@ export function StickerPicture({ def, size = 56 }: { def: StickerDef; size?: num
       ctx.translate((size - width) / 2, (size - height) / 2)
       drawSticker(ctx, element, time, false)
     }
-    if (!playing || reducedMotion()) {
+    if (!playing || still) {
       draw()
       return
     }
@@ -48,7 +50,7 @@ export function StickerPicture({ def, size = 56 }: { def: StickerDef; size?: num
     }
     tick()
     return () => cancelAnimationFrame(frame)
-  }, [def, size, playing, stamp, word])
+  }, [def, size, playing, stamp, word, still])
   return (
     <canvas
       ref={ref}

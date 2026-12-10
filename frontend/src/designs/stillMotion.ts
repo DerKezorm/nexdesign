@@ -37,9 +37,14 @@ function subscribe(listener: () => void): () => void {
   // Another tab of this browser chose: this one follows.
   const other = (event: StorageEvent) => event.key === KEY && listener()
   window.addEventListener('storage', other)
+  // Nothing chosen here: a change of the system's wish counts at once.
+  const system = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
+  const changed = () => stored() === null && listener()
+  system?.addEventListener?.('change', changed)
   return () => {
     listeners.delete(listener)
     window.removeEventListener('storage', other)
+    system?.removeEventListener?.('change', changed)
   }
 }
 

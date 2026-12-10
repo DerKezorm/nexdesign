@@ -10,7 +10,7 @@
  */
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 
-import { motionStopped } from './stillMotion'
+import { motionStopped, useMotionStopped } from './stillMotion'
 
 /** How long a tile stands still between two rounds, in ms. */
 export const TILE_PAUSE = 900
@@ -166,10 +166,12 @@ export function useTilePlay(moving: boolean): TilePlay {
   const now = useSyncExternalStore(subscribe, playingTile, () => null)
   const [element, setElement] = useState<HTMLElement | null>(null)
   const press = useRef(0)
+  // "Animationen anhalten" or the system's wish for less motion, also when it changes while the tile is shown.
+  const still = useMotionStopped()
 
   // Off the screen: stop. On a touch screen: take part in the choice of the tile nearest the middle.
   useEffect(() => {
-    if (!moving || !element || motionStopped()) return
+    if (!moving || !element || still) return
     const off = !canHover() ? watch(key, element) : () => stopTile(key)
     let seen: IntersectionObserver | null = null
     if (typeof IntersectionObserver !== 'undefined') {
@@ -182,7 +184,7 @@ export function useTilePlay(moving: boolean): TilePlay {
       seen?.disconnect()
       off()
     }
-  }, [moving, element, key])
+  }, [moving, element, key, still])
 
   useEffect(() => () => window.clearTimeout(press.current), [])
 
@@ -210,5 +212,5 @@ export function useTilePlay(moving: boolean): TilePlay {
       if (canHover()) stopTile(key)
     },
   }
-  return { ref: setElement, playing: moving && now === key, handlers }
+  return { ref: setElement, playing: moving && !still && now === key, handlers }
 }

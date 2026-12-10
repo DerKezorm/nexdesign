@@ -51,12 +51,15 @@ import { onAssets } from '../render/assets'
 import { CHIP, Group, NumberField, Segment } from './controls'
 import { kindKey } from './ops'
 import { TimeBar } from './TimeBar'
+import { useMotionStopped } from '../stillMotion'
 
 function Preview({ page, size, playing, onDone }: { page: Page; size: { width: number; height: number }; playing: number; onDone: () => void }) {
   const picture = useRef<HTMLCanvasElement>(null)
   const line = useMemo(() => timeline(page), [page])
   const [stamp, setStamp] = useState(0)
   useEffect(() => onAssets(() => setStamp((n) => n + 1)), [])
+  // "Animationen anhalten" (or the system's wish for less motion): the preview shows the elements in place.
+  const still = useMotionStopped()
   const width = 258
   const height = Math.max(1, Math.round((width * size.height) / size.width))
   useLayoutEffect(() => {
@@ -72,7 +75,7 @@ function Preview({ page, size, playing, onDone }: { page: Page; size: { width: n
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, out.width, out.height)
       ctx.scale(out.width / size.width, out.height / size.height)
-      drawAnimated(ctx, page, size, { quality: 'display', editing: false, ...(time !== undefined && !reducedMotion() ? { time } : {}) }, look, shown)
+      drawAnimated(ctx, page, size, { quality: 'display', editing: false, ...(time !== undefined && !still ? { time } : {}) }, look, shown)
     }
     if (!playing) {
       draw(() => SHOWN)
@@ -93,7 +96,7 @@ function Preview({ page, size, playing, onDone }: { page: Page; size: { width: n
     }
     tick()
     return () => cancelAnimationFrame(frame)
-  }, [page, line, size, playing, width, height, onDone, stamp])
+  }, [page, line, size, playing, width, height, onDone, stamp, still])
   // As wide as the panel lets it be: the drawing keeps its pixels, the page only scales it (no sideways scrolling).
   return <canvas ref={picture} className="block h-auto w-full rounded-[6px] border border-ink-700" style={{ maxWidth: width, aspectRatio: `${width} / ${height}` }} role="img" data-testid="animate-preview" data-playing={playing ? 'yes' : 'no'} />
 }
