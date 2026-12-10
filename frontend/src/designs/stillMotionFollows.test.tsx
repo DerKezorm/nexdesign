@@ -7,8 +7,10 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { allStickers } from './stickers'
-import { stopMotion, useMotionStopped } from './stillMotion'
+import { motionStopped, stopMotion, useMotionStopped } from './stillMotion'
+import { playingTile, playTile, stopAllTiles } from './tilePlay'
 import { StickerPicture } from './workbench/gallery/moving'
+import { ViewOptions } from './workbench/RestPanels'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -46,6 +48,7 @@ afterEach(() => {
   act(() => root.unmount())
   box.remove()
   localStorage.clear()
+  stopAllTiles()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -82,5 +85,22 @@ describe('pausing animations', () => {
     drawn.times = []
     await act(async () => stopMotion(false))
     expect(drawn.times.some((time) => time !== undefined)).toBe(true)
+  })
+
+  it('is ticked in the view menu of the workbench: the tick keeps it for this browser and stops a playing tile', async () => {
+    await act(async () => root.render(<ViewOptions margins={false} bleed={false} canBleed={false} onMargins={() => undefined} onBleed={() => undefined} />))
+    playTile('a')
+    expect(playingTile()).toBe('a')
+    await act(async () => document.querySelector<HTMLElement>('[data-testid="view-options"]')!.click())
+    const tick = () => document.querySelector<HTMLInputElement>('[data-testid="view-still"]')!
+    expect(tick().checked).toBe(false)
+    await act(async () => tick().click())
+    expect(motionStopped()).toBe(true)
+    expect(localStorage.getItem('nexdesign.stillMotion')).toBe('1')
+    expect(playingTile()).toBeNull()
+    expect(tick().checked).toBe(true)
+    await act(async () => tick().click())
+    expect(localStorage.getItem('nexdesign.stillMotion')).toBe('0')
+    expect(tick().checked).toBe(false)
   })
 })

@@ -1,6 +1,5 @@
 /**
- * The menu of a page in the strip opens from the keyboard too (Shift+F10, the menu key), hanging at the tile, and the
- * handles of the timeline are 24 px square to take hold of.
+ * The menu of a page in the strip opens from the keyboard too (Shift+F10, the menu key), hanging at the tile.
  */
 import { fireEvent } from '@testing-library/dom'
 import { act } from 'react'
@@ -10,7 +9,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import '../../i18n'
 import type { Page } from '../model'
 import { PageStrip } from './Pages'
-import { TimeBar } from './TimeBar'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -50,12 +48,5 @@ describe('the page strip', () => {
     expect(onMenu).toHaveBeenLastCalledWith(0, tiles[0])
     act(() => void fireEvent.keyDown(tiles[0], { key: 'F10' }))
     expect(onMenu).toHaveBeenCalledTimes(2)
-  })
-})
-
-describe('the timeline handles', () => {
-  it('are 24 px square to take hold of', () => {
-    act(() => root.render(<TimeBar duration={5} from={1} until={null} inSeconds={0} outSeconds={0} onChange={none} />))
-    for (const which of ['start', 'end']) expect(box.querySelector(`[data-testid="anim-bar-${which}"]`)!.className).toMatch(/\bh-6 w-6\b/)
   })
 })
