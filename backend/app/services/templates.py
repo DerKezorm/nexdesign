@@ -158,22 +158,30 @@ def summary(db: Session, row: DesignTemplate, viewer: int, *, operator: bool | N
     }
 
 
-def _builtin_summary(item: builtin.Builtin, lang: str, chosen: list[str] | None) -> dict[str, Any]:
-    fmt = item.document["format"]
-    shown = builtin.meta(item, lang)
-    doc = builtin.document_in(item, lang)
-    found = {
+def _builtin_head(item: builtin.Builtin, lang: str) -> dict[str, Any]:
+    """What the gallery filters a built-in template by: its name and words, its format, whether it moves. Cheap: no
+    document is read."""
+    fmt = item.format
+    return {
         "id": item.id,
         "builtin": True,
-        **shown,
+        **builtin.meta(item, lang),
         "format_key": fmt.get("key", ""),
         "format_group": group_of(fmt),
         "width": fmt["width"],
         "height": fmt["height"],
         "unit": fmt["unit"],
+        "animated": item.animated,
+    }
+
+
+def _builtin_summary(item: builtin.Builtin, lang: str, chosen: list[str] | None,
+                     head: dict[str, Any] | None = None) -> dict[str, Any]:
+    doc = builtin.document_in(item, lang)
+    found = {
+        **(head or _builtin_head(item, lang)),
         "pages": len(doc["pages"]),
         "source": "",
-        "animated": item.animated,
         "preview": document.preview(doc),
         "owner_name": None,
         "own": False,
@@ -257,9 +265,10 @@ def gallery(
     own_total = int(db.scalar(select(func.count()).select_from(DesignTemplate).where(*where)) or 0)
     is_operator = _is_operator(db, viewer)
     chosen = picks(db) if builtin.SELECTION_PENDING and is_operator else None
-    shipped = [found for found in (_builtin_summary(item, lang, chosen) for item in builtin.all_builtin())
-               if _builtin_matches(found, query, group, occasion, animated_only)
-               and (not favorites_only or found["id"] in starred)]
+    # Filtered by what costs nothing; only the page shown reads its documents and makes its previews.
+    shipped = [(item, head) for item, head in ((item, _builtin_head(item, lang)) for item in builtin.all_builtin())
+               if _builtin_matches(head, query, group, occasion, animated_only)
+               and (not favorites_only or item.id in starred)]
     items: list[dict[str, Any]] = []
     offset = max(offset, 0)
     if offset < own_total:
@@ -267,7 +276,8 @@ def gallery(
                           .order_by(DesignTemplate.created_at.desc(), DesignTemplate.id).offset(offset).limit(limit))
         items = [summary(db, row, viewer, operator=is_operator) for row in rows]
     start = max(0, offset - own_total)
-    items += shipped[start:start + max(0, limit - len(items))]
+    items += [_builtin_summary(item, lang, chosen, head)
+              for item, head in shipped[start:start + max(0, limit - len(items))]]
     items = [{**item, "favorite": item["id"] in starred} for item in items]
     answer: dict[str, Any] = {"items": items, "total": own_total + len(shipped)}
     if chosen is not None:

@@ -10,13 +10,19 @@ each sentence in one run.
 
 Their images are served under ids made from the file and the image (32 hex, like the images of the accounts), so the
 gallery draws them without copying anything (they are in the file, no other service is asked).
+
+A thousand templates bring some 400 MB of photos: only where each image lies is kept, its bytes are read from the
+file when asked (the smaller versions the gallery shows are kept by ``images``). The documents are kept as their
+JSON text, read anew for each use.
 """
 
 from __future__ import annotations
 
-import copy
 import hashlib
 import io
+import json
+import zipfile
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -31,16 +37,47 @@ PREFIX = "b-"
 SELECTION_PENDING = False
 
 
+class _Images(Mapping[str, tuple[bytes, dict[str, Any]]]):
+    """The images of one template by their served id: (bytes, entry of info.json), the bytes read from the file."""
+
+    def __init__(self, path: Path, where: dict[str, tuple[str, dict[str, Any]]]) -> None:
+        self.path = path
+        #: served id -> (id in the file, entry of info.json)
+        self.where = where
+
+    def __getitem__(self, image_id: str) -> tuple[bytes, dict[str, Any]]:
+        local, entry = self.where[image_id]
+        with zipfile.ZipFile(self.path) as archive:
+            return archive.read(f"images/{local}"), entry
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.where)
+
+    def __len__(self) -> int:
+        return len(self.where)
+
+    def __contains__(self, image_id: object) -> bool:
+        return image_id in self.where
+
+
 @dataclass
 class Builtin:
     id: str
     order: int
     info: dict[str, Any]
-    document: dict[str, Any]
-    #: served id -> (bytes, entry of info.json)
-    images: dict[str, tuple[bytes, dict[str, Any]]] = field(default_factory=dict)
+    #: The document as JSON text; ``document`` reads it.
+    text: str
+    #: Its format, read once: the gallery filters by it.
+    format: dict[str, Any]
+    #: served id -> (bytes, entry of info.json), read from the file when asked
+    images: Mapping[str, tuple[bytes, dict[str, Any]]] = field(default_factory=dict)
     #: Whether it moves (``services.motion.moves``): the filter "Bewegt" and the play mark of the tile.
     animated: bool = False
+
+    @property
+    def document(self) -> dict[str, Any]:
+        """The document, a fresh copy each time."""
+        return json.loads(self.text)
 
 
 def _image_id(stem: str, local: str, data: bytes) -> str:
@@ -69,12 +106,14 @@ def _all() -> tuple[Builtin, ...]:
         if opened.info.get("kind") != "template":
             continue
         names = {local: _image_id(stem, local, data) for local, (data, _entry) in opened.images.items()}
+        doc = _rename(opened.document, names)
         found.append(Builtin(
             id=PREFIX + stem,
             order=order,
             info=opened.info,
-            document=_rename(opened.document, names),
-            images={names[local]: item for local, item in opened.images.items()},
+            text=json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
+            format=dict(doc["format"]),
+            images=_Images(path, {names[local]: (local, entry) for local, (_data, entry) in opened.images.items()}),
             animated=motion.moves(opened.document),
         ))
     return tuple(found)
@@ -89,8 +128,8 @@ def by_id(template_id: str) -> Builtin | None:
 
 
 @cache
-def _images() -> dict[str, tuple[bytes, dict[str, Any]]]:
-    return {image_id: item for template in _all() for image_id, item in template.images.items()}
+def _images() -> dict[str, Builtin]:
+    return {image_id: template for template in _all() for image_id in template.images}
 
 
 def image_ids() -> list[str]:
@@ -100,7 +139,8 @@ def image_ids() -> list[str]:
 
 def image(image_id: str) -> tuple[bytes, dict[str, Any]] | None:
     """The bytes and entry of an image of a built-in template, or None."""
-    return _images().get(image_id)
+    template = _images().get(image_id)
+    return None if template is None else template.images[image_id]
 
 
 def _language(info: dict[str, Any], lang: str) -> dict[str, Any]:
@@ -136,7 +176,7 @@ def document_in(item: Builtin, lang: str) -> dict[str, Any]:
     texts = _language(item.info, lang).get("texts")
     if isinstance(texts, dict) and texts:
         return _translate(item.document, {str(key): str(value) for key, value in texts.items()})
-    return copy.deepcopy(item.document)
+    return item.document
 
 
 def reset() -> None:
