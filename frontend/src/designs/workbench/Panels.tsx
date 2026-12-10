@@ -52,7 +52,7 @@ const TOOL_ICONS: Record<Tool, LucideIcon> = {
 export function Toolbar({ tool, open, onTool, disabled = false }: { tool: Tool; open: boolean; onTool: (tool: Tool) => void; disabled?: boolean }) {
   const { t } = useTranslation()
   return (
-    <nav className="flex w-20 shrink-0 flex-col items-center gap-1 overflow-y-auto border-r border-ink-700 bg-ink-900 p-2" data-testid="toolbar">
+    <nav className="flex w-20 shrink-0 flex-col items-center gap-1 overflow-x-hidden overflow-y-auto border-r border-ink-700 bg-ink-900 p-2" data-testid="toolbar">
       {TOOLS.map((one) => {
         const Icon = TOOL_ICONS[one]
         const active = tool === one && open
@@ -64,7 +64,7 @@ export function Toolbar({ tool, open, onTool, disabled = false }: { tool: Tool; 
             disabled={disabled}
             onClick={() => onTool(one)}
             className={
-              'flex min-h-14 w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-[10px] px-1 py-1.5 text-[11px] leading-tight break-words hyphens-auto disabled:opacity-40 ' +
+              'flex min-h-14 w-full shrink-0 flex-col items-center justify-center gap-1 rounded-[10px] px-1 py-1.5 text-[11px] leading-tight break-words hyphens-auto disabled:opacity-40 ' +
               (active ? 'nn-chosen font-semibold' : 'text-mist-300 not-disabled:hover:bg-ink-800 not-disabled:hover:text-mist-100')
             }
             data-testid={`tool-${one}`}
