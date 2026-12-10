@@ -15,7 +15,8 @@ import { Circle, Group, Layer, Line, Rect, Shape, Stage, Transformer } from 'rea
 import type { Unit } from '../api'
 import { boundsOf, GRID_STEP, PX_PER, shown, snap, snapResize, toUnit, unionOf, type Box, type Element, type Page } from '../model'
 import { drawLocal, shadowOf, type DrawOptions } from '../render/draw'
-import { hasSticker, reducedMotion } from '../present/animation'
+import { hasSticker } from '../present/animation'
+import { useMotionStopped } from '../stillMotion'
 import { onAssets } from '../render/assets'
 import { backgroundOf } from '../render/draw'
 import { canvasPaint } from '../render/paint'
@@ -237,10 +238,12 @@ export function Canvas({
     }
   }, [])
 
-  // Moving stickers loop on the surface (about 30 frames a second), never where less motion is wished.
+  // Moving stickers loop on the surface (about 30 frames a second), never where less motion is wished or while
+  // "Animationen anhalten" is ticked.
   const stickersHere = hasSticker(page.elements)
+  const still = useMotionStopped()
   useEffect(() => {
-    if (!stickersHere || reducedMotion()) {
+    if (!stickersHere || still) {
       stickerClock.now = undefined
       return
     }
@@ -261,7 +264,7 @@ export function Canvas({
       stickerClock.now = undefined
       surface?.batchDraw()
     }
-  }, [stickersHere])
+  }, [stickersHere, still])
 
   useLayoutEffect(() => {
     const element = box.current

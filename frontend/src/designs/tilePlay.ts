@@ -10,7 +10,7 @@
  */
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 
-import { reducedMotion } from './present/animation'
+import { motionStopped } from './stillMotion'
 
 /** How long a tile stands still between two rounds, in ms. */
 export const TILE_PAUSE = 900
@@ -32,8 +32,15 @@ export function playingTile(): string | null {
 
 /** Tile ``key`` plays (and any other stops); nothing plays where the system asks for less motion. */
 export function playTile(key: string): void {
-  if (reducedMotion() || playing === key) return
+  if (motionStopped() || playing === key) return
   playing = key
+  emit()
+}
+
+/** Whatever tile plays stops ("Animationen anhalten"). */
+export function stopAllTiles(): void {
+  if (playing === null) return
+  playing = null
   emit()
 }
 
@@ -162,7 +169,7 @@ export function useTilePlay(moving: boolean): TilePlay {
 
   // Off the screen: stop. On a touch screen: take part in the choice of the tile nearest the middle.
   useEffect(() => {
-    if (!moving || !element || reducedMotion()) return
+    if (!moving || !element || motionStopped()) return
     const off = !canHover() ? watch(key, element) : () => stopTile(key)
     let seen: IntersectionObserver | null = null
     if (typeof IntersectionObserver !== 'undefined') {

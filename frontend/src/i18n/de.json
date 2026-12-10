@@ -1862,7 +1862,9 @@
       "margins": "Ränder anzeigen",
       "marginsHint": "Sicherer Abstand zum Rand: Wichtiges bleibt innerhalb.",
       "bleed": "Beschnitt anzeigen",
-      "bleedHint": "3 mm rund um die Seite, die beim Drucken abgeschnitten werden."
+      "bleedHint": "3 mm rund um die Seite, die beim Drucken abgeschnitten werden.",
+      "still": "Animationen anhalten",
+      "stillHint": "Bewegte Sticker und abspielende Vorschauen stehen still. Gilt in diesem Browser."
     },
     "keys": {
       "title": "Tastenkürzel",

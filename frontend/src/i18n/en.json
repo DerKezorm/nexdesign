@@ -1862,7 +1862,9 @@
       "margins": "Show margins",
       "marginsHint": "A safe distance from the edge: keep what matters inside.",
       "bleed": "Show bleed",
-      "bleedHint": "3 mm around the page that are cut off when printed."
+      "bleedHint": "3 mm around the page that are cut off when printed.",
+      "still": "Pause animations",
+      "stillHint": "Moving stickers and playing previews stand still. Applies in this browser."
     },
     "keys": {
       "title": "Keyboard shortcuts",

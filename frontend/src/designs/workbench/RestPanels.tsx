@@ -14,6 +14,8 @@ import { fromUnit, toUnit } from '../model'
 import { CHIP, Group, NumberField } from './controls'
 import { IconButton } from './Panels'
 import { keyLabel, SHORTCUTS, type KeyName } from './shortcuts'
+import { stopMotion, useMotionStopped } from '../stillMotion'
+import { stopAllTiles } from '../tilePlay'
 
 /** "Raster": the gap and corners of a whole grid while all its frames are chosen; "Ganzes Raster wählen" while only
  * some of them are. */
@@ -40,9 +42,10 @@ export function GridGroup({ grid, unit, onChooseAll, onChange }: { grid: { whole
 export function ViewOptions({ margins, bleed, canBleed, onMargins, onBleed }: { margins: boolean; bleed: boolean; canBleed: boolean; onMargins: (on: boolean) => void; onBleed: (on: boolean) => void }) {
   const { t } = useTranslation()
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  const still = useMotionStopped()
   return (
     <span className="rounded-[8px] border border-ink-700">
-      <IconButton icon={SquareDashed} label={t('rest.view.title')} pressed={margins || bleed} onClick={(event) => setAnchor(anchor ? null : event.currentTarget)} size="md" testId="view-options" />
+      <IconButton icon={SquareDashed} label={t('rest.view.title')} pressed={margins || bleed || still} onClick={(event) => setAnchor(anchor ? null : event.currentTarget)} size="md" testId="view-options" />
       {anchor && (
         <Menu anchor={anchor} onClose={() => setAnchor(null)} label={t('rest.view.title')} width={260} testId="view-menu">
           <label className="nn-menu-item cursor-pointer">
@@ -61,6 +64,20 @@ export function ViewOptions({ margins, bleed, canBleed, onMargins, onBleed }: { 
               </span>
             </label>
           )}
+          <label className="nn-menu-item cursor-pointer">
+            <Check
+              checked={still}
+              onChange={(on) => {
+                stopMotion(on)
+                if (on) stopAllTiles()
+              }}
+              data-testid="view-still"
+            />
+            <span className="flex flex-col">
+              <span>{t('rest.view.still')}</span>
+              <span className="text-[11.5px] text-mist-400">{t('rest.view.stillHint')}</span>
+            </span>
+          </label>
         </Menu>
       )}
     </span>
