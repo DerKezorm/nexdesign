@@ -37,10 +37,51 @@ export type Bench = {
   close(): void
 }
 
-export async function openBench({ document = benchDoc(), revision = 3, mode = 'edit', answer }: { document?: DesignDocument; revision?: number; mode?: LockState['mode']; answer?: Answer } = {}): Promise<Bench> {
+/** A 2D context that draws nothing and answers what Konva asks. */
+function silentContext(canvas: HTMLCanvasElement): RenderingContext {
+  const fake: object = new Proxy(
+    {},
+    {
+      get: (_target, name) => {
+        if (name === 'canvas') return canvas
+        if (name === 'measureText') return (text: string) => ({ width: text.length * 8, actualBoundingBoxAscent: 8, actualBoundingBoxDescent: 2, fontBoundingBoxAscent: 8, fontBoundingBoxDescent: 2 })
+        if (name === 'getImageData') return (_x: number, _y: number, width = 1, height = 1) => ({ data: new Uint8ClampedArray(Math.max(1, width * height) * 4), width, height })
+        if (name === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
+        if (name === 'isPointInPath' || name === 'isPointInStroke') return () => false
+        if (name === 'getLineDash') return () => []
+        return () => fake
+      },
+      set: () => true,
+    },
+  )
+  return fake as RenderingContext
+}
+
+/** ``measured``: the surface gets a size (jsdom measures nothing), so what lies over it (the text field) is drawn. */
+export async function openBench({ document = benchDoc(), revision = 3, mode = 'edit', answer, measured = false }: { document?: DesignDocument; revision?: number; mode?: LockState['mode']; answer?: Answer; measured?: boolean } = {}): Promise<Bench> {
   await i18n.changeLanguage('de')
   vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} })
-  vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
+  if (measured) {
+    // A canvas that draws nothing: the surface, measured, draws with Konva.
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+      return silentContext(this)
+    } as typeof HTMLCanvasElement.prototype.getContext)
+  }
+  vi.stubGlobal(
+    'ResizeObserver',
+    measured
+      ? class {
+          constructor(private readonly told: () => void) {}
+          observe(target: HTMLElement) {
+            Object.defineProperty(target, 'clientWidth', { configurable: true, value: 1200 })
+            Object.defineProperty(target, 'clientHeight', { configurable: true, value: 800 })
+            queueMicrotask(() => this.told())
+          }
+          unobserve() {}
+          disconnect() {}
+        }
+      : class { observe() {} unobserve() {} disconnect() {} },
+  )
   vi.stubGlobal('XMLHttpRequest', XhrOverFetch)
   const calls: Call[] = []
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {

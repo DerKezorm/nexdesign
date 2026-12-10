@@ -865,9 +865,10 @@ function Editor({
     } else replace(next)
   }
 
-  const endTyping = () => {
+  /** Ends typing; says what became of the field ('dropStep': a new field stayed empty and went with its step). */
+  const endTyping = (): ReturnType<typeof typingEnd>['kind'] | null => {
     const one = typingId
-    if (!one) return
+    if (!one) return null
     setTypingId(null)
     setMarked(null)
     setFontSide(false)
@@ -875,7 +876,7 @@ function Editor({
       // A cell may stay empty: the table keeps it.
       setTypingCell(null)
       typingStep.current = null
-      return
+      return null
     }
     const info = typingStep.current
     typingStep.current = null
@@ -890,6 +891,7 @@ function Editor({
       selectionRef.current = []
       setSelection([])
     } else if (end.kind === 'remove') commit(ops.withElements(docRef.current, end.page, (list) => ops.remove(list, [one])), { selection: [] })
+    return end.kind
   }
 
   const addText = (kind: ops.TextKind, text = '') => {
@@ -1477,6 +1479,22 @@ function Editor({
     setSelection(step.selection.filter((one) => step.doc.pages[target].elements.some((element) => element.id === one)))
     saver.change(step.doc)
   }
+
+  // "Rückgängig" and "Wiederholen" by button while typing: the typed text becomes its step first, then the workbench
+  // goes back (or forward) from there, once the history holds that step. A new field left empty went with its step:
+  // that was the going back already.
+  const travelAfterTyping = useRef<boolean | null>(null)
+  const travelButton = (back: boolean) => {
+    if (!typingId) return travel(back)
+    if (endTyping() === 'dropStep' && back) return
+    travelAfterTyping.current = back
+  }
+  useEffect(() => {
+    if (travelAfterTyping.current === null || typingId) return
+    const back = travelAfterTyping.current
+    travelAfterTyping.current = null
+    travel(back)
+  })
 
   // ---- What the buttons and keys do ---------------------------------------------------------------------------------
 
@@ -2519,8 +2537,8 @@ function Editor({
           {stateText}
         </span>
         <div className="ml-1.5 flex shrink-0 items-center gap-0.5">
-          <IconButton icon={Undo2} label={t('workbench.undo')} disabled={readOnly || previewing || !history.past.length} onClick={() => travel(true)} size="md" testId="undo" />
-          <IconButton icon={Redo2} label={t('workbench.redo')} disabled={readOnly || previewing || !history.future.length} onClick={() => travel(false)} size="md" testId="redo" />
+          <IconButton icon={Undo2} label={t('workbench.undo')} disabled={readOnly || previewing || !history.past.length} onClick={() => travelButton(true)} size="md" testId="undo" />
+          <IconButton icon={Redo2} label={t('workbench.redo')} disabled={readOnly || previewing || !history.future.length} onClick={() => travelButton(false)} size="md" testId="redo" />
           <IconButton icon={History} label={t('workbench.versions')} pressed={versionsOpen} onClick={toggleVersions} size="md" testId="versions" />
           <IconButton icon={Search} label={findLabel} pressed={findOpen} onClick={() => (findOpen ? setFindOpen(false) : openFind())} size="md" testId="find" />
           <IconButton icon={MessageSquare} label={t('comments.button')} pressed={commentsOpen} onClick={() => (commentsOpen ? setCommentsOpen(false) : openComments())} size="md" testId="comments" />
