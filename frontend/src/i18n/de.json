@@ -991,7 +991,7 @@
       "download": "Herunterladen …",
       "done": "{{name}} ist fertig. Du kannst jetzt bearbeiten.",
       "trashed": "{{name}} hat dieses Design in den Papierkorb gelegt.",
-      "conflict": "Inzwischen hat {{name}} das Design geändert. Deine Änderungen liegen als Kopie in Meine Designs."
+      "conflict": "Inzwischen hat {{name}} das Design geändert. Deine Änderungen liegen als Kopie in „Meine Designs“."
     },
     "export": {
       "title": "Herunterladen",
@@ -1086,7 +1086,7 @@
       "takeGo": "Übernehmen",
       "copyGo": "Als Kopie sichern",
       "discard": "Verwerfen",
-      "copied": "Die Änderungen liegen jetzt als Kopie in Meine Designs."
+      "copied": "Die Änderungen liegen jetzt als Kopie in „Meine Designs“."
     },
     "leave": {
       "title": "Noch nicht alles gespeichert",
@@ -2353,6 +2353,6 @@
     "workbenchTitle": "Die Werkbank ließ sich nicht weiter anzeigen",
     "workbenchText": "Lade neu, um weiterzuarbeiten; was noch nicht gespeichert war, wird dir dann angeboten. Oder sichere den zuletzt gezeigten Stand als Kopie.",
     "copy": "Stand als Kopie sichern",
-    "copied": "Der Stand liegt jetzt als „{{name}}“ in Meine Designs."
+    "copied": "Der Stand liegt jetzt als „{{name}}“ in „Meine Designs“."
   }
 }
