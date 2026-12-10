@@ -44,11 +44,11 @@ function PairTile({ heading, body, label, onPick, testId }: { heading: string; b
       aria-label={label}
       title={label}
       onClick={onPick}
-      className="flex min-w-0 flex-col items-start gap-0.5 rounded-[9px] border border-ink-700 px-2.5 py-2 text-left hover:border-accent-500 hover:bg-ink-800"
+      className="flex min-w-0 flex-col items-stretch justify-start gap-0.5 rounded-[9px] border border-ink-700 px-2 py-2 text-left hover:border-accent-500 hover:bg-ink-800"
       data-testid={testId}
     >
-      <FontLabel family={heading} name={fontName(heading)} className="text-[17px] leading-tight text-mist-100" />
-      <FontLabel family={body} name={fontName(body)} className="text-[12px] text-mist-400" />
+      <FontLabel family={heading} name={fontName(heading)} className="text-[16px] leading-tight text-mist-100" wrap />
+      <FontLabel family={body} name={fontName(body)} className="text-[12px] text-mist-400" wrap />
     </button>
   )
 }

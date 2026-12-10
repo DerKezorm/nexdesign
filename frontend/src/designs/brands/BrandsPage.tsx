@@ -151,7 +151,7 @@ function RemoveButton({ name, onClick, testId }: { name: string; onClick: () => 
 }
 
 /** A font's name in itself, grey until its face is there. */
-export function FontLabel({ family, name, className = 'text-[18px] text-mist-100' }: { family: string; name: string; className?: string }) {
+export function FontLabel({ family, name, className = 'text-[18px] text-mist-100', wrap = false }: { family: string; name: string; className?: string; wrap?: boolean }) {
   const [ready, setReady] = useState<boolean | null>(null)
   useEffect(() => {
     let alive = true
@@ -161,7 +161,8 @@ export function FontLabel({ family, name, className = 'text-[18px] text-mist-100
     }
   }, [family])
   return (
-    <span className={'block min-w-0 truncate ' + className} style={ready ? { fontFamily: previewFamily(family) } : undefined} title={name}>
+    // `wrap` for narrow tiles: a long name goes on over a second line instead of being cut.
+    <span className={(wrap ? 'block max-w-full min-w-0 break-words hyphens-auto ' : 'block min-w-0 truncate ') + className} style={ready ? { fontFamily: previewFamily(family) } : undefined} title={name}>
       {name}
     </span>
   )
