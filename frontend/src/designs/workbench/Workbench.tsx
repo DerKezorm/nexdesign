@@ -197,6 +197,9 @@ function PhoneLoader({ id }: { id: string }) {
   )
 }
 
+/** How often "Im Design ändern" asks again when the design changed while the server adapted it. */
+const ADAPT_TRIES = 3
+
 const mounted = new Map<string, number>()
 
 /** One id per open workbench: the server knows by it which window edits. */
@@ -1592,8 +1595,15 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
 
   /** "Im Design ändern": this design adapted to the new format, one step that "Rückgängig" takes back. */
   const inDesign = async (choice: FormatChoice) => {
-    const got = await designsApi.adapt(id, { ...choice, document: doc })
-    commit(got.document, { selection: [] })
+    // What landed while the server adapted (an upload, a cut-out) must not be lost: then it adapts once more.
+    for (let attempt = 0; attempt < ADAPT_TRIES; attempt++) {
+      const sent = docRef.current
+      const got = await designsApi.adapt(id, { ...choice, document: sent })
+      if (docRef.current !== sent) continue
+      commitLate(got.document, { selection: [] })
+      return
+    }
+    showToast(t('workbench.format.changedMeanwhile'))
   }
 
   const reformat = async () => {

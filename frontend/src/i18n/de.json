@@ -1040,6 +1040,9 @@
       "text_other": "{{count}} Änderungen warten noch auf den Server. Gehst du jetzt, bleiben sie in diesem Browser und werden dir beim nächsten Öffnen des Designs angeboten.",
       "stay": "Bleiben",
       "go": "Trotzdem gehen"
+    },
+    "format": {
+      "changedMeanwhile": "Das Design hat sich währenddessen geändert. Ändere das Format bitte noch einmal."
     }
   },
   "gallery": {

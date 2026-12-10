@@ -1040,6 +1040,9 @@
       "text_other": "{{count}} changes are still waiting for the server. If you leave now, they stay in this browser and are offered the next time you open the design.",
       "stay": "Stay",
       "go": "Leave anyway"
+    },
+    "format": {
+      "changedMeanwhile": "The design changed in the meantime. Please change the format again."
     }
   },
   "gallery": {
