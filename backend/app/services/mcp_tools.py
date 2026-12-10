@@ -96,7 +96,7 @@ TOOLS: tuple[nexmcp.Tool, ...] = (
         name="search_templates",
         group="read",
         level="read",
-        description=("Search the templates of the gallery by words in the name or tags. Each comes with name, format, "
+        description=("Search the templates by words in the name or tags. Each comes with name, format, "
                      "number of pages, occasion, tags, whether it is a favorite, whether it moves (animated) and a "
                      "link to a preview picture."),
         input_schema={"type": "object", "properties": {**_PAGE, **_FAVORITES, **_ANIMATED},
@@ -134,7 +134,7 @@ TOOLS: tuple[nexmcp.Tool, ...] = (
         name="create_from_template",
         group="draft",
         level="write",
-        description=("Make a new design from a template in the person's own designs, like 'Use' in the gallery, with "
+        description=("Make a new design from a template in the person's own designs, like 'Use' on a template, with "
                      "new texts and images in the fields read_design names. A long text grows its field like typing. "
                      "An image is either an image of the person's 'Meine Bilder' (image_id) or a file sent along as "
                      "base64 (file, name), which lands in 'Meine Bilder'; no addresses from the internet. The "

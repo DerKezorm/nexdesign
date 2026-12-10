@@ -19,7 +19,7 @@ describe('fileRefusal', () => {
   it('names the cause and its bound when a file does not open', () => {
     const images = new ApiError(413, 'file_too_large', { ...limits, reason: 'images' })
     expect(fileRefusal(images, 'open', 'party.nexdesign')).toBe(
-      '“party.nexdesign” contains more than 300 images, more than nexdesign opens. Nothing was created.',
+      '“party.nexdesign” contains more than 300 images; nexdesign opens at most 300. Nothing was created.',
     )
     const unpacked = new ApiError(413, 'file_too_large', { ...limits, reason: 'unpacked' })
     expect(fileRefusal(unpacked, 'open', 'party.nexdesign')).toContain('more than 600 MB')

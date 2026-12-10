@@ -1127,9 +1127,9 @@
       "close": "Schließen",
       "drop": "Zum Öffnen loslassen",
       "cannotOpen": {
-        "images": "„{{file}}“ bringt mehr als {{max_images}} Bilder mit; so viele öffnet nexdesign nicht. Es wurde nichts angelegt.",
-        "fonts": "„{{file}}“ bringt mehr als {{max_font_files}} Schriftdateien mit; so viele öffnet nexdesign nicht. Es wurde nichts angelegt.",
-        "unpacked": "„{{file}}“ wäre ausgepackt größer als {{max_unpacked_mb}} MB; so viel öffnet nexdesign nicht. Es wurde nichts angelegt.",
+        "images": "„{{file}}“ bringt mehr als {{max_images}} Bilder mit; nexdesign öffnet höchstens {{max_images}}. Es wurde nichts angelegt.",
+        "fonts": "„{{file}}“ bringt mehr als {{max_font_files}} Schriftdateien mit; nexdesign öffnet höchstens {{max_font_files}}. Es wurde nichts angelegt.",
+        "unpacked": "„{{file}}“ wäre ausgepackt größer als {{max_unpacked_mb}} MB; nexdesign öffnet höchstens {{max_unpacked_mb}} MB. Es wurde nichts angelegt.",
         "entries": "„{{file}}“ besteht aus zu vielen Teilen und ist wohl beschädigt. Es wurde nichts angelegt."
       },
       "cannotSave": {

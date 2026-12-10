@@ -560,10 +560,10 @@
       "nothingText_other": "Deleted designs stay here for {{count}} days.",
       "left_one": "{{count}} day left",
       "left_other": "{{count}} days left",
-      "lastDay": "deleted permanently today",
+      "lastDay": "will be deleted today",
       "from": "from “{{name}}”",
-      "fromGoneToTop": "from “{{name}}”, which no longer exists: is restored at the top level",
-      "goneToTop": "The folder is gone: is restored at the top level",
+      "fromGoneToTop": "from “{{name}}”, which no longer exists: will be restored to the top level",
+      "goneToTop": "The folder is gone: will be restored to the top level",
       "restore": "Restore",
       "purgeGo": "Delete permanently",
       "confirmPurge": "Delete permanently?",
@@ -1004,9 +1004,9 @@
         "pptx": "PowerPoint (PPTX)"
       },
       "hints": {
-        "png": "Image, transparency possible",
+        "png": "Image, supports transparency",
         "jpg": "Image, small",
-        "webp": "Image for the web, small, transparency possible",
+        "webp": "Image for the web, small, supports transparency",
         "webpMissing": "This browser cannot write it",
         "pdf": "with bleed and marks",
         "pptx": "Text stays editable"
@@ -1115,7 +1115,7 @@
       "asDesign": "As my own design",
       "asDesignHint": "goes into “My designs”",
       "asTemplate": "As a template for everyone",
-      "asTemplateHint": "visible to every account under Templates at once",
+      "asTemplateHint": "visible to every account under Templates right away",
       "occasionMissing": "The file names no occasion this version of nexdesign knows; it opens as your own design.",
       "tooNew": "“{{file}}” comes from a newer version of nexdesign ({{version}}). Update nexdesign first.",
       "broken": "“{{file}}” is not a nexdesign file, or it is damaged. Nothing was created.",
@@ -1127,9 +1127,9 @@
       "close": "Close",
       "drop": "Let go to open",
       "cannotOpen": {
-        "images": "“{{file}}” contains more than {{max_images}} images, more than nexdesign opens. Nothing was created.",
-        "fonts": "“{{file}}” contains more than {{max_font_files}} font files, more than nexdesign opens. Nothing was created.",
-        "unpacked": "Unpacked, “{{file}}” would take more than {{max_unpacked_mb}} MB, more than nexdesign opens. Nothing was created.",
+        "images": "“{{file}}” contains more than {{max_images}} images; nexdesign opens at most {{max_images}}. Nothing was created.",
+        "fonts": "“{{file}}” contains more than {{max_font_files}} font files; nexdesign opens at most {{max_font_files}}. Nothing was created.",
+        "unpacked": "Unpacked, “{{file}}” would take more than {{max_unpacked_mb}} MB; nexdesign opens at most {{max_unpacked_mb}} MB. Nothing was created.",
         "entries": "“{{file}}” has too many parts and is probably damaged. Nothing was created."
       },
       "cannotSave": {
@@ -1377,7 +1377,7 @@
     "cancel": "Cancel",
     "noFields": "This design has no text fields yet.",
     "choose": "Pick a text field or mark text in it.",
-    "changed": "The text has changed in the meantime. Use Try again for a new suggestion.",
+    "changed": "The text has changed in the meantime. Use “Try again” for a new suggestion.",
     "toAccount": "Go to My account › AI"
   },
   "canva": {

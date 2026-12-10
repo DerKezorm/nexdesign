@@ -55,7 +55,7 @@ def search_designs(request: Request, db: DbSession, q: Annotated[str, Query(max_
     return programs.search_designs(db, _scope(request, db), q, offset, limit, favorites_only=favorites)
 
 
-@router.get("/templates", summary="Templates of the gallery, found by name and tags")
+@router.get("/templates", summary="The templates, found by name and tags")
 def search_templates(request: Request, db: DbSession, q: Annotated[str, Query(max_length=200)] = "",
                      offset: Annotated[int, Query(ge=0, le=100000)] = 0,
                      limit: Annotated[int, Query(ge=1, le=programs.PAGE_MAX)] = 20,

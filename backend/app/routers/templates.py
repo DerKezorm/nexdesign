@@ -1,4 +1,4 @@
-"""The gallery of templates and designs as files. The logic lives in
+"""The templates, and designs as files. The logic lives in
 ``services/templates.py`` and ``services/nexfile.py``."""
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ class PickIn(BaseModel):
 # ---- Gallery ----
 
 
-@router.get("/templates", summary="The gallery, newest first; found by words, group of formats, occasion")
+@router.get("/templates", summary="The templates, newest first; found by words, group of formats, occasion")
 def gallery(
     account: Account,
     db: DbSession,
@@ -85,7 +85,7 @@ def offer_facts(design_id: str, account: Account, db: DbSession) -> dict[str, An
     return templates.offer_facts(db, account.id, design_id)
 
 
-@router.post("/templates/{template_id}/withdraw", status_code=204, summary="Out of the gallery for everybody")
+@router.post("/templates/{template_id}/withdraw", status_code=204, summary="Withdraw a template for everybody")
 def withdraw(template_id: str, account: Account, db: DbSession) -> Response:
     templates.withdraw(db, account.id, template_id)
     return Response(status_code=204)
