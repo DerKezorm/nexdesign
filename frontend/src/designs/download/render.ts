@@ -105,18 +105,63 @@ export function pixelWidth(format: DesignFormat, size: Size, scale: 1 | 2): numb
   return Math.round((size.width / 96) * 150 * scale)
 }
 
-/** The largest picture a browser draws: its longest side and its pixels. Browsers on iPhone and iPad stop at about
- * 16.7 million pixels; elsewhere pictures over 60 million pixels fail too (memory), like the print PDF's limit. */
+/** Known limits for when nothing can be tried: browsers on iPhone and iPad stop at about 16.7 million pixels;
+ * Chrome at about 268 million and 32,767 pixels a side (Firefox draws more). */
 export function canvasLimits(): { side: number; area: number } {
   const apple = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
-  return apple ? { side: 4096 * 4, area: 16_777_216 } : { side: 16_384, area: 60_000_000 }
+  return apple ? { side: 16_384, area: 16_777_216 } : { side: 32_767, area: 268_435_456 }
+}
+
+/** Tries whether this browser draws a picture of ``width`` × ``height``: a canvas of that size, one point in its far
+ * corner, read back. ``null`` when nothing can be tried here (no canvas at all). */
+export type Probe = (width: number, height: number) => boolean | null
+
+export const browserProbe: Probe = (width, height) => {
+  if (typeof document === 'undefined') return null
+  const one = document.createElement('canvas')
+  try {
+    one.width = width
+    one.height = height
+    if (one.width !== width || one.height !== height) return false
+    const ctx = one.getContext('2d')
+    if (!ctx) return width === 1 && height === 1 ? null : false
+    ctx.fillStyle = '#000000'
+    ctx.fillRect(width - 1, height - 1, 1, 1)
+    return ctx.getImageData(width - 1, height - 1, 1, 1).data[3] === 255
+  } catch {
+    return width === 1 && height === 1 ? null : false
+  } finally {
+    // Gives the memory back at once.
+    one.width = 0
+    one.height = 0
+  }
+}
+
+/** Pictures every browser draws; nothing is tried for them. */
+const SURE_SIDE = 8_192
+const SURE_AREA = 16_777_216
+const answers = new WeakMap<Probe, Map<string, boolean>>()
+
+/** Whether this browser draws a picture of ``width`` × ``height``: tried once per size and remembered; where nothing
+ * can be tried, the known limits decide. Nothing that the browser can draw is closed. */
+export function canvasDraws(width: number, height: number, probe: Probe = browserProbe, limits = canvasLimits()): boolean {
+  if (width <= SURE_SIDE && height <= SURE_SIDE && width * height <= SURE_AREA) return true
+  let known = answers.get(probe)
+  if (!known) answers.set(probe, (known = new Map()))
+  const key = `${width}x${height}`
+  const before = known.get(key)
+  if (before !== undefined) return before
+  const tried = probe(1, 1) === null ? null : probe(width, height)
+  const answer = tried ?? (width <= limits.side && height <= limits.side && width * height <= limits.area)
+  known.set(key, answer)
+  return answer
 }
 
 /** Whether a page as a PNG, JPG or WebP in ``scale`` can be drawn by this browser. */
-export function pictureFits(format: DesignFormat, size: Size, scale: 1 | 2, limits = canvasLimits()): boolean {
+export function pictureFits(format: DesignFormat, size: Size, scale: 1 | 2, draws: (width: number, height: number) => boolean = canvasDraws): boolean {
   const width = pixelWidth(format, size, scale)
   const height = Math.round((width * size.height) / size.width)
-  return width <= limits.side && height <= limits.side && width * height <= limits.area
+  return draws(width, height)
 }
 
 export function canvas(width: number, height: number): HTMLCanvasElement {
