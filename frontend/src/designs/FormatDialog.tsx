@@ -227,6 +227,13 @@ export function FormatDialog({
           if (many) setTicked([format])
           void create({ kind: 'format', format })
         }}
+        onKeyDown={(event) => {
+          // Enter on a format makes it at once, as a double click does; the space bar only chooses it.
+          if (event.key !== 'Enter' || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return
+          event.preventDefault()
+          if (many) setTicked([format])
+          void create({ kind: 'format', format })
+        }}
         data-testid={testId}
         className="group min-w-0 rounded-[14px] p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
       >
