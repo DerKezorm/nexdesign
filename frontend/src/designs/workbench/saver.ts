@@ -36,6 +36,7 @@ export class Saver {
   private revision: number | undefined
   private readonly onLost: (doc: DesignDocument, name: string) => void
   private paused = false
+  private stopped = false
   /** Set once something from Canva was pasted: every later save marks the design. */
   private source: 'canva' | undefined
   private readonly keeper: Keeper | null
@@ -76,6 +77,15 @@ export class Saver {
     this.last()
   }
 
+  /** The workbench could draw no more: what waits is kept in the browser (offered at the next opening, where it can
+   * be thrown away) and nothing goes to the server any more, the state may be what broke it. */
+  crashed(): void {
+    this.stopped = true
+    window.removeEventListener('online', this.retry)
+    window.clearTimeout(this.timer)
+    if (this.waiting) this.keeper?.now()
+  }
+
   /** The window goes out of sight (another app, another tab): what waits is kept and goes out now. */
   hidden(): void {
     if (!this.waiting) return
@@ -85,7 +95,7 @@ export class Saver {
 
   /** The page goes away: what waits is kept in the browser and goes out once more, as far as the browser lets it. */
   last(): void {
-    if (!this.waiting || !this.latest) return
+    if (!this.waiting || !this.latest || this.stopped) return
     this.keeper?.now()
     if (this.sending || this.paused) return
     // The page is gone, so nobody hears the answer; the kept copy covers a save that does not arrive.
@@ -157,7 +167,7 @@ export class Saver {
   private async send(): Promise<void> {
     const doc = this.latest
     const count = this.waiting
-    if (!doc || !count || this.paused) {
+    if (!doc || !count || this.paused || this.stopped) {
       this.settle()
       return
     }

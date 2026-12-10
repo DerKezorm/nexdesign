@@ -1,5 +1,5 @@
 /** A drawing error shows a page with the way on, not a white page; the rest of the app is not taken with it. */
-import { act } from 'react'
+import { act, useEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -55,5 +55,42 @@ describe('a part that cannot be drawn', () => {
     )
     expect(box.querySelector('[data-testid="fine"]')).not.toBeNull()
     expect(box.querySelector('[data-testid="crash"]')).toBeNull()
+  })
+
+  it('puts the focus on what happened and announces only the text, not the buttons', () => {
+    act(() =>
+      root.render(
+        <ErrorBoundary fallback={() => <CrashPage />}>
+          <Broken />
+        </ErrorBoundary>,
+      ),
+    )
+    expect(document.activeElement?.tagName).toBe('H1')
+    expect(document.activeElement?.textContent).toBe('Hier ist etwas schiefgegangen')
+    const alerts = [...box.querySelectorAll('[role="alert"]')]
+    expect(alerts.map((one) => one.textContent)).toEqual([i18n.t('crash.text')])
+  })
+
+  it('tells of the crash before the part is taken down', () => {
+    const order: string[] = []
+    function Leaving({ broken }: { broken: boolean }) {
+      if (broken) throw new Error('drawing failed')
+      return null
+    }
+    function Watched({ broken }: { broken: boolean }) {
+      useEffect(() => () => void order.push('taken down'), [])
+      return <Leaving broken={broken} />
+    }
+    const draw = (broken: boolean) =>
+      act(() =>
+        root.render(
+          <ErrorBoundary onCrash={() => order.push('crash')} fallback={() => <CrashPage />}>
+            <Watched broken={broken} />
+          </ErrorBoundary>,
+        ),
+      )
+    draw(false)
+    draw(true)
+    expect(order).toEqual(['crash', 'taken down'])
   })
 })

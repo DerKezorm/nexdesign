@@ -216,6 +216,8 @@ function Loader({ id }: { id: string }) {
   const [session] = useState(newSession)
   // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
   const heldRef = useRef<DesignDocument | null>(null)
+  // Set once the workbench could draw no more: then nothing goes to the server (the state may be what broke it).
+  const crashedRef = useRef(false)
   // Changes of a window that is gone and never reached the server, kept in this browser (undefined while it looks).
   const account = useAccountId()
   const [kept, setKept] = useState<Offered | null | undefined>(undefined)
@@ -282,8 +284,8 @@ function Loader({ id }: { id: string }) {
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
   return (
-    <ErrorBoundary fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
-      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} />
+    <ErrorBoundary onCrash={() => (crashedRef.current = true)} fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
+      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} crashedRef={crashedRef} />
     </ErrorBoundary>
   )
 }
@@ -374,7 +376,23 @@ function Skeleton() {
 /** Kept changes of a window that is gone: where they lie and what they are. */
 type Offered = { key: string; kept: Kept }
 
-function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Offered | null; heldRef: { current: DesignDocument | null } }) {
+function Editor({
+  design,
+  firstTool,
+  firstLock,
+  session,
+  kept,
+  heldRef,
+  crashedRef,
+}: {
+  design: DesignFull
+  firstTool: Tool
+  firstLock: LockState
+  session: string
+  kept: Offered | null
+  heldRef: { current: DesignDocument | null }
+  crashedRef: { current: boolean }
+}) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
@@ -546,7 +564,8 @@ function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { desi
     useCallback((listener: () => void) => saver.subscribe(listener), [saver]),
     useCallback(() => saverSnapshot(saver), [saver]),
   )
-  useEffect(() => () => saver.dispose(), [saver])
+  // Gone after a crash: what waits stays in this browser and is offered at the next opening, nothing is sent.
+  useEffect(() => () => (crashedRef.current ? saver.crashed() : saver.dispose()), [saver, crashedRef])
   useEffect(() => {
     if (firstLock.mode === 'view') saver.pause(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
