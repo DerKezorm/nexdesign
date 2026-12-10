@@ -652,11 +652,15 @@ function LineWidth(props: React.SVGProps<SVGSVGElement>) {
 
 // ---- The floating bar ----------------------------------------------------------------------------------------------
 
+type Bounds = { left: number; top: number; right: number; bottom: number }
+
 export type FloatingBarProps = {
   /** The chosen elements' bounds on the surface, in pixels of the surface. */
-  box: { left: number; top: number; right: number; bottom: number }
+  box: Bounds
   /** The size of the surface, to stay inside it. */
   room: { width: number; height: number }
+  /** The page on the surface: beside it the bar covers nothing of the design. */
+  page?: Bounds
   group: 'group' | 'ungroup' | null
   locked: boolean
   comments: number
@@ -672,13 +676,25 @@ const FLOAT_HEIGHT = 40
 // Above the size label of the canvas (26 px over the element), so the two never cover each other.
 const FLOAT_GAP = 34
 
-/** Where the floating bar stands: centred over the chosen bounds, below them when there is no room above. */
+// Between the bar and the element (or the page) when it stands beside them: past the handles at the side.
+const FLOAT_SIDE = 16
+
+/**
+ * Where the floating bar stands: centred over the chosen bounds. Without room above it moves out to the side of the page
+ * (at the height of the element), where it covers nothing of the design; only when the surface has no room there
+ * either does it go below the element, and inside at the top when the element fills the whole surface.
+ */
 // eslint-disable-next-line react-refresh/only-export-components
-export function floatPlace(box: FloatingBarProps['box'], room: FloatingBarProps['room'], width: number): { left: number; top: number; below: boolean } {
+export function floatPlace(box: Bounds, room: FloatingBarProps['room'], width: number, page?: Bounds): { left: number; top: number; below: boolean; side?: 'left' | 'right' } {
   const centre = (box.left + box.right) / 2
   const left = Math.max(8, Math.min(centre - width / 2, room.width - width - 8))
   const above = box.top - FLOAT_GAP - FLOAT_HEIGHT
   if (above >= 8) return { left, top: above, below: false }
+  const top = Math.max(8, Math.min(box.top, room.height - FLOAT_HEIGHT - 8))
+  const right = Math.max(box.right, page?.right ?? box.right) + FLOAT_SIDE
+  if (right + width <= room.width - 8) return { left: right, top, below: false, side: 'right' }
+  const leftSide = Math.min(box.left, page?.left ?? box.left) - FLOAT_SIDE - width
+  if (leftSide >= 8) return { left: leftSide, top, below: false, side: 'left' }
   // Below there are the rotation handle and the size label: a little more room.
   const below = Math.min(box.bottom + FLOAT_GAP + 28, room.height - FLOAT_HEIGHT - 8)
   // Taller than the surface: inside, at the top.
@@ -686,14 +702,14 @@ export function floatPlace(box: FloatingBarProps['box'], room: FloatingBarProps[
 }
 
 /** The small bar right over the chosen element (DESIGN Werkzeugleisten). */
-export function FloatingBar({ box, room, group, locked, comments, onGroup, onComment, onLock, onDuplicate, onDelete, onMore }: FloatingBarProps) {
+export function FloatingBar({ box, room, page, group, locked, comments, onGroup, onComment, onLock, onDuplicate, onDelete, onMore }: FloatingBarProps) {
   const { t } = useTranslation()
   const self = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(220)
   useLayoutEffect(() => {
     if (self.current && Math.abs(self.current.offsetWidth - width) > 0.5) setWidth(self.current.offsetWidth)
   }, [width, group, locked, comments, onComment])
-  const place = floatPlace(box, room, width)
+  const place = floatPlace(box, room, width, page)
   const small = 'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] text-[13px] font-semibold text-mist-100 hover:bg-ink-800'
   return (
     <div
@@ -704,6 +720,7 @@ export function FloatingBar({ box, room, group, locked, comments, onGroup, onCom
       aria-label={t('bars.floatLabel')}
       data-testid="floating-bar"
       data-below={place.below || undefined}
+      data-side={place.side}
       onPointerDown={(event) => event.stopPropagation()}
       onMouseDown={(event) => event.preventDefault()}
     >

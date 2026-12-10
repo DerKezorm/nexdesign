@@ -148,7 +148,7 @@ export function Canvas({
   onMark?: (id: string) => void
   /** The small bar over the chosen elements (Werkzeugleisten): given their bounds and the size of the surface in its
    * pixels; it hides while something moves, a frame is drawn or a text is typed. */
-  floating?: (box: { left: number; top: number; right: number; bottom: number }, room: { width: number; height: number }) => ReactNode
+  floating?: (box: { left: number; top: number; right: number; bottom: number }, room: { width: number; height: number }, page: { left: number; top: number; right: number; bottom: number }) => ReactNode
   /** The right mouse button: on an element (chosen first, if it was not) or on the empty page (``null``). */
   onMenu?: (at: { x: number; y: number }, target: string | null) => void
   /** "Ränder anzeigen": the safe margin inside the page edges, in design pixels (an overlay, never exported). */
@@ -892,7 +892,7 @@ export function Canvas({
         </div>
       ))}
       {!typing && badge}
-      {floating && floatBox && floating(floatBox, measured)}
+      {floating && floatBox && floating(floatBox, measured, { left: view.x, top: view.y, right: view.x + size.width * scale, bottom: view.y + size.height * scale })}
       {marks &&
         !moving &&
         !live &&

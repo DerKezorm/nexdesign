@@ -35,8 +35,27 @@ describe('floatPlace', () => {
     expect(place.top).toBeLessThan(200)
   })
 
-  it('goes below when there is no room above, past the rotation handle', () => {
-    const place = floatPlace({ left: 300, top: 10, right: 500, bottom: 100 }, room, 200)
+  it('goes beside the page, at the height of the element, when there is no room above', () => {
+    // A photo across the top of a page in the middle of the surface: below it would lie on the headline.
+    const page = { left: 250, top: 10, right: 550, bottom: 590 }
+    const place = floatPlace({ left: 250, top: 10, right: 550, bottom: 200 }, room, 200, page)
+    expect(place).toEqual({ left: 550 + 16, top: 10, below: false, side: 'right' })
+  })
+
+  it('takes the left margin when the right one is too narrow', () => {
+    const page = { left: 300, top: 10, right: 700, bottom: 590 }
+    const place = floatPlace({ left: 300, top: 10, right: 700, bottom: 200 }, room, 200, page)
+    expect(place).toEqual({ left: 300 - 16 - 200, top: 10, below: false, side: 'left' })
+  })
+
+  it('never stands on the chosen element beside it: a small element keeps out of the whole page', () => {
+    const page = { left: 250, top: 10, right: 550, bottom: 590 }
+    const place = floatPlace({ left: 300, top: 20, right: 340, bottom: 60 }, room, 200, page)
+    expect(place.left).toBeGreaterThanOrEqual(550)
+  })
+
+  it('goes below when there is no room above nor at the sides, past the rotation handle', () => {
+    const place = floatPlace({ left: 100, top: 10, right: 700, bottom: 100 }, room, 200, { left: 50, top: 0, right: 750, bottom: 600 })
     expect(place.below).toBe(true)
     expect(place.top).toBeGreaterThan(100 + 12)
   })
