@@ -2262,5 +2262,14 @@
   "movingTemplates": {
     "filter": "Bewegt",
     "badge": "Bewegt sich"
+  },
+  "crash": {
+    "title": "Hier ist etwas schiefgegangen",
+    "text": "Diese Seite ließ sich nicht anzeigen. Lade sie neu; was gespeichert ist, bleibt erhalten.",
+    "reload": "Neu laden",
+    "workbenchTitle": "Die Werkbank ließ sich nicht weiter anzeigen",
+    "workbenchText": "Lade neu, um weiterzuarbeiten; was noch nicht gespeichert war, wird dir dann angeboten. Oder sichere den zuletzt gezeigten Stand als Kopie.",
+    "copy": "Stand als Kopie sichern",
+    "copied": "Der Stand liegt jetzt als „{{name}}“ in Meine Designs."
   }
 }

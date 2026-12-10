@@ -21,6 +21,7 @@ import { useTitle } from '../../lib/title'
 import { onWaiting } from '../../state/account'
 import { useAccountId } from '../../state/auth'
 import { Dialog } from '../../components/Dialog'
+import { CrashPage, ErrorBoundary } from '../../components/ErrorBoundary'
 import { designsApi, isOwn, mayShare, versionsApi, type DesignFull, type FormatChoice, type LockState, type Preview, type VersionItem } from '../api'
 import { NameDialog } from '../dialogs'
 import { DownloadDialog } from '../download/DownloadDialog'
@@ -209,6 +210,8 @@ function Loader({ id }: { id: string }) {
   const [lock, setLock] = useState<LockState | null>(null)
   const [tool, setTool] = useState<Tool | null>(null)
   const [session] = useState(newSession)
+  // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
+  const heldRef = useRef<DesignDocument | null>(null)
   // Changes of an earlier window that never reached the server, kept in this browser (undefined while it looks).
   const account = useAccountId()
   const [kept, setKept] = useState<Kept | null | undefined>(undefined)
@@ -266,7 +269,44 @@ function Loader({ id }: { id: string }) {
   if (!design || !tool || !lock || kept === undefined) return <Skeleton />
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
-  return <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} />
+  return (
+    <ErrorBoundary fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
+      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} />
+    </ErrorBoundary>
+  )
+}
+
+/** The workbench could not be drawn on: "Neu laden" (what was not saved is offered then) or the state shown last as
+ * a copy, "{Name} (Kopie)". */
+function WorkbenchCrash({ design, heldRef }: { design: DesignFull; heldRef: { current: DesignDocument | null } }) {
+  const { t } = useTranslation()
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState<string | null>(null)
+  const [problem, setProblem] = useState('')
+  const copy = async () => {
+    if (busy || !heldRef.current) return
+    setBusy(true)
+    setProblem('')
+    try {
+      const name = t('designs.copyName', { name: design.name })
+      await designsApi.copy(design.id, name, newSession(), heldRef.current)
+      designsChanged()
+      setDone(name)
+    } catch (error) {
+      setProblem(problemText(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <CrashPage title={t('crash.workbenchTitle')} text={done ? t('crash.copied', { name: done }) : problem || t('crash.workbenchText')} testId="workbench-crash">
+      {!done && heldRef.current && (
+        <button type="button" className="nn-btn nn-btn-ghost" disabled={busy} onClick={() => void copy()} data-testid="crash-copy">
+          {t('crash.copy')}
+        </button>
+      )}
+    </CrashPage>
+  )
 }
 
 /** "Dieses Design gibt es hier nicht mehr": never an empty workbench. */
@@ -319,7 +359,7 @@ function Skeleton() {
   )
 }
 
-function Editor({ design, firstTool, firstLock, session, kept }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Kept | null }) {
+function Editor({ design, firstTool, firstLock, session, kept, heldRef }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string; kept: Kept | null; heldRef: { current: DesignDocument | null } }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
@@ -510,6 +550,9 @@ function Editor({ design, firstTool, firstLock, session, kept }: { design: Desig
 
   const docRef = useRef(doc)
   docRef.current = doc
+  useEffect(() => {
+    heldRef.current = doc
+  }, [heldRef, doc])
   // The page shown and the choice as they are now, for steps that come after a wait (an upload, a font).
   const pageRef = useRef(pageIndex)
   pageRef.current = pageIndex
