@@ -159,4 +159,24 @@ describe('my designs on a phone', () => {
     expect(problem()).toBeNull()
     expect(box.textContent).toContain('Sommerfest')
   })
+
+  it('loads from the start again when the first page failed, not after what it kept from before', async () => {
+    lists = () => answer({ items: [design('d1', 'Altes Plakat')], total: 1 })
+    await show('/phone')
+    expect(box.textContent).toContain('Altes Plakat')
+    act(() => root.render(<p />))
+    lists = () => answer({ detail: { code: 'internal' } }, 500)
+    await show('/phone')
+    expect(problem()).not.toBeNull()
+    const asked: string[] = []
+    lists = (url) => {
+      asked.push(url)
+      return answer({ items: [design('d2', 'Neues Plakat')], total: 1 })
+    }
+    await act(async () => box.querySelector<HTMLButtonElement>('[data-testid="list-retry"]')!.click())
+    await settle()
+    expect(asked[0]).toContain('offset=0')
+    expect(box.textContent).toContain('Neues Plakat')
+    expect(box.textContent).not.toContain('Altes Plakat')
+  })
 })

@@ -171,15 +171,17 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
   const [total, setTotal] = useState<number | null>(() => kept.get(key)?.total ?? null)
   const [loading, setLoading] = useState(true)
   const [offline, setOffline] = useState(false)
-  // The server did not answer while the network is there: said so with "Erneut versuchen".
-  const [failed, setFailed] = useState(false)
+  // The server did not answer while the network is there: said so with "Erneut versuchen", which loads again from
+  // where it failed (from the start when the first page failed: what the list kept from before may be old).
+  const [failedAt, setFailedAt] = useState<number | null>(null)
+  const failed = failedAt !== null
   // Every request has its number; an answer to an older one (words typed on meanwhile) is thrown away.
   const asked = useRef(0)
   const load = useCallback(
     async (offset: number) => {
       const ticket = ++asked.current
       setLoading(true)
-      setFailed(false)
+      setFailedAt(null)
       try {
         const found = await fetchPage(offset)
         if (ticket !== asked.current) return
@@ -193,7 +195,7 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
       } catch {
         if (ticket !== asked.current) return
         setOffline(offlineNow())
-        setFailed(!offlineNow())
+        setFailedAt(offlineNow() ? null : offset)
         if (offset === 0) setItems((before) => before ?? (offlineNow() ? [] : null))
       } finally {
         if (ticket === asked.current) setLoading(false)
@@ -214,7 +216,7 @@ function useList<T>(key: string, fetchPage: (offset: number) => Promise<{ items:
     watcher.observe(element)
     return () => watcher.disconnect()
   }, [items, total, loading, load, failed])
-  const retry = () => void load(failed && items?.length ? items.length : 0)
+  const retry = () => void load(failedAt ?? 0)
   return { items, total, loading, offline, failed, retry, sentinel }
 }
 
