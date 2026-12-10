@@ -5,6 +5,7 @@
 import { useCallback, useState } from 'react'
 
 import { ApiError } from '../../api/client'
+import { failureCode } from '../../lib/errors'
 
 /** What went wrong: a code, or the server's refusal with the values its sentence needs ("({{max_mb}} MB)"). */
 export type Trouble = string | ApiError | null
@@ -28,7 +29,7 @@ export function useAction() {
       return true
     } catch (error) {
       // The refusal itself, so its sentence gets the server's values, as on the account page.
-      setProblem(error instanceof ApiError ? error : 'internal_error')
+      setProblem(error instanceof ApiError ? error : failureCode(error))
       return false
     } finally {
       setBusy(false)

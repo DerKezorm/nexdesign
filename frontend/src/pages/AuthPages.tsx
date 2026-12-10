@@ -15,7 +15,7 @@ import { PasswordConfirmField } from '../components/PasswordConfirm'
 import { ProviderButtons } from '../components/ProviderButtons'
 import { ThemeSwitcher } from '../components/ThemeSwitcher'
 import i18n from '../i18n'
-import { errorText, signInErrorText } from '../lib/errors'
+import { errorText, failureCode, signInErrorText } from '../lib/errors'
 import { passkeysSupported, signInWithPasskey } from '../lib/passkeys'
 import { bytes } from '../lib/format'
 import { usePasswordConfirm } from '../lib/passwordConfirm'
@@ -107,7 +107,7 @@ export type Trouble = { code: string; values?: Record<string, unknown> } | null
 /** The refusal as a `Trouble`, values kept: only the code lost them, and the page showed "{{minimum}}". */
 // eslint-disable-next-line react-refresh/only-export-components
 export function troubleOf(error: unknown): NonNullable<Trouble> {
-  return error instanceof ApiError ? { code: error.code, values: error.values } : { code: 'internal_error' }
+  return error instanceof ApiError ? { code: error.code, values: error.values } : { code: failureCode(error) }
 }
 
 export function Problem({ problem, fromAddress = false }: { problem: Trouble; fromAddress?: boolean }) {

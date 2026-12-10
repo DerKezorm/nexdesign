@@ -198,7 +198,8 @@
     "comment_without_page": "Ein Kommentar gehört zu einer Seite.",
     "too_many_comments": "Dieses Design hat so viele Kommentare, wie es tragen kann. Lösch erledigte.",
     "image_too_many_pixels": "„{{name}}“ hat mehr als {{max_megapixels}} Megapixel. Verkleinere das Bild und lade es noch einmal hoch.",
-    "render_busy": "Der Server zeichnet gerade zu viele Designs auf einmal. Versuch es gleich noch einmal."
+    "render_busy": "Der Server zeichnet gerade zu viele Designs auf einmal. Versuch es gleich noch einmal.",
+    "did_not_work": "Das hat nicht geklappt. Versuch es noch einmal; klappt es wieder nicht, sag dem Betreiber Bescheid."
   },
   "mcp": {
     "consentTitle": "Programm verbinden",
