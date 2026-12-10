@@ -16,6 +16,7 @@ import { useShareTexts } from '../../vendor/nexteilen'
 import { useDesignActions } from '../actions'
 import { mayShare, type FolderLook, type Level } from '../api'
 import { DesignItem, Skeletons } from '../DesignsPage'
+import { isGone, ListProblem } from '../ListProblem'
 import { FolderMark } from '../FolderMark'
 import { PhoneShared } from '../phone/PhoneHome'
 import { useDesignsState } from '../store'
@@ -81,8 +82,13 @@ function DesktopShared() {
   const actions = useDesignActions()
   const [designs, setDesigns] = useState<SharedDesign[] | null>(null)
   const [folders, setFolders] = useState<FolderEntry[]>([])
-  const [head, setHead] = useState<(FolderLook & { name: string; owner: string; level: Level; path: { id: string; name: string }[] }) | null>(null)
+  // The head belongs to the folder it was read for: when the next folder fails, the one before does not show on.
+  const [read, setHead] = useState<(FolderLook & { id: string; name: string; owner: string; level: Level; path: { id: string; name: string }[] }) | null>(null)
+  const head = read && read.id === folderId ? read : null
   const [missing, setMissing] = useState(false)
+  // Not loaded for another reason than a share that is gone (the connection, the server).
+  const [failed, setFailed] = useState(false)
+  const asked = useRef(0)
   const [menu, setMenu] = useState<{ folder: FolderEntry; anchor: MenuAnchor } | null>(null)
   const [dialog, setDialog] = useState<ReactNode>(null)
   const close = () => setDialog(null)
@@ -90,26 +96,34 @@ function DesktopShared() {
   useTitle(head?.name ?? terms.sharedWithMe)
 
   const load = useCallback(async () => {
+    // An answer to an older request (another folder opened meanwhile) is thrown away.
+    const ticket = ++asked.current
+    setFailed(false)
     try {
       if (folderId) {
         const found = await sharedApi.folder(folderId)
-        setHead({ name: found.folder.name, icon: found.folder.icon, color: found.folder.color, owner: found.folder.owner, level: found.folder.level, path: found.path })
+        if (ticket !== asked.current) return
+        setHead({ id: found.folder.id, name: found.folder.name, icon: found.folder.icon, color: found.folder.color, owner: found.folder.owner, level: found.folder.level, path: found.path })
         setFolders(found.folders)
         setDesigns(found.designs)
       } else {
         const found = await sharedApi.list()
+        if (ticket !== asked.current) return
         setHead(null)
         setFolders(found.folders)
         setDesigns(found.designs)
       }
       setMissing(false)
-    } catch {
-      setMissing(true)
+    } catch (error) {
+      if (ticket !== asked.current) return
+      if (isGone(error)) setMissing(true)
+      else setFailed(true)
     }
   }, [folderId])
 
   useEffect(() => {
     setDesigns(null)
+    setFolders([])
     void load()
   }, [load])
 
@@ -175,7 +189,8 @@ function DesktopShared() {
         </div>
       )}
 
-      {!empty && (
+      {failed && designs === null && <ListProblem kind="shared" onRetry={() => void load()} />}
+      {!empty && !(failed && designs === null) && (
         <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4" data-testid="shared-designs" aria-busy={designs === null || undefined}>
           {designs === null ? <Skeletons view="tiles" count={6} /> : designs.map((design) => (
                 <DesignItem

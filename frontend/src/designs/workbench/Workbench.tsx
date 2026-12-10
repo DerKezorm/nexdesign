@@ -2,22 +2,26 @@
  * The workbench: one design on its own page,
  * without the sidebar. The head with the way back, the saving state and the buttons; the tools on the left, the surface
  * in the middle with the pages under it, the properties on the right (there "Seiten" while nothing is chosen). Under
- * 1100 px the side parts fold away and come when a tool or an element is chosen; under 768 × 600 the phone's "Ansehen"
- * shows instead. Every step goes into the history and, a moment later, to the server (`Saver`).
+ * 1100 px the side parts fold away and come when a tool or an element is chosen; a smaller window scrolls the whole
+ * workbench. On a phone (the device, not the size of the window) "Ansehen" shows instead. Every step goes into the
+ * history and, a moment later, to the server (`Saver`).
  */
 import { History, Keyboard, MessageSquare, Redo2, Search, Undo2, WifiOff, HardDrive } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom'
 
 import { ApiError } from '../../api/client'
 import { LogoMark } from '../../components/Logo'
 import type { MenuAnchor } from '../../components/Menu'
 import { SessionDialog } from '../../components/SessionDialog'
 import { problemText } from '../../lib/errors'
-import { isPhoneSize, offlineNow, usePhone } from '../../lib/phone'
+import { offlineNow, phoneDevice } from '../../lib/phone'
 import { useTitle } from '../../lib/title'
 import { onWaiting } from '../../state/account'
+import { useAccountId } from '../../state/auth'
+import { Dialog } from '../../components/Dialog'
+import { CrashPage, ErrorBoundary } from '../../components/ErrorBoundary'
 import { designsApi, isOwn, mayShare, versionsApi, type DesignFull, type FormatChoice, type LockState, type Preview, type VersionItem } from '../api'
 import { NameDialog } from '../dialogs'
 import { DownloadDialog } from '../download/DownloadDialog'
@@ -37,10 +41,11 @@ import { canRound, cornersOf, cornersPatch } from '../render/corners'
 import { grownForText, hasShapeText, holdsText, shapeTextField, takesText, withShapeText, withoutShapeText } from '../render/shapeText'
 import { lineEnd, swappedEnds } from '../render/lines'
 import { frameSpec, lettersOf } from '../render/frames'
-import { blank, listFields, listKind, nextList, plainText, sameList, styleAll, styleAt, textOf, type TextStyle } from '../render/text'
+import { listFields, listKind, nextList, plainText, sameList, styleAll, styleAt, textOf, type TextStyle } from '../render/text'
 import { useShareTexts } from '../../vendor/nexteilen'
 import { ShareFor } from '../sharing/Share'
 import { designsChanged } from '../store'
+import * as toasts from '../toastStore'
 import { showToast } from '../toastStore'
 import { commentsApi, openCounts, type CommentThread } from '../comments/api'
 import { CommentsSide } from '../comments/CommentsSide'
@@ -68,6 +73,7 @@ import { EraseOverlay } from './EraseOverlay'
 import { eraseOf } from '../render/erase'
 import { CropEditor, coverCrop } from './CropEditor'
 import { pastedName, uploadOne } from './uploads'
+import { landed, type Aim } from './arrive'
 import type { ImageInfo } from '../api'
 import { ShapesSide } from './ElementsSide'
 import { LINE_PRESETS } from './elements'
@@ -83,8 +89,8 @@ import { CHART_PRESETS, chartOf } from '../render/chart'
 import { gridLayout, gridOfSelection, newGrid, relayoutGrid } from './grids'
 import { GridGroup, ShortcutsDialog, ViewOptions } from './RestPanels'
 import { asksForFind, asksForShortcuts, shortcutText, type KeyName } from './shortcuts'
-import { selectionPicture } from './selectionPicture'
-import { deliver } from '../download/choice'
+import { selectionDownloader } from './selectionPicture'
+import { typingEnd } from './typingEnd'
 import { fileName } from '../download/files'
 import { iconLook } from '../render/icons'
 import { bleedOf, safeMargin } from './marks'
@@ -98,6 +104,7 @@ import { DrawSide, LettersGroup, LineProps, lineWidthPatch, QrDialog, QrProps, S
 import { shapeDef } from '../shapes/registry'
 import type { Look } from '../shapes/library/looks'
 import { Saver, type SaveState } from './saver'
+import { BEAT_MS, browserBeats, browserShelf, dropAll, KeptChanges, keptKey, offered, rescueChoice, sweep, type Kept } from './rescue'
 import { OlderProps, VersionsSide, ViewOnlyProps } from './VersionPanels'
 import { shortDate, versionTime } from './versions'
 import { Phone, PhoneOffline, PhoneSkeleton } from './Phone'
@@ -147,8 +154,9 @@ function typing(target: EventTarget | null): boolean {
 
 export function Workbench() {
   const { id = '' } = useParams()
-  // On a phone only "Ansehen", without a lock; a window that grows gets the workbench.
-  const phone = usePhone()
+  // On a phone only "Ansehen", without a lock. Decided once by the device: resizing or zooming a window never takes an
+  // open workbench (its history, its choice) away.
+  const [phone] = useState(phoneDevice)
   return phone ? <PhoneLoader key={id} id={id} /> : <Loader key={id} id={id} />
 }
 
@@ -189,6 +197,9 @@ function PhoneLoader({ id }: { id: string }) {
   )
 }
 
+/** How often "Im Design ändern" asks again when the design changed while the server adapted it. */
+const ADAPT_TRIES = 3
+
 const mounted = new Map<string, number>()
 
 /** One id per open workbench: the server knows by it which window edits. */
@@ -203,6 +214,28 @@ function Loader({ id }: { id: string }) {
   const [lock, setLock] = useState<LockState | null>(null)
   const [tool, setTool] = useState<Tool | null>(null)
   const [session] = useState(newSession)
+  // The state the workbench showed last, for "Stand als Kopie sichern" when it can draw no more.
+  const heldRef = useRef<DesignDocument | null>(null)
+  // Set once the workbench could draw no more: then nothing goes to the server (the state may be what broke it).
+  const crashedRef = useRef(false)
+  // Changes of a window that is gone and never reached the server, kept in this browser (undefined while it looks).
+  const account = useAccountId()
+  const [kept, setKept] = useState<Offered | null | undefined>(undefined)
+  useEffect(() => {
+    let alive = true
+    const done = (found: Offered | null) => alive && setKept((now) => (now === undefined ? found : now))
+    // Old entries nobody took go first.
+    void sweep(browserShelf, account)
+      .catch(() => undefined)
+      .then(() => offered(browserShelf, account, id, session))
+      .then(done, () => done(null))
+    // A browser that does not answer does not keep the workbench closed.
+    const timer = window.setTimeout(() => done(null), 3000)
+    return () => {
+      alive = false
+      window.clearTimeout(timer)
+    }
+  }, [id, account, session])
   useEffect(() => {
     let alive = true
     let timer: number | undefined
@@ -226,7 +259,11 @@ function Loader({ id }: { id: string }) {
         },
         (error) => {
           if (!alive) return
-          if (error instanceof ApiError && (error.status === 404 || error.status === 403 || error.status === 422)) setDesign('missing')
+          if (error instanceof ApiError && (error.status === 404 || error.status === 403 || error.status === 422)) {
+            setDesign('missing')
+            // Kept changes of a design that is not there any more have nowhere to go.
+            if (error.status === 404) void dropAll(browserShelf, account, id)
+          }
           // No server for now: the placeholders stay and it tries again.
           else timer = window.setTimeout(load, 3000)
         },
@@ -241,12 +278,49 @@ function Loader({ id }: { id: string }) {
       alive = false
       window.clearTimeout(timer)
     }
-  }, [id, session])
+  }, [id, session, account])
   if (design === 'missing') return <Missing />
-  if (!design || !tool || !lock) return <Skeleton />
+  if (!design || !tool || !lock || kept === undefined) return <Skeleton />
   // A new, empty design opens with "Vorlagen", every other with the tool chosen last.
   const fresh = design.revision <= 1 && design.document.pages.length === 1 && design.document.pages[0].elements.length === 0
-  return <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} />
+  return (
+    <ErrorBoundary onCrash={() => (crashedRef.current = true)} fallback={() => <WorkbenchCrash design={design} heldRef={heldRef} />}>
+      <Editor design={design} firstTool={fresh ? 'templates' : tool} firstLock={lock} session={session} kept={kept} heldRef={heldRef} crashedRef={crashedRef} />
+    </ErrorBoundary>
+  )
+}
+
+/** The workbench could not be drawn on: "Neu laden" (what was not saved is offered then) or the state shown last as
+ * a copy, "{Name} (Kopie)". */
+function WorkbenchCrash({ design, heldRef }: { design: DesignFull; heldRef: { current: DesignDocument | null } }) {
+  const { t } = useTranslation()
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState<string | null>(null)
+  const [problem, setProblem] = useState('')
+  const copy = async () => {
+    if (busy || !heldRef.current) return
+    setBusy(true)
+    setProblem('')
+    try {
+      const name = t('designs.copyName', { name: design.name })
+      await designsApi.copy(design.id, name, newSession(), heldRef.current)
+      designsChanged()
+      setDone(name)
+    } catch (error) {
+      setProblem(problemText(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <CrashPage title={t('crash.workbenchTitle')} text={done ? t('crash.copied', { name: done }) : problem || t('crash.workbenchText')} testId="workbench-crash">
+      {!done && heldRef.current && (
+        <button type="button" className="nn-btn nn-btn-ghost" disabled={busy} onClick={() => void copy()} data-testid="crash-copy">
+          {t('crash.copy')}
+        </button>
+      )}
+    </CrashPage>
+  )
 }
 
 /** "Dieses Design gibt es hier nicht mehr": never an empty workbench. */
@@ -299,11 +373,40 @@ function Skeleton() {
   )
 }
 
-function Editor({ design, firstTool, firstLock, session }: { design: DesignFull; firstTool: Tool; firstLock: LockState; session: string }) {
+/** Kept changes of a window that is gone: where they lie and what they are. */
+type Offered = { key: string; kept: Kept }
+
+function Editor({
+  design,
+  firstTool,
+  firstLock,
+  session,
+  kept,
+  heldRef,
+  crashedRef,
+}: {
+  design: DesignFull
+  firstTool: Tool
+  firstLock: LockState
+  session: string
+  kept: Offered | null
+  heldRef: { current: DesignDocument | null }
+  crashedRef: { current: boolean }
+}) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const id = design.id
   useTitle(design.name)
+  // "Auswahl herunterladen" says while the picture is made and when it fails, like the normal download.
+  const [selectionDownload] = useState(() =>
+    selectionDownloader((state) => {
+      const making = i18n.t('workbench.export.selectionMaking')
+      if (state === 'making') showToast(making)
+      else if (state === 'hidden') showToast(i18n.t('workbench.export.selectionHidden'))
+      else if (state === 'failed') showToast(i18n.t('workbench.export.failed'))
+      else if (toasts.current?.text === making) toasts.hideToast()
+    }),
+  )
 
   const [history, setHistory] = useState<History>({ doc: design.document, past: [], future: [] })
   const doc = history.doc
@@ -396,7 +499,6 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   const [fromCanva, setFromCanva] = useState<{ report: CanvaReport; ids: string[] } | null>(null)
   const [coarse] = useState(coarsePointer)
   const windowSize = useWindowSize()
-  const phone = isPhoneSize(windowSize.width, windowSize.height)
   const wide = windowSize.width >= 1100
 
   useEffect(() => {
@@ -425,12 +527,45 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   }, [aiOpen])
 
   const lost = useRef<(doc: DesignDocument, name: string) => void>(() => undefined)
-  const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name)), [id, session, design.revision])
+  // What waits for the server is kept in this browser too, until the server has it: in this window's own entry.
+  const account = useAccountId()
+  const keeper = useMemo(() => new KeptChanges(keptKey(account, id, session), browserShelf), [account, id, session])
+  const saver = useMemo(() => new Saver(id, session, design.revision, (doc, name) => lost.current(doc, name), keeper), [id, session, design.revision, keeper])
+  // Kept changes of a window that is gone: offered at the start of a window that edits, taken into the design or as
+  // a copy. A window that only looks offers nothing; the changes wait for the next one that edits.
+  const [rescue, setRescue] = useState<(Offered & { choice: 'take' | 'copy' }) | null>(() => {
+    const choice = kept && firstLock.mode === 'edit' ? rescueChoice(kept.kept, design) : 'none'
+    return kept && choice !== 'none' ? { ...kept, choice } : null
+  })
+  useEffect(() => {
+    // Kept changes the server has already: nothing to offer, the entry goes.
+    if (kept && rescueChoice(kept.kept, design) === 'none') void browserShelf.delete(kept.key)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    // This window is open: its entry is its own, no other window offers or deletes it.
+    const beat = () => browserBeats.beat(session)
+    const seen = () => document.visibilityState === 'visible' && beat()
+    const away = () => browserBeats.end(session)
+    beat()
+    const timer = window.setInterval(beat, BEAT_MS)
+    window.addEventListener('pageshow', beat)
+    window.addEventListener('pagehide', away)
+    document.addEventListener('visibilitychange', seen)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('pageshow', beat)
+      window.removeEventListener('pagehide', away)
+      document.removeEventListener('visibilitychange', seen)
+      away()
+    }
+  }, [session])
   const save = useSyncExternalStore(
     useCallback((listener: () => void) => saver.subscribe(listener), [saver]),
     useCallback(() => saverSnapshot(saver), [saver]),
   )
-  useEffect(() => () => saver.dispose(), [saver])
+  // Gone after a crash: what waits stays in this browser and is offered at the next opening, nothing is sent.
+  useEffect(() => () => (crashedRef.current ? saver.crashed() : saver.dispose()), [saver, crashedRef])
   useEffect(() => {
     if (firstLock.mode === 'view') saver.pause(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -444,13 +579,33 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       event.returnValue = ''
     }
     const back = () => saver.retry()
+    // Out of sight (another app or tab; an iPad asks nothing before it ends a page): what waits is kept and goes
+    // out now. A page that goes sends it once more, as far as the browser lets it.
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') saver.hidden()
+    }
+    const gone = () => saver.last()
     window.addEventListener('beforeunload', leave)
     window.addEventListener('focus', back)
+    document.addEventListener('visibilitychange', hidden)
+    window.addEventListener('pagehide', gone)
     return () => {
       window.removeEventListener('beforeunload', leave)
       window.removeEventListener('focus', back)
+      document.removeEventListener('visibilitychange', hidden)
+      window.removeEventListener('pagehide', gone)
     }
   }, [saver])
+  // Leaving the workbench inside the app (the way back, the browser's "Back") asks while changes wait.
+  const blocker = useBlocker(useCallback(({ currentLocation, nextLocation }: { currentLocation: { pathname: string }; nextLocation: { pathname: string } }) => saver.pending() > 0 && currentLocation.pathname !== nextLocation.pathname, [saver]))
+  const blocked = blocker.state === 'blocked'
+  useEffect(() => {
+    if (blocked) saver.retry()
+  }, [blocked, saver])
+  useEffect(() => {
+    // Saved while the question stands: the way goes on by itself.
+    if (blocked && save.waiting === 0 && !save.sending) blocker.proceed?.()
+  }, [blocked, blocker, save.waiting, save.sending])
   const refused = save.problem === 'refused' ? save.error : null
   useEffect(() => {
     if (refused) showToast(problemText(refused))
@@ -458,6 +613,14 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   const docRef = useRef(doc)
   docRef.current = doc
+  useEffect(() => {
+    heldRef.current = doc
+  }, [heldRef, doc])
+  // The page shown and the choice as they are now, for steps that come after a wait (an upload, a font).
+  const pageRef = useRef(pageIndex)
+  pageRef.current = pageIndex
+  const selectionRef = useRef(selection)
+  selectionRef.current = selection
   // An older version open shows on the surface in place of the current state.
   // Proposals of "Texte füllen" stand in the fields until they are taken or discarded.
   const preview = useMemo(() => (filled ? applyFill(doc, filled.asked, filled.answers) : null), [doc, filled])
@@ -499,23 +662,42 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   // ---- History and saving -------------------------------------------------------------------------------------------
 
+  /** One step on the document as it is now (never on the one of an earlier screen: a step after a wait would
+   * otherwise throw away what happened meanwhile). */
   const commit = (given: DesignDocument, after?: { page?: number; selection?: string[] }) => {
+    const base = docRef.current
     // The credit line of stock photos follows the photos on each page.
-    const next = given === doc ? given : ops.numberPages(syncCredits(creditsDropped(doc, given), size, t))
-    if (next === doc || readOnlyRef.current) return
-    const step: Step = { doc, page: pageIndex, selection }
+    const next = given === base ? given : ops.numberPages(syncCredits(creditsDropped(base, given), pagePx(base.format), t))
+    if (next === base || readOnlyRef.current) return
+    const step: Step = { doc: base, page: pageRef.current, selection: selectionRef.current }
+    docRef.current = next
     setHistory((old) => ({ doc: next, past: [...old.past, step].slice(-HISTORY), future: [] }))
-    if (after?.page !== undefined) setPageIndex(after.page)
-    if (after?.selection) setSelection(after.selection)
+    if (after?.page !== undefined) {
+      pageRef.current = after.page
+      setPageIndex(after.page)
+    }
+    if (after?.selection) {
+      selectionRef.current = after.selection
+      setSelection(after.selection)
+    }
     saver.change(next)
   }
   /** Pages from the side part "Vorlagen": on an empty page in its place, otherwise after it (one step). */
   const takeTemplate = (pages: Page[]) => {
-    const made = ops.insertPages(doc, pageIndex, pages)
+    const made = ops.insertPages(docRef.current, pageRef.current, pages)
     if (!made) return showToast(t('workbench.pages.most'))
     commit(made.doc, { page: made.index, selection: [] })
   }
-  const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(doc, pageIndex, () => list), chosen ? { selection: chosen } : undefined)
+  const commitElements = (list: Element[], chosen?: string[]) => commit(ops.withElements(docRef.current, pageRef.current, () => list), chosen ? { selection: chosen } : undefined)
+  /** The elements of the page shown, as they are now. */
+  const elementsNow = (): Element[] => docRef.current.pages[pageRef.current]?.elements ?? []
+  /** A change that arrives after a wait (a cut-out, fonts loaded, an answer): a step of its own. While somebody types,
+   * the next letter starts a step of its own too, so ending to type in an empty new field removes that field and
+   * never takes back what arrived. */
+  const commitLate = (next: DesignDocument, after?: { page?: number; selection?: string[] }) => {
+    if (typingStep.current) typingStep.current = { created: false, stepped: false }
+    commit(next, after)
+  }
 
   // ---- Removing backgrounds ------------------------------------------------------------------------------
 
@@ -527,7 +709,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     const base = docRef.current
     const index = base.pages.findIndex((one) => one.elements.some((element) => element.id === done.element))
     if (index < 0) return
-    commit(ops.withElements(base, index, (list) => ops.patch(list, [done.element], (element) => ({ ...element, image: done.info.id, original: done.original }))))
+    commitLate(ops.withElements(base, index, (list) => ops.patch(list, [done.element], (element) => ({ ...element, image: done.info.id, original: done.original }))))
   }
   useEffect(() => onCutDone((done) => cutDone.current(done)), [])
   // Closing the design ends what runs for it.
@@ -625,27 +807,23 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     }
     const info = typingStep.current
     typingStep.current = null
-    const element = docRef.current.pages[pageIndex]?.elements.find((candidate) => candidate.id === one)
-    if (takesText(element)) {
-      // A shape typed empty keeps no text; the shape stays.
-      if (holdsText(element) && !hasShapeText(element)) replace(ops.withElements(docRef.current, pageIndex, (list) => ops.patch(list, [one], withoutShapeText)))
-      return
-    }
-    if (!element || !blank(textOf(element).paragraphs)) return
-    // An empty field goes; a new one that never got a letter takes its step with it.
-    if (info?.created && history.past.length) {
+    // The field's own page, also when another page is shown already.
+    const end = typingEnd(docRef.current, one, info?.created === true, history.past.length > 0)
+    if (end.kind === 'clearShapeText') replace(ops.withElements(docRef.current, end.page, (list) => ops.patch(list, [one], withoutShapeText)))
+    else if (end.kind === 'dropStep') {
       const last = history.past[history.past.length - 1]
       setHistory((old) => ({ doc: last.doc, past: old.past.slice(0, -1), future: [] }))
       docRef.current = last.doc
       saver.change(last.doc)
+      selectionRef.current = []
       setSelection([])
-    } else commitElements(ops.remove(docRef.current.pages[pageIndex].elements, [one]), [])
+    } else if (end.kind === 'remove') commit(ops.withElements(docRef.current, end.page, (list) => ops.remove(list, [one])), { selection: [] })
   }
 
   const addText = (kind: ops.TextKind, text = '') => {
     if (typingId) endTyping()
     const element = ops.newText(kind, size, text)
-    commitElements([...elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
     if (!text) startTyping(element.id, true)
   }
@@ -665,14 +843,16 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     if (typingId) endTyping()
     const made = ops.newText(kind, size, '')
     const element = ops.fitText({ ...made, ...styleAll(textOf(made), color ? { font, color } : { font }) })
-    commitElements([...elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
     startTyping(element.id, true)
   }
 
+  const fresh = useRef<{ land: typeof land; landImage: typeof landImage; placeNow: typeof placeNow }>(null!)
+
   /** Changes that wait for fonts take the workbench as it is when they arrive. */
-  const later = useRef<{ commit: typeof commit; page: number; readOnly: boolean }>({ commit: () => undefined, page: 0, readOnly: false })
-  later.current = { commit, page: pageIndex, readOnly }
+  const later = useRef<{ commit: typeof commit; page: number; readOnly: boolean; typing: boolean }>({ commit: () => undefined, page: 0, readOnly: false, typing: false })
+  later.current = { commit: commitLate, page: pageIndex, readOnly, typing: !!typingId }
 
   /** A ready combination of texts in the middle of the page, its fields chosen together; one step. */
   const addCombo = (combo: Combo, words: string[]) => {
@@ -681,7 +861,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       const now = later.current
       if (now.readOnly) return
       const made = comboElements(combo, size, words)
-      now.commit(ops.withElements(docRef.current, now.page, (list) => [...list, ...made]), { selection: made.map((one) => one.id) })
+      // Chosen only when nobody types meanwhile.
+      now.commit(ops.withElements(docRef.current, now.page, (list) => [...list, ...made]), now.typing ? undefined : { selection: made.map((one) => one.id) })
       setPagesOpen(false)
     })
   }
@@ -941,8 +1122,27 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   const place = (element: Element) => {
     if (typingId) endTyping()
-    commitElements([...docRef.current.pages[pageIndex].elements, element], [element.id])
+    commitElements([...elementsNow(), element], [element.id])
     setPagesOpen(false)
+  }
+
+  /** Where something that loads first is asked for: the page shown, a point on it, the frame there (or chosen). */
+  const aimHere = (at?: { x: number; y: number }, intoFrame = false): Aim => {
+    const list = elementsNow()
+    const chosenNow = list.filter((element) => selectionRef.current.includes(element.id))
+    const found = !intoFrame ? null : at ? ops.frameAtPoint(list, at) : chosenNow.length === 1 && chosenNow[0].type === 'frame' ? { frame: chosenNow[0] } : null
+    return { page: docRef.current.pages[pageRef.current]?.id ?? '', at, frame: found?.frame.id }
+  }
+
+  /** What arrived after a wait lands where it was asked for, on the document as it is then (one step). It is chosen
+   * only on the page shown and not while typing; when its page or frame went meanwhile, nothing changes. */
+  const land = (aim: Aim, element: Element | null, fill?: (frame: Element) => Element, now = false) => {
+    if (readOnlyRef.current) return
+    const made = landed(docRef.current, aim, element, fill)
+    if (!made) return showToast(t(fill ? 'workbench.arrived.imageGone' : 'workbench.arrived.elementGone'))
+    const here = made.index === pageRef.current && (now || !typingId)
+    commitLate(made.doc, here ? { selection: [made.chosen] } : undefined)
+    if (here) setPagesOpen(false)
   }
 
   /** The name a shape gets for its outline, as the side part names it. */
@@ -1006,7 +1206,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         if (spec.fields.shape !== 'letters') return place(newFrameOf(spec, name, size, at))
         // Letters take the proportions of their font, once it is there.
         const { letters, font } = lettersOf(spec.fields)
-        void fontsLoaded([{ family: font, bold: false, italic: false, text: letters }]).then(() => place(newFrameOf(spec, name, size, at, lettersRatio(letters, font))))
+        const aim = aimHere(at)
+        void fontsLoaded([{ family: font, bold: false, italic: false, text: letters }]).then(() => fresh.current.land(aim, newFrameOf(spec, name, size, at, lettersRatio(letters, font))))
         return
       }
       case 'grid': {
@@ -1021,12 +1222,14 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       case 'qr':
         return setDialog(<QrDialog colors={colors} onInsert={(link, color) => place(newQr(link, color, t('workbench.qr.title'), size, at))} onClose={() => setDialog(null)} />)
       case 'icon': {
-        const make = () => {
+        const make = (icon: NonNullable<ReturnType<typeof iconByName>>) => newIcon(icon.name, icon.nodes, iconLabel(icon.name), size, at)
+        const ready = iconByName(choice.icon)
+        if (ready) return place(make(ready))
+        const aim = aimHere(at)
+        void loadIcons().then(() => {
           const icon = iconByName(choice.icon)
-          if (icon) place(newIcon(icon.name, icon.nodes, iconLabel(icon.name), size, at))
-        }
-        if (iconByName(choice.icon)) return make()
-        void loadIcons().then(make, () => undefined)
+          if (icon) fresh.current.land(aim, make(icon))
+        }, () => undefined)
         return
       }
       case 'chart': {
@@ -1053,7 +1256,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         const frameName = choice.id.startsWith('frame/') ? t('workbench.shapes.names.frame') : itemName(item, i18n.language)
         const made = madeElement(item, size, frameName, at)
         // A tile that loads its drawing first places it when it comes; a failed load leaves the page as it was.
-        if (made instanceof Promise) void made.then((ready) => ready && place(ready), () => showToast(t('elements.notLoaded')))
+        const aim = aimHere(at)
+        if (made instanceof Promise) void made.then((ready) => ready && fresh.current.land(aim, ready), () => showToast(t('elements.notLoaded')))
         else if (made) place(made)
         return
       }
@@ -1079,43 +1283,44 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   /** The front picture frame under a point of the page. */
   /** The frame under a point, also a cell of a frame with several images (a group). */
-  const frameAt = (at: { x: number; y: number }): { frame: Element; top: Element } | null => ops.frameAtPoint(docRef.current.pages[pageIndex].elements, at)
+  const frameAt = (at: { x: number; y: number }): { frame: Element; top: Element } | null => ops.frameAtPoint(elementsNow(), at)
 
-  const fillFrame = (frame: Element, info: ImageInfo, top: Element = frame) => {
+  /** An image into the frame of ``aim`` or onto its page, on the document as it is now. */
+  const landImage = (info: ImageInfo, aim: Aim, now = false) => {
     const pixels: [number, number] = [info.width, info.height]
-    const patch: Partial<Element> = { image: info.id, pixels, crop: coverCrop(frame, pixels), origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
-    commitElements(
-      ops.patchDeep(elements, frame.id, (element) => {
-        const next: Element = { ...element, ...patch }
-        for (const key of Object.keys(patch)) if (patch[key] === undefined) delete next[key]
-        return next
-      }),
-    )
-    setSelection([top.id])
+    const patch: Partial<Element> = { image: info.id, pixels, origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
+    const fill = (frame: Element): Element => {
+      const next: Element = { ...frame, ...patch, crop: coverCrop(frame, pixels) }
+      for (const key of Object.keys(patch)) if (next[key] === undefined) delete next[key]
+      return next
+    }
+    const element = aim.frame
+      ? null
+      : {
+          ...newImage(info, info.name, pagePx(docRef.current.format), aim.at),
+          pixels,
+          ...(info.source ? { source: info.source, credit: info.credit } : {}),
+          // A stock photo brings its origin and shows its source from the start.
+          ...(info.origin ? { origin: info.origin, showCredit: true } : {}),
+        }
+    land(aim, element, fill, now)
   }
 
   /** An image of "Meine Bilder" onto the page, or into the frame it lands on or that is chosen. */
-  const placeImage = (info: ImageInfo, at?: { x: number; y: number }) => {
-    const found = at ? frameAt(at) : chosen.length === 1 && chosen[0].type === 'frame' ? { frame: chosen[0], top: chosen[0] } : null
-    if (found) return fillFrame(found.frame, info, found.top)
-    const element = newImage(info, info.name, size, at)
-    place({
-      ...element,
-      pixels: [info.width, info.height],
-      ...(info.source ? { source: info.source, credit: info.credit } : {}),
-      // A stock photo brings its origin and shows its source from the start.
-      ...(info.origin ? { origin: info.origin, showCredit: true } : {}),
-    })
+  const placeImage = (info: ImageInfo, at?: { x: number; y: number }) => fresh.current.placeNow(info, at)
+  const placeNow = (info: ImageInfo, at?: { x: number; y: number }) => {
+    if (typingId) endTyping()
+    landImage(info, aimHere(at, true), true)
   }
 
   const uploadFiles = (files: File[], options: { at?: { x: number; y: number }; pasted?: boolean } = {}) => {
     files.forEach((file, index) => {
       const unnamed = !file.name || (options.pasted && /^image\.(png|jpe?g|gif|webp|bmp|tiff?)$/i.test(file.name))
       const name = unnamed ? pastedName(t) : file.name
+      // Meant for the page (and frame) where it was dropped; it lands there once it is up.
+      const aim = aimHere(options.at ? { x: options.at.x + index * offset, y: options.at.y + index * offset } : undefined, true)
       void uploadOne(file, name).then((info) => {
-        if (!info) return
-        const at = options.at ? { x: options.at.x + index * offset, y: options.at.y + index * offset } : undefined
-        placeImage(info, at)
+        if (info) fresh.current.landImage(info, aim)
       })
     })
   }
@@ -1137,7 +1342,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     if (stock) {
       try {
         const { first, done } = takeStock(JSON.parse(stock), id)
-        if (first) done.then((info) => placeImage(info, at), () => showToast(t('photos.notTaken')))
+        const aim = aimHere(at, true)
+        if (first) done.then((info) => fresh.current.landImage(info, aim), () => showToast(t('photos.notTaken')))
       } catch {
         // Not ours.
       }
@@ -1179,6 +1385,9 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [typingId, pageIndex],
   )
+
+  /** The ways of things that arrive after a wait, as this screen has them (a wait ends on a later one). */
+  fresh.current = { land, landImage, placeNow }
 
   const travel = (back: boolean) => {
     const from = back ? history.past : history.future
@@ -1342,6 +1551,8 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   }
 
   const goPage = (index: number) => {
+    // Typing ends on its own page: an empty field does not stay behind there.
+    if (typingId) endTyping()
     setPageIndex(index)
     setSelection([])
     setOverview(false)
@@ -1357,7 +1568,10 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
           max={60}
           allowEmpty
           saveLabel={t('designs.save')}
-          save={async (name) => commit(ops.withPage(doc, index, (one) => ({ ...one, name })))}
+          save={async (name) => {
+            const at = docRef.current.pages.findIndex((one) => one.id === doc.pages[index].id)
+            if (at >= 0) commit(ops.withPage(docRef.current, at, (one) => ({ ...one, name })))
+          }}
           onClose={() => setDialog(null)}
         />,
       )
@@ -1392,14 +1606,23 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   }
 
   const addPage = () => {
-    const result = ops.addPage(doc, pageIndex)
+    // A new page is a page change too: typing ends on its own page first.
+    if (typingId) endTyping()
+    const result = ops.addPage(docRef.current, pageRef.current)
     commit(result.doc, { page: result.index, selection: [] })
   }
 
   /** "Im Design ändern": this design adapted to the new format, one step that "Rückgängig" takes back. */
   const inDesign = async (choice: FormatChoice) => {
-    const got = await designsApi.adapt(id, { ...choice, document: doc })
-    commit(got.document, { selection: [] })
+    // What landed while the server adapted (an upload, a cut-out) must not be lost: then it adapts once more.
+    for (let attempt = 0; attempt < ADAPT_TRIES; attempt++) {
+      const sent = docRef.current
+      const got = await designsApi.adapt(id, { ...choice, document: sent })
+      if (docRef.current !== sent) continue
+      commitLate(got.document, { selection: [] })
+      return
+    }
+    showToast(t('workbench.format.changedMeanwhile'))
   }
 
   const reformat = async () => {
@@ -1517,6 +1740,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     void (async () => {
       try {
         await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), lostDoc)
+        if (!saver.pending()) keeper.drop()
         designsChanged()
         showToast(t('workbench.lock.conflict', { name }))
       } catch (error) {
@@ -1554,6 +1778,40 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
     } finally {
       setBusy(false)
     }
+  }
+
+  /** Kept changes of an earlier window: into the design (one step), as a copy, or away. Closing the question leaves
+   * it as a band; once the design was changed here, they only go into a copy. */
+  const [rescueBusy, setRescueBusy] = useState(false)
+  const [rescueAsk, setRescueAsk] = useState(true)
+  const rescueTakes = !!rescue && rescue.choice === 'take' && history.past.length === 0 && history.doc === design.document && !readOnly
+  const rescueText = rescue ? t(rescueTakes ? 'workbench.rescue.take' : 'workbench.rescue.copy', { time: versionTime(new Date(rescue.kept.at), new Date(), i18n.language, t, true) }) : ''
+  const takeRescue = async () => {
+    if (!rescue || rescueBusy) return
+    if (rescueTakes) {
+      commit(rescue.kept.doc, { page: 0, selection: [] })
+      // Now in this window's own entry; only then the old one goes.
+      keeper.now()
+      void browserShelf.delete(rescue.key)
+      setRescue(null)
+      return
+    }
+    setRescueBusy(true)
+    try {
+      await designsApi.copy(id, t('designs.copyName', { name: design.name }), newSession(), rescue.kept.doc)
+      void browserShelf.delete(rescue.key)
+      designsChanged()
+      showToast(t('workbench.rescue.copied'))
+      setRescue(null)
+    } catch (error) {
+      showToast(problemText(error))
+    } finally {
+      setRescueBusy(false)
+    }
+  }
+  const dropRescue = () => {
+    if (rescue) void browserShelf.delete(rescue.key)
+    setRescue(null)
   }
 
   const toggleVersions = () => {
@@ -1766,10 +2024,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   const opacityAll = (opacity: number) => commitElements(ops.patch(elements, selection, (element) => (element.locked ? element : { ...element, opacity: Math.min(1, Math.max(0, opacity)) })))
 
-  const downloadSelection = async () => {
-    const blob = await selectionPicture(chosen)
-    if (blob) await deliver(blob, fileName(t('bars.downloadName', { name: design.name })) + '.png', phone)
-  }
+  const downloadSelection = () => selectionDownload(chosen, fileName(t('bars.downloadName', { name: design.name })) + '.png')
 
   const elementAction = (action: ElementAction) => {
     if (readOnlyRef.current && action !== 'copy' && action !== 'download') return
@@ -1826,7 +2081,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
   const keys = useRef<(event: KeyboardEvent) => void>(() => undefined)
   keys.current = (event: KeyboardEvent) => {
     // "Suchen und ersetzen" (Ctrl/⌘+F): also from a field and while only looking; the browser's own search stays away.
-    if (asksForFind(event) && !dialog && !presenting && !phone) {
+    if (asksForFind(event) && !dialog && !presenting) {
       event.preventDefault()
       openFind()
       return
@@ -1955,7 +2210,6 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   // ---- The screen -----------------------------------------------------------------------------------------------------
 
-  if (phone) return <Phone design={design} doc={doc} />
 
   const one = chosen.length === 1 ? chosen[0] : null
   // "Eigene Bewegungsbahn": recording on the surface, or the way of the chosen element with its handles. Switching
@@ -2131,7 +2385,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
 
   return (
     <PhotoColorsContext.Provider value={photoColors}>
-    <div className="flex h-dvh min-h-[600px] flex-col bg-ink-950 text-mist-100" data-testid="workbench">
+    <div className="flex h-dvh min-h-[600px] min-w-[768px] flex-col bg-ink-950 text-mist-100" data-testid="workbench">
       <header className="flex h-[60px] shrink-0 items-center gap-3 border-b border-ink-700 bg-ink-900 px-4">
         <LogoMark size={30} />
         <nav className="flex min-w-0 items-center gap-2 text-[13px]">
@@ -2215,6 +2469,18 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
         <Band icon={<WifiOff className="h-4 w-4 shrink-0" aria-hidden />} text={t('workbench.offline')} action={<BandButton onClick={saver.retry} label={t('workbench.retry')} testId="retry" />} />
       )}
       {save.problem === 'full' && <Band icon={<HardDrive className="h-4 w-4 shrink-0" aria-hidden />} text={t('workbench.full')} />}
+      {rescue && !rescueAsk && (
+        <Band
+          text={rescueText}
+          testId="rescue-band"
+          action={
+            <>
+              <BandButton onClick={dropRescue} label={t('workbench.rescue.discard')} testId="rescue-band-drop" />
+              <BandButton onClick={() => void takeRescue()} label={t(rescueTakes ? 'workbench.rescue.takeGo' : 'workbench.rescue.copyGo')} testId="rescue-band-take" />
+            </>
+          }
+        />
+      )}
       <div className="flex min-h-0 flex-1">
         <Toolbar tool={tool} open={showSide} onTool={pickTool} disabled={readOnly} />
         {commentsOpen && !versionsOpen && (
@@ -2319,7 +2585,7 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
           />
         )}
         <main className="flex min-w-0 flex-1 flex-col">
-          {!overview && !phone && (
+          {!overview && (
             <ContextBar
               readOnly={readOnly || previewing || !!cropId || !!eraseElement}
               chosen={chosen}
@@ -2750,6 +3016,32 @@ function Editor({ design, firstTool, firstLock, session }: { design: DesignFull;
       )}
       {pageMenu && <PageMenu anchor={pageMenu.anchor} index={pageMenu.index} count={doc.pages.length} guides={hasGuides(doc.pages[pageMenu.index] ?? {})} hidden={isHiddenPage(doc.pages[pageMenu.index] ?? {})} onAction={(action) => pageAction(pageMenu.index, action)} onClose={() => setPageMenu(null)} />}
       {dialog}
+      {rescue && rescueAsk && (
+        <Dialog title={t('workbench.rescue.title')} onClose={() => setRescueAsk(false)} testId="rescue-dialog">
+          <p className="m-0 text-sm leading-normal text-mist-200">{rescueText}</p>
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <button type="button" className="nn-btn nn-btn-ghost" onClick={dropRescue} disabled={rescueBusy} data-testid="rescue-drop">
+              {t('workbench.rescue.discard')}
+            </button>
+            <button type="button" className="nn-btn nn-btn-accent" onClick={() => void takeRescue()} disabled={rescueBusy} data-testid="rescue-take">
+              {t(rescueTakes ? 'workbench.rescue.takeGo' : 'workbench.rescue.copyGo')}
+            </button>
+          </div>
+        </Dialog>
+      )}
+      {blocked && (
+        <Dialog title={t('workbench.leave.title')} onClose={() => blocker.reset?.()} testId="leave-dialog">
+          <p className="m-0 text-sm leading-normal text-mist-200">{t('workbench.leave.text', { count: Math.max(1, save.waiting) })}</p>
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <button type="button" className="nn-btn nn-btn-ghost" onClick={() => blocker.proceed?.()} data-testid="leave-anyway">
+              {t('workbench.leave.go')}
+            </button>
+            <button type="button" className="nn-btn nn-btn-accent" onClick={() => blocker.reset?.()} data-testid="leave-stay">
+              {t('workbench.leave.stay')}
+            </button>
+          </div>
+        </Dialog>
+      )}
       {presenting && (
         <Present
           doc={presented.doc}

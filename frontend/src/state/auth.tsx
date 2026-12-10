@@ -19,7 +19,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ApiError, authApi, SIGNED_OUT_EVENT, type Me } from '../api/client'
 import i18n, { changeLanguage } from '../i18n'
 import { takeAccountTheme } from '../lib/theme'
-import { followAccount } from './account'
+import { followAccount, signedOut } from './account'
 
 type Status = 'loading' | 'setup' | 'signedOut' | 'signedIn' | 'offline'
 export type Interruption = 'expired' | 'blocked' | null
@@ -159,6 +159,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [status, interrupted, setMe])
 
   const signOut = useCallback(async () => {
+    // Signed out on purpose: what this browser keeps of the account goes (the question before leaving came first).
+    if (meId.current !== null) signedOut(meId.current)
     await authApi.logout().catch(() => undefined)
     followAccount(null)
     setEnded(false)

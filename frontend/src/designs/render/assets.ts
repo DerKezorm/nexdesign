@@ -119,6 +119,32 @@ export function fontReady(family: string, bold: boolean, italic: boolean, text: 
   return false
 }
 
+/** Whether a font can be drawn with (the export asks before it draws): false when the server cannot give it or the
+ * browser could not read it; then the stand-ins draw its texts. */
+export async function fontWorks(one: { family: string; bold: boolean; italic: boolean; text: string }): Promise<boolean> {
+  if (!one.family) return true
+  if (!(await loadFamily(one.family))) return false
+  if (typeof document === 'undefined' || !document.fonts) return true
+  try {
+    const faces = await document.fonts.load(fontString(one.family, 16, one.bold, one.italic), one.text || 'Aa')
+    if (faces.length > 0) return true
+    // No letter of the text lies in the font's ranges (only emoji, say): nothing had to load, which does not make
+    // the font missing. Whether one of its faces comes decides.
+    const own = [...document.fonts].filter((face) => face.family.replace(/^["']|["']$/g, '') === one.family)
+    for (const face of own) {
+      try {
+        await face.load()
+        return true
+      } catch {
+        // The next face.
+      }
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
 /** Waits until every font of a list is there (the export). */
 export async function fontsLoaded(wanted: { family: string; bold: boolean; italic: boolean; text: string }[]): Promise<void> {
   await Promise.all(
@@ -138,41 +164,77 @@ export async function fontsLoaded(wanted: { family: string; bold: boolean; itali
 
 export type Quality = 'display' | 'full' | 'thumb'
 
-type Loaded = { image: HTMLImageElement | null; failed: boolean; promise: Promise<HTMLImageElement | null> }
+type Loaded = { image: HTMLImageElement | null; promise: Promise<HTMLImageElement | null>; used: number }
 const images = new Map<string, Loaded>()
+/** Images that did not come, and when: kept apart from the images, so making room never forgets them. */
+const failures = new Map<string, number>()
+/** An image that did not come is asked for again after this long, not with every drawing of the surface. */
+export const IMAGE_RETRY_MS = 30_000
+/** How many images stay in memory; the ones used longest ago go first (and come again when asked for). */
+export const IMAGES_KEPT = 300
+/** An image drawn this recently counts as on screen and never makes room, however many there are. */
+export const IMAGE_IN_USE_MS = 5_000
+const FAILURES_KEPT = 2_000
+const NOTHING: Loaded = { image: null, promise: Promise.resolve(null), used: 0 }
+
+function remember(url: string, entry: Loaded): void {
+  const now = Date.now()
+  entry.used = now
+  images.delete(url)
+  images.set(url, entry)
+  if (images.size <= IMAGES_KEPT) return
+  for (const [key, one] of images) {
+    if (images.size <= IMAGES_KEPT) break
+    // One on its way stays (its callers wait for it), and so does one drawn just now (the picture on screen needs it).
+    if (one.image && now - one.used >= IMAGE_IN_USE_MS) images.delete(key)
+  }
+}
+
+function rememberFailure(url: string): void {
+  failures.delete(url)
+  failures.set(url, Date.now())
+  if (failures.size > FAILURES_KEPT) failures.delete(failures.keys().next().value!)
+}
 
 export function imageUrl(id: string, quality: Quality): string {
   return `${base}/images/${encodeURIComponent(id)}/${quality}`
 }
 
-function load(url: string, shared = false): Loaded {
+/** The image of ``url``, loading it when it is not there; one that failed comes again after ``IMAGE_RETRY_MS`` or at
+ * once with ``again`` (the export asks once more). */
+function load(url: string, shared = false, again = false): Loaded {
+  const failedAt = failures.get(url)
+  if (failedAt !== undefined && !again && Date.now() - failedAt < IMAGE_RETRY_MS) return NOTHING
   let found = images.get(url)
-  if (!found) {
-    const entry: Loaded = { image: null, failed: false, promise: Promise.resolve(null) }
-    entry.promise = new Promise((resolve) => {
-      const image = new Image()
-      image.decoding = 'async'
-      // A picture from elsewhere must not taint the canvas the filters read back.
-      if (shared) {
-        image.crossOrigin = 'anonymous'
-        image.referrerPolicy = 'no-referrer'
-      }
-      image.onload = () => {
-        entry.image = image
-        changed()
-        resolve(image)
-      }
-      image.onerror = () => {
-        entry.failed = true
-        images.delete(url)
-        resolve(null)
-      }
-      image.src = url
-    })
-    images.set(url, entry)
-    found = entry
+  if (found && !found.image && failedAt !== undefined) found = undefined
+  if (found) {
+    remember(url, found)
+    return found
   }
-  return found
+  const entry: Loaded = { image: null, promise: Promise.resolve(null), used: 0 }
+  entry.promise = new Promise((resolve) => {
+    const image = new Image()
+    image.decoding = 'async'
+    // A picture from elsewhere must not taint the canvas the filters read back.
+    if (shared) {
+      image.crossOrigin = 'anonymous'
+      image.referrerPolicy = 'no-referrer'
+    }
+    image.onload = () => {
+      entry.image = image
+      failures.delete(url)
+      changed()
+      resolve(image)
+    }
+    image.onerror = () => {
+      rememberFailure(url)
+      images.delete(url)
+      resolve(null)
+    }
+    image.src = url
+  })
+  remember(url, entry)
+  return entry
 }
 
 /** The image if it is there; starts loading it otherwise. */
@@ -185,6 +247,7 @@ export function imageNow(id: string, quality: Quality): HTMLImageElement | null 
   return load(imageUrl(id, quality)).image
 }
 
+/** Waits for an image; one that failed before is asked for once more. Null when it does not come. */
 export function imageLoaded(id: string, quality: Quality): Promise<HTMLImageElement | null> {
-  return load(imageUrl(id, quality)).promise
+  return load(imageUrl(id, quality), false, true).promise
 }

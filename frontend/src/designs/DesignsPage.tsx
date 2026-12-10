@@ -18,6 +18,7 @@ import { designFormatName, GROUPS, groupName, type Group } from './formats'
 import { FolderMark } from './FolderMark'
 import { FormatDialog } from './FormatDialog'
 import { draggingFiles, requestOpen } from './gallery/OpenFiles'
+import { isGone, ListProblem } from './ListProblem'
 import { PhoneDesigns } from './phone/PhoneHome'
 import { PagePreview } from './Preview'
 import { ShareFor } from './sharing/Share'
@@ -275,6 +276,10 @@ function DesktopDesigns() {
   const [total, setTotal] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [missing, setMissing] = useState(false)
+  // The list could not be loaded (the connection, the server): the offset to try again from.
+  const [failedAt, setFailedAt] = useState<number | null>(null)
+  // Every request has its number; an answer to an older one (a search typed on meanwhile) is thrown away.
+  const asked = useRef(0)
   const [newDesign, setNewDesign] = useState(false)
   const [dropping, setDropping] = useState(false)
   const [sharing, setSharing] = useState(false)
@@ -304,16 +309,22 @@ function DesktopDesigns() {
 
   const load = useCallback(
     async (offset: number) => {
+      const ticket = ++asked.current
       setLoading(true)
+      setFailedAt(null)
       try {
         const found = await designsApi.list({ folder: folderId, q: query.trim() || undefined, group: group || undefined, sort: prefs.sort, offset, limit: PAGE, favorites: starred ? 'true' : undefined })
+        if (ticket !== asked.current) return
         setItems((before) => (offset === 0 ? found.items : [...before, ...found.items]))
         setTotal(found.total)
         setMissing(false)
-      } catch {
-        if (offset === 0) setMissing(Boolean(folderId))
+      } catch (error) {
+        if (ticket !== asked.current) return
+        // Only a folder the server does not know is gone; anything else gets "Erneut versuchen".
+        if (folderId && isGone(error)) setMissing(true)
+        else setFailedAt(offset)
       } finally {
-        setLoading(false)
+        if (ticket === asked.current) setLoading(false)
       }
     },
     [folderId, query, group, prefs.sort, starred],
@@ -329,11 +340,11 @@ function DesktopDesigns() {
     const element = sentinel.current
     if (!element) return
     const watcher = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting && !loading && total !== null && items.length < total) void load(items.length)
+      if (entries[0]?.isIntersecting && !loading && failedAt === null && total !== null && items.length < total) void load(items.length)
     })
     watcher.observe(element)
     return () => watcher.disconnect()
-  }, [items.length, total, loading, load])
+  }, [items.length, total, loading, load, failedAt])
 
   if (inFolder && tree && !folder) {
     return <NotFound text={t('designs.folderGone')} to="/" back={t('designs.toMyDesigns')} />
@@ -342,7 +353,7 @@ function DesktopDesigns() {
 
   const subfolders = folderId ? children(tree, folderId) : []
   const filtered = Boolean(query.trim() || group || starred)
-  const firstLoad = total === null
+  const firstLoad = total === null && failedAt === null
   const nothingAtAll = !inFolder && !filtered && total === 0 && !loading
   const emptyFolder = inFolder && !filtered && total === 0 && subfolders.length === 0 && !loading
   const noHits = filtered && total === 0 && !loading
@@ -550,6 +561,7 @@ function DesktopDesigns() {
           {(firstLoad || (loading && total !== null && items.length < total)) && <Skeletons view={prefs.view} count={firstLoad ? 8 : 4} />}
         </div>
       )}
+      {failedAt !== null && <ListProblem busy={loading} onRetry={() => void load(failedAt)} />}
       <div ref={sentinel} className="h-4" />
       {newDesign && <FormatDialog mode="new" folderId={folderId ?? null} onClose={() => setNewDesign(false)} />}
       {sharing && folder && <ShareFor kind="folder" id={folder.id} name={folder.name} onClose={() => setSharing(false)} />}

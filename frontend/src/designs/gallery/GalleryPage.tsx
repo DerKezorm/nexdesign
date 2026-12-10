@@ -14,6 +14,7 @@ import { useTitle } from '../../lib/title'
 import { SearchField } from '../../vendor/nexui'
 import { designFormatName, GROUPS, groupName, type Group } from '../formats'
 import { FavoriteStar } from '../FavoriteStar'
+import { ListProblem } from '../ListProblem'
 import { PagePreview } from '../Preview'
 import { useTilePlay } from '../tilePlay'
 import { OCCASIONS, templatesApi, type Occasion, type TemplateSummary } from './api'
@@ -104,6 +105,10 @@ export function GalleryPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
   const sentinel = useRef<HTMLDivElement>(null)
+  // Not loaded (the connection, the server): the offset to try again from.
+  const [failedAt, setFailedAt] = useState<number | null>(null)
+  // Every request has its number; an answer to an older one (a search typed on meanwhile) is thrown away.
+  const ticket = useRef(0)
   // The offset being loaded: the next page is asked for once, however often the end of the list shows (no doubles).
   const asking = useRef<number | null>(null)
 
@@ -111,9 +116,12 @@ export function GalleryPage() {
     async (offset: number) => {
       if (offset > 0 && asking.current === offset) return
       asking.current = offset
+      const mine = ++ticket.current
       setLoading(true)
+      setFailedAt(null)
       try {
         const found = await templatesApi.gallery({ q: query.trim() || undefined, group: group || undefined, occasion: occasion || undefined, offset, limit: PAGE, favorites: starred ? 'true' : undefined, animated: moving ? 'true' : undefined })
+        if (mine !== ticket.current) return
         setItems((before) => {
           if (offset === 0) return found.items
           if (before.length !== offset) return before // a newer search came in between
@@ -122,9 +130,12 @@ export function GalleryPage() {
         })
         setTotal(found.total)
         setSelection(found.selection ?? null)
+      } catch (error) {
+        if (mine === ticket.current) setFailedAt(offset)
+        throw error
       } finally {
         if (asking.current === offset) asking.current = null
-        setLoading(false)
+        if (mine === ticket.current) setLoading(false)
       }
     },
     [query, group, occasion, starred, moving],
@@ -139,11 +150,11 @@ export function GalleryPage() {
     const element = sentinel.current
     if (!element || typeof IntersectionObserver === 'undefined') return
     const watcher = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting && !loading && total !== null && items.length < total) void load(items.length).catch(() => undefined)
+      if (entries[0]?.isIntersecting && !loading && failedAt === null && total !== null && items.length < total) void load(items.length).catch(() => undefined)
     })
     watcher.observe(element)
     return () => watcher.disconnect()
-  }, [items.length, total, loading, load])
+  }, [items.length, total, loading, load, failedAt])
 
   const pick = (template: TemplateSummary, picked: boolean) => {
     setItems((now) => now.map((item) => (item.id === template.id ? { ...item, picked } : item)))
@@ -165,7 +176,7 @@ export function GalleryPage() {
 
   const chip = (chosen: boolean) =>
     'h-8 rounded-full border px-3 text-sm ' + (chosen ? 'border-accent-500 nn-chosen' : 'border-ink-700 text-mist-300 hover:bg-ink-800')
-  const firstLoad = total === null
+  const firstLoad = total === null && failedAt === null
   const none = total === 0 && !loading
 
   return (
@@ -226,6 +237,7 @@ export function GalleryPage() {
           {(firstLoad || (loading && total !== null && items.length < total)) && <Skeletons count={firstLoad ? 8 : 4} />}
         </div>
       )}
+      {failedAt !== null && <ListProblem kind="templates" busy={loading} onRetry={() => void load(failedAt).catch(() => undefined)} />}
       <div ref={sentinel} className="h-4" />
       {open && (
         <TemplateView

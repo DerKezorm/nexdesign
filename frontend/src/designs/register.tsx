@@ -7,6 +7,7 @@
 import { CONNECTION_SECTIONS, FEATURE_ROUTES, FULL_ROUTES, PHONE_HEAD, PUBLIC_ROUTES, SHELL_BANNERS, SHELL_PARTS, SIDEBAR_BOTTOM, SIDEBAR_SECTIONS } from '../extensions'
 import { InstallCard } from '../pwa/InstallCard'
 import { UpdateBanner } from '../pwa/register'
+import { onSignOut } from '../state/account'
 import { BrandPage, BrandsPage } from './brands/BrandsPage'
 import { AppsArea, Consent as ConnectConsent, Return as ConnectReturn } from './connect/AppsArea'
 import { DesignsPage } from './DesignsPage'
@@ -19,7 +20,11 @@ import { SharedPage } from './sharing/SharedPage'
 import { SidebarPlaces, SidebarTrash } from './SidebarPlaces'
 import { ToastHost } from './Toast'
 import { TrashPage } from './TrashPage'
+import { browserShelf, dropAll } from './workbench/rescue'
 import { Workbench } from './workbench/Workbench'
+
+// Signing out on purpose takes the changes this browser kept of the account with it.
+onSignOut((account) => void dropAll(browserShelf, account))
 
 FEATURE_ROUTES.push(
   { path: '', element: <DesignsPage /> },

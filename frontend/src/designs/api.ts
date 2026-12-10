@@ -1,8 +1,16 @@
 /**
  * The server's designs, folders and trash: `backend/app/routers/designs.py`.
  */
-import { api, clientFetch, upload } from '../api/client'
+import { api, clientFetch, send, upload } from '../api/client'
 import type { DesignDocument } from './model'
+
+/** A save that stands still this long while it sends is given up (and tried again by the saver). */
+export const SAVE_STALL_MS = 30_000
+/** How long the server may take to answer once the whole document is there. */
+export const SAVE_ANSWER_MS = 60_000
+type SaveAnswer = { revision: number; updated_at: string; pages: number; source: string }
+/** Browsers let a request outlive the page only up to 64 KB, counted in bytes of the body (headers aside). */
+export const KEEPALIVE_MAX_BYTES = 60_000
 
 export type Unit = 'px' | 'mm' | 'in'
 
@@ -122,11 +130,17 @@ export const designsApi = {
     api<{ document: DesignDocument }>(`/api/designs/${id}/adapt`, { method: 'POST', body }),
   reformat: (id: string, body: FormatChoice & { name: string; request_id: string }) =>
     api<DesignSummary>(`/api/designs/${id}/reformat`, { method: 'POST', body }),
-  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva') =>
-    api<{ revision: number; updated_at: string; pages: number; source: string }>(`/api/designs/${id}/document`, {
-      method: 'PUT',
-      body: { document, session, base_revision, ...(source ? { source } : {}) },
-    }),
+  /** Saving the document. It is given up only when it stands still (no byte goes out for a while, or no answer once
+   * all is there), never for being long: a large design over a slow line takes its time. The saver tries again. A
+   * last save while the window goes (``leaving``) may outlive the page (fetch's keepalive) when the browser lets it,
+   * that is when its body is small enough. */
+  save: (id: string, document: DesignDocument, session?: string, base_revision?: number, source?: 'canva', leaving = false) => {
+    const body = { document, session, base_revision, ...(source ? { source } : {}) }
+    const text = JSON.stringify(body)
+    const path = `/api/designs/${id}/document`
+    if (leaving && new TextEncoder().encode(text).length < KEEPALIVE_MAX_BYTES) return api<SaveAnswer>(path, { method: 'PUT', body, keepalive: true })
+    return send<SaveAnswer>('PUT', path, text, { stallMs: SAVE_STALL_MS, answerMs: SAVE_ANSWER_MS })
+  },
   trash: (id: string) => api<{ id: string }>(`/api/designs/${id}/trash`, { method: 'POST' }),
 
   trashList: () => api<{ entries: TrashEntry[]; trash_days: number }>('/api/trash'),

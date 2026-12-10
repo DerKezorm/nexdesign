@@ -65,6 +65,8 @@ type Options = {
   headers?: Record<string, string>
   /** The browser's HTTP cache for this request (`fetch`'s `cache`); left out, the browser decides. */
   cache?: RequestCache
+  /** The request may outlive the page (`fetch`'s `keepalive`, for a last save while the window goes). */
+  keepalive?: boolean
 }
 
 const BUSY_TRIES = 3
@@ -95,12 +97,12 @@ async function once<T>(path: string, options: Options): Promise<T> {
     headers['Content-Type'] = 'application/json'
     body = JSON.stringify(options.body)
   }
-  const response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}) })
+  const response = await fetch(url.pathname + url.search, { method: options.method ?? 'GET', headers, body, ...(options.cache ? { cache: options.cache } : {}), ...(options.keepalive ? { keepalive: true } : {}) })
   if (response.status === 204) return undefined as T
   if (options.blob && response.ok) return (await response.blob()) as T
-  const data = await response.json().catch(() => null)
+  const data: unknown = await response.json().catch(() => null)
   if (!response.ok) {
-    const detail = data?.detail
+    const detail = (data as { detail?: Record<string, unknown> } | null)?.detail
     if (detail && typeof detail === 'object' && typeof detail.code === 'string') {
       const { code, message: _message, ...values } = detail
       if (response.status === 401 && (code === 'sign_in_required' || code === 'account_blocked')) window.dispatchEvent(new CustomEvent(SIGNED_OUT_EVENT, { detail: { code } }))
@@ -111,33 +113,79 @@ async function once<T>(path: string, options: Options): Promise<T> {
   return data as T
 }
 
-/** An upload with progress (fetch cannot report it): resolves with the server's answer. */
-export function upload<T>(path: string, query: Record<string, string | number>, file: Blob, onProgress?: (part: number) => void, headers: Record<string, string> = {}): Promise<T> {
+/** How long an upload may stand still while it sends (no byte goes out) before it is given up. */
+export const UPLOAD_STALL_MS = 60_000
+/** How long the server may take to answer once every byte is there (reading a large photo takes a while). */
+export const UPLOAD_ANSWER_MS = 180_000
+
+export type SendOptions = {
+  query?: Record<string, string | number>
+  headers?: Record<string, string>
+  onProgress?: (part: number) => void
+  /** How long the body may stand still while it goes out, and how long the answer may take once it is all there. */
+  stallMs?: number
+  answerMs?: number
+}
+
+/** A request whose body goes out with progress (fetch cannot report it): resolves with the server's answer. A long
+ * request is never cut off for being long, only one that stands still; it then fails like a lost connection. */
+export function send<T>(method: string, path: string, body: Blob | string, options: SendOptions = {}): Promise<T> {
   const url = new URL(path, window.location.origin)
-  for (const [key, value] of Object.entries(query)) url.searchParams.set(key, String(value))
+  for (const [key, value] of Object.entries(options.query ?? {})) url.searchParams.set(key, String(value))
+  const stallMs = options.stallMs ?? UPLOAD_STALL_MS
+  const answerMs = options.answerMs ?? UPLOAD_ANSWER_MS
   return new Promise<T>((resolve, reject) => {
     const request = new XMLHttpRequest()
-    request.open('POST', url.pathname + url.search)
+    request.open(method, url.pathname + url.search)
     request.setRequestHeader('X-Nexdesign-Client', tabId())
     request.setRequestHeader('Accept', 'application/json')
-    for (const [key, value] of Object.entries(headers)) request.setRequestHeader(key, value)
+    if (typeof body === 'string') request.setRequestHeader('Content-Type', 'application/json')
+    for (const [key, value] of Object.entries(options.headers ?? {})) request.setRequestHeader(key, value)
+    let timer: number | undefined
+    let stalled = false
+    const watch = (ms: number) => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        stalled = true
+        request.abort()
+      }, ms)
+    }
     request.upload.onprogress = (event) => {
-      if (event.lengthComputable && onProgress) onProgress(event.loaded / event.total)
+      watch(stallMs)
+      if (event.lengthComputable && options.onProgress) options.onProgress(event.loaded / event.total)
+    }
+    // Everything is sent: now the answer may take its time.
+    request.upload.onload = () => watch(answerMs)
+    request.onloadend = () => window.clearTimeout(timer)
+    request.onabort = () => {
+      window.clearTimeout(timer)
+      reject(new ApiError(0, 'network', stalled ? { timeout: true } : {}))
     }
     request.onload = () => {
       let data: unknown = null
       try {
-        data = JSON.parse(request.responseText)
+        data = request.status === 204 ? null : JSON.parse(request.responseText)
       } catch {
         // no JSON
       }
       if (request.status >= 200 && request.status < 300) return resolve(data as T)
-      const detail = (data as { detail?: { code?: string } } | null)?.detail
-      reject(new ApiError(request.status, typeof detail?.code === 'string' ? detail.code : 'internal_error', (detail as Record<string, unknown>) ?? {}))
+      const detail = (data as { detail?: Record<string, unknown> } | null)?.detail
+      if (detail && typeof detail === 'object' && typeof detail.code === 'string') {
+        const { code, message: _message, ...values } = detail
+        if (request.status === 401 && (code === 'sign_in_required' || code === 'account_blocked')) window.dispatchEvent(new CustomEvent(SIGNED_OUT_EVENT, { detail: { code } }))
+        return reject(new ApiError(request.status, code, values))
+      }
+      reject(new ApiError(request.status, request.status === 401 ? 'sign_in_required' : 'internal_error'))
     }
     request.onerror = () => reject(new ApiError(0, 'network'))
-    request.send(file)
+    watch(stallMs)
+    request.send(body)
   })
+}
+
+/** An upload with progress, given up only when it stands still (`send`). */
+export function upload<T>(path: string, query: Record<string, string | number>, file: Blob, onProgress?: (part: number) => void, headers: Record<string, string> = {}): Promise<T> {
+  return send<T>('POST', path, file, { query, onProgress, headers })
 }
 
 // ---- Types ----------------------------------------------------------------------------------------------------------
