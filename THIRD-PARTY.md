@@ -620,5 +620,148 @@ page. Photos named in the tables above may appear in these templates as well.
 | 1256 | `stage-pedals.jpg` | Freestocks.org | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/music-band-RW2XCG8CY7 |
 | 1257 | `records-crate.jpg` | Artificial Photography | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/records-albums-H38BP2XKUK |
 
+The templates of the sixth premium set (numbers 1261 and up: occasions such as weddings, birthdays,
+babies, graduations, farewells, conferences and openings) take their new photos from Unsplash under the
+same license, and others from
+[Openverse](https://openverse.org) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or
+the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page. Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 1261 | `a-ring-hands.jpg` | Samantha Gades | Unsplash License | https://unsplash.com/photos/woman-touch-mans-hand-N1CZNuM_Fd8 |
+| 1263 | `a-bouquet-moody.jpg` | Nathan Dumlao | Unsplash License | https://unsplash.com/photos/groom-beside-bride-holding-bouquet-flowers-5BB_atDT4oA |
+| 1265 | `a-boho-couple.jpg` | Jonathan Borba | Unsplash License | https://unsplash.com/photos/man-in-white-dress-shirt-holding-brown-flower-bouquet-aC5_EFhq7Fs |
+| 1266 | `a-couple-hills-walk.jpg` | Foto Pettine | Unsplash License | https://unsplash.com/photos/a-bride-and-groom-walking-on-a-hill-IfjHaIoAoqE |
+| 1267 | `a-veil-beach-bw.jpg` | Hisu lee | Unsplash License | https://unsplash.com/photos/grayscale-shot-of-bride-and-groom-FTW8ADj5igs |
+| 1272 | `a-stewartia-plate.jpg` | Mary Vaux Walcott | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=112625480 |
+| 1273 | `a-vineyard-terrace.jpg` | Gerda Arendt | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=154066004 |
+| 1274 | `a-hands-suit-dress.jpg` | Nathan Dumlao | Unsplash License | https://unsplash.com/photos/man-in-suit-holding-hands-with-woman-in-white-skirt-rGHO4XSF0Qk |
+| 1275 | `a-wheat-sunset.jpg` | Erik-Jan Leusink | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61849791 |
+| 1277 | `a-still-life-flowers.jpg` | Rijksmuseum | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=83530643 |
+| 1278 | `a-hands-sunlit.jpg` | aranprime | Unsplash License | https://unsplash.com/photos/man-and-woman-hands-holding-XRzUf1SGWEI |
+| 1279 | `a-veil-kiss-sun.jpg` | Jakob Owens | Unsplash License | https://unsplash.com/photos/woman-in-white-wedding-dress-mLIurLmSRAY |
+| 1280 | `a-blue-eyed-plate.jpg` | Mary Vaux Walcott | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=112624311 |
+| 1280 | `a-delphinium-plate.jpg` | Mary Vaux Walcott | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=112624785 |
+| 1280 | `a-gentian-plate.jpg` | Mary Vaux Walcott | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=112624322 |
+| 1283 | `a-dunes-sunset.jpg` | Erik Joling | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/107630a263/ |
+| 1284 | `a-lemon-drawing.jpg` | Rijksmuseum | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=146997771 |
+| 1285 | `a-barn-misty.jpg` | Fritz Bielmeier | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62280226 |
+| 1288 | `b-bouquet-eucalyptus.jpg` | Karen Cann | Unsplash License | https://unsplash.com/photos/a-large-bouquet-of-flowers-on-a-table-qoEl30StL3A |
+| 1291 | `b-table-dusk.jpg` | Brittney Weng | Unsplash License | https://unsplash.com/photos/long-wooden-table-set-for-celebration-1tCM_oBKja0 |
+| 1292 | `b-long-table-couple.jpg` | Lachlan Rennie | Unsplash License | https://unsplash.com/photos/a-long-table-with-a-couple-standing-behind-it-rng4Glt1YoY |
+| 1297 | `b-sneakers-bw.jpg` | photo-nic.co.uk nic chiro | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61707573 |
+| 1299 | `b-coupes-dark.jpg` | Myriam Zilles | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=95147280 |
+| 1300 | `b-lemons-table.jpg` | Bruno Ngarukiye | Unsplash License | https://unsplash.com/photos/lemons-and-yellow-flowers-on-a-teal-tablecloth-OhyYlHZhcVs |
+| 1302 | `b-bridge-couple.jpg` | Scott Webb | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61646594 |
+| 1303 | `b-lake-couple.jpg` | Brian Hartley | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61708042 |
+| 1304 | `b-veil-embrace.jpg` | Scott Webb | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61708230 |
+| 1305 | `b-flowers-jar.jpg` | Reyes Martínez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/532622cf65/ |
+| 1305 | `b-gold-rings-wood.jpg` | Rgaudin | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=30574945 |
+| 1305 | `b-pink-long-table.jpg` | pingjarupat | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/256693d10a/ |
+| 1305 | `b-place-setting-sprig.jpg` | freestocks.org from Olsztyn, Poland | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=131377866 |
+| 1306 | `b-light-tunnel.jpg` | bezils | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/859694919e/ |
+| 1308 | `b-elder-bw-dress.jpg` | Godz1 | Unsplash License | https://unsplash.com/photos/elderly-couple-holding-hands-in-garden-i0D2Cuf-7LA |
+| 1310 | `b-elder-autumn.jpg` | Jackie Best | Unsplash License | https://unsplash.com/photos/a-man-and-woman-standing-next-to-each-other-in-a-field-ik34RApLqXc |
+| 1310 | `b-elder-embrace.jpg` | Hector Reyes | Unsplash License | https://unsplash.com/photos/man-in-white-dress-shirt-hugging-woman-in-white-dress-deRqTSOWY0Y |
+| 1313 | `c-macaron-cake.jpg` | priyawurm | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/69963ef014/ |
+| 1317 | `c-kids-candles.jpg` | Nathan Dumlao | Unsplash License | https://unsplash.com/photos/boy-and-girl-blowing-candles-As8zq82LBpw |
+| 1319 | `c-lantern-lights.jpg` | Shubham Patil | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/408690c327/ |
+| 1320 | `c-gold-balloons.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/613695b961/ |
+| 1321 | `c-disco-tinsel.jpg` | No Revisions | Unsplash License | https://unsplash.com/photos/person-holding-red-and-black-ball-UbujEmVOTXg |
+| 1322 | `c-adult-now.jpg` | M. Brauer | Unsplash License | https://unsplash.com/photos/man-in-gray-crew-neck-sweater-cKpgIQ40kL4 |
+| 1322 | `c-child-then.jpg` | Annie Spratt | Unsplash License | https://unsplash.com/photos/a-young-boy-blowing-out-the-candles-on-a-birthday-cake-wSJyJxTGJTc |
+| 1324 | `c-roses-gerbera.jpg` | wernertrujillo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4266afb878/ |
+| 1325 | `c-senior-cheer.jpg` | Vann | Unsplash License | https://unsplash.com/photos/a-woman-holding-a-stick-j6Z3rbBrw9g |
+| 1326 | `c-sweet-table.jpg` | Arjun MJ | Unsplash License | https://unsplash.com/photos/a-table-topped-with-lots-of-cakes-and-cupcakes-UEeiZeKFlks |
+| 1327 | `c-candles-glow.jpg` | Hamid Roshaan | Unsplash License | https://unsplash.com/photos/lighted-candles-on-brown-wooden-table-BQrzI0vi9x0 |
+| 1329 | `c-glitter-friends.jpg` | sujan khalifa | Unsplash License | https://unsplash.com/photos/time-lapse-photography-of-two-women-splashing-glitters-LO1lToLGGFA |
+| 1331 | `c-cake-sparkler.jpg` | Storiès | Unsplash License | https://unsplash.com/photos/cake-with-lit-sparkling-stick-ys8qztLjJyg |
+| 1332 | `c-red-balloons.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/55769ad3d8/ |
+| 1333 | `c-sparkler-hand.jpg` | Midhun P | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/20166d8a4b/ |
+| 1335 | `c-balloon-ceiling.jpg` | Adi Goldstein | Unsplash License | https://unsplash.com/photos/selective-focus-photography-of-assorted-color-balloons-Hli3R6LKibo |
+| 1336 | `d-feet-hands.jpg` | Rene Asmussen | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=71608930 |
+| 1337 | `d-swaddled-white.jpg` | Garrett Jackson | Unsplash License | https://unsplash.com/photos/woman-in-white-knit-sweater-lying-on-bed-oOnJWBMlb5A |
+| 1338 | `d-finger-grip.jpg` | Wayne Evans | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=71608893 |
+| 1339 | `d-wrapped-fluffy.jpg` | Liviu Boldis | Unsplash License | https://unsplash.com/photos/a-newborn-baby-wrapped-in-a-white-blanket-FDZNTej8O_g |
+| 1342 | `d-belly-babygrow.jpg` | Petr Kratochvil | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=85465307 |
+| 1346 | `d-belly-orchard.jpg` | Arteida MjESHTRI | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61775011 |
+| 1347 | `d-white-blossom.jpg` | reza shayestehpour | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61653339 |
+| 1350 | `d-candle-brass.jpg` | Janko Ferlič | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62278475 |
+| 1351 | `d-church-aisle.jpg` | Annie Spratt | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61734417 |
+| 1353 | `d-long-table.jpg` | Annie Spratt | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61804602 |
+| 1354 | `d-daisy-vase.jpg` | SnapbyThree MY | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62109329 |
+| 1355 | `d-prayer-candles.jpg` | Igor Ovsyannykov | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61777437 |
+| 1356 | `d-notebook-shavings.jpg` | Angelina Litvin | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61802443 |
+| 1358 | `d-school-kid.jpg` | mujuonly | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/76167e11b5/ |
+| 1359 | `d-pencil-jar.jpg` | Joe Shillington | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61731228 |
+| 1362 | `e-caps-dresses.jpg` | Geert Willemarck | Unsplash License | https://unsplash.com/photos/graduates-are-throwing-their-caps-into-the-air-6MfUGB4PB-0 |
+| 1363 | `e-hallway-long.jpg` | Shawn Hooper | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/38365088dd/ |
+| 1364 | `e-cap-hand-white.jpg` | RUT MIIT | Unsplash License | https://unsplash.com/photos/graduation-cap-held-before-university-building-RpxgkJRqg5I |
+| 1366 | `e-cap-toss-sky.jpg` | Caleb Holden | Unsplash License | https://unsplash.com/photos/graduate-tossing-cap-into-sky-IK07skiu2QY |
+| 1367 | `e-grads-behind-bw.jpg` | Seljan Salim | Unsplash License | https://unsplash.com/photos/a-couple-of-people-that-are-standing-in-the-street-e5ydZWQOFnY |
+| 1367 | `e-lecture-hall-wood.jpg` | Slashme | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=169764303 |
+| 1368 | `e-workshop-wood.jpg` | Christoph Braun | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=15054262 |
+| 1369 | `e-class-garden.jpg` | Unknown author | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=159282312 |
+| 1370 | `e-lockers-blue.jpg` | Erwin Brouwer | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4606711089/ |
+| 1373 | `e-class-mounted.jpg` | Rijksmuseum | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=146984637 |
+| 1374 | `e-friends-field.jpg` | Joshua Koblin | Unsplash License | https://unsplash.com/photos/two-happy-women-hugging-in-a-grassy-field-oAbvkTcystE |
+| 1377 | `e-house-roses.jpg` | Rudolph Buch | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=15532329 |
+| 1379 | `e-house-gable-white.jpg` | Rudolph Buch | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=15532333 |
+| 1381 | `e-balcony-night.jpg` | Ajith R N | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4796523c8d/ |
+| 1382 | `e-boxes-room.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/a-couple-of-people-laying-on-a-rug-in-a-room-iP-724D21CY |
+| 1383 | `e-keys-hand.jpg` | Jakub Żerdzicki | Unsplash License | https://unsplash.com/photos/hand-holding-house-keys-over-miniature-houses-t0CRdNl_mTg |
+| 1385 | `e-door-green.jpg` | Meanwhile In San Diego | Unsplash License | https://unsplash.com/photos/green-door-with-terracotta-roof-and-lush-plants-RDvcnFnnNIs |
+| 1386 | `f-grass-path-oak.jpg` | Josh Pollock | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/17654c5df4/ |
+| 1388 | `f-hammock-garden.jpg` | Aina Kuleviciute | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/78769d78cb/ |
+| 1389 | `f-sea-peach-shore.jpg` | Jahirul Islam | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8916a749b7/ |
+| 1391 | `f-wing-clouds.jpg` | Silvia Fernanda Marin Giraldo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2376aa6b3d/ |
+| 1392 | `f-tulips-kraft.jpg` | Daria Sukhorukova | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61811005 |
+| 1394 | `f-garden-table-gingham.jpg` | Oksana Demenko | Unsplash License | https://unsplash.com/photos/pancakes-with-fruit-and-cream-served-outdoors-tDL0gmzpppw |
+| 1397 | `f-forest-mist.jpg` | Laura Lefurgey-Smith | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61732914 |
+| 1398 | `f-tree-fog-meadow.jpg` | Ted Moravec | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=169114573 |
+| 1399 | `f-tulips-white.jpg` | Beni Krausz | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61810087 |
+| 1400 | `f-tree-bare-snow.jpg` | Ted Moravec | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=143892774 |
+| 1401 | `f-dandelion-dark.jpg` | cbaile19 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6026823ed0/ |
+| 1402 | `f-sea-sun-low.jpg` | Vishnu Chandra | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/77369d7f7e/ |
+| 1404 | `f-skewers-kettle-garden.jpg` | Z Grills Australia | Unsplash License | https://unsplash.com/photos/sliced-carrots-on-black-round-bowl-s5OO22aGaNQ |
+| 1405 | `f-bulb-dusk-trees.jpg` | Carson Arias | Unsplash License | https://unsplash.com/photos/low-angle-photo-of-lighted-lamp-EMB-s2f5c0A |
+| 1407 | `f-bulbs-blue-sky.jpg` | Jasper Garratt | Unsplash License | https://unsplash.com/photos/lighted-string-lights-CsQ_YrzcsYQ |
+| 1409 | `f-lights-crowd-trees.jpg` | Matthew Buchanan | Unsplash License | https://unsplash.com/photos/people-under-trees-with-string-lights-Xaz9hnAl7qg |
+| 1411 | `g-sky-cheers.jpg` | Quan Nguyen | Unsplash License | https://unsplash.com/photos/people-holding-clear-glass-bottles-during-daytime-yDSe7sggb9Q |
+| 1413 | `g-hands-toast.jpg` | Klara Kulikova | Unsplash License | https://unsplash.com/photos/person-in-black-pants-holding-brown-glass-bottle-btLfJlj1jbI |
+| 1415 | `g-old-corner-shop.jpg` | Spaarnestad | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=129127488 |
+| 1416 | `g-gold-scissors.jpg` | Winston Chen | Unsplash License | https://unsplash.com/photos/silver-scissors-on-red-textile-xJEl6NI4OgY |
+| 1418 | `g-cafe-arch.jpg` | Sudeep S | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/807640e093/ |
+| 1419 | `g-lobby-chairs.jpg` | sunil | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/191670d480/ |
+| 1420 | `g-clay-cups.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6006a36cab/ |
+| 1421 | `g-tool-cabinet.jpg` | Lukasz Jasinski | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4136662eec/ |
+| 1422 | `g-school-bags.jpg` | Saurabh Mention | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/20764bce52/ |
+| 1423 | `g-highland-calf.jpg` | Sadie-Michaela Harris | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/73964fb50e/ |
+| 1428 | `g-balloons-mono.jpg` | Rich Tabor | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/779628e683/ |
+| 1429 | `g-gala-toast-bw.jpg` | Thomas William | Unsplash License | https://unsplash.com/photos/grayscale-photo-of-people-rising-a-drinking-glasses-K8V2NDNJDYo |
+| 1430 | `g-ferris-night.jpg` | Shahana | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9765c06893/ |
+| 1431 | `g-hall-lights.jpg` | Al Elmes | Unsplash License | https://unsplash.com/photos/people-raising-wine-glass-in-selective-focus-photography-ULHxWq8reao |
+| 1433 | `g-chandelier-ceiling.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2446ad122a/ |
+| 1434 | `g-runners.jpg` | Miguel A Amutio | Unsplash License | https://unsplash.com/photos/a-group-of-people-running-in-an-urban-marathon-QyhWAiNPIX8 |
+| 1436 | `h-stage-screen.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6586469417/ |
+| 1437 | `h-audience-back.jpg` | Kevin Gonzalez | Unsplash License | https://unsplash.com/photos/audience-watching-speaker-on-bright-screen--NXNaE9lu6w |
+| 1439 | `h-speaker-white-shirt.jpg` | Diego Suarez | Unsplash License | https://unsplash.com/photos/smiling-man-in-white-shirt-with-arms-crossed-VkdH0Eemwqs |
+| 1442 | `h-hall-rows.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/429678e16c/ |
+| 1443 | `h-auditorium-curve.jpg` | Jakub Pawelec | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/43645e3739/ |
+| 1444 | `h-audience-laugh.jpg` | wes lewis | Unsplash License | https://unsplash.com/photos/diverse-group-at-professional-seminar-zt6OxRORM2g |
+| 1445 | `h-speaker-white-blouse.jpg` | Joecalih | Unsplash License | https://unsplash.com/photos/a-smiling-woman-in-a-white-shirt-and-black-skirt-zte_MS0BT04 |
+| 1447 | `h-lamp-drops.jpg` | Abishkaar Chettri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/58368de359/ |
+| 1448 | `h-glass-hall.jpg` | Lesekreis | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=38192859 |
+| 1449 | `h-lamp-wire.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6796ad226c/ |
+| 1451 | `h-fair-stage.jpg` | Tyler Witkin | Unsplash License | https://unsplash.com/photos/a-crowd-of-people-sitting-in-front-of-a-stage-ojiceL6CWRQ |
+| 1451 | `h-fair-talk.jpg` | Antenna | Unsplash License | https://unsplash.com/photos/people-sitting-on-chair-ohNCIiKVT1g |
+| 1451 | `h-lamp-trio.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5376aa996b/ |
+| 1452 | `h-laptop-above.jpg` | Minal Agarwal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/27464819a1/ |
+| 1453 | `h-host-glasses.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-with-glasses-wearing-a-white-shirt-N9HrmdEH_js |
+| 1455 | `h-headphones.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4656879089/ |
+| 1456 | `h-mic-live.jpg` | Kane Reinholdtsen | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61689997 |
+| 1457 | `h-sticky-wall.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/team-brainstorming-ideas-on-a-glass-wall-with-sticky-notes-2kHqlCwj35E |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.

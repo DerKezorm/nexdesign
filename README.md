@@ -38,7 +38,7 @@ needs a larger screen.*
 - **Formats.** 44 fixed formats in four groups (social media, print, cards, screen) in pixels, millimetres or inches,
   and sizes of your own. "Change format" makes adapted copies in one or several formats at once, or changes the design
   itself.
-- **Templates.** 1,200 built-in templates in German and English, with photos from Unsplash, filtered by format and
+- **Templates.** 1,400 built-in templates in German and English, with photos from Unsplash, filtered by format and
   occasion; your own designs offered as templates; whole templates or single pages put into an open design.
 - **Elements.** Text with fonts from Google Fonts, effects, curved text, lists and fonts of your own; shapes with
   text inside, lines and arrows; frames for photos; tables; charts from a table or a CSV file; QR codes; drawing;

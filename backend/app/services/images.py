@@ -375,10 +375,10 @@ def _shipped_bytes(image_id: str, which: str) -> tuple[bytes, str] | None:
     return None if shipped is None else _shipped_variant(shipped, which)
 
 
-@lru_cache(maxsize=1024)
+@lru_cache(maxsize=2048)
 def _shipped_thumb(image_id: str) -> tuple[bytes, str] | None:
     """The thumbnail of an image of a built-in template, kept apart from the larger versions: the gallery draws its
-    tiles from thumbnails, some 10 KB each, and room for all of them is some 10 MB."""
+    tiles from thumbnails, some 10 KB each, and room for all of them is at most some 20 MB."""
     shipped = _shipped(image_id)
     return None if shipped is None else _shipped_variant(shipped, "thumb")
 
