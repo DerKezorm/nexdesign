@@ -1,0 +1,55 @@
+{
+  "key": "flyer-hand-1",
+  "name": {
+    "de": "Flyer in der Hand",
+    "en": "Flyer in a hand"
+  },
+  "group": "print",
+  "words": [
+    "flyer",
+    "handzettel",
+    "a5",
+    "hand",
+    "markt",
+    "market",
+    "druck",
+    "print",
+    "papier"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": "front.webp",
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.26962,
+          0.26611
+        ],
+        [
+          0.73065,
+          0.26587
+        ],
+        [
+          0.74027,
+          0.80495
+        ],
+        [
+          0.27002,
+          0.807
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

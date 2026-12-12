@@ -11,7 +11,7 @@ export function isGone(error: unknown): boolean {
 }
 
 /** Which list failed, named in its title. */
-export type ListKind = 'designs' | 'templates' | 'shared'
+export type ListKind = 'designs' | 'templates' | 'shared' | 'mockups'
 
 /** A list that could not be loaded: said so, with "Erneut versuchen", instead of placeholders for ever. */
 export function ListProblem({ onRetry, busy = false, kind = 'designs' }: { onRetry: () => void; busy?: boolean; kind?: ListKind }) {

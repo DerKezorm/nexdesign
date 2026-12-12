@@ -61,3 +61,17 @@ def test_a_guest_sees_the_mockup_of_a_shared_design(client: TestClient, account:
         assert guest.get(f"/api/guest/{token}/images/{element['surfaces'][0]['shade']}/full").status_code == 200
         other = next(image_id for image_id in mockups.image_ids() if image_id not in str(doc))
         assert guest.get(f"/api/guest/{token}/images/{other}/thumb").status_code == 404
+
+
+def test_a_design_begins_with_the_mockup_made_on_its_own_page(client: TestClient, account: Account) -> None:
+    scene = next(scene for scene in client.get("/api/mockups").json()["scenes"] if scene["key"] == "phone-hand-1")
+    width, height = scene["element"]["pixels"]
+    element = {**scene["element"], "id": "m1", "x": 0, "y": 0, "width": width, "height": height, "rotation": 0}
+    body = {"name": "Handy", "width": width, "height": height, "unit": "px", "elements": [element]}
+    made = client.post("/api/designs", json=body)
+    assert made.status_code == 201
+    doc = client.get(f"/api/designs/{made.json()['id']}").json()["document"]
+    assert doc["format"]["width"] == width and [one["type"] for one in doc["pages"][0]["elements"]] == ["mockup"]
+    # What is no document is refused, as when saving.
+    broken = client.post("/api/designs", json={**body, "elements": [{"type": "mockup"}] * 51})
+    assert broken.status_code == 422

@@ -1,0 +1,56 @@
+{
+  "key": "phone-desk-1",
+  "name": {
+    "de": "Handy auf dem Schreibtisch",
+    "en": "Phone on a desk"
+  },
+  "group": "devices",
+  "words": [
+    "handy",
+    "smartphone",
+    "phone",
+    "telefon",
+    "app",
+    "bildschirm",
+    "screen",
+    "tisch",
+    "desk",
+    "holz"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.57094,
+          0.28981
+        ],
+        [
+          0.74976,
+          0.40512
+        ],
+        [
+          0.45047,
+          0.80965
+        ],
+        [
+          0.26396,
+          0.65842
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

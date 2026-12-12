@@ -1,0 +1,55 @@
+{
+  "key": "laptop-desk-1",
+  "name": {
+    "de": "Laptop am Schreibtisch",
+    "en": "Laptop on a desk"
+  },
+  "group": "devices",
+  "words": [
+    "laptop",
+    "notebook",
+    "computer",
+    "webseite",
+    "website",
+    "bildschirm",
+    "screen",
+    "büro",
+    "office"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.15854,
+          0.24761
+        ],
+        [
+          0.57378,
+          0.23117
+        ],
+        [
+          0.6168,
+          0.59607
+        ],
+        [
+          0.19807,
+          0.67011
+        ]
+      ],
+      "aspect": 1.6,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

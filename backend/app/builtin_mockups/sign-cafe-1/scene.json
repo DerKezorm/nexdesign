@@ -1,0 +1,56 @@
+{
+  "key": "sign-cafe-1",
+  "name": {
+    "de": "Kundenstopper vor dem Café",
+    "en": "Sidewalk sign at a café"
+  },
+  "group": "print",
+  "words": [
+    "kundenstopper",
+    "aufsteller",
+    "schild",
+    "sign",
+    "a-frame",
+    "café",
+    "cafe",
+    "menü",
+    "speisekarte",
+    "straße"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.34465,
+          0.31893
+        ],
+        [
+          0.67406,
+          0.32727
+        ],
+        [
+          0.74315,
+          0.74203
+        ],
+        [
+          0.40802,
+          0.77466
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

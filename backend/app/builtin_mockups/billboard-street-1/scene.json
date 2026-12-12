@@ -1,0 +1,55 @@
+{
+  "key": "billboard-street-1",
+  "name": {
+    "de": "Plakatwand an der Straße",
+    "en": "Billboard on a street"
+  },
+  "group": "print",
+  "words": [
+    "plakatwand",
+    "billboard",
+    "plakat",
+    "werbung",
+    "außenwerbung",
+    "straße",
+    "street",
+    "stadt",
+    "city"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.21331,
+          0.09497
+        ],
+        [
+          0.75336,
+          0.18384
+        ],
+        [
+          0.76592,
+          0.5704
+        ],
+        [
+          0.19959,
+          0.53831
+        ]
+      ],
+      "aspect": 1.7778,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

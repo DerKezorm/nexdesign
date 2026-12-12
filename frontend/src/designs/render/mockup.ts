@@ -20,10 +20,15 @@ type Quad = [Point, Point, Point, Point]
 
 export type MockupContent = { kind: 'image'; image: string; pixels?: [number, number]; crop?: Crop } | { kind: 'page'; page: string }
 
+/** A surface that is not flat (a mug, a bottle, cloth): where each point of a grid over the content lies on the
+ * photo, as parts of the photo; ``points`` row by row, ``(cols + 1) × (rows + 1)`` of them. */
+export type Grid = { cols: number; rows: number; points: Point[] }
+
 export type MockupSurface = {
   quad: Quad
   aspect: number
   warp: unknown
+  grid: Grid | null
   shade: string | null
   light: string | null
   content: MockupContent | null
@@ -39,6 +44,25 @@ export type Mockup = {
 
 const id = (value: unknown): string | null => (typeof value === 'string' && /^[0-9a-f]{32}$/.test(value) ? value : null)
 const finite = (value: unknown, fallback: number): number => (typeof value === 'number' && Number.isFinite(value) ? value : fallback)
+
+const MAX_GRID = 64
+
+function gridOf(raw: unknown): Grid | null {
+  if (!raw || typeof raw !== 'object') return null
+  const one = raw as Record<string, unknown>
+  const cols = one.cols
+  const rows = one.rows
+  if (one.kind !== 'grid' || !Number.isInteger(cols) || !Number.isInteger(rows)) return null
+  const c = cols as number
+  const r = rows as number
+  if (c < 1 || r < 1 || c > MAX_GRID || r > MAX_GRID || !Array.isArray(one.points) || one.points.length !== (c + 1) * (r + 1)) return null
+  const points: Point[] = []
+  for (const pair of one.points as unknown[]) {
+    if (!Array.isArray(pair) || !Number.isFinite(pair[0]) || !Number.isFinite(pair[1])) return null
+    points.push({ x: pair[0] as number, y: pair[1] as number })
+  }
+  return { cols: c, rows: r, points }
+}
 
 function cleanContent(raw: unknown): MockupContent | null {
   if (!raw || typeof raw !== 'object') return null
@@ -69,7 +93,7 @@ export function mockupOf(element: Element): Mockup | null {
       const pair = Array.isArray(corner) ? corner : []
       return { x: finite(pair[0], 0), y: finite(pair[1], 0) }
     }) as Quad
-    surfaces.push({ quad, aspect: Math.max(0.05, Math.min(20, finite(one.aspect, 1))), warp: one.warp ?? null, shade: id(one.shade), light: id(one.light), content: cleanContent(one.content) })
+    surfaces.push({ quad, aspect: Math.max(0.05, Math.min(20, finite(one.aspect, 1))), warp: one.warp ?? null, grid: gridOf(one.warp), shade: id(one.shade), light: id(one.light), content: cleanContent(one.content) })
   }
   return { photo, pixels, front: id(element.front), surfaces, lighting: element.lighting !== false }
 }
@@ -156,10 +180,10 @@ export function projective(q: Quad): (u: number, v: number) => Point {
   }
 }
 
-/** Whether a point lies on the surface (inside its quad), in the same units as the quad. */
-export function insideQuad(q: Quad, point: Point): boolean {
+/** Whether a point lies inside a polygon (a quad, the outline of a grid), in the same units as the polygon. */
+export function insideQuad(q: Point[], point: Point): boolean {
   let inside = false
-  for (let i = 0, j = 3; i < 4; j = i++) {
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
     const a = q[i]
     const b = q[j]
     if (a.y > point.y !== b.y > point.y && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) inside = !inside
@@ -172,13 +196,46 @@ export function surfaceAt(element: Element, x: number, y: number): number {
   const mockup = mockupOf(element)
   if (!mockup) return -1
   for (let at = mockup.surfaces.length - 1; at >= 0; at--) {
-    if (insideQuad(scaled(mockup.surfaces[at].quad, element.width, element.height), { x, y })) return at
+    if (insideQuad(scaled(outline(mockup.surfaces[at]), element.width, element.height), { x, y })) return at
   }
   return -1
 }
 
-function scaled(q: Quad, w: number, h: number): Quad {
-  return q.map((p) => ({ x: p.x * w, y: p.y * h })) as Quad
+function scaled<T extends Point[]>(q: T, w: number, h: number): T {
+  return q.map((p) => ({ x: p.x * w, y: p.y * h })) as T
+}
+
+/** The edge of a surface, clockwise: its quad, or the border of its grid. */
+export function outline(surface: MockupSurface): Point[] {
+  const grid = surface.grid
+  if (!grid) return surface.quad
+  const at = (col: number, row: number) => grid.points[row * (grid.cols + 1) + col]
+  const edge: Point[] = []
+  for (let col = 0; col <= grid.cols; col++) edge.push(at(col, 0))
+  for (let row = 1; row <= grid.rows; row++) edge.push(at(grid.cols, row))
+  for (let col = grid.cols - 1; col >= 0; col--) edge.push(at(col, grid.rows))
+  for (let row = grid.rows - 1; row >= 1; row--) edge.push(at(0, row))
+  return edge
+}
+
+/** The map of the unit square along a grid: bilinear inside each of its cells. */
+export function gridMap(grid: Grid, place: (p: Point) => Point): (u: number, v: number) => Point {
+  const points = grid.points.map(place)
+  const at = (col: number, row: number) => points[row * (grid.cols + 1) + col]
+  return (u, v) => {
+    const cu = Math.min(grid.cols - 1, Math.max(0, Math.floor(u * grid.cols)))
+    const cv = Math.min(grid.rows - 1, Math.max(0, Math.floor(v * grid.rows)))
+    const fu = u * grid.cols - cu
+    const fv = v * grid.rows - cv
+    const a = at(cu, cv)
+    const b = at(cu + 1, cv)
+    const c = at(cu + 1, cv + 1)
+    const d = at(cu, cv + 1)
+    return {
+      x: (1 - fv) * ((1 - fu) * a.x + fu * b.x) + fv * ((1 - fu) * d.x + fu * c.x),
+      y: (1 - fv) * ((1 - fu) * a.y + fu * b.y) + fv * ((1 - fu) * d.y + fu * c.y),
+    }
+  }
 }
 
 /** The part of a picture of ``pixels`` that covers a surface of ``aspect``, in the middle, as parts of the picture. */
@@ -313,19 +370,20 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
   const w = element.width
   const h = element.height
   const q = scaled(surface.quad, w, h)
-  const left = Math.min(...q.map((p) => p.x))
-  const top = Math.min(...q.map((p) => p.y))
-  const right = Math.max(...q.map((p) => p.x))
-  const bottom = Math.max(...q.map((p) => p.y))
+  const edge = scaled(outline(surface), w, h)
+  const left = Math.min(...edge.map((p) => p.x))
+  const top = Math.min(...edge.map((p) => p.y))
+  const right = Math.max(...edge.map((p) => p.x))
+  const bottom = Math.max(...edge.map((p) => p.y))
   let s = scale
   if ((right - left) * s > MAX_LAYER || (bottom - top) * s > MAX_LAYER) s = MAX_LAYER / Math.max(right - left, bottom - top)
-  const tall = Math.max(Math.hypot(q[3].x - q[0].x, q[3].y - q[0].y), Math.hypot(q[2].x - q[1].x, q[2].y - q[1].y)) * s
+  const tall = Math.max(Math.hypot(q[3].x - q[0].x, q[3].y - q[0].y), Math.hypot(q[2].x - q[1].x, q[2].y - q[1].y), (bottom - top) * (surface.grid ? 1 : 0)) * s
   const content = contentLayer(surface, tall, help)
   if (!content) return null
   const shade = surface.shade ? help.image(surface.shade) : null
   const light = mockup.lighting && surface.light ? help.image(surface.light) : null
   const box = { x: left, y: top, w: right - left, h: bottom - top }
-  const key = [element.id, at, w, h, s.toFixed(4), content.key, mockup.lighting, shade ? shade.width : 0, light ? light.width : 0, JSON.stringify(surface.quad)].join('|')
+  const key = [element.id, at, w, h, s.toFixed(4), content.key, mockup.lighting, shade ? shade.width : 0, light ? light.width : 0, JSON.stringify(surface.quad), surface.grid ? surface.grid.points.length : 0].join('|')
   const cacheKey = `${element.id}|${at}`
   const cached = drawnSurfaces.get(cacheKey)
   if (cached && cached.key === key) return cached
@@ -333,16 +391,19 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
   const ctx = out?.getContext('2d') as LayerContext | null
   if (!out || !ctx) return null
   const src = content.layer
-  const map = projective(q.map((p) => ({ x: (p.x - left) * s, y: (p.y - top) * s })) as Quad)
+  const place = (p: Point) => ({ x: (p.x * w - left) * s, y: (p.y * h - top) * s })
+  const map = surface.grid ? gridMap(surface.grid, place) : projective(q.map((p) => ({ x: (p.x - left) * s, y: (p.y - top) * s })) as Quad)
+  const cols = surface.grid ? Math.max(MESH, surface.grid.cols * 2) : MESH
+  const rows = surface.grid ? Math.max(MESH, surface.grid.rows * 2) : MESH
   const cw = src.width
   const ch = src.height
   ctx.imageSmoothingQuality = 'high'
-  for (let row = 0; row < MESH; row++) {
-    for (let col = 0; col < MESH; col++) {
-      const u0 = col / MESH
-      const u1 = (col + 1) / MESH
-      const v0 = row / MESH
-      const v1 = (row + 1) / MESH
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const u0 = col / cols
+      const u1 = (col + 1) / cols
+      const v0 = row / rows
+      const v1 = (row + 1) / rows
       const s00 = { x: u0 * cw, y: v0 * ch }
       const s10 = { x: u1 * cw, y: v0 * ch }
       const s11 = { x: u1 * cw, y: v1 * ch }

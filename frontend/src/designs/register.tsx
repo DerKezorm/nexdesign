@@ -15,6 +15,8 @@ import { GalleryPage } from './gallery/GalleryPage'
 import { OpenFilesHost } from './gallery/OpenFiles'
 import { NotOnPhone, PhoneFolders, PhoneHead } from './phone/PhoneHome'
 import { ImmichAccountCard } from './photos/ImmichCards'
+import { MockupsPage } from './mockups/MockupsPage'
+import { MockupView } from './mockups/MockupView'
 import { GuestPage } from './sharing/GuestPage'
 import { SharedPage } from './sharing/SharedPage'
 import { SidebarPlaces, SidebarTrash } from './SidebarPlaces'
@@ -32,6 +34,8 @@ FEATURE_ROUTES.push(
   { path: 'folders', element: <PhoneFolders /> },
   { path: 'trash', element: <NotOnPhone><TrashPage /></NotOnPhone> },
   { path: 'templates', element: <NotOnPhone saying="templates"><GalleryPage /></NotOnPhone> },
+  { path: 'mockups', element: <NotOnPhone><MockupsPage /></NotOnPhone> },
+  { path: 'mockups/:key', element: <NotOnPhone><MockupView /></NotOnPhone> },
   { path: 'shared', element: <SharedPage /> },
   { path: 'shared/folder/:id', element: <SharedPage /> },
   { path: 'brands', element: <NotOnPhone><BrandsPage /></NotOnPhone> },

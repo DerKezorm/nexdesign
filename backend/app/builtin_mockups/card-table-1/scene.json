@@ -1,0 +1,55 @@
+{
+  "key": "card-table-1",
+  "name": {
+    "de": "Grußkarte auf dem Tisch",
+    "en": "Greeting card on a table"
+  },
+  "group": "print",
+  "words": [
+    "grußkarte",
+    "klappkarte",
+    "karte",
+    "card",
+    "einladung",
+    "invitation",
+    "hochzeit",
+    "geburtstag",
+    "danke"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.36329,
+          0.17011
+        ],
+        [
+          0.64692,
+          0.22639
+        ],
+        [
+          0.64139,
+          0.77349
+        ],
+        [
+          0.37341,
+          0.70389
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

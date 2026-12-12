@@ -4,7 +4,7 @@
  * its number. The tree opens and closes per device; designs and folders can be dragged onto a folder. Each
  * folder shows its symbol in its color and opens its menu from "…" or the right mouse button, as in nexnotes.
  */
-import { ChevronDown, ChevronRight, LayoutGrid, LayoutTemplate, MoreHorizontal, Palette, Plus, Search, Trash2, Users } from 'lucide-react'
+import { ChevronDown, ChevronRight, Frame, LayoutGrid, LayoutTemplate, MoreHorizontal, Palette, Plus, Search, Trash2, Users } from 'lucide-react'
 import { useState, type DragEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, useMatch, useNavigate } from 'react-router-dom'
@@ -204,6 +204,10 @@ export function SidebarPlaces() {
       <NavLink to="/templates" className={look} data-testid="sidebar-templates">
         <LayoutTemplate className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden />
         <span className="min-w-0 flex-1 truncate">{t('designs.places.templates')}</span>
+      </NavLink>
+      <NavLink to="/mockups" className={look} data-testid="sidebar-mockups">
+        <Frame className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden />
+        <span className="min-w-0 flex-1 truncate">{t('mockups.title')}</span>
       </NavLink>
       <NavLink to="/brands" className={look} data-testid="sidebar-brands">
         <Palette className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden />

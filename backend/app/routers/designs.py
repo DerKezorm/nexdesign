@@ -52,6 +52,8 @@ class FormatIn(BaseModel):
 
 class NewDesignIn(FormatIn):
     folder_id: str | None = Field(default=None, max_length=32)
+    #: What the first page holds from the start (a mockup made on its own page); checked like every saved document.
+    elements: list[dict[str, Any]] | None = Field(default=None, max_length=50)
 
 
 class CopyIn(BaseModel):
@@ -156,6 +158,7 @@ def create_design(payload: NewDesignIn, account: Account, db: DbSession) -> dict
         height=payload.height,
         unit=payload.unit,
         request_id=payload.request_id,
+        elements=payload.elements,
     )
     return designs.summary(row)
 
@@ -194,6 +197,7 @@ def reformat_design(design_id: str, payload: FormatIn, account: Account, db: DbS
         height=payload.height,
         unit=payload.unit,
         request_id=payload.request_id,
+        elements=payload.elements,
     )
     return designs.summary(row)
 

@@ -620,7 +620,8 @@
       "designs": "Die Designs ließen sich nicht laden",
       "templates": "Die Vorlagen ließen sich nicht laden",
       "shared": "Die geteilten Designs ließen sich nicht laden",
-      "text": "Der Server antwortet gerade nicht. Prüf die Verbindung und versuch es noch einmal."
+      "text": "Der Server antwortet gerade nicht. Prüf die Verbindung und versuch es noch einmal.",
+      "mockups": "Die Mockups ließen sich nicht laden"
     }
   },
   "workbench": {
@@ -2372,6 +2373,32 @@
     "light": "Licht",
     "lighting": "Licht und Schatten des Fotos",
     "download": "Mockup in Fotogröße herunterladen",
-    "downloadShort": "Herunterladen"
+    "downloadShort": "Herunterladen",
+    "title": "Mockups",
+    "search": "Mockups suchen",
+    "lead": "Leg ein Bild oder eine Seite deines Designs auf ein Foto: perspektivisch, mit Licht und Schatten.",
+    "groups": "Gruppen",
+    "none": "Kein Mockup passt",
+    "missing": "Dieses Mockup gibt es nicht",
+    "back": "Alle Mockups",
+    "panel": "Inhalt des Mockups",
+    "surfaces": "Flächen",
+    "surface": "Fläche {{n}}",
+    "source": "Woher der Inhalt kommt",
+    "sources": {
+      "upload": "Hochladen",
+      "images": "Meine Bilder",
+      "designs": "Designs"
+    },
+    "dropHint": "oder zieh ein Bild direkt auf das Foto",
+    "notImage": "Das ist kein Bild. Nimm ein JPG, PNG, WebP oder GIF.",
+    "placing": "Wird aufs Foto gelegt …",
+    "imagesFailed": "Deine Bilder ließen sich nicht laden",
+    "noImages": "Noch keine Bilder. Lad eins hoch.",
+    "noDesigns": "Kein Design gefunden",
+    "findDesign": "Design suchen",
+    "downloading": "Wird erstellt …",
+    "useInDesign": "Im Design verwenden",
+    "making": "Design wird angelegt …"
   }
 }

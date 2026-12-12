@@ -620,7 +620,8 @@
       "designs": "The designs could not be loaded",
       "templates": "The templates could not be loaded",
       "shared": "The shared designs could not be loaded",
-      "text": "The server is not answering right now. Check the connection and try again."
+      "text": "The server is not answering right now. Check the connection and try again.",
+      "mockups": "The mockups could not be loaded"
     }
   },
   "workbench": {
@@ -2372,6 +2373,32 @@
     "light": "Light",
     "lighting": "Light and shadow of the photo",
     "download": "Download mockup at photo size",
-    "downloadShort": "Download"
+    "downloadShort": "Download",
+    "title": "Mockups",
+    "search": "Search mockups",
+    "lead": "Put a picture or a page of your design onto a photo: in perspective, with light and shadow.",
+    "groups": "Groups",
+    "none": "No mockup fits",
+    "missing": "This mockup doesn't exist",
+    "back": "All mockups",
+    "panel": "Content of the mockup",
+    "surfaces": "Surfaces",
+    "surface": "Surface {{n}}",
+    "source": "Where the content comes from",
+    "sources": {
+      "upload": "Upload",
+      "images": "My images",
+      "designs": "Designs"
+    },
+    "dropHint": "or drag a picture straight onto the photo",
+    "notImage": "That's not an image. Use a JPG, PNG, WebP or GIF.",
+    "placing": "Placing it on the photo …",
+    "imagesFailed": "Your images could not be loaded",
+    "noImages": "No images yet. Upload one.",
+    "noDesigns": "No design found",
+    "findDesign": "Search designs",
+    "downloading": "Creating …",
+    "useInDesign": "Use in a design",
+    "making": "Creating the design …"
   }
 }

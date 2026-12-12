@@ -1,0 +1,79 @@
+{
+  "key": "cards-slate-1",
+  "name": {
+    "de": "Visitenkarten auf Schiefer",
+    "en": "Business cards on slate"
+  },
+  "group": "print",
+  "words": [
+    "visitenkarte",
+    "business card",
+    "karte",
+    "card",
+    "vorderseite",
+    "rückseite",
+    "schiefer",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.21026,
+          0.40825
+        ],
+        [
+          0.55767,
+          0.53547
+        ],
+        [
+          0.48183,
+          0.8169
+        ],
+        [
+          0.11771,
+          0.67557
+        ]
+      ],
+      "aspect": 1.5455,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    },
+    {
+      "quad": [
+        [
+          0.48567,
+          0.18353
+        ],
+        [
+          0.82187,
+          0.29492
+        ],
+        [
+          0.76357,
+          0.55083
+        ],
+        [
+          0.41048,
+          0.42704
+        ]
+      ],
+      "aspect": 1.5455,
+      "warp": null,
+      "shade": "shade-1.webp",
+      "light": null
+    }
+  ]
+}

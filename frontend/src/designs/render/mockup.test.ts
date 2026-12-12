@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Element } from '../model'
-import { coverCropFor, insideQuad, mockupImages, mockupOf, projective, surfaceAt, triangleMap, withContent } from './mockup'
+import { coverCropFor, gridMap, insideQuad, mockupImages, mockupOf, outline, projective, surfaceAt, triangleMap, withContent } from './mockup'
 
 const phone = (): Element =>
   ({
@@ -74,5 +74,26 @@ describe('mockups', () => {
     expect(mockup?.surfaces).toEqual([])
     expect(mockup?.pixels).toEqual([1, 1])
     expect(mockup?.lighting).toBe(true)
+  })
+
+  it('carries a surface along a grid, bulging past its corners like the front of a mug', () => {
+    // Three columns of a band: the middle column lies lower, as the front of a cylinder seen from above.
+    const points = [[0.2, 0.2], [0.5, 0.3], [0.8, 0.2], [0.2, 0.8], [0.5, 0.9], [0.8, 0.8]]
+    const mug = { ...phone(), surfaces: [{ quad: [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8]], aspect: 1, warp: { kind: 'grid', cols: 2, rows: 1, points }, shade: null, light: null, content: null }] } as unknown as Element
+    const surface = mockupOf(mug)!.surfaces[0]
+    expect(surface.grid?.points).toHaveLength(6)
+    expect(outline(surface)).toHaveLength(6)
+    const map = gridMap(surface.grid!, (p) => p)
+    expect(map(0, 0)).toEqual({ x: 0.2, y: 0.2 })
+    expect(map(0.5, 1).y).toBeCloseTo(0.9)
+    expect(map(0.25, 0.5).y).toBeCloseTo(0.55)
+    // Below the corners' line, inside the bulge, still the surface; above the dip of the top edge in the middle not.
+    expect(surfaceAt(mug, 0.5 * 400, 0.85 * 300)).toBe(0)
+    expect(surfaceAt(mug, 0.5 * 400, 0.25 * 300)).toBe(-1)
+  })
+
+  it('ignores a grid that does not add up', () => {
+    const broken = { ...phone(), surfaces: [{ quad: [[0, 0], [1, 0], [1, 1], [0, 1]], aspect: 1, warp: { kind: 'grid', cols: 2, rows: 1, points: [[0, 0]] }, shade: null, light: null, content: null }] } as unknown as Element
+    expect(mockupOf(broken)!.surfaces[0].grid).toBeNull()
   })
 })

@@ -444,8 +444,10 @@ def create_design(
     height: float | None,
     unit: str | None,
     request_id: str | None,
+    elements: list[dict[str, Any]] | None = None,
 ) -> Design:
-    """A new design with one empty page in the open folder, else at the top, in a format or an own size."""
+    """A new design with one page in the open folder, else at the top, in a format or an own size; the page empty or
+    with ``elements``."""
     earlier = _same_request(db, owner, request_id)
     if earlier is not None:
         return earlier
@@ -466,7 +468,11 @@ def create_design(
         unit=fmt["unit"],
         request_id=request_id or None,
     )
-    _store(row, document.new_document(fmt))
+    doc = document.new_document(fmt)
+    if elements:
+        doc["pages"][0]["elements"] = elements
+        doc = document.check(doc)
+    _store(row, doc)
     return _add(db, row, request_id)
 
 

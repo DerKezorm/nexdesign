@@ -1,0 +1,56 @@
+{
+  "key": "frame-square-1",
+  "name": {
+    "de": "Quadratischer Rahmen im Regal",
+    "en": "Square frame on a shelf"
+  },
+  "group": "print",
+  "words": [
+    "bilderrahmen",
+    "rahmen",
+    "quadratisch",
+    "square",
+    "frame",
+    "regal",
+    "shelf",
+    "kunstdruck",
+    "art print",
+    "instagram"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.27668,
+          0.19782
+        ],
+        [
+          0.72266,
+          0.19782
+        ],
+        [
+          0.72823,
+          0.8022
+        ],
+        [
+          0.27167,
+          0.802
+        ]
+      ],
+      "aspect": 1.0,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

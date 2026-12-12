@@ -1385,14 +1385,34 @@ page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos a
 
 ## Photos of the mockup scenes
 
-The photos of the mockups ("Elemente", section "Mockups") lie with their layers in `backend/app/builtin_mockups`,
+The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
 one folder per scene; `scene.json` names the origin of each. They come from nobody else's collection: an image model
 made them for nexdesign, and they are given away under CC0 1.0, like the layers made from them.
 
 | Scene | Photo | Origin | License |
 |---|---|---|---|
+| `billboard-street-1` | An empty billboard by a street | generated for nexdesign | CC0 1.0 |
+| `book-shelf-1` | A book with a blank cover on a shelf | generated for nexdesign | CC0 1.0 |
+| `bottle-ledge-1` | A white steel bottle on a stone ledge in a garden | generated for nexdesign | CC0 1.0 |
+| `can-ice-1` | A white drink can between ice cubes on dark slate | generated for nexdesign | CC0 1.0 |
+| `card-table-1` | A blank greeting card on a table | generated for nexdesign | CC0 1.0 |
+| `cards-slate-1` | Two blank business cards on slate | generated for nexdesign | CC0 1.0 |
+| `citylight-street-1` | An empty poster box at a bus stop | generated for nexdesign | CC0 1.0 |
+| `flyer-hand-1` | A hand holding a blank flyer | generated for nexdesign | CC0 1.0 |
+| `frame-square-1` | A square picture frame with an empty mount | generated for nexdesign | CC0 1.0 |
+| `frame-wall-1` | A picture frame with an empty mount on a wall | generated for nexdesign | CC0 1.0 |
+| `laptop-desk-1` | A laptop with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
+| `monitor-desk-1` | A monitor with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
+| `mug-hands-1` | Two hands holding a white mug in front of a knitted sweater | generated for nexdesign | CC0 1.0 |
+| `mug-table-1` | A white mug on a wooden table by a window | generated for nexdesign | CC0 1.0 |
+| `phone-desk-1` | A phone with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
 | `phone-hand-1` | A hand holding a phone with an empty screen, in a café | generated for nexdesign | CC0 1.0 |
 | `poster-wall-1` | An empty poster taped to a plaster wall above an oak sideboard | generated for nexdesign | CC0 1.0 |
+| `sign-cafe-1` | An empty sign at a café | generated for nexdesign | CC0 1.0 |
+| `tablet-hands-1` | Two hands holding a tablet with an empty screen | generated for nexdesign | CC0 1.0 |
+| `tote-wall-1` | A blank canvas tote bag on a wooden peg | generated for nexdesign | CC0 1.0 |
+| `tshirt-hanger-1` | A blank white t-shirt on a wooden hanger | generated for nexdesign | CC0 1.0 |
+| `tshirt-person-1` | A person wearing a blank white t-shirt, cropped below the face | generated for nexdesign | CC0 1.0 |
 
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.

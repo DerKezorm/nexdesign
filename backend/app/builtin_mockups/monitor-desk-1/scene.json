@@ -1,0 +1,55 @@
+{
+  "key": "monitor-desk-1",
+  "name": {
+    "de": "Monitor am Schreibtisch",
+    "en": "Monitor on a desk"
+  },
+  "group": "devices",
+  "words": [
+    "monitor",
+    "bildschirm",
+    "desktop",
+    "computer",
+    "website",
+    "webseite",
+    "screen",
+    "büro",
+    "office"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.2831,
+          0.25345
+        ],
+        [
+          0.787,
+          0.21932
+        ],
+        [
+          0.77565,
+          0.68065
+        ],
+        [
+          0.26373,
+          0.65309
+        ]
+      ],
+      "aspect": 1.7778,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

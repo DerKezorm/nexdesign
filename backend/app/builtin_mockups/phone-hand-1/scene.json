@@ -28,7 +28,7 @@
     1792
   ],
   "photo": "photo.jpg",
-  "front": "front.png",
+  "front": "front.webp",
   "surfaces": [
     {
       "quad": [
@@ -51,8 +51,8 @@
       ],
       "aspect": 0.4615,
       "warp": null,
-      "shade": "shade-0.png",
-      "light": "light-0.png"
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "key": "book-shelf-1",
+  "name": {
+    "de": "Buch im Regal",
+    "en": "Book on a shelf"
+  },
+  "group": "print",
+  "words": [
+    "buch",
+    "book",
+    "cover",
+    "buchcover",
+    "hardcover",
+    "regal",
+    "shelf",
+    "einband"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.35132,
+          0.14164
+        ],
+        [
+          0.696,
+          0.10589
+        ],
+        [
+          0.69252,
+          0.90234
+        ],
+        [
+          0.35259,
+          0.82898
+        ]
+      ],
+      "aspect": 0.6667,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "key": "tablet-hands-1",
+  "name": {
+    "de": "Tablet in den Händen",
+    "en": "Tablet in hands"
+  },
+  "group": "devices",
+  "words": [
+    "tablet",
+    "ipad",
+    "bildschirm",
+    "screen",
+    "app",
+    "hände",
+    "hands",
+    "wohnzimmer"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.3119,
+          0.13581
+        ],
+        [
+          0.69587,
+          0.13131
+        ],
+        [
+          0.70419,
+          0.85924
+        ],
+        [
+          0.30875,
+          0.86197
+        ]
+      ],
+      "aspect": 0.75,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

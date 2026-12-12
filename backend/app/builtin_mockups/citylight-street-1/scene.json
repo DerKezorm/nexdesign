@@ -1,0 +1,56 @@
+{
+  "key": "citylight-street-1",
+  "name": {
+    "de": "Leuchtplakat an der Haltestelle",
+    "en": "Lit poster at a bus stop"
+  },
+  "group": "print",
+  "words": [
+    "citylight",
+    "leuchtplakat",
+    "plakat",
+    "haltestelle",
+    "bus stop",
+    "werbung",
+    "außenwerbung",
+    "nacht",
+    "night",
+    "stadt"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.44062,
+          0.20024
+        ],
+        [
+          0.82053,
+          0.20104
+        ],
+        [
+          0.81738,
+          0.70354
+        ],
+        [
+          0.44259,
+          0.70494
+        ]
+      ],
+      "aspect": 0.6774,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "key": "frame-wall-1",
+  "name": {
+    "de": "Bilderrahmen an der Wand",
+    "en": "Picture frame on a wall"
+  },
+  "group": "print",
+  "words": [
+    "bilderrahmen",
+    "rahmen",
+    "frame",
+    "kunstdruck",
+    "art print",
+    "poster",
+    "wand",
+    "wall",
+    "passepartout"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.34942,
+          0.21448
+        ],
+        [
+          0.64958,
+          0.21387
+        ],
+        [
+          0.64989,
+          0.55574
+        ],
+        [
+          0.3498,
+          0.55647
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

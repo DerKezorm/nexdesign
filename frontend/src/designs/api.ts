@@ -2,7 +2,7 @@
  * The server's designs, folders and trash: `backend/app/routers/designs.py`.
  */
 import { api, clientFetch, send, upload } from '../api/client'
-import type { DesignDocument } from './model'
+import type { DesignDocument, Element } from './model'
 
 /** A save that stands still this long while it sends is given up (and tried again by the saver). */
 export const SAVE_STALL_MS = 30_000
@@ -118,7 +118,7 @@ export const designsApi = {
 
   list: (query: ListQuery) =>
     api<{ items: DesignSummary[]; total: number }>('/api/designs', { query: query as Record<string, string | number | undefined> }),
-  create: (body: FormatChoice & { name: string; folder_id: string | null; request_id: string }) =>
+  create: (body: FormatChoice & { name: string; folder_id: string | null; request_id: string; elements?: Element[] }) =>
     api<DesignSummary>('/api/designs', { method: 'POST', body }),
   read: (id: string) => api<DesignFull>(`/api/designs/${id}`),
   rename: (id: string, name: string) => api<DesignSummary>(`/api/designs/${id}`, { method: 'PATCH', body: { name } }),
