@@ -74,7 +74,8 @@ describe('stored animations', () => {
     expect(moving).toBeGreaterThanOrEqual(40)
     expect(moving).toBeLessThanOrEqual(50)
     expect(elements).toBeGreaterThan(5000)
-  })
+    // Reads every shipped template: more than vitest's five seconds on a slow runner.
+  }, 60_000)
 
   it('says whether a design moves like the server does, for every shared case', () => {
     expect(motionCases.length).toBeGreaterThanOrEqual(20)
