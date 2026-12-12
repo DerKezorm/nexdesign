@@ -1012,5 +1012,159 @@ photos appears in one template only.
 | 1855 | `p4h-roaster-drum.jpg` | bo smith | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61712859 |
 | 1860 | `p4h-bread-oven.jpg` | Clark Young | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62280658 |
 
+The templates of the ninth premium set (numbers 1861 and up: learning, clubs, hobbies, technology
+and everyday life) take their new photos from Unsplash under the same license, and others from the
+[WordPress Photo Directory](https://wordpress.org/photos/) and
+[Wikimedia Commons](https://commons.wikimedia.org) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or
+the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page. Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 1866 | `p5a-bee-milkweed.jpg` | Michelle Frechette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/14866895fe/ |
+| 1866 | `p5a-bee-yellow-rose.jpg` | werkform | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/887666576b/ |
+| 1866 | `p5a-honeycomb-bees.jpg` | mooyai | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/87665e976f/ |
+| 1869 | `p5a-forest-alley.jpg` | Md. Ahsanur Rahaman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6396b05bfa/ |
+| 1870 | `p5a-chard-sunset.jpg` | Luis Méndez Alejo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6296291465/ |
+| 1870 | `p5a-seedling-pots.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7046a202b3/ |
+| 1870 | `p5a-seedlings-soil.jpg` | Diganta Sarkar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/156abcfede/ |
+| 1871 | `p5a-library-beanbag.jpg` | Duane Loux | Unsplash License | https://unsplash.com/photos/a-black-bean-bag-on-a-wood-floor-in-front-of-a-bookcase-Fn3xGr4vkF4 |
+| 1872 | `p5a-leaf-in-stream.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/26668d23cc/ |
+| 1872 | `p5a-mountain-stream.jpg` | sserrano2005 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3206b09203/ |
+| 1873 | `p5a-fruit-bowl-mix.jpg` | Varsha Singh | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/44665e9a51/ |
+| 1875 | `p5a-girls-reading.jpg` | DOKYUNG KIM | Unsplash License | https://unsplash.com/photos/two-young-girls-reading-books-on-stairs-veMg_RoRty8 |
+| 1876 | `p5a-classroom-light.jpg` | Faisal Sarker | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/665645fadc/ |
+| 1876 | `p5a-classroom-mural.jpg` | gabrielloayza | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6596a6a584/ |
+| 1877 | `p5a-orange-slide.jpg` | Nikul Valani | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/72868b293f/ |
+| 1881 | `p5a-pencils-radial.jpg` | Orianna Radomile | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/28769c130d/ |
+| 1882 | `p5a-reading-nook-teal.jpg` | Michael Schmid | Unsplash License | https://unsplash.com/photos/red-textile-on-blue-and-white-bed-linen-E8WB3y_0WO0 |
+| 1882 | `p5a-window-seat-corner.jpg` | Bradley Andrews | Unsplash License | https://unsplash.com/photos/sunlit-playroom-corner-with-toy-shelf-ecqdIW6OaDg |
+| 1885 | `p5a-swings-colors.jpg` | jalvarado2715 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/97769e5ada/ |
+| 1887 | `p5b-homework-help.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-helps-girl-with-homework-at-desk-RX2fFAu0ZIM |
+| 1888 | `p5b-asolo-lane.jpg` | Swetha B Chandran | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7346ab4014/ |
+| 1888 | `p5b-espresso-wood.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/16065c3b54/ |
+| 1889 | `p5b-stone-classroom.jpg` | sweekar7 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9106978ad3/ |
+| 1890 | `p5b-keyboard-note.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8116a1d3f1/ |
+| 1892 | `p5b-tailor-scissors.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/95867eadaa/ |
+| 1893 | `p5b-bellows-camera.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/911665fabb/ |
+| 1897 | `p5b-milky-trees.jpg` | Jeff Golenski | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/92361d465c/ |
+| 1898 | `p5b-bee-blossom.jpg` | Mutebi Ivan Junior | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6876af58bb/ |
+| 1902 | `p5b-study-topdown.jpg` | Alexis Brown | Unsplash License | https://unsplash.com/photos/people-reading-and-writing-at-table-omeaHbEFlN4 |
+| 1903 | `p5b-lecture-hall.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/89165b92cf/ |
+| 1904 | `p5b-book-stacks.jpg` | Nahuai Badiola | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/85761efbc4/ |
+| 1908 | `p5b-night-laptop.jpg` | Карина Низаметдинова | Unsplash License | https://unsplash.com/photos/a-person-sitting-in-front-of-a-laptop-computer-TtAHLsnbz3o |
+| 1909 | `p5b-shelf-aisle.jpg` | Shifat Jaman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/76768f70bd/ |
+| 1910 | `p5b-glacier-wall.jpg` | Diana Brenes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1326b0e602/ |
+| 1911 | `p5c-pitch-dusk.jpg` | Alejandro Cader | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/94668acb7d/ |
+| 1917 | `p5c-volleyball-sand.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/559688c942/ |
+| 1920 | `p5c-stadium-seats.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/92169d220a/ |
+| 1921 | `p5c-goal-mountains.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/646520a279/ |
+| 1924 | `p5c-indoor-pool.jpg` | Julian Andres Alvarado Alfaro | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6696b176d7/ |
+| 1926 | `p5c-steeple-track.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8516a219d8/ |
+| 1928 | `p5c-quad-dawn.jpg` | TudorTulok | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Fluidesign_Quad_Rowing_Team_At_Dawn.jpg |
+| 1929 | `p5c-hoop-blue-sky.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2426205890/ |
+| 1930 | `p5c-yellow-whistle.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8896a239d2/ |
+| 1931 | `p5c-beach-goal.jpg` | Vishnu Chandra | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7096aaebe3/ |
+| 1933 | `p5c-forest-road.jpg` | David Fallas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6906a624ce/ |
+| 1934 | `p5c-keeper-net.jpg` | Dan Gold | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Goalkeeper_through_the_soccer_goal_net_(Unsplash).jpg |
+| 1937 | `p5d-hands-songbook.jpg` | Manuel Luikenga | Unsplash License | https://unsplash.com/photos/hands-holding-an-open-songbook-with-musical-notation-FWpBXKOy6qo |
+| 1937 | `p5d-red-songbook.jpg` | David Beale | Unsplash License | https://unsplash.com/photos/person-holding-opened-song-book-rU4kvQKjG2o |
+| 1939 | `p5d-euphonium-light.jpg` | Supportstorm | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Euphonium_portrait.JPG |
+| 1940 | `p5d-copper-horn.jpg` | CupcakePerson13 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:French_horn_blue_background.jpg |
+| 1940 | `p5d-silver-euphonium.jpg` | NetherlandishYankee at English Wikipedia | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Euphonium1.JPG |
+| 1940 | `p5d-slide-trumpet.jpg` | The Metropolitan Museum of Art | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Slide_Trumpet_in_E_MET_DP-12679-095.jpg |
+| 1941 | `p5d-stationery-desk.jpg` | onikart | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/57467d1217/ |
+| 1942 | `p5d-playground-tower.jpg` | 渡邉厚夫(たいちょ渡邉) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/38869abdaa/ |
+| 1943 | `p5d-blue-classroom.jpg` | gabrielloayza | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8676a6e6e5/ |
+| 1945 | `p5d-garden-shears.jpg` | Midhun P | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/41466c42f4/ |
+| 1945 | `p5d-wheelbarrow-flowers.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/67461f9886/ |
+| 1950 | `p5d-alpine-sunset.jpg` | Alen M. | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2336a912f1/ |
+| 1952 | `p5d-tabby-wall.jpg` | Monica Vargas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9736b17473/ |
+| 1953 | `p5d-bonfire-night.jpg` | Utsav Singh Rathour | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1016aacbed/ |
+| 1954 | `p5d-calm-lake.jpg` | Corinne Ulrich | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8446a4b77c/ |
+| 1956 | `p5d-book-cupboard.jpg` | nitman43 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/11465c999b/ |
+| 1958 | `p5d-bench-stone-wall.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7926a26a4d/ |
+| 1958 | `p5d-park-tree-gold.jpg` | Ivan Ottinger | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4636556284/ |
+| 1961 | `p5e-harbor-masts.jpg` | Olesja Debrova | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/92468f7962/ |
+| 1962 | `p5e-alpine-reflection.jpg` | Sakin Shrestha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2206a2acc0/ |
+| 1962 | `p5e-fog-hills.jpg` | Asun Adá | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/55968e7db0/ |
+| 1962 | `p5e-fog-tree.jpg` | gnude | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9516ac831c/ |
+| 1962 | `p5e-misty-mountains.jpg` | Brandon Zhang | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/60690de04d/ |
+| 1964 | `p5e-bike-wall.jpg` | Farhan Srambiyan | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/18563fce2c/ |
+| 1964 | `p5e-canal-bikes.jpg` | Mitika Kulshreshtha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/519648cb1a/ |
+| 1964 | `p5e-ivy-house-bike.jpg` | katiejrichards | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/347684162b/ |
+| 1965 | `p5e-macrame-shelf.jpg` | ra_g_an | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/78066a8d58/ |
+| 1969 | `p5e-purple-chili.jpg` | Raúl Castro Acuña | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8976b14fb6/ |
+| 1971 | `p5e-kale-droplets.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6836849070/ |
+| 1972 | `p5e-autumn-trail-peak.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/929651c727/ |
+| 1974 | `p5e-autumn-path.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/238651c72f/ |
+| 1974 | `p5e-ridge-hikers.jpg` | Sebastian Quesada Ocampo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/92569e6f67/ |
+| 1976 | `p5e-lake-pier-sunset.jpg` | Timi Wahalahti | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/38262d9a05/ |
+| 1977 | `p5e-model-railway.jpg` | Napets007 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Model_Layout_at_supertrain.jpg |
+| 1978 | `p5e-rc-planes-field.jpg` | Simon Johansson | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Modellflygplan.jpg |
+| 1982 | `p5e-book-pages-flutter.jpg` | Piyush Tekwani | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/843646b4ac/ |
+| 1985 | `p5e-bird-bare-branch.jpg` | Brandon Zhang | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4556af5964/ |
+| 1990 | `p5f-ethernet-tangle.jpg` | Raysonho @ Open Grid Scheduler / Grid Engine | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg |
+| 1991 | `p5f-campfire-dark.jpg` | jose3001 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/756ae39ccb/ |
+| 1991 | `p5f-hiker-fog-forest.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8416a9f5b3/ |
+| 1992 | `p5f-capacitor-board.jpg` | Ajith R N | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/98654cf682/ |
+| 1996 | `p5f-talk-audience.jpg` | Guste Cibulskyte | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/42468ae307/ |
+| 1997 | `p5f-speaker-blue-shirt.jpg` | Christina @ wocintechchat.com M | Unsplash License | https://unsplash.com/photos/smiling-woman-wearing-blue-shirt-sitting-beside-table-wKtu9VLr5JM |
+| 1998 | `p5f-dev-green-shirt.jpg` | Samuel Raita | Unsplash License | https://unsplash.com/photos/man-wearing-green-crew-neck-top-and-eyeglasses-with-black-frames-looking-at-side-RiDxDgHg7pw |
+| 1998 | `p5f-empty-stage-mic.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6306469410/ |
+| 1999 | `p5f-laptop-green-code.jpg` | SACHINRAJ CP | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/73365c4fba/ |
+| 2004 | `p5f-commuter-sunset.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/91267d7109/ |
+| 2004 | `p5f-station-clock.jpg` | Tawhid Sadman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/80691747c3/ |
+| 2005 | `p5f-server-rack.jpg` | Scott McKeown | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6396305fdf/ |
+| 2010 | `p5f-dark-monitors-typing.jpg` | Esten Erbol | Unsplash License | https://unsplash.com/photos/man-typing-on-keyboard-in-front-of-multiple-computer-monitors-Nm_hDwuVtcw |
+| 2011 | `p5g-cal-apr-blossom.jpg` | genepine | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/97869d3bb1/ |
+| 2011 | `p5g-cal-aug-sunflowers.jpg` | Roberto Vázquez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4066796961/ |
+| 2011 | `p5g-cal-dec-larches.jpg` | Charmi Jethva | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/86265f80f4/ |
+| 2011 | `p5g-cal-feb-hoarfrost.jpg` | Jefferson Córdoba H | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6086afb937/ |
+| 2011 | `p5g-cal-jan-snowpath.jpg` | Carole Olinger | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/108642d392/ |
+| 2011 | `p5g-cal-jul-driftwood.jpg` | Raúl Castro Acuña | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5606b16660/ |
+| 2011 | `p5g-cal-jun-meadow.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/726632647a/ |
+| 2011 | `p5g-cal-mar-plum.jpg` | Lisa Risager | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9306437b0e/ |
+| 2011 | `p5g-cal-may-vetch.jpg` | Yukinobu Asakawa | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/60166cd830/ |
+| 2011 | `p5g-cal-nov-beechpath.jpg` | Rámon van Raaij | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/44266169f4/ |
+| 2011 | `p5g-cal-oct-mushrooms.jpg` | Sam Alderson | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/81667110d9/ |
+| 2011 | `p5g-cal-sep-vineyard.jpg` | Mark Howells-Mead | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7316388c87/ |
+| 2032 | `p5g-blue-dunes.jpg` | WP Sunshine | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/86864e964c/ |
+| 2033 | `p5g-handwritten-notes.jpg` | David Chandra Purnama | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/632620a981/ |
+| 2034 | `p5g-latte-tray.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4856abf5d4/ |
+| 2036 | `p5h-sunset-horizon.jpg` | Kajal Gohel | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/360640f20d/ |
+| 2038 | `p5h-wall-fern.jpg` | jussanchezr | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3296afb57f/ |
+| 2038 | `p5h-wall-lilac.jpg` | yessicamg | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9996a657f1/ |
+| 2038 | `p5h-wall-maple.jpg` | 渡邉厚夫(たいちょ渡邉) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1896b11730/ |
+| 2039 | `p5h-ice-cracks.jpg` | Roy Tanck | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/897639db28/ |
+| 2042 | `p5h-rain-drops.jpg` | Indira Rodríguez Guzmán | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6696aeaa87/ |
+| 2044 | `p5h-mut-trail.jpg` | Uttkrista Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9246a49194/ |
+| 2045 | `p5h-wild-bouquet.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3386a26aee/ |
+| 2046 | `p5h-sb-blackberries.jpg` | Sadie-Michaela Harris | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/34368b1183/ |
+| 2046 | `p5h-sb-chairs.jpg` | Tommaso G. Scibilia | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/826a5f3659/ |
+| 2046 | `p5h-sb-drinks.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6756a2051a/ |
+| 2046 | `p5h-sb-harbor.jpg` | Alejandro Cader | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/61468acb9a/ |
+| 2046 | `p5h-sb-waves.jpg` | Nahomi Monserrat Clark Varela | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/14469e56f1/ |
+| 2046 | `p5h-sb-white-beach.jpg` | mujuonly | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/33969819f3/ |
+| 2047 | `p5h-yr-birthday-cake.jpg` | Anushila Basnet | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6236b10f15/ |
+| 2047 | `p5h-yr-cherry.jpg` | Aaron Jorbin | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1476434466/ |
+| 2047 | `p5h-yr-orange-oak.jpg` | Configify | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/186a0d00d3/ |
+| 2047 | `p5h-yr-piping.jpg` | Reyes Martínez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/326622f2f3/ |
+| 2047 | `p5h-yr-snow-tree.jpg` | Jefferson Córdoba H | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1026b086a9/ |
+| 2047 | `p5h-yr-white-dahlia.jpg` | Raúl Castro Acuña | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7636b15b63/ |
+| 2048 | `p5h-pol-chai-cheers.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1876a13133/ |
+| 2048 | `p5h-pol-firepit-dusk.jpg` | LeifQ | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3816496031/ |
+| 2048 | `p5h-pol-heart-hands.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1966a16b6f/ |
+| 2048 | `p5h-pol-jetty-dogs.jpg` | FabiolaOdio | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5576af3b8a/ |
+| 2048 | `p5h-pol-leaf-lane.jpg` | Isabella Nottaro Sánchez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7876aa9131/ |
+| 2048 | `p5h-pol-marshmallow.jpg` | iruiz90693 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/776adafbc6/ |
+| 2049 | `p5h-fam-beach-silhouette.jpg` | Santu Chakraborty | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1206b1af3c/ |
+| 2049 | `p5h-fam-cookie-stars.jpg` | nelehirsch | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8966258717/ |
+| 2049 | `p5h-fam-dog-blanket.jpg` | brodiex1926 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7606af7ad7/ |
+| 2049 | `p5h-fam-squash-pergola.jpg` | Raúl Castro Acuña | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4556b10a92/ |
+| 2050 | `p5h-recipe-carrot-cake.jpg` | Mariel Altamirano Castillo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/226b0989c2/ |
+| 2051 | `p5h-recipes-flour-eggs.jpg` | ams67 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/964672a81e/ |
+| 2060 | `p5h-orchard-path.jpg` | Rabin Bhandari | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/31766239d8/ |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.
