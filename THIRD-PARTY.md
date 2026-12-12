@@ -876,5 +876,141 @@ page. Each of these photos appears in one template only.
 | 1657 | `p3h-chandelier-ring.jpg` | Uttkrista Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5469760559/ |
 | 1659 | `p3h-bouquet-print.jpg` | Louis Charles Ruotte | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=77877004 |
 
+The templates of the eighth premium set (numbers 1661 and up: marketing and retail, shops and online shops,
+products and packaging, sales and video) take their new photos from Unsplash under the same license, and others
+from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), each checked on its source page. Each of these
+photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 1661 | `p4a-old-books.jpg` | Clem Onojeghuo | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=58867737 |
+| 1662 | `p4a-gerbera-bouquet.jpg` | Tawhid Sadman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2369638fcc/ |
+| 1663 | `p4a-wire-glasses.jpg` | Mehul Dabgar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4876ad09c1/ |
+| 1664 | `p4a-tool-wall.jpg` | camera obscura | Unsplash License | https://unsplash.com/photos/workshop-wall-with-tools-and-workbench-v-LAxH7JSzI |
+| 1665 | `p4a-rainbow-stacker.jpg` | ev0llution | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/117667f492/ |
+| 1669 | `p4a-bolga-baskets.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/84962ac9f6/ |
+| 1669 | `p4a-green-basket.jpg` | Arjun Gurung | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3976a2b81d/ |
+| 1670 | `p4a-enamel-skillet.jpg` | Jesse Kojo Kuntoh | Unsplash License | https://unsplash.com/photos/blue-speckled-enamel-frying-pan-tyW5qcTjyk8 |
+| 1674 | `p4a-rose-carnation.jpg` | dumanag | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4896a6029d/ |
+| 1676 | `p4a-bike-hands.jpg` | Bohdan Kadun | Unsplash License | https://unsplash.com/photos/a-close-up-of-a-person-working-on-a-bike-d284XSho6gU |
+| 1677 | `p4a-pencils-pink.jpg` | Artsy Crafty | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=171235010 |
+| 1679 | `p4a-kitten-tray.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/21761b9297/ |
+| 1680 | `p4a-sunglasses-rock.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9216841492/ |
+| 1683 | `p4a-knife.jpg` | Alex Nikolov | Unsplash License | https://unsplash.com/photos/chef-knife-on-wooden-cutting-board-h7JKX_ei0T0 |
+| 1684 | `p4a-cocoa-hands.jpg` | Pablo Merchán Montes | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=125511705 |
+| 1685 | `p4a-knit-stitch.jpg` | Kawan856 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=186841553 |
+| 1686 | `p4b-glaze-bowls.jpg` | khloe arledge | Unsplash License | https://unsplash.com/photos/assorted-bowls-on-brown-surface-ypi0l7vP0Vw |
+| 1687 | `p4b-cushions-shelf.jpg` | Silvana Alejandra Tejera | Unsplash License | https://unsplash.com/photos/a-row-of-pillows-sitting-on-top-of-a-wooden-shelf-sZwukhL9ySo |
+| 1687 | `p4b-fringe-throw.jpg` | Mary Borysova | Unsplash License | https://unsplash.com/photos/white-textile-on-brown-wooden-table-I1SVn76PB2I |
+| 1687 | `p4b-linen-bedding.jpg` | Giulia Bertelli | Unsplash License | https://unsplash.com/photos/a-dried-plant-sitting-on-top-of-a-bed-TUSQKH2PKqo |
+| 1689 | `p4b-spiral-notebook.jpg` | soycelycruz | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2664712340/ |
+| 1691 | `p4b-snake-plant.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/358687d150/ |
+| 1693 | `p4b-bike-chainring.jpg` | Roberto Vazquez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/57067aa425/ |
+| 1694 | `p4b-boardwalk-moor.jpg` | Leonhard Lenz | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=144428735 |
+| 1699 | `p4b-pine-trail.jpg` | Angelle Marie | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4406657948/ |
+| 1700 | `p4b-spice-bowls.jpg` | Merve Sehirli Nasir | Unsplash License | https://unsplash.com/photos/assorted-spices-in-clear-glass-containers-dSbUXPQ8Sm8 |
+| 1701 | `p4b-dracaena-desk.jpg` | anogh | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/339663c6dd/ |
+| 1705 | `p4b-green-tableware.jpg` | Toa Heftiba | Unsplash License | https://unsplash.com/photos/green-ceramic-mug-on-green-ceramic-saucer-yN33yGmulWE |
+| 1705 | `p4b-vase-shelf.jpg` | Chloe Bolton | Unsplash License | https://unsplash.com/photos/ceramic-vases-on-wooden-surface-R0qthXq3jec |
+| 1705 | `p4b-wheel-bowl.jpg` | Monika Bienert | Unsplash License | https://unsplash.com/photos/a-person-making-a-bowl-on-a-pottery-wheel-EETgT0lmAiQ |
+| 1707 | `p4b-chihuahua-knit.jpg` | Danylo Harmatiy | Unsplash License | https://unsplash.com/photos/a-small-dog-wearing-a-sweater-on-a-sidewalk-BLNHWpPG3HU |
+| 1708 | `p4b-pendant-lamp.jpg` | poudelaman4 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6496a17feb/ |
+| 1709 | `p4b-tea-cup-terracotta.jpg` | Olga Gleckler | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/56362fcf20/ |
+| 1710 | `p4b-knit-baby-bag.jpg` | Mx. Granger | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=153896926 |
+| 1713 | `p4c-serum.jpg` | Alia Hasan | Unsplash License | https://unsplash.com/photos/a-bottle-of-perfume-sitting-on-top-of-a-table-cDGxPQLVmzo |
+| 1717 | `p4c-vineyard.jpg` | Jo Leonhardt | Unsplash License | https://unsplash.com/photos/green-trees-on-green-grass-field-during-daytime-qbKXOQ42z0k |
+| 1720 | `p4c-bath.jpg` | Mailchimp | Unsplash License | https://unsplash.com/photos/cosmetic-ingredients-and-tools-arranged-on-an-orange-surface-XKNiI-alPyM |
+| 1721 | `p4c-handcream.jpg` | Towfiqu barbhuiya | Unsplash License | https://unsplash.com/photos/red-tomato-on-white-ceramic-plate-vuctv0AnlwY |
+| 1722 | `p4c-studio-cup.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5836a0b368/ |
+| 1723 | `p4c-dog.jpg` | Sandy Andrade | Unsplash License | https://unsplash.com/photos/a-small-white-dog-wrapped-in-a-towel-SpAdugxTZVQ |
+| 1724 | `p4c-lipbalm.jpg` | Carolyn Delacorte | Unsplash License | https://unsplash.com/photos/purple-and-black-round-fruit-A0MJtXJpjV8 |
+| 1725 | `p4c-lavender-dusk.jpg` | Alvaro Gómez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/28861f1b03/ |
+| 1726 | `p4c-candle.jpg` | Rebecca Peterson-Hall | Unsplash License | https://unsplash.com/photos/lighted-candles-aN-zGYlxiCI |
+| 1727 | `p4c-yarn-skeins.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/222680e1f2/ |
+| 1730 | `p4c-beer-glass.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/250679fab0/ |
+| 1731 | `p4c-tea-field.jpg` | Saifullah Nakih | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/156a36225b/ |
+| 1733 | `p4c-gin.jpg` | Jos Velasco | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/27769f109d/ |
+| 1734 | `p4c-wax.jpg` | Kati Hoehl | Unsplash License | https://unsplash.com/photos/person-holding-silver-spoon-on-white-ceramic-teacup-EmViSe3ivZM |
+| 1735 | `p4c-soap.jpg` | Brooke Lark | Unsplash License | https://unsplash.com/photos/green-vegetable-beside-ceramic-bowl-kXQ3J7_2fpc |
+| 1738 | `p4d-veg-crates.jpg` | Ashley Winkler | Unsplash License | https://unsplash.com/photos/different-vegetables-on-display-and-women-standing-near-vegetable-cz4rC-IRfxw |
+| 1739 | `p4d-coffee-beans-pile.jpg` | Evan-Amos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=16894154 |
+| 1741 | `p4d-market-asparagus-apples.jpg` | Shelley Pauls | Unsplash License | https://unsplash.com/photos/green-asparagus-beside-apples-during-daytime-G7WdvR8rDPg |
+| 1743 | `p4d-cheese-wheels-stone.jpg` | Alexander Maasch tiefenscharf | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62054126 |
+| 1744 | `p4d-tomahawk-grill.jpg` | Flo2323 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=94114002 |
+| 1745 | `p4d-olive-oil-cruet.jpg` | Roberta Sorge robertina | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62280912 |
+| 1746 | `p4d-pasta-machine.jpg` | Jorge Zapata | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61665711 |
+| 1748 | `p4d-choc-strawberries.jpg` | Popo le Chien | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=32900748 |
+| 1749 | `p4d-antipasti.jpg` | Geoffrey Moffett | Unsplash License | https://unsplash.com/photos/a-cheese-board-olives-bread-and-wine-are-present-Zbb9MiYDZz8 |
+| 1752 | `p4d-carrots-beets-stall.jpg` | Bovia & Co. Photography | Unsplash License | https://unsplash.com/photos/a-bunch-of-carrots-and-other-vegetables-on-a-table-dIlK7zN4M6I |
+| 1753 | `p4d-radish-carrots-dark.jpg` | Tolga Ahmetler | Unsplash License | https://unsplash.com/photos/red-round-fruits-on-brown-wooden-table-HqbptzjszGs |
+| 1754 | `p4d-jam-jar-spoon.jpg` | Nutrition, Food Safety & Health | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=100903277 |
+| 1756 | `p4d-spice-market-sacks.jpg` | Christophe Schindler | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=98969795 |
+| 1757 | `p4d-honey-clementine.jpg` | Roberta Sorge | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61660904 |
+| 1758 | `p4d-coffee-beans-close.jpg` | Mx. Granger | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=90435771 |
+| 1761 | `p4e-oak-surface.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/517634dde9/ |
+| 1763 | `p4e-wall-sockets.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/572679bd8b/ |
+| 1764 | `p4e-lawn-ground.jpg` | Faisal Ahammad | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1986acd559/ |
+| 1765 | `p4e-clean-kitchen.jpg` | Yam B Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/286819bc67/ |
+| 1767 | `p4e-frost-tire.jpg` | developerjustin | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3406372462/ |
+| 1768 | `p4e-slate-frost.jpg` | vatoyiit | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2964060092/ |
+| 1769 | `p4e-azulejo-green.jpg` | bruxonama | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52162f6297/ |
+| 1769 | `p4e-bathtub-dark.jpg` | Michael Burridge | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/379622a369/ |
+| 1770 | `p4e-spotlight-wall.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/23868d2232/ |
+| 1772 | `p4e-hand-cream.jpg` | Birgith Roosipuu | Unsplash License | https://unsplash.com/photos/a-tube-of-cream-sitting-on-top-of-a-white-plate-4uN0JxJGRQE |
+| 1774 | `p4e-open-window.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3468fa5519/ |
+| 1775 | `p4e-fluffy-dog.jpg` | Saurabh Mention | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/30565e3816/ |
+| 1777 | `p4e-carpenter-plane.jpg` | Minh Đức | Unsplash License | https://unsplash.com/photos/carpenter-working-on-wood-with-tools-in-workshop-lQIUbkn6jj4 |
+| 1778 | `p4e-paint-roller.jpg` | Anup Neupane | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8756a21a02/ |
+| 1782 | `p4e-joinery-workshop.jpg` | Adam Patterson | Unsplash License | https://unsplash.com/photos/brown-wooden-table-with-white-printer-papers-v13x0qU4afA |
+| 1783 | `p4e-brake-disc.jpg` | Stephen Dumba | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/34869495e5/ |
+| 1785 | `p4e-thread-wheel.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3796a775c6/ |
+| 1786 | `p4f-blazer-colour-wall.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/man-in-blazer-in-modern-workspace-AJZk71b8CqM |
+| 1788 | `p4f-smiling-desk-man.jpg` | Francis Odeyemi | Unsplash License | https://unsplash.com/photos/a-man-sitting-at-a-desk-with-a-laptop-u1QJm4o7cXk |
+| 1789 | `p4f-two-colleagues-laptop.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/two-colleagues-collaborating-on-a-project-at-a-laptop-tRvuRPE8cr4 |
+| 1791 | `p4f-standing-desk-night.jpg` | Puneet Kaul | Unsplash License | https://unsplash.com/photos/a-man-works-at-a-desk-with-headphones-vr6-o_1u0QY |
+| 1792 | `p4f-plant-corner.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2346a53b34/ |
+| 1794 | `p4f-concrete-desk-laptop.jpg` | Mina Rad | Unsplash License | https://unsplash.com/photos/a-man-sitting-at-a-table-using-a-laptop-computer-eR3W3BouGL4 |
+| 1796 | `p4f-design-table-top.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/people-collaborating-in-creative-workspace-TnoFfF45eeA |
+| 1797 | `p4f-headphones-learner.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/young-woman-wearing-headphones-using-laptop-at-desk-4JFBqeP3VRQ |
+| 1799 | `p4f-headphones-desk-woman.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/young-woman-wearing-headphones-works-on-laptop-at-desk-LKr1vVCKBLc |
+| 1800 | `p4f-orange-cowork.jpg` | Croissant | Unsplash License | https://unsplash.com/photos/man-and-woman-using-laptop-on-table-oUKiDSdTTyg |
+| 1802 | `p4f-sticky-brainstorm.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/team-brainstorms-using-sticky-notes-on-glass-wall-n7tKiugbzaM |
+| 1803 | `p4f-headphones-man-desk.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/man-wearing-headphones-works-on-laptop-at-desk-qOHFI6Nb4Uk |
+| 1804 | `p4f-headset-support.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-typing-on-laptop-in-workspace-mNcK6DZIrNo |
+| 1808 | `p4f-curly-laptop-smile.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-F1unDIA5fkY |
+| 1812 | `p4g-yellow-armchair.jpg` | Kam Idris | Unsplash License | https://unsplash.com/photos/brown-wooden-framed-yellow-padded-chair-_HqHX3LBN18 |
+| 1813 | `p4g-rainbow-carrots.jpg` | Mary Jane Duford | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/491654d9c6/ |
+| 1814 | `p4g-hand-tools.jpg` | Igor Ovsyannykov | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62126370 |
+| 1815 | `p4g-red-roses.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6706a07f3e/ |
+| 1819 | `p4g-white-bike.jpg` | Natasza Remesz | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61734878 |
+| 1820 | `p4g-pendant-lamps.jpg` | Vishnu Chandra | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/15469f6fd0/ |
+| 1822 | `p4g-green-towels.jpg` | Tomwsulcer | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=32161259 |
+| 1823 | `p4g-bakeware.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5926990110/ |
+| 1824 | `p4g-sofa-hall.jpg` | Prydumano Design | Unsplash License | https://unsplash.com/photos/a-modern-living-room-with-a-large-window-6ybDmGNE2Yg |
+| 1827 | `p4g-long-kitchen.jpg` | Jason Briscoe | Unsplash License | https://unsplash.com/photos/white-wooden-kitchen-island-and-cupboard-cabinets-near-glass-panel-door-AQl-J19ocWE |
+| 1828 | `p4g-bedroom.jpg` | Mark Solarski | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61824326 |
+| 1829 | `p4g-glowing-tent.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9616205897/ |
+| 1830 | `p4g-pool-loungers.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/562622432b/ |
+| 1836 | `p4h-lens-lake.jpg` | Paul Skorupskas | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61876708 |
+| 1837 | `p4h-pan-meadow.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7876a26595/ |
+| 1838 | `p4h-old-vise.jpg` | Muhammad Ateeb | Unsplash License | https://unsplash.com/photos/a-close-up-of-a-metal-object-with-a-blurry-background-RQzREfCmnHs |
+| 1840 | `p4h-chisel-box.jpg` | Gary Tou | Unsplash License | https://unsplash.com/photos/brown-wooden-handle-on-brown-wooden-box-FayJoPgTUOs |
+| 1841 | `p4h-mic-tip.jpg` | vatoyiit | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/22965c09f8/ |
+| 1844 | `p4h-seedling-pots.jpg` | Daniel Hjalmarsson | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61819612 |
+| 1845 | `p4h-bike-brake.jpg` | Alexandra Dech | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61737413 |
+| 1845 | `p4h-bike-cassette.jpg` | Wayne Bishop | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61737020 |
+| 1845 | `p4h-handlebar-chrome.jpg` | Heng Chiu | Unsplash License | https://unsplash.com/photos/chrome-bicycle-handlebar-with-raindrops-ml71Wh_xhH4 |
+| 1845 | `p4h-bike-spokes.jpg` | Pietro De Grandi | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61734816 |
+| 1846 | `p4h-yarn-cakes.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/82769094aa/ |
+| 1847 | `p4h-ceramic-bottles.jpg` | Jessica Ruscello | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62084632 |
+| 1848 | `p4h-paper-flower.jpg` | shirishpoudel07 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/50568b9410/ |
+| 1850 | `p4h-brush-cup.jpg` | Alex Mihis | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61778512 |
+| 1850 | `p4h-potter-wheel.jpg` | Jared Sluyter | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62214199 |
+| 1851 | `p4h-podcast-room.jpg` | KafleG | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/535651d347/ |
+| 1854 | `p4h-camera-rig.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/514678666a/ |
+| 1855 | `p4h-roaster-drum.jpg` | bo smith | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61712859 |
+| 1860 | `p4h-bread-oven.jpg` | Clark Young | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62280658 |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.
