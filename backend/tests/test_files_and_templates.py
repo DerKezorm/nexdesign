@@ -17,7 +17,7 @@ from app.db import SessionLocal
 from app.models import Account, utcnow
 from app.models_designs import Design, DesignTemplate
 from app.models_media import DesignImage
-from app.services import builtin, images, nexfile
+from app.services import builtin, images, mockups, nexfile
 from tests.conftest import PASSWORD, make_account, new_client, save
 
 
@@ -367,7 +367,8 @@ def test_images_of_builtin_templates_are_made_ahead_and_kept() -> None:
     first_page = [image_id for item in builtin.all_builtin()[:60] for image_id in item.images]
     assert first_page and set(first_page) <= set(warm)
     assert len(warm) < len(ids)
-    assert len(ids) <= images._shipped_thumb.cache_info().maxsize
+    # The photos and layers of the mockup scenes share the room.
+    assert len(ids) + len(mockups.image_ids()) <= images._shipped_thumb.cache_info().maxsize
     images._shipped_thumb.cache_clear()
     images._shipped_bytes.cache_clear()
     images.warm_shipped(ids[0])

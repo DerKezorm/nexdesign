@@ -339,9 +339,9 @@ def _row(db: Session, image_id: str) -> DesignImage:
 @lru_cache(maxsize=64)
 def _shipped(image_id: str) -> DesignImage | None:
     """An image of a built-in template as a row that is never stored; its versions made once."""
-    from . import builtin
+    from . import builtin, mockups
 
-    found = builtin.image(image_id)
+    found = builtin.image(image_id) or mockups.image(image_id)
     if found is None:
         return None
     data, entry = found
@@ -375,7 +375,7 @@ def _shipped_bytes(image_id: str, which: str) -> tuple[bytes, str] | None:
     return None if shipped is None else _shipped_variant(shipped, which)
 
 
-@lru_cache(maxsize=2048)
+@lru_cache(maxsize=4096)
 def _shipped_thumb(image_id: str) -> tuple[bytes, str] | None:
     """The thumbnail of an image of a built-in template, kept apart from the larger versions: the gallery draws its
     tiles from thumbnails, some 10 KB each, and room for all of them is at most some 20 MB."""
@@ -395,10 +395,11 @@ def warm_shipped(image_id: str) -> None:
 
 def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
     """The bytes of a version: ``original``, ``full`` (what the export draws), ``display`` or ``thumb``."""
-    from . import builtin
+    from . import builtin, mockups
 
-    # Only the images of built-in templates go to their caches: an own image would take a place there for nothing.
-    shipped = _shipped_version(image_id, which) if builtin.is_image(image_id) else None
+    # Only the images of built-in templates and mockup scenes go to their caches: an own image would take a place
+    # there for nothing.
+    shipped = _shipped_version(image_id, which) if builtin.is_image(image_id) or mockups.is_image(image_id) else None
     if shipped is not None:
         return shipped
     row = _row(db, image_id)

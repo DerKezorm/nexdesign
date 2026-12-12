@@ -3,6 +3,7 @@
  * PDF with a bleed of 3 mm and crop marks, PowerPoint with text that stays text. Everything is
  * made in the browser from the state shown, so a person who only looks gets the last saved state.
  */
+import { knowPages } from '../render/mockup'
 import { unzipSync, zipSync } from 'fflate'
 import { PDFDocument, rgb } from 'pdf-lib'
 
@@ -83,6 +84,7 @@ export function isCancelled(error: unknown): boolean {
 /** The chosen pages as one file. ``pages`` are indices of the document's pages, in their order. */
 export async function makeFile(doc: DesignDocument, name: string, pages: number[], choice: Choice, stop: Stop = () => false, pageWord = 'Seite'): Promise<Made> {
   const size = pagePx(doc.format)
+  knowPages(doc.pages, size)
   const chosen = pages.map((index) => doc.pages[index]).filter(Boolean)
   const images = await prepare(chosen)
   check(stop)

@@ -10,6 +10,7 @@ import { withWholeText } from './designs/ai/text'
 import { makeFile, type Choice, type Kind } from './designs/download/files'
 import { blobOf, pagePicture, prepare } from './designs/download/render'
 import { pagePx, type DesignDocument, type Element } from './designs/model'
+import { knowPages } from './designs/render/mockup'
 import { syncCredits } from './designs/photos/origin'
 import { coverCrop } from './designs/workbench/CropEditor'
 import de from './i18n/de.json'
@@ -36,6 +37,7 @@ async function exportFile(doc: DesignDocument, name: string, pages: number[], ki
 /** The first page (or another) as a JPEG ``width`` pixels wide on white: the picture in a note and the preview. */
 async function picture(doc: DesignDocument, page: number, width: number): Promise<File> {
   const size = pagePx(doc.format)
+  knowPages(doc.pages, size)
   const shown = doc.pages[page] ?? doc.pages[0]
   const images = await prepare([shown])
   const blob = await blobOf(pagePicture(shown, size, Math.round(width), images, { transparent: false, white: true }), 'image/jpeg', 0.9)

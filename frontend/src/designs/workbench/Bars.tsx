@@ -35,11 +35,14 @@ import {
   Crop,
   Dices,
   Download,
+  Eraser,
   EyeOff,
+  Files,
   FlipHorizontal2,
   FlipVertical2,
   Group,
   ImagePlus,
+  ImageUp,
   Italic,
   Link2,
   List,
@@ -58,6 +61,7 @@ import {
   Sparkles,
   SquareRoundCorner,
   Strikethrough,
+  Sun,
   Table2,
   Trash2,
   Underline,
@@ -70,6 +74,7 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Menu, menuPlace, type MenuAnchor } from '../../components/Menu'
+import { Checkbox } from '../../vendor/nexui/Field'
 import { parseNumber, shown, type Element } from '../model'
 import { fontName } from '../render/assets'
 import { cssPaint, type Paint } from '../render/paint'
@@ -356,6 +361,18 @@ export type ContextBarProps = {
   /** The chosen shape has a text: its own tools stand before the text's. */
   shapeText?: boolean
   image: { flipX: boolean; flipY: boolean; onCrop: () => void; onFlip: (axis: 'x' | 'y') => void; onBackground?: () => void } | null
+  /** A mockup: which page of the design its surface shows (or none), its light, putting an image on it, the picture. */
+  mockup?: {
+    pages: { id: string; label: string; here: boolean }[]
+    shown: string | null
+    filled: boolean
+    lighting: boolean
+    onPage: (page: string) => void
+    onUpload: () => void
+    onClear: () => void
+    onLighting: (on: boolean) => void
+    onDownload: () => void
+  } | null
   chart: boolean
   table: boolean
   opacity: number | null
@@ -494,8 +511,47 @@ function TextTools({ text, sizeUnit, colors, onFont, onStyle, onSize, onSizeStep
   )
 }
 
-function KindTools({ paint, graphic, border, lineWidth, corners, onSwapShape, onSwapEnds, image, chart, table, colors, onJump }: ContextBarProps) {
+function MockupTools({ mockup }: { mockup: NonNullable<ContextBarProps['mockup']> }) {
   const { t } = useTranslation()
+  return (
+    <>
+      <PopButton icon={Files} label={t('mockups.showPage')} word={t('mockups.showPageShort')} testId="bar-mockup-page" width={240} pressed={!!mockup.shown}>
+        {(close) => (
+          <div className="flex flex-col gap-1" role="group" aria-label={t('mockups.showPage')}>
+            {mockup.pages.map((page) => (
+              <button
+                key={page.id}
+                type="button"
+                disabled={page.here}
+                aria-pressed={mockup.shown === page.id}
+                className={'flex h-8 items-center justify-between rounded-[8px] border px-2.5 text-left text-[13px] disabled:opacity-50 ' + (mockup.shown === page.id ? 'border-accent-500 nn-chosen' : 'border-ink-700 text-mist-100 hover:bg-ink-800')}
+                onClick={() => {
+                  mockup.onPage(page.id)
+                  close()
+                }}
+                data-testid="bar-mockup-page-item"
+              >
+                <span>{page.label}</span>
+                {page.here && <span className="text-[12px] text-mist-400">{t('mockups.thisPage')}</span>}
+              </button>
+            ))}
+          </div>
+        )}
+      </PopButton>
+      <BarButton icon={ImageUp} label={t('mockups.upload')} onClick={mockup.onUpload} testId="bar-mockup-upload" />
+      {mockup.filled && <BarButton icon={Eraser} label={t('mockups.clear')} onClick={mockup.onClear} testId="bar-mockup-clear" />}
+      <PopButton icon={Sun} label={t('mockups.light')} testId="bar-mockup-light" width={260}>
+        {() => <Checkbox label={t('mockups.lighting')} checked={mockup.lighting} onChange={mockup.onLighting} testId="bar-mockup-lighting" />}
+      </PopButton>
+      <BarButton icon={Download} label={t('mockups.download')} word={t('mockups.downloadShort')} onClick={mockup.onDownload} testId="bar-mockup-download" />
+      <Divider />
+    </>
+  )
+}
+
+function KindTools({ paint, graphic, border, lineWidth, corners, onSwapShape, onSwapEnds, image, chart, table, colors, onJump, mockup }: ContextBarProps) {
+  const { t } = useTranslation()
+  if (mockup) return <MockupTools mockup={mockup} />
   return (
     <>
       {paint && <ColorButton label={paint.label} value={paint.value} colors={colors} allowNone={paint.allowNone} allowGradient={paint.allowGradient} onChange={paint.onChange} testId="bar-paint" />}

@@ -10,6 +10,7 @@ import { chartOf, chartText } from '../render/chart'
 import { canvasPaint } from '../render/paint'
 import { tableFonts, tableOf } from '../render/table'
 import { lettersOf } from '../render/frames'
+import { mockupImages, shownPages } from '../render/mockup'
 import { fontsOf, textOf } from '../render/text'
 import { hasShapeText, shapeTextFields } from '../render/shapeText'
 import { stickerFonts } from '../stickers'
@@ -20,6 +21,18 @@ type Source = CanvasImageSource & { width: number; height: number }
 /** Every element, groups opened. */
 export function flat(elements: Element[]): Element[] {
   return elements.flatMap((element) => (element.type === 'group' ? [element, ...flat(element.children ?? [])] : [element]))
+}
+
+/** Every element, groups opened, with the elements of the pages mockups among them show. */
+function withShown(elements: Element[]): Element[] {
+  const all = flat(elements)
+  return [...all, ...shownPages(all).flatMap((page) => flat(page.elements))]
+}
+
+/** The images an element draws with: its own, or the photo, layers and content of a mockup. */
+function imagesOf(element: Element): string[] {
+  if (element.type === 'mockup') return mockupImages(element)
+  return typeof element.image === 'string' && element.image ? [element.image] : []
 }
 
 /** What the export shows of a page: not hidden, and at least partly on it. */
@@ -69,12 +82,10 @@ export async function missingOf(pages: Page[], numbers: number[], size: Size): P
   await Promise.all(
     pages.map(async (page, at) => {
       const number = numbers[at] ?? at + 1
-      const elements = flat(visible(page, size))
+      const elements = withShown(visible(page, size))
       await Promise.all(
         elements.flatMap((element) => [
-          ...(typeof element.image === 'string' && element.image
-            ? [imageLoaded(element.image, 'full').then((image) => !image && add({ page: number, kind: 'image', name: String(element.name ?? '') }))]
-            : []),
+          ...imagesOf(element).map((id) => imageLoaded(id, 'full').then((image) => !image && add({ page: number, kind: 'image', name: String(element.name ?? '') }))),
           ...fontsWanted(element).map((one) => fontWorks(one).then((works) => !works && add({ page: number, kind: 'font', name: fontName(one.family) }))),
         ]),
       )
@@ -85,9 +96,9 @@ export async function missingOf(pages: Page[], numbers: number[], size: Size): P
 
 /** Waits for the fonts and the full images of the pages; resolves with the images to draw from. */
 export async function prepare(pages: Page[]): Promise<Map<string, Source>> {
-  const elements = pages.flatMap((page) => flat(page.elements))
+  const elements = pages.flatMap((page) => withShown(page.elements))
   const fonts = elements.flatMap(fontsWanted)
-  const ids = [...new Set(elements.map((element) => element.image).filter((id): id is string => typeof id === 'string' && !!id))]
+  const ids = [...new Set(elements.flatMap(imagesOf))]
   const images = new Map<string, Source>()
   await Promise.all([
     fontsLoaded(fonts),

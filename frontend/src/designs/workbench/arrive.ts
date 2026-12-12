@@ -8,7 +8,8 @@ import type { DesignDocument, Element } from '../model'
 import { patchDeep, withElements } from './ops'
 
 /** Where something that loads first was asked for: its page (by id), a point on it, the picture frame it is for. */
-export type Aim = { page: string; at?: { x: number; y: number }; frame?: string }
+/** ``surface``: the surface of a mockup the image goes onto. */
+export type Aim = { page: string; at?: { x: number; y: number }; frame?: string; surface?: number }
 
 /** An element that may lie inside groups. */
 export function findDeep(elements: readonly Element[], id: string): Element | null {

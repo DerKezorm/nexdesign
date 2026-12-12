@@ -30,6 +30,7 @@ import { Present } from '../Present'
 import { isHiddenPage, shownPages, startAmong } from '../hidden'
 import { formatLine } from '../formats'
 import { GRID_STEP, pagePx, PX_PER, type DesignDocument, type Element, type Page } from '../model'
+import { knowPages, mockupOf, withContent } from '../render/mockup'
 import { fontsLoaded, onAssets } from '../render/assets'
 import { applyFonts, recolor, textsOf } from './colors'
 import { comboElements, comboFonts, type Combo } from './combos'
@@ -436,6 +437,8 @@ function Editor({
   // The document as the server gave it last (at the start, or read anew): kept changes go into it only unchanged.
   const [serverDoc, setServerDoc] = useState(design.document)
   const doc = history.doc
+  // Mockups on the surface show pages of this design.
+  useMemo(() => knowPages(doc.pages, pagePx(doc.format)), [doc])
   // "Im Design ändern" changes the format in the design itself: both follow the document.
   const unit = doc.format.unit
   const formatText = formatLine({ format_key: doc.format.key, width: doc.format.width, height: doc.format.height, unit })
@@ -710,10 +713,10 @@ function Editor({
   const size = useMemo(() => pagePx(doc.format), [doc.format])
   const elements = page.elements
   // An image dragged over a picture frame shows inside it before it is let go; nothing is saved until the drop.
-  const [dropHover, setDropHover] = useState<(Dragged & { frame: string }) | null>(null)
+  const [dropHover, setDropHover] = useState<(Dragged & { frame: string; surface?: number }) | null>(null)
   const surface = useMemo(() => {
     if (!dropHover) return page
-    const shownIn = withDropped(page.elements, dropHover.frame, dropHover)
+    const shownIn = withDropped(page.elements, dropHover.frame, dropHover, dropHover.surface)
     return shownIn === page.elements ? page : { ...page, elements: shownIn }
   }, [page, dropHover])
   useEffect(() => {
@@ -926,6 +929,7 @@ function Editor({
     startTyping(element.id, true)
   }
 
+  const mockupInput = useRef<HTMLInputElement>(null)
   const fresh = useRef<{ land: typeof land; landImage: typeof landImage; placeNow: typeof placeNow }>(null!)
 
   /** Changes that wait for fonts take the workbench as it is when they arrive. */
@@ -1208,8 +1212,14 @@ function Editor({
   const aimHere = (at?: { x: number; y: number }, intoFrame = false): Aim => {
     const list = elementsNow()
     const chosenNow = list.filter((element) => selectionRef.current.includes(element.id))
-    const found = !intoFrame ? null : at ? ops.frameAtPoint(list, at) : chosenNow.length === 1 && chosenNow[0].type === 'frame' ? { frame: chosenNow[0] } : null
-    return { page: docRef.current.pages[pageRef.current]?.id ?? '', at, frame: found?.frame.id }
+    const found = !intoFrame
+      ? null
+      : at
+        ? ops.frameAtPoint(list, at)
+        : chosenNow.length === 1 && (chosenNow[0].type === 'frame' || chosenNow[0].type === 'mockup')
+          ? { frame: chosenNow[0], surface: chosenNow[0].type === 'mockup' ? 0 : undefined }
+          : null
+    return { page: docRef.current.pages[pageRef.current]?.id ?? '', at, frame: found?.frame.id, surface: found?.surface }
   }
 
   /** What arrived after a wait lands where it was asked for, on the document as it is then (one step). It is chosen
@@ -1361,13 +1371,14 @@ function Editor({
 
   /** The front picture frame under a point of the page. */
   /** The frame under a point, also a cell of a frame with several images (a group). */
-  const frameAt = (at: { x: number; y: number }): { frame: Element; top: Element } | null => ops.frameAtPoint(elementsNow(), at)
+  const frameAt = (at: { x: number; y: number }): ReturnType<typeof ops.frameAtPoint> => ops.frameAtPoint(elementsNow(), at)
 
   /** An image into the frame of ``aim`` or onto its page, on the document as it is now. */
   const landImage = (info: ImageInfo, aim: Aim, now = false) => {
     const pixels: [number, number] = [info.width, info.height]
     const patch: Partial<Element> = { image: info.id, pixels, origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
     const fill = (frame: Element): Element => {
+      if (frame.type === 'mockup') return withContent(frame, aim.surface ?? 0, { kind: 'image', image: info.id, pixels })
       const next: Element = { ...frame, ...patch, crop: coverCrop(frame, pixels) }
       for (const key of Object.keys(patch)) if (next[key] === undefined) delete next[key]
       return next
@@ -2504,6 +2515,23 @@ function Editor({
         onBackground: imageOne.type === 'image' && !ops.isBackground(imageOne, size) ? () => elementAction('background') : undefined,
       }
     : null
+  const mockupOne = one && one.type === 'mockup' ? one : null
+  const mockupFields = mockupOne ? mockupOf(mockupOne) : null
+  const mockupShown = mockupFields?.surfaces[0]?.content ?? null
+  const barMockup: Parameters<typeof ContextBar>[0]['mockup'] =
+    mockupOne && mockupFields
+      ? {
+          pages: doc.pages.map((page, index) => ({ id: page.id, label: t('mockups.page', { n: index + 1 }), here: index === pageIndex })),
+          shown: mockupShown?.kind === 'page' ? mockupShown.page : null,
+          filled: !!mockupShown,
+          lighting: mockupFields.lighting,
+          onPage: (page) => commitElements(ops.patch(elements, [mockupOne.id], (element) => withContent(element, 0, { kind: 'page', page }))),
+          onUpload: () => mockupInput.current?.click(),
+          onClear: () => commitElements(ops.patch(elements, [mockupOne.id], (element) => withContent(element, 0, null))),
+          onLighting: (on) => changeOne(mockupOne.id, { lighting: on }),
+          onDownload: () => void downloadSelection(),
+        }
+      : null
   const textHead = textOne ? (
     <TextProps
       cell={!!cellOne}
@@ -2731,6 +2759,19 @@ function Editor({
           />
         )}
         <main className="flex min-w-0 flex-1 flex-col">
+          {/* An image for the surface of the chosen mockup: it lands there like one dropped on it. */}
+          <input
+            ref={mockupInput}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+            className="hidden"
+            onChange={(event) => {
+              const files = Array.from(event.target.files ?? [])
+              event.target.value = ''
+              if (files.length) uploadFiles(files.slice(0, 1))
+            }}
+            data-testid="mockup-input"
+          />
           {!overview && (
             <ContextBar
               readOnly={readOnly || previewing || !!cropId || !!eraseElement}
@@ -2756,6 +2797,7 @@ function Editor({
               onSwapShape={canSwap(one) && !isGraphic(one) ? () => startSwap(one.id) : null}
               onSwapEnds={barSwapEnds}
               image={barImage}
+              mockup={barMockup}
               chart={!!chartOne}
               table={!!tableOne && !typingId}
               opacity={chosen.length ? (chosen.every((element) => (element.opacity ?? 1) === (chosen[0].opacity ?? 1)) ? (chosen[0].opacity ?? 1) : null) : null}
@@ -2927,8 +2969,8 @@ function Editor({
                 onDragAt={(at) => {
                   const dragged = at ? draggedImage() : null
                   const found = dragged && at ? frameAt(at) : null
-                  const next = dragged && found ? { ...dragged, frame: found.frame.id } : null
-                  setDropHover((old) => (old?.frame === next?.frame && old?.image === next?.image ? old : next))
+                  const next = dragged && found ? { ...dragged, frame: found.frame.id, surface: found.surface } : null
+                  setDropHover((old) => (old?.frame === next?.frame && old?.image === next?.image && old?.surface === next?.surface ? old : next))
                 }}
                 guides={grid ? guidesOf(page) : null}
                 linkLabel={(href) => linkText(href, doc.pages, (n) => t('present.link.page', { n }))}

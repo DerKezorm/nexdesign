@@ -1,0 +1,56 @@
+{
+  "key": "poster-wall-1",
+  "name": {
+    "de": "Poster an der Wand",
+    "en": "Poster on a wall"
+  },
+  "group": "print",
+  "words": [
+    "poster",
+    "plakat",
+    "wand",
+    "wall",
+    "druck",
+    "print",
+    "kunstdruck",
+    "art print",
+    "wohnung",
+    "interior"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": "front.png",
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.27843,
+          0.16028
+        ],
+        [
+          0.71948,
+          0.16013
+        ],
+        [
+          0.71879,
+          0.70073
+        ],
+        [
+          0.27843,
+          0.70114
+        ]
+      ],
+      "aspect": 0.6667,
+      "warp": null,
+      "shade": "shade-0.png",
+      "light": null
+    }
+  ]
+}

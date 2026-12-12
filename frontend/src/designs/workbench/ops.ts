@@ -3,6 +3,7 @@
  * function returns new arrays and objects and leaves what it was given as it was, so the history can keep the old
  * document as it stands. The elements of a page lie back to front: the last is in front.
  */
+import { surfaceAt } from '../render/mockup'
 import { scaledTable } from '../render/table'
 import { textHeight, textOf } from '../render/text'
 import { fromShapeField, holdsText, shapeTextField } from '../render/shapeText'
@@ -25,6 +26,7 @@ export function kindKey(type: string): string {
     case 'icon':
     case 'chart':
     case 'sticker':
+    case 'mockup':
       return `workbench.kinds.${type}`
     default:
       return 'workbench.kinds.element'
@@ -535,16 +537,22 @@ function local(element: Element, at: { x: number; y: number }): { x: number; y: 
  * The frame under a point, the front one first, also inside groups (a film strip is a group of frames): the frame and
  * the element on the page that holds it (the frame itself, or its group). Hidden and locked ones are left out.
  */
-export function frameAtPoint(elements: Element[], at: { x: number; y: number }): { frame: Element; top: Element } | null {
+export function frameAtPoint(elements: Element[], at: { x: number; y: number }): { frame: Element; top: Element; surface?: number } | null {
   for (let index = elements.length - 1; index >= 0; index--) {
     const element = elements[index]
     if (element.hidden || element.locked) continue
     const inside = local(element, at)
     if (inside.x < 0 || inside.y < 0 || inside.x > element.width || inside.y > element.height) continue
     if (element.type === 'frame') return { frame: element, top: element }
+    // A mockup takes an image on the surface under the point, like a frame.
+    if (element.type === 'mockup') {
+      const surface = surfaceAt(element, inside.x, inside.y)
+      if (surface >= 0) return { frame: element, top: element, surface }
+      continue
+    }
     if (element.type === 'group' && element.children) {
       const found = frameAtPoint(element.children, inside)
-      if (found) return { frame: found.frame, top: element }
+      if (found) return { frame: found.frame, top: element, surface: found.surface }
     }
   }
   return null

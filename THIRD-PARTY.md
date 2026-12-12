@@ -1383,5 +1383,16 @@ page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos a
 | 2257 | `p6h-map-island.jpg` | Joan Vinckeboons | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:California_island_Vinckeboons5_courtesy_copy.jpg |
 | 2258 | `p6h-machine-hall.jpg` | Paris 16 | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vue_d%27ensemble_de_la_Galerie_des_machines,_Exposition_1889.jpg |
 
+## Photos of the mockup scenes
+
+The photos of the mockups ("Elemente", section "Mockups") lie with their layers in `backend/app/builtin_mockups`,
+one folder per scene; `scene.json` names the origin of each. They come from nobody else's collection: an image model
+made them for nexdesign, and they are given away under CC0 1.0, like the layers made from them.
+
+| Scene | Photo | Origin | License |
+|---|---|---|---|
+| `phone-hand-1` | A hand holding a phone with an empty screen, in a café | generated for nexdesign | CC0 1.0 |
+| `poster-wall-1` | An empty poster taped to a plaster wall above an oak sideboard | generated for nexdesign | CC0 1.0 |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.

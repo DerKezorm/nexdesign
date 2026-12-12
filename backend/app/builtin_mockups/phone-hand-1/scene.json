@@ -1,0 +1,58 @@
+{
+  "key": "phone-hand-1",
+  "name": {
+    "de": "Handy in der Hand",
+    "en": "Phone in hand"
+  },
+  "group": "devices",
+  "words": [
+    "handy",
+    "smartphone",
+    "phone",
+    "mobile",
+    "hand",
+    "café",
+    "cafe",
+    "app",
+    "bildschirm",
+    "screen",
+    "gerät",
+    "device"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": "front.png",
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.37059,
+          0.16368
+        ],
+        [
+          0.61986,
+          0.16255
+        ],
+        [
+          0.62566,
+          0.87039
+        ],
+        [
+          0.36275,
+          0.86929
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-0.png",
+      "light": "light-0.png"
+    }
+  ]
+}

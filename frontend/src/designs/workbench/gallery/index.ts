@@ -5,4 +5,5 @@
 import './forms'
 import './frames'
 import './grafiken'
+import './mockups'
 import './moving'

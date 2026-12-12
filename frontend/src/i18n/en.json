@@ -666,7 +666,8 @@
       "icon": "Icon",
       "chart": "Chart",
       "sticker": "Sticker",
-      "element": "Element"
+      "element": "Element",
+      "mockup": "Mockup"
     },
     "layers": {
       "hint": "The top is in front. Drag to change the order.",
@@ -2360,5 +2361,17 @@
     "workbenchText": "Reload to keep working; anything not saved yet is offered to you then. Or save the state shown last as a copy.",
     "copy": "Save state as a copy",
     "copied": "The state is now “{{name}}” in “My designs”."
+  },
+  "mockups": {
+    "showPage": "Show a page of the design",
+    "showPageShort": "Page",
+    "thisPage": "this page",
+    "page": "Page {{n}}",
+    "upload": "Upload image",
+    "clear": "Remove content",
+    "light": "Light",
+    "lighting": "Light and shadow of the photo",
+    "download": "Download mockup at photo size",
+    "downloadShort": "Download"
   }
 }

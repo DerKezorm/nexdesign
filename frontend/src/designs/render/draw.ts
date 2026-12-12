@@ -22,6 +22,7 @@ import { drawShapeText, shapeTextReady } from './shapeText'
 import { drawEraseMask, eraseOf } from './erase'
 import { lettersOf } from './frames'
 import { drawIcon } from './icons'
+import { drawMockup } from './mockup'
 import { bendOf, elbowOf, endShape, lineEnd, lineGeometry, roundOf } from './lines'
 import { canvasPaint, cleanPaint, firstColor, isGradient, safeColor, type Box, type Paint } from './paint'
 import { penLook, penOf } from '../workbench/pens'
@@ -45,6 +46,8 @@ export type DrawOptions = {
   /** The time (ms) moving stickers ("Bewegt") show; without it they stand still at their chosen picture (pictures,
    * PDF, PowerPoint, the surface where less motion is wished). */
   time?: number
+  /** Drawing a page a mockup shows: mockups in it do not show pages in turn. */
+  nested?: boolean
 }
 
 const GREY = '#d4d4dc'
@@ -910,6 +913,15 @@ function drawOwn(ctx: CanvasRenderingContext2D, element: Element, options: DrawO
       return
     case 'sticker':
       drawSticker(ctx, element, options.time, options.editing)
+      return
+    case 'mockup':
+      drawMockup(ctx, element, {
+        image: (id) => source(id, options),
+        editing: options.editing,
+        sample: (c, w, h) => drawSample(c, w, h, null),
+        page: options.nested ? null : (c, page, size) => drawPage(c, page, size, { ...options, editing: false, nested: true }),
+        version: assetsVersion(),
+      })
       return
     default:
       if (options.editing) {

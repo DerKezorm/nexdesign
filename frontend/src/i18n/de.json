@@ -666,7 +666,8 @@
       "icon": "Icon",
       "chart": "Diagramm",
       "sticker": "Sticker",
-      "element": "Element"
+      "element": "Element",
+      "mockup": "Mockup"
     },
     "layers": {
       "hint": "Oben liegt vorn. Ziehen ändert die Reihenfolge.",
@@ -2360,5 +2361,17 @@
     "workbenchText": "Lade neu, um weiterzuarbeiten; was noch nicht gespeichert war, wird dir dann angeboten. Oder sichere den zuletzt gezeigten Stand als Kopie.",
     "copy": "Stand als Kopie sichern",
     "copied": "Der Stand liegt jetzt als „{{name}}“ in „Meine Designs“."
+  },
+  "mockups": {
+    "showPage": "Seite des Designs zeigen",
+    "showPageShort": "Seite",
+    "thisPage": "diese Seite",
+    "page": "Seite {{n}}",
+    "upload": "Bild hochladen",
+    "clear": "Inhalt entfernen",
+    "light": "Licht",
+    "lighting": "Licht und Schatten des Fotos",
+    "download": "Mockup in Fotogröße herunterladen",
+    "downloadShort": "Herunterladen"
   }
 }

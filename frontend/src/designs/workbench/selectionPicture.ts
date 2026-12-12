@@ -6,6 +6,7 @@ import { deliver } from '../download/choice'
 import { canvas, prepare } from '../download/render'
 import { boundsOf, unionOf, type Element } from '../model'
 import { drawElement } from '../render/draw'
+import { mockupOf } from '../render/mockup'
 
 /** Browsers refuse larger pictures; the scale goes down to stay below. */
 const MOST_PIXELS = 40_000_000
@@ -20,7 +21,9 @@ export async function selectionPicture(elements: Element[]): Promise<Blob | null
   if (!shown.length) return null
   const images = await prepare([{ id: 'selection', name: '', background: '#ffffff', elements: shown }])
   const box = unionOf(shown.map(boundsOf))
-  const scale = selectionScale(box.width, box.height)
+  // A mockup alone comes in the size of its photo, the sharpest it can be.
+  const photo = shown.length === 1 ? mockupOf(shown[0]) : null
+  const scale = selectionScale(box.width, box.height, photo ? Math.max(1, photo.pixels[0] / Math.max(1, shown[0].width)) : 2)
   const out = canvas(box.width * scale, box.height * scale)
   const ctx = out.getContext('2d')
   if (!ctx) return null

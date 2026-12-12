@@ -54,6 +54,7 @@ from .routers import images as images_router
 from .routers import immich as immich_router
 from .routers import locales as locales_router
 from .routers import logs as logs_router
+from .routers import mockups as mockups_router
 from .routers import passkeys as passkeys_router
 from .routers import settings as settings_router
 from .routers import sharing as sharing_router
@@ -103,7 +104,7 @@ ROUTERS = [
 FEATURE_ROUTERS: list = [designs_router, fonts_router, images_router, versions_router, templates_router,
                          sharing_router, brands_router, immich_router, stock_router, ai_router, api_v1_router,
                          verbinden_router, design_cards_router, comments_router,
-                         favorites_router]
+                         favorites_router, mockups_router]
 
 
 def _read_log_mode() -> tuple[str, datetime | None]:
