@@ -278,9 +278,31 @@ function layer(width: number, height: number): Layer | null {
   return one
 }
 
+/** The image with its edge pixels repeated PAD pixels around it. */
+function padded(image: Layer): Layer | null {
+  const w = image.width
+  const h = image.height
+  const out = layer(w + PAD * 2, h + PAD * 2)
+  const ctx = out?.getContext('2d') as LayerContext | null
+  if (!out || !ctx) return null
+  ctx.imageSmoothingEnabled = false
+  ctx.drawImage(image, PAD, PAD)
+  ctx.drawImage(image, 0, 0, w, 1, PAD, 0, w, PAD)
+  ctx.drawImage(image, 0, h - 1, w, 1, PAD, h + PAD, w, PAD)
+  ctx.drawImage(image, 0, 0, 1, h, 0, PAD, PAD, h)
+  ctx.drawImage(image, w - 1, 0, 1, h, w + PAD, PAD, PAD, h)
+  ctx.drawImage(image, 0, 0, 1, 1, 0, 0, PAD, PAD)
+  ctx.drawImage(image, w - 1, 0, 1, 1, w + PAD, 0, PAD, PAD)
+  ctx.drawImage(image, 0, h - 1, 1, 1, 0, h + PAD, PAD, PAD)
+  ctx.drawImage(image, w - 1, h - 1, 1, 1, w + PAD, h + PAD, PAD, PAD)
+  return out
+}
+
 const MESH = 16
 /** How far each triangle reaches over its edges, in pixels of the layer: no seams between them. */
 const OVERLAP = 0.6
+/** The content is drawn from a copy with its edge pixels repeated this far around it. */
+const PAD = 4
 const MAX_LAYER = 4096
 const MAX_CONTENT = 2048
 
@@ -390,13 +412,17 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
   const out = layer(box.w * s, box.h * s)
   const ctx = out?.getContext('2d') as LayerContext | null
   if (!out || !ctx) return null
-  const src = content.layer
+  // Read at its edge, the content would be blended with the empty space past it: its last pixels would come out
+  // half see-through, and the photo under them (a light screen) would show as a line. Its edge pixels are repeated
+  // around it, so it stays opaque up to the edge of the surface.
+  const src = padded(content.layer)
+  if (!src) return null
   const place = (p: Point) => ({ x: (p.x * w - left) * s, y: (p.y * h - top) * s })
   const map = surface.grid ? gridMap(surface.grid, place) : projective(q.map((p) => ({ x: (p.x - left) * s, y: (p.y - top) * s })) as Quad)
   const cols = surface.grid ? Math.max(MESH, surface.grid.cols * 2) : MESH
   const rows = surface.grid ? Math.max(MESH, surface.grid.rows * 2) : MESH
-  const cw = src.width
-  const ch = src.height
+  const cw = content.layer.width
+  const ch = content.layer.height
   ctx.imageSmoothingQuality = 'high'
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -412,9 +438,9 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
       const d10 = map(u1, v0)
       const d11 = map(u1, v1)
       const d01 = map(u0, v1)
-      const cell = { x: Math.max(0, s00.x - 2), y: Math.max(0, s00.y - 2), w: 0, h: 0 }
-      cell.w = Math.min(cw, s11.x + 2) - cell.x
-      cell.h = Math.min(ch, s11.y + 2) - cell.y
+      const cell = { x: Math.max(-PAD, s00.x - 2), y: Math.max(-PAD, s00.y - 2), w: 0, h: 0 }
+      cell.w = Math.min(cw + PAD, s11.x + 2) - cell.x
+      cell.h = Math.min(ch + PAD, s11.y + 2) - cell.y
       for (const [sa, da] of [
         [[s00, s10, s11], [d00, d10, d11]],
         [[s00, s11, s01], [d00, d11, d01]],
@@ -435,7 +461,7 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
         ctx.closePath()
         ctx.clip()
         ctx.setTransform(...m)
-        ctx.drawImage(src, cell.x, cell.y, cell.w, cell.h, cell.x, cell.y, cell.w, cell.h)
+        ctx.drawImage(src, cell.x + PAD, cell.y + PAD, cell.w, cell.h, cell.x, cell.y, cell.w, cell.h)
         ctx.restore()
       }
     }
