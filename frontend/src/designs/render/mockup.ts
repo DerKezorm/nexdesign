@@ -447,17 +447,34 @@ function surfaceLayer(element: Element, mockup: Mockup, surface: MockupSurface, 
     const ky = image.height / h
     ctx.drawImage(image, left * kx, top * ky, box.w * kx, box.h * ky, 0, 0, out.width, out.height)
   }
-  if (shade && pw > 1 && ph > 1) {
-    ctx.globalCompositeOperation = 'destination-in'
+  // Light and shade go on the content while it is still opaque, and only then is it cut to the surface: multiply
+  // and screen also paint where the layer is see-through, so on the soft edge of a screen they would lighten the
+  // content into a seam, and where the content itself is see-through (a logo) they would leave a grey patch. The
+  // outline of the content is kept and laid on again.
+  const keep = () => {
+    const copy = layer(out.width, out.height)
+    const copyCtx = copy?.getContext('2d') as LayerContext | null
+    if (!copy || !copyCtx) return null
+    copyCtx.drawImage(out, 0, 0)
+    return copy
+  }
+  const lit = (shade && pw > 1 && ph > 1 && mockup.lighting) || light
+  const kept = lit ? keep() : null
+  if (shade && pw > 1 && ph > 1 && mockup.lighting) {
+    ctx.globalCompositeOperation = 'multiply'
     part(shade)
-    if (mockup.lighting) {
-      ctx.globalCompositeOperation = 'multiply'
-      part(shade)
-    }
   }
   if (light) {
     ctx.globalCompositeOperation = 'screen'
     part(light)
+  }
+  if (kept) {
+    ctx.globalCompositeOperation = 'destination-in'
+    ctx.drawImage(kept, 0, 0)
+  }
+  if (shade && pw > 1 && ph > 1) {
+    ctx.globalCompositeOperation = 'destination-in'
+    part(shade)
   }
   ctx.globalCompositeOperation = 'source-over'
   const drawn = { key, layer: out, box }
