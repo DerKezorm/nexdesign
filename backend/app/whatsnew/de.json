@@ -1,4 +1,33 @@
 {
+  "0.3.0": {
+    "lead": "Diese Fassung bringt 1.200 neue Vorlagen: zusammen sind es jetzt 2.200, auf Deutsch und Englisch, viele mit mehreren Seiten und eigenen Fotos.",
+    "sections": [
+      {
+        "title": "Für Betriebe und Läden",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Restaurant, Café, Mode, Beauty, Immobilien, Fitness, Reisen und Musik; dazu Schaufenster und Preisschilder, Banner für den Online-Shop, Etiketten und Verpackungen, Hofladen, Handwerk, Präsentationen für Agenturen, Aktionen mit Gutscheinen und Werbung für Social Media."
+      },
+      {
+        "title": "Für Anlässe",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Hochzeit, Geburtstag, Taufe, Abschied und mehr; Einladungen, Urkunden und Dankeskarten für Kita und Schule, Verein, Firma, Ehrenamt und Familie, auch Spaßurkunden und Gutscheine."
+      },
+      {
+        "title": "Für Lernen, Vereine und Alltag",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Schule und Kurse, Sportverein und Nachbarschaft, Hobby, Technik und Gaming, Planer und Kalender für 2027 und Erinnerungen an die, die einem am Herzen liegen."
+      },
+      {
+        "title": "Vorschaubilder für YouTube",
+        "where": "Seitenleiste › Vorlagen › Format YouTube-Vorschaubild",
+        "body": "200 Vorschaubilder in acht Welten von Technik bis Küche, jede mit Serien aus drei Folgen im selben Stil und einer Linie für einen ganzen Kanal."
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": [
+      "Der Papierkorb steht als letzter Ort in der Seitenleiste."
+    ]
+  },
   "0.2.0": {
     "lead": "Diese Fassung macht nexdesign verlässlicher: Änderungen überstehen eine wacklige Verbindung, die Werkbank bedient sich leichter, und die Vorlagensuche verzeiht Tippfehler.",
     "sections": [

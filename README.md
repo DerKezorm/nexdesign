@@ -89,7 +89,7 @@ services:
 ```
 
 Then `docker compose up -d`. Images for `linux/amd64` and `linux/arm64` are on the GitHub Container Registry and on
-Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.2.0`) and `latest`. The
+Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.3.0`) and `latest`. The
 [docker-compose.yml](docker-compose.yml) in this repository has the same service with every option explained; it
 builds from source with `build: .` in place of `image:`.
 

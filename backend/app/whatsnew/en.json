@@ -1,4 +1,33 @@
 {
+  "0.3.0": {
+    "lead": "This version brings 1,200 new templates: 2,200 in all now, in German and English, many with several pages and photos of their own.",
+    "sections": [
+      {
+        "title": "For businesses and shops",
+        "where": "Sidebar › Templates",
+        "body": "Restaurant, café, fashion, beauty, real estate, fitness, travel and music; plus shop windows and price tags, online shop banners, labels and packaging, farm shops, trades, agency decks, sales with vouchers and social media ads."
+      },
+      {
+        "title": "For occasions",
+        "where": "Sidebar › Templates",
+        "body": "Weddings, birthdays, christenings, farewells and more; invitations, certificates and thank-you cards for daycare and school, clubs, companies, volunteers and families, including fun certificates and gift vouchers."
+      },
+      {
+        "title": "For learning, clubs and everyday life",
+        "where": "Sidebar › Templates",
+        "body": "School and courses, sports clubs and neighbors, hobbies, tech and gaming, planners and calendars for 2027, and keepsakes for the people close to you."
+      },
+      {
+        "title": "YouTube thumbnails",
+        "where": "Sidebar › Templates › YouTube thumbnail format",
+        "body": "200 thumbnails in eight worlds from tech to cooking, each with series of three episodes in one style and a look for a whole channel."
+      }
+    ],
+    "smallTitle": "Also",
+    "small": [
+      "The trash is the last place in the sidebar."
+    ]
+  },
   "0.2.0": {
     "lead": "This version makes nexdesign more dependable: changes survive a shaky connection, the workbench is easier to use, and the template search forgives typos.",
     "sections": [
