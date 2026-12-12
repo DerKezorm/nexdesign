@@ -763,5 +763,118 @@ page. Each of these photos appears in one template only.
 | 1456 | `h-mic-live.jpg` | Kane Reinholdtsen | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61689997 |
 | 1457 | `h-sticky-wall.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/team-brainstorming-ideas-on-a-glass-wall-with-sticky-notes-2kHqlCwj35E |
 
+The templates of the seventh premium set (numbers 1461 and up: invitations, certificates and thank-you
+notes) take their new photos from Unsplash under the
+same license, and others from
+[Openverse](https://openverse.org) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or
+the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page. Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 1462 | `p3a-wine-vault.jpg` | Rita Robles Loaiza | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/44069fad5d/ |
+| 1463 | `p3a-breakfast-spread.jpg` | Samana Budhathoki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3566a532e6/ |
+| 1464 | `p3a-chef-board.jpg` | Roberto Vazquez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/42267aba73/ |
+| 1466 | `p3a-cheese-slate.jpg` | Aliona Gumeniuk | Unsplash License | https://unsplash.com/photos/sliced-cheese-on-black-plate-beside-wine-glass-jeAjT87nbjM |
+| 1467 | `p3a-picnic.jpg` | Kyrie Isaac | Unsplash License | https://unsplash.com/photos/a-picnic-blanket-with-food-and-drinks-on-it-8GLhNBMa7OA |
+| 1475 | `p3a-tagliatelle.jpg` | ChrisEdwardsCE | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7276329e1a/ |
+| 1476 | `p3a-dessert-plate.jpg` | KafleG | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9676616084/ |
+| 1479 | `p3a-brick-bistro.jpg` | Bijay Kumal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/74069319ca/ |
+| 1480 | `p3a-candle-cheese.jpg` | olimpia campean | Unsplash License | https://unsplash.com/photos/a-wooden-cutting-board-topped-with-lots-of-cheese-okRmz12kVVc |
+| 1483 | `p3a-semolina-cake.jpg` | brianzajac | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/776639b86b/ |
+| 1484 | `p3a-glass-kitchen.jpg` | Olesja Debrova | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/321690fcea/ |
+| 1485 | `p3a-carrots-board.jpg` | Roy Tanck | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/950657f3cf/ |
+| 1486 | `p3b-crackle-vase.jpg` | Uttkrista Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/81869c7eca/ |
+| 1486 | `p3b-gypsophila-vase.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4016a0c06d/ |
+| 1486 | `p3b-ring-vase.jpg` | Carlos Moreno | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6766ade860/ |
+| 1487 | `p3b-book-stack.jpg` | Francisco Mora | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/436ae93293/ |
+| 1488 | `p3b-red-curtain.jpg` | Rob Laughter | Unsplash License | https://unsplash.com/photos/red-theater-curtain-WW1jsInXgwM |
+| 1489 | `p3b-globe-courtyard.jpg` | Fatima | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/175677e462/ |
+| 1491 | `p3b-violin-dark.jpg` | The Metropolitan Museum of Art | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=57858428 |
+| 1493 | `p3b-studio-mic.jpg` | rafabendo | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=75147043 |
+| 1501 | `p3b-red-seats.jpg` | fatma jarghon | Unsplash License | https://unsplash.com/photos/a-row-of-red-seats-in-a-theater-8ELU74vnhPg |
+| 1502 | `p3b-paint-box.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=30169481 |
+| 1503 | `p3b-lilac-peony.jpg` | Jebulon | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=14883344 |
+| 1504 | `p3b-hall-applause.jpg` | Sean Lee | Unsplash License | https://unsplash.com/photos/people-standing-on-stage-with-lights-turned-on-during-nighttime-eOYjTbizxBo |
+| 1508 | `p3b-ribbed-vases.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7786a0c299/ |
+| 1510 | `p3b-lantern-terrace.jpg` | Sagar Pansuriya | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/906686175a/ |
+| 1510 | `p3b-merci-bouquet.jpg` | Olesja Debrova | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/78169383cd/ |
+| 1510 | `p3b-piano-keys.jpg` | Leonardus Nugraha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1826309b9c/ |
+| 1511 | `p3c-bubbles-trees.jpg` | Andrew Keymaster | Unsplash License | https://unsplash.com/photos/green-and-white-bubbles-during-daytime-3vf0fBw15HY |
+| 1514 | `p3c-block-tower.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9856a13251/ |
+| 1514 | `p3c-paint-palette.jpg` | Tawhid Sadman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/38769d268d/ |
+| 1514 | `p3c-pinwheel.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/42667b2e32/ |
+| 1520 | `p3c-open-book.jpg` | Mabel Amber | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=69852475 |
+| 1521 | `p3c-hopscotch.jpg` | Juan Pablo Martinez Gamboa | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/806a72a850/ |
+| 1523 | `p3c-block-tower-tall.jpg` | Prabhat Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/41167ef733/ |
+| 1524 | `p3c-microscope.jpg` | Acagastya | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=39763002 |
+| 1526 | `p3c-single-bubble.jpg` | Braedon McLeod | Unsplash License | https://unsplash.com/photos/a-close-up-of-a-soap-bubble-with-trees-in-the-background-zjq0I3XupiI |
+| 1527 | `p3c-colored-paper.jpg` | Hendrik Luehrsen | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/31161bc9f4/ |
+| 1530 | `p3c-latte.jpg` | Chevanon Photography | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=99398997 |
+| 1532 | `p3c-brass-keys.jpg` | Anonimski | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=29956650 |
+| 1533 | `p3c-yellow-boots.jpg` | Danielle Zarcaro | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/296685f5c5/ |
+| 1535 | `p3c-daisies.jpg` | Daragang Nagueña | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=150938658 |
+| 1537 | `p3d-floodlight-mast.jpg` | Skg29 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=94260361 |
+| 1538 | `p3d-tennis-ball.jpg` | Miscellaneous contributor | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=69353855 |
+| 1540 | `p3d-misty-rowboats.jpg` | Mario Ho | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=62168084 |
+| 1541 | `p3d-training-cone.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7262032e68/ |
+| 1543 | `p3d-beach-volley-nets.jpg` | Wikideas1 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=55213057 |
+| 1544 | `p3d-lake-steamer.jpg` | Stephen Crowley | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61754052 |
+| 1547 | `p3d-degas-horse-rider.jpg` | Edgar Degas | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=77166546 |
+| 1548 | `p3d-running-track.jpg` | Mikepascoe | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=176714947 |
+| 1553 | `p3d-stadium-dusk.jpg` | Samdiamond12345 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=175463972 |
+| 1554 | `p3d-fans-silhouette.jpg` | Steven Collomb-Clerc | Unsplash License | https://unsplash.com/photos/a-crowd-of-people-watching-a-soccer-game-URMjG3N9C6w |
+| 1559 | `p3d-pool-lanes.jpg` | Shane Eckert | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8366e9fe42/ |
+| 1560 | `p3d-tug-of-war.jpg` | L E X commons | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=31874862 |
+| 1561 | `p3e-toast-glasses.jpg` | David von Diemar | Unsplash License | https://unsplash.com/photos/a-row-of-wine-glasses-sitting-on-top-of-a-table-GraEtZd6VVk |
+| 1562 | `p3e-dusk-roofs.jpg` | Pablo Jimenez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6166a23581/ |
+| 1563 | `p3e-sparkler-party.jpg` | Myriam Zilles | Unsplash License | https://unsplash.com/photos/yellow-fireworks-in-the-sky-during-nighttime-L3FwT4qMeT0 |
+| 1564 | `p3e-bulbs-sky.jpg` | Tawhid Sadman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/890691748b/ |
+| 1566 | `p3e-croissant-plate.jpg` | Reyes Martínez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/48622cf2ae/ |
+| 1567 | `p3e-hands-wood.jpg` | Samuel Cruz | Unsplash License | https://unsplash.com/photos/a-man-working-on-a-piece-of-wood-o8C5SxNCGaw |
+| 1569 | `p3e-light-walkway.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/109675adfb/ |
+| 1574 | `p3e-chisels.jpg` | Dominik Scythe | Unsplash License | https://unsplash.com/photos/hand-tools-on-top-of-table-v8vz-Roj8zo |
+| 1578 | `p3e-glitter-flute.jpg` | Anastasiia Rozumna | Unsplash License | https://unsplash.com/photos/gold-glitter-PgP9L5CWI38 |
+| 1580 | `p3e-pallets.jpg` | W.carter | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=59740890 |
+| 1584 | `p3e-latte-pour.jpg` | Kim Sanso | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=70214602 |
+| 1585 | `p3e-pink-toast.jpg` | Shamblen Studios | Unsplash License | https://unsplash.com/photos/person-holding-clear-martini-glass-lJt-3NUFng4 |
+| 1587 | `p3f-wrench-wall.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/395634db9b/ |
+| 1590 | `p3f-carousel.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52767d2e10/ |
+| 1591 | `p3f-book-shelf.jpg` | ChrisEdwardsCE | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1906322013/ |
+| 1592 | `p3f-park-cleanup.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/young-woman-smiling-while-cleaning-forest-with-volunteers-QhYYE7-VI2k |
+| 1593 | `p3f-wall-painting.jpg` | Amélie Aronson | Unsplash License | https://unsplash.com/photos/a-woman-paints-a-wall-smiling-at-the-camera-sh-pZunoprQ |
+| 1594 | `p3f-coffee-table.jpg` | shreyadhakal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9366a1af98/ |
+| 1600 | `p3f-dog-window.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/394665d863/ |
+| 1602 | `p3f-honey-bee.jpg` | werkform | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/116662e097/ |
+| 1603 | `p3f-baby-hand.jpg` | Diana Polekhina | Unsplash License | https://unsplash.com/photos/persons-hand-on-top-of-blue-textile-ICVr6RnYpGg |
+| 1605 | `p3f-soup-bowl.jpg` | KafleG | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/110685c7de/ |
+| 1607 | `p3f-visiting-service.jpg` | Centre for Ageing Better | Unsplash License | https://unsplash.com/photos/a-woman-talking-to-another-woman-in-a-hospital-hallway-PuCtm8SOqLo |
+| 1608 | `p3f-red-hydrant.jpg` | Moses Cursor Ssebunya | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1956ab0039/ |
+| 1614 | `p3g-dog-meadow.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4046a1f0f5/ |
+| 1614 | `p3g-tabby-sitting.jpg` | Ricardo Ulate Alpizar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6406ae14ba/ |
+| 1615 | `p3g-open-road.jpg` | Alexandra | Unsplash License | https://unsplash.com/photos/paved-road-through-rolling-golden-fields-xb-mKN8jRaM |
+| 1617 | `p3g-moka-pot.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5826356f84/ |
+| 1620 | `p3g-piano-hall.jpg` | Martin Sauter | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/79261dd47f/ |
+| 1621 | `p3g-picnic-trees.jpg` | esteban0912 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4586a09000/ |
+| 1622 | `p3g-lake-jetty.jpg` | Elsa Tapia | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7636a21749/ |
+| 1622 | `p3g-lake-trees.jpg` | Dr Maureen Wright | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/84866d9c61/ |
+| 1622 | `p3g-marshmallow-fire.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52261edfa7/ |
+| 1625 | `p3g-bell-tent.jpg` | Sadie-Michaela Harris | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/826652a7cd/ |
+| 1627 | `p3g-family-sunset.jpg` | ollyfeldman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3516841559/ |
+| 1628 | `p3g-oma-hug.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/grandmother-and-granddaughter-smiling-in-the-kitchen-JKAVK_oMM_s |
+| 1632 | `p3g-baby-feet.jpg` | Shahana | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/79765bf821/ |
+| 1634 | `p3g-garden-room-table.jpg` | Da Chakrapan | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5263ef2c3c/ |
+| 1635 | `p3g-friends-sunset.jpg` | NEERAJ K | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/20969ef2e1/ |
+| 1636 | `p3h-library-stacks.jpg` | LingLass | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=153694365 |
+| 1637 | `p3h-chandelier.jpg` | Uttkrista Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/226975ffc4/ |
+| 1639 | `p3h-velvet-curtain.jpg` | Rick Barrett (Ambitious Studio) | Unsplash License | https://unsplash.com/photos/a-red-curtain-with-a-black-background-AwsdyjRm-kw |
+| 1640 | `p3h-botanical-sprig.jpg` | Mary Vaux Walcott | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=112645457 |
+| 1641 | `p3h-gala-tables.jpg` | Katie Puzatova | Unsplash License | https://unsplash.com/photos/a-beautifully-set-table-with-candles-and-flowers-G4tIbJ7wi0Q |
+| 1643 | `p3h-festsaal.jpg` | Marco Del Torchio 95 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=147015413 |
+| 1650 | `p3h-goldsmith-engraving.jpg` | Rijksmuseum | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=84759992 |
+| 1655 | `p3h-concert-hall.jpg` | Radek Grzybowski | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=61692619 |
+| 1657 | `p3h-chandelier-ring.jpg` | Uttkrista Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5469760559/ |
+| 1659 | `p3h-bouquet-print.jpg` | Louis Charles Ruotte | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/w/index.php?curid=77877004 |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.
