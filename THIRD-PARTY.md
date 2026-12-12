@@ -1166,5 +1166,222 @@ page. Each of these photos appears in one template only.
 | 2051 | `p5h-recipes-flour-eggs.jpg` | ams67 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/964672a81e/ |
 | 2060 | `p5h-orchard-path.jpg` | Rabin Bhandari | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/31766239d8/ |
 
+The templates of the tenth premium set (numbers 2061 and up: YouTube thumbnails) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 2061 | `p6a-flatlay-gadgets.jpg` | Nur Nobi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/14568e4010/ |
+| 2062 | `p6a-headphones-render.jpg` | Vijay Verma | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Headphone-dynamic-color.png |
+| 2062 | `p6a-inear-wired.jpg` | Ajith R N | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1564e38414/ |
+| 2065 | `p6a-cables-street.jpg` | Jakub Hałun | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:20090510_Shanghai_Jiangxi_road_wires.jpg |
+| 2066 | `p6a-desk-sunlight.jpg` | abhilashph | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/17467bbfa4/ |
+| 2067 | `p6a-keyboard-top.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/365663b592/ |
+| 2067 | `p6a-keyboard-wood.jpg` | Shamayel | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7263ccd59f/ |
+| 2067 | `p6a-keycaps-pink.jpg` | Arief Burhanuddin | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/47169e5969/ |
+| 2068 | `p6a-drone-sky.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/664677d10c/ |
+| 2069 | `p6a-cassette-clear.jpg` | DiscoA340 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Compact_Cassette_Endless_Tape_Loop.jpg |
+| 2069 | `p6a-radio-yellow.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Radio_receiver,_transistor,_AGA,_1960s,_TeM48048_-_Tekniska_museet_-_Stockholm,_Sweden_-_DSC01588.JPG |
+| 2069 | `p6a-tv-orange.jpg` | Voyefex11 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Enjoy_antique_television.jpg |
+| 2071 | `p6a-face-surprised.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-with-surprised-expression-against-dark-background-30t6t9-XDh8 |
+| 2072 | `p6a-face-scream.jpg` | Alexander Krivitskiy | Unsplash License | https://unsplash.com/photos/mans-face-IcSS8FLHux4 |
+| 2074 | `p6a-printer-pink.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52765e8385/ |
+| 2078 | `p6a-vr-headset.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/762677c44a/ |
+| 2079 | `p6a-bulb-glow.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3106a3ed8a/ |
+| 2079 | `p6a-speaker-blue.jpg` | Faisal Ahammad | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/11769cfad4/ |
+| 2079 | `p6a-thermostat.jpg` | 247homerescue | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:247_Home_Rescue_radiator_thermostat.jpg |
+| 2080 | `p6a-laptop-topdown.jpg` | Corinne Kutz | Unsplash License | https://unsplash.com/photos/person-using-laptop-computer-beside-aloe-vera-tMI2_-r5Nfo |
+| 2081 | `p6a-phone-blossom.jpg` | kanchanchauhan1984 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7136654270/ |
+| 2084 | `p6a-phone-hand.jpg` | Sakin Shrestha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2086a2ac94/ |
+| 2086 | `p6b-meal-prep.jpg` | Ella Olsson | Unsplash License | https://unsplash.com/photos/meal-prep-containers-with-healthy-food-lMcRyBx4G50 |
+| 2087 | `p6b-penne-plate.jpg` | Virendra Kumar Yadav | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/57267c3f7d/ |
+| 2089 | `p6b-spaetzle-press.jpg` | Brücke-Osteuropa | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Sp%C3%A4tzlepresse.JPG |
+| 2090 | `p6b-unicorn-cake.jpg` | krzhck | Unsplash License | https://unsplash.com/photos/unicorn-cake-with-rainbow-and-clouds-decoration-WcokS4vi2HQ |
+| 2091 | `p6b-spice-flasks.jpg` | Tawhid Sadman | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/13269db995/ |
+| 2092 | `p6b-oven-dish.jpg` | Valereee | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Sushi_bake,_uncooked.jpg |
+| 2093 | `p6b-dumplings.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3826aa2d99/ |
+| 2093 | `p6b-falafel.jpg` | Guste Cibulskyte | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1496a21709/ |
+| 2093 | `p6b-tacos-blue.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7406ae982c/ |
+| 2094 | `p6b-vegan-bowl.jpg` | Andy Li | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Tasty_Buddha_Bowl_with_Falafel_-_Dyke_Road_Park_Cafe_2025-05-09.jpg |
+| 2097 | `p6b-gherkins.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Cornichons_-_Massachusetts.jpg |
+| 2097 | `p6b-kimchi.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Kimchi_-_Massachusetts.jpg |
+| 2097 | `p6b-kombucha.jpg` | Shisma | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Kombucha_brewing.jpeg |
+| 2098 | `p6b-oat-bowl.jpg` | Josh Pollock | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2386205c4c/ |
+| 2099 | `p6b-cake-reaction.jpg` | Sincerely Media | Unsplash License | https://unsplash.com/photos/woman-in-gray-sweater-holding-white-and-pink-cake-8W6IlpFpDw0 |
+| 2100 | `p6b-fine-dessert.jpg` | Keilyn Mariela Zamora Espinoza | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5436b0d820/ |
+| 2100 | `p6b-home-dessert.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/235679f0af/ |
+| 2101 | `p6b-steak-sliced.jpg` | Christopher Ramos | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4116a910b7/ |
+| 2102 | `p6b-jam-pour.jpg` | Alabama Extension | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Ladling_Jam_into_Jars.jpg |
+| 2103 | `p6b-mocktail-lavender.jpg` | Guste Cibulskyte | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8516a216ef/ |
+| 2103 | `p6b-mocktail-melon.jpg` | Varun Dubey | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/17665c4f64/ |
+| 2103 | `p6b-mocktail-peach.jpg` | Guste Cibulskyte | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3106a2172d/ |
+| 2104 | `p6b-swan-pie.jpg` | Olivhill | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Neues_Salzburgisches_Kochbuch,_1719,_Kupferstiche_zu_den_Pasteten,_Page_17.jpg |
+| 2110 | `p6b-potato-salad.jpg` | Gerda Arendt | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Picknick_on_trail_along_Emsbach,_near_Gnadenthal,_potato-cucumber_salad.jpg |
+| 2110 | `p6b-rouladen.jpg` | Brücke-Osteuropa | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:S%C3%A4chsische_Rinderroulade.JPG |
+| 2110 | `p6b-strudel.jpg` | Brücke-Osteuropa | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:S%C3%A4chsischer_Apfelstrudel.JPG |
+| 2111 | `p6c-rv-lounge.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5065b7c6ef/ |
+| 2111 | `p6c-van-abandoned.jpg` | Midhun P | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5746ac7829/ |
+| 2112 | `p6c-hut-meadow.jpg` | Val Vesa | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/31865e55f6/ |
+| 2112 | `p6c-hut-snow.jpg` | estefanibarrantes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/61369e4662/ |
+| 2112 | `p6c-ridge-clouds.jpg` | Jos Velasco | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7716528963/ |
+| 2114 | `p6c-lisbon-tram.jpg` | Marco Almeida | Webdados | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/164630c8cd/ |
+| 2115 | `p6c-train-window.jpg` | Marcos Cernadas Valiño | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/876aa82eaf/ |
+| 2116 | `p6c-camp-tents.jpg` | jose3001 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3006ae8d55/ |
+| 2117 | `p6c-peaks-mirror.jpg` | shirishpoudel07 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3446a25857/ |
+| 2118 | `p6c-isle-bay.jpg` | Keily Nuñez Chaves | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3236afbb5b/ |
+| 2118 | `p6c-isle-beach.jpg` | Jessica Brenes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4356af20d6/ |
+| 2118 | `p6c-isle-cave.jpg` | alexandrachacaltana2303 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7956b072be/ |
+| 2118 | `p6c-sea-volcano.jpg` | emilycortes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4676a6c0b6/ |
+| 2120 | `p6c-bike-dock.jpg` | Shernna Lauriend Corrales Cárdenas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/33369d687c/ |
+| 2120 | `p6c-bike-loose.jpg` | Sharankrishna VP | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/79565a12d6/ |
+| 2120 | `p6c-bike-rusty.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/83867da823/ |
+| 2124 | `p6c-rust-hood.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/89061ef28f/ |
+| 2125 | `p6c-car-foam.jpg` | Nik | Unsplash License | https://unsplash.com/photos/a-man-washing-a-car-with-a-sponge-phP5Qa0CauQ |
+| 2125 | `p6c-car-wax.jpg` | Zac Nielson | Unsplash License | https://unsplash.com/photos/a-man-waxing-a-car-in-a-garage-CsZjHjFN3N8 |
+| 2126 | `p6c-camper-desert.jpg` | Evan Mullins | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/42262b3227/ |
+| 2126 | `p6c-camper-trees.jpg` | Ita Pronk | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5996674584/ |
+| 2126 | `p6c-van-dusk.jpg` | Zoltan Tasi zoltan_ | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Hipster_life_(Unsplash).jpg |
+| 2127 | `p6c-snow-ridge.jpg` | Hamidreza Moghaddam | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9486b1a974/ |
+| 2128 | `p6c-pack-green.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/76468c59b5/ |
+| 2130 | `p6c-bike-river.jpg` | Muhibul Haque | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/39568b0849/ |
+| 2130 | `p6c-canoe-tunnel.jpg` | Sanzida Tasnim | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/101664edc3/ |
+| 2130 | `p6c-hiker-lake.jpg` | Sakin Shrestha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4586a11bf2/ |
+| 2131 | `p6c-sleeper-bunks.jpg` | Olegushka | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Sleeper_BDZ6080_20100817.jpg |
+| 2133 | `p6c-moto-pov.jpg` | ashimkarki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3086ad0651/ |
+| 2135 | `p6c-lake-canoe.jpg` | Michelle Frechette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52368efc6d/ |
+| 2136 | `p6d-pushup-sunroom.jpg` | Rahul Gupta | Unsplash License | https://unsplash.com/photos/man-doing-push-ups-in-a-sunlit-living-room-2rZ4nhCdQNc |
+| 2137 | `p6d-wall-legraise.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/man-practicing-yoga-on-a-mat-in-a-colorful-room-ZoYJwbavlhk |
+| 2137 | `p6d-wall-lunge.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/man-doing-yoga-on-mat-in-colorful-room-buhGtSUhm9w |
+| 2137 | `p6d-wall-tree.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-practicing-yoga-tree-pose-in-living-room-lAL7ORvJEIc |
+| 2143 | `p6d-dumbbell-rack.jpg` | Ser Amantio di Nicolao | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Colorful_barbells_on_a_shelf.jpg |
+| 2144 | `p6d-mascara-compact.jpg` | www.Pixel.la Free Stock Photos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Fashion-girl-makeup-paint-1_(24243982101).jpg |
+| 2144 | `p6d-palette-mirror.jpg` | freestocks.org freestocks | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Makeup_brushes_and_eyeshadows_(Unsplash).jpg |
+| 2144 | `p6d-powder-pearls.jpg` | www.Pixel.la Free Stock Photos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Fashion-girl-makeup-paint_(23699376263).jpg |
+| 2146 | `p6d-braid-flowers.jpg` | Alvin Mahmudov alvinmahmudov | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:06_(Unsplash).jpg |
+| 2147 | `p6d-closet-full.jpg` | Aavindraa | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Boy_closet.jpg |
+| 2147 | `p6d-rack-minimal.jpg` | kaorock72 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/618627f347/ |
+| 2148 | `p6d-knit-rack.jpg` | Jonayed (woo-hc) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/66674e97a2/ |
+| 2148 | `p6d-thrift-dresses.jpg` | Grahamlikethecracker | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Dress_racks_in_Modify_Thrift_Store.png |
+| 2148 | `p6d-thrift-poncho.jpg` | Eli DeFaria elidefaria | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Thrift_Store_Outfit_(Unsplash).jpg |
+| 2149 | `p6d-denim-flat.jpg` | NikosLikomitros | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Jean_jacket.jpg |
+| 2152 | `p6d-canvas-shoes.jpg` | viznuchandra | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/85865bfce3/ |
+| 2155 | `p6d-barbell-squat.jpg` | Binyamin Mellish | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Man_lifting_a_heavy_barbell.jpg |
+| 2155 | `p6d-track-stand.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2016a219e2/ |
+| 2156 | `p6d-smile-red-top.jpg` | Michael Dam michaeldam | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Happy_daughter_(Unsplash).jpg |
+| 2157 | `p6d-sweat-face.jpg` | Sander Sammy | Unsplash License | https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-holding-black-dumbbell-7vABBrkzzlk |
+| 2158 | `p6d-sneakers-moss.jpg` | shirishpoudel07 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/50068d67f2/ |
+| 2159 | `p6d-gym-corner.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/79649227c6/ |
+| 2160 | `p6d-red-lip-brush.jpg` | Alejandra Higareda malvestida | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Alejandra_Higareda_2017_(Unsplash).jpg |
+| 2161 | `p6e-guitar-balcony.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5116a112f5/ |
+| 2166 | `p6e-record-crate.jpg` | Mr Cup / Fabien Barral iammrcup | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_(Unsplash).jpg |
+| 2167 | `p6e-mic-bokeh.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/775642d393/ |
+| 2169 | `p6e-uke-hands.jpg` | Aaron Burden aaronburden | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-05-23_(Unsplash_LTcOau0yEGc).jpg |
+| 2169 | `p6e-uke-solo.jpg` | Pharos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Ukulele_MET_DP218831.jpg |
+| 2169 | `p6e-uke-window.jpg` | René Hourdry | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Guitares_en_vitrines.jpg |
+| 2170 | `p6e-frame-arch.jpg` | olgakuligina | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/37469aea6e/ |
+| 2170 | `p6e-lights-arch.jpg` | Michelle Frechette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/84763a3258/ |
+| 2170 | `p6e-reflect-tower.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4996b17e42/ |
+| 2170 | `p6e-silhouette-net.jpg` | Jose Varghese | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4066b1869a/ |
+| 2171 | `p6e-dice-gems.jpg` | Mshuang2 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Board_game_pieces.jpg |
+| 2175 | `p6e-setup-desk.jpg` | Jack B | Unsplash License | https://unsplash.com/photos/black-flat-screen-computer-monitor-turned-on-near-black-computer-keyboard-B10AxHKLvnQ |
+| 2176 | `p6e-guitar-strings.jpg` | Josh Pollock | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/461ff33f15/ |
+| 2176 | `p6e-piano-keys.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/488623ab1d/ |
+| 2177 | `p6e-sketch-eyes.jpg` | Midhun P | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/46365b91c7/ |
+| 2177 | `p6e-sketch-house.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4566860382/ |
+| 2177 | `p6e-sketch-parrot.jpg` | Rijksmuseum | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Kop_van_een_papegaai_met_kuif,_RP-T-1983-61-46.jpg |
+| 2178 | `p6e-wc-cliff.jpg` | Barbara Bodichon | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Barbara_Bodichon_-_Sketchbook_-_B1991.23.2(10)_-_Yale_Center_for_British_Art.jpg |
+| 2180 | `p6e-clay-wheel.jpg` | Jared Sluyter jaredsluyter | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg |
+| 2180 | `p6e-face-curls.jpg` | Look Studio | Unsplash License | https://unsplash.com/photos/a-woman-with-curly-red-hair-is-making-a-surprised-face-jD1cgkoeRDw |
+| 2181 | `p6e-guitar-fancy.jpg` | Yam B Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/796695b7fe/ |
+| 2181 | `p6e-guitar-plain.jpg` | Crish | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2206620e6a/ |
+| 2183 | `p6e-violin-glow.jpg` | Dan Gold danielcgold | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Dusty_violin_(Unsplash).jpg |
+| 2183 | `p6e-violin-stool.jpg` | Santeri Levas | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Jean_Sibeliuksen_viulu_(2).jpeg |
+| 2184 | `p6e-turntable-teal.jpg` | Lee Campbell leecampbell | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Playing_a_new_vinyl_(Unsplash).jpg |
+| 2185 | `p6e-guitar-studio.jpg` | RadicalHarmony | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:David_Grier_playing_a_session_at_Stargel_Studios,_April_2_2024.jpg |
+| 2187 | `p6f-piggy-red.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/612692cdc3/ |
+| 2189 | `p6f-cat-sleep.jpg` | Monica Vargas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3186b17587/ |
+| 2189 | `p6f-dog-lying.jpg` | brodiex1926 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1886af91bb/ |
+| 2189 | `p6f-horse-stable.jpg` | monicasolorzanosa | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/886add545c/ |
+| 2191 | `p6f-hourglass.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6786a1d3ef/ |
+| 2191 | `p6f-library-hall.jpg` | Natcha Boonroj | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/880693d181/ |
+| 2191 | `p6f-pencils-row.jpg` | Milan Ivanović | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/444642d6d1/ |
+| 2192 | `p6f-bike-mint.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6766ab68f5/ |
+| 2192 | `p6f-chalk-math.jpg` | Roman Mager roman_lazygeek | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg |
+| 2192 | `p6f-market-stall.jpg` | Satyam Vishwakarma (Satya) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/21365ae769/ |
+| 2194 | `p6f-man-pointing.jpg` | Maiye Jeremiah | Unsplash License | https://unsplash.com/photos/a-man-in-a-white-shirt-pointing-at-something-Gh0PV7_-10g |
+| 2196 | `p6f-wall-clock.jpg` | davlopez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7886a83da7/ |
+| 2197 | `p6f-garage-stripes.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/84464392c2/ |
+| 2198 | `p6f-candle-glass.jpg` | Carlos Moreno | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2406ae01df/ |
+| 2199 | `p6f-man-skeptic.jpg` | Maxim Mogilevskiy | Unsplash License | https://unsplash.com/photos/a-man-with-a-surprised-expression-dVif7pnBU6I |
+| 2202 | `p6f-sunrise-lake.jpg` | Hoàng Kiếm | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4656a8c7e2/ |
+| 2204 | `p6f-hand-agenda.jpg` | soycelycruz | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4756694517/ |
+| 2205 | `p6f-coffee-receipts.jpg` | Carli Jean Miller | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:StBalmainCoffee(byCarliJeen).jpg |
+| 2205 | `p6f-coins-pile.jpg` | Javier Casares | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/14463f8aa9/ |
+| 2205 | `p6f-veg-dark.jpg` | Roberto Mora | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/96ad646f33/ |
+| 2206 | `p6f-latte-top.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8906a10393/ |
+| 2208 | `p6f-mic-hand.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8456505dd5/ |
+| 2210 | `p6f-apartments.jpg` | Iker Santos Insua | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1986a8c7c3/ |
+| 2210 | `p6f-house-tiles.jpg` | camicalvo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4676b0b576/ |
+| 2211 | `p6g-cat-blanket.jpg` | karodel | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/606a217e6b/ |
+| 2212 | `p6g-coffee-rail.jpg` | Bibek KC | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9806a11d36/ |
+| 2212 | `p6g-desk-mug.jpg` | WPKitchen | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/30969fb05f/ |
+| 2212 | `p6g-evening-candles.jpg` | Indira Biswas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/396a86ef8f/ |
+| 2213 | `p6g-market-crates.jpg` | Kevin Kovadia | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/191671cd1f/ |
+| 2217 | `p6g-kids-bikes.jpg` | Jeffrey Paul | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/555675771b/ |
+| 2217 | `p6g-sneaker-circle.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7376a1167e/ |
+| 2217 | `p6g-toy-shovel.jpg` | Bruce A | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/19061de19f/ |
+| 2217 | `p6g-toy-truck.jpg` | Balu B | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2056596f50/ |
+| 2218 | `p6g-empty-room.jpg` | Christian Michelides | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Kinderzimmer_Villa_Tugendhat.JPG |
+| 2218 | `p6g-kidsroom-after.jpg` | Shoham Avisrur | Unsplash License | https://unsplash.com/photos/cozy-childs-bedroom-with-bed-and-desk-iSO22I2l5uc |
+| 2222 | `p6g-kitten-basket.jpg` | Orianna Radomile | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/17669bbe9c/ |
+| 2222 | `p6g-puppy-sun.jpg` | SUHAS SUTAR | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/130678619d/ |
+| 2222 | `p6g-rabbits-towel.jpg` | Jaed Mosharraf | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/138628e39a/ |
+| 2223 | `p6g-cat-box.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/423661525a/ |
+| 2224 | `p6g-dog-sit.jpg` | Justin Alvarado | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3046afa0b5/ |
+| 2225 | `p6g-aquarium.jpg` | Swetha B Chandran | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5906ac4aa4/ |
+| 2226 | `p6g-rabbit-grass.jpg` | mdburnette | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8506202c5b/ |
+| 2228 | `p6g-balcony-flowers.jpg` | megutierrez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/86069dfc9f/ |
+| 2229 | `p6g-found-cabinet.jpg` | Faisal Ahammad | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/49068b71f5/ |
+| 2230 | `p6g-bath-tiles.jpg` | Darryl | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/90461e1cbd/ |
+| 2232 | `p6g-tomato-basket.jpg` | Mayank Yadav | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9406640752/ |
+| 2232 | `p6g-tomato-flower.jpg` | Mehedi Hasan | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5406a460f7/ |
+| 2232 | `p6g-tomato-green.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/33169be755/ |
+| 2232 | `p6g-tomato-turning.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/80569f1bd8/ |
+| 2233 | `p6g-monstera-pot.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/63668db8ed/ |
+| 2233 | `p6g-pilea-spots.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9486946670/ |
+| 2233 | `p6g-spider-plant.jpg` | Shaddam Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9986a3421c/ |
+| 2234 | `p6g-dog-sofa.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/72561f3fb3/ |
+| 2234 | `p6g-face-shrug.jpg` | Fotos | Unsplash License | https://unsplash.com/photos/a-woman-with-her-mouth-open-RXWSIR6Jhb0 |
+| 2235 | `p6g-meadow-puffs.jpg` | 渡邉厚夫(たいちょ渡邉) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3056a018aa/ |
+| 2237 | `p6h-jupiter.jpg` | NASA/STSCI (S.T.A.R.S) | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png |
+| 2237 | `p6h-mars.jpg` | NASA | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Mars_Rotate_(True_Color).jpg |
+| 2237 | `p6h-saturn.jpg` | NASA/JPL-Caltech/SSI, Gordan Ugarkovic | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png |
+| 2238 | `p6h-door-lock.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/91569cc257/ |
+| 2238 | `p6h-farmhouse-ivy.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/797620bbc9/ |
+| 2238 | `p6h-keys-chest.jpg` | Silas Köhler | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5146798827/ |
+| 2241 | `p6h-door-broken.jpg` | Subrata Sarkar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/42267ab292/ |
+| 2242 | `p6h-lighthouse-rock.jpg` | lrodriguez20765 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/58069e239e/ |
+| 2243 | `p6h-frost-ridge.jpg` | Jefferson Córdoba H | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6306afb943/ |
+| 2243 | `p6h-snow-crystals.jpg` | Israel Perkins Warren | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Snowflakeschapte00warriala-p11-p21-p29-p39.jpg |
+| 2244 | `p6h-armor-knight.jpg` | Pharos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Armor_MET_25233.jpg |
+| 2244 | `p6h-armor-samurai.jpg` | Pharos | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Armor_(Gusoku)_MET_DP341213.jpg |
+| 2246 | `p6h-moon-limb.jpg` | NASA | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Full_moon_partially_obscured_by_atmosphere.jpg |
+| 2247 | `p6h-red-cabbage.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Cabbage_(red)_-_Harbourside_Market,_Wellington,_New_Zealand_-_DSC09856.jpg |
+| 2248 | `p6h-meteorite.jpg` | Daderot | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Unter-M%C3%A4ssing_meteorite_-_Naturhistorisches_Museum_N%C3%BCrnberg_-_Nuremberg,_Germany_-_DSC04197.jpg |
+| 2249 | `p6h-may-riders.jpg` | Frères Limbourg | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Fr%C3%A8res_Limbourg_-_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_mois_de_mai_-_Google_Art_Project_cropped.jpg |
+| 2250 | `p6h-forest-path.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5286af22c4/ |
+| 2251 | `p6h-castle-autumn.jpg` | Sebastián Castillo Murillo | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5546af2aea/ |
+| 2251 | `p6h-castle-cave.jpg` | Iker Santos Insua | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6176a96dca/ |
+| 2251 | `p6h-castle-ruin.jpg` | Brian Haas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7196a454d8/ |
+| 2252 | `p6h-dragonfly-gold.jpg` | Ritesh Vasava | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/545674ab2c/ |
+| 2252 | `p6h-mantis-stare.jpg` | AlfieGrand | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/76661f393c/ |
+| 2252 | `p6h-stag-beetle.jpg` | Gessica Peretti | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/11664392f4/ |
+| 2255 | `p6h-lightning-bolt.jpg` | Brandon Morgan littleppl85 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Lightning_Ground_Storm_(Unsplash).jpg |
+| 2257 | `p6h-map-island.jpg` | Joan Vinckeboons | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:California_island_Vinckeboons5_courtesy_copy.jpg |
+| 2258 | `p6h-machine-hall.jpg` | Paris 16 | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vue_d%27ensemble_de_la_Galerie_des_machines,_Exposition_1889.jpg |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.
