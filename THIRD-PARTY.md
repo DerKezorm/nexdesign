@@ -482,5 +482,143 @@ page.
 | 1052 | `anniversary-glasses.jpg` | Frederick Medina | Unsplash License | https://unsplash.com/photos/person-holding-clear-wine-glass-L2NHfwRKu8E |
 | 1053 | `anniversary-couple.jpg` | Junior REIS | Unsplash License | https://unsplash.com/photos/a-man-and-woman-standing-next-to-each-other-near-a-tree-YGXrPe7WvkA |
 
+The templates of the fifth premium set (numbers 1061 and up: gastronomy, fashion, beauty, real estate,
+fitness, travel, music) take their new photos from Unsplash under the same license, and some from
+[Openverse](https://openverse.org) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or
+the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page. Photos named in the tables above may appear in these templates as well.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 1061, 1076 | `dine-plating.jpg` | Duane Mendes | Unsplash License | https://unsplash.com/photos/person-holding-stainless-steel-spoon-and-fork-eating-on-black-table--g5jWce3HUQ |
+| 1062, 1069 | `dessert-gold.jpg` | Monaz Hastam | Unsplash License | https://unsplash.com/photos/a-chocolate-dessert-with-gold-leaf-on-a-white-plate-IktuOHz9S7A |
+| 1062, 1083 | `kitchen-steam.jpg` | Duane Mendes | Unsplash License | https://unsplash.com/photos/black-frying-pan-on-stove-KlR6vX1R0fQ |
+| 1063, 1085 | `wine-cellar.jpg` | Jeff Higdon | Unsplash License | https://unsplash.com/photos/wine-tasting-table-with-stacked-barrels-FxMT6AvIwPo |
+| 1063, 1073 | `wine-trio.jpg` | Daniel | Unsplash License | https://unsplash.com/photos/three-glasses-of-wine-are-sitting-on-a-table-5ZjqoPcL7sA |
+| 1064, 1078 | `wine-pour.jpg` | sander traa | Unsplash License | https://unsplash.com/photos/a-person-pouring-a-glass-of-wine-into-a-wine-glass-5snn6txRME0 |
+| 1065, 1084 | `cocktail-flower.jpg` | Createasea | Unsplash License | https://unsplash.com/photos/a-fancy-cocktail-decorated-with-a-beautiful-flower-EizR1xLba_I |
+| 1071 | `salad-bowl.jpg` | FOCA Stock | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/salad-bowl-PLOA1CWIRK |
+| 1072 | `brunch-berries.jpg` | Candace McDaniel | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/brunch-breakfast-GPNAYQCHQV |
+| 1072 | `brunch-mimosa.jpg` | Candace McDaniel | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/brunch-breakfast-1FN4OKZCTQ |
+| 1072 | `brunch-pour.jpg` | Candace McDaniel | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/brunch-breakfast-JPIUG5MXSD |
+| 1074 | `herb-coolers.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/alcohol-cocktail-NEKGIFYCL4 |
+| 1075 | `bar-back.jpg` | Evan Wise | Unsplash License | https://unsplash.com/photos/a-bar-with-a-lot-of-bottles-of-liquor-9DncEx6AXPg |
+| 1075 | `edison-bulbs.jpg` | Patrick Tomasso | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/lights-lightbulbs-G741OMOBO3 |
+| 1075 | `table-glasses.jpg` | Michael Browning | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/places-restaurant-P8Q51D175I |
+| 1077 | `vine-grapes.jpg` | USDAgov | Public Domain Mark (Flickr) | https://www.flickr.com/photos/41284017@N08/51352631409 |
+| 1080 | `espresso-martinis.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/espresso-martini-P3CXM17Z0E |
+| 1081 | `bar-pour.jpg` | Hybrid Storytellers | Unsplash License | https://unsplash.com/photos/bartender-pouring-amber-liquid-into-a-glass-with-ice-x07Im_cq6tY |
+| 1086 | `latte-black.jpg` | Maury Page | Unsplash License | https://unsplash.com/photos/brown-and-white-ceramic-mug-with-brown-liquid-1SbH_XnDo38 |
+| 1087, 1110 | `bread-baguettes.jpg` | lee seunghyub | Unsplash License | https://unsplash.com/photos/freshly-baked-baguettes-on-display-BAUX41-9B_E |
+| 1087 | `bread-crumb-dark.jpg` | Robert Stump | Unsplash License | https://unsplash.com/photos/a-loaf-of-bread-sitting-on-top-of-a-wooden-cutting-board-DNqwLdfo0b8 |
+| 1088 | `bread-hands.jpg` | Nathan Dumlao | Unsplash License | https://unsplash.com/photos/person-holding-toasted-bread-YUzSjKG9QmU |
+| 1089 | `coffee-pour-hand.jpg` | Louis Hansel | Unsplash License | https://unsplash.com/photos/person-pouring-coffee-on-cup-vD9gZXbmRP4 |
+| 1090, 1109 | `food-stall-neon.jpg` | TJ Dragotta | Unsplash License | https://unsplash.com/photos/tacos-food-stall-wGm2-XxaDCY |
+| 1091 | `tacos-turquoise.jpg` | Gonzalo Mendiola | Unsplash License | https://unsplash.com/photos/sliced-pizza-on-green-plate-dzn37nOmki4 |
+| 1098, 1108 | `latte-red-marble.jpg` | Holly Landkammer | Unsplash License | https://unsplash.com/photos/a-cup-of-coffee-with-a-swirl-in-it-Hvehlz3P2BE |
+| 1099 | `cake-sprinkles.jpg` | Altered Reality | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/birthday-cake-W7T1J6B7DM |
+| 1109 | `taco-tray.jpg` | Ella Christenson | Unsplash License | https://unsplash.com/photos/brown-bread-with-green-vegetable-and-meat-UIVpd9jfxno |
+| 1111, 1133 | `fashion-bw-light.jpg` | Ilona Panych | Unsplash License | https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-eseAbGE9DQ8 |
+| 1111, 1121 | `flannel-forest.jpg` | Benjamin Combs | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-4B5U95JDWJ |
+| 1111, 1113, 1121 | `hat-birch.jpg` | Demetrius Washington | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-CNKX126N9M |
+| 1112, 1114 | `fashion-orange-wall.jpg` | sammy swae | Unsplash License | https://unsplash.com/photos/woman-in-black-suit-with-purse-leans-against-wood-wall-jK0OuSmqr34 |
+| 1112, 1115, 1133 | `fashion-pink-sit.jpg` | Reza Roshan | Unsplash License | https://unsplash.com/photos/woman-in-pink-outfit-and-sunglasses-sits-in-chair-MVVO2OCLsIc |
+| 1113, 1121, 1134 | `jeans-sneakers.jpg` | Brooke Cagle | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-BD31KHIDA7 |
+| 1118, 1123, 1135 | `hangers-wood.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/wooden-hangers-LTQSRPX2A4 |
+| 1119 | `shoes-antique.jpg` | rijksmuseum | CC0 1.0 (rawpixel) | https://www.rawpixel.com/image/13750784/pair-high-heeled-womens-shoes-c-1690-1710-anonymous |
+| 1119, 1132 | `tailor-plate.jpg` | rijksmuseum | CC0 1.0 (rawpixel) | https://www.rawpixel.com/image/13739406/image-paper-cartoon-face |
+| 1120, 1130, 1133 | `fashion-black-dress.jpg` | ola szkolda | Unsplash License | https://unsplash.com/photos/blonde-woman-in-black-dress-touching-her-hair-eAYv02ewbsI |
+| 1122, 1124, 1131 | `portrait-blue.jpg` | Kelly Cristine | Unsplash License | https://unsplash.com/photos/woman-with-dark-hair-wearing-a-black-turtleneck-and-necklace-OS8ax0WNzWc |
+| 1127 | `suit-navy.jpg` | Michal Kulesza | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/suit-tie-OERP9XI9YB |
+| 1127 | `tie-stripe.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/man-suit-YXILCH8OVI |
+| 1136, 1146, 1152 | `hair-brush.jpg` | Jenna Oslin | Unsplash License | https://unsplash.com/photos/hand-styling-blonde-hair-with-brush-MmDO1-ezCE4 |
+| 1136, 1152 | `hair-flow.jpg` | Theme Photos | Unsplash License | https://unsplash.com/photos/woman-wearing-black-top-SYXxlEP5KAA |
+| 1136, 1158 | `hair-snip.jpg` | Matt Moloney | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/hairdresser-cut-S7UEWWIRTD |
+| 1137, 1147, 1152 | `hair-rollers.jpg` | engin akyurt | Unsplash License | https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-BExlr7BbvdM |
+| 1140 | `nail-flatlay.jpg` | Sarah Pflug | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/background-fashion-S6RLOBPAOZ |
+| 1141, 1156 | `serum-dropper.jpg` | Authentic Stock | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/cosmetics-care-GZAJOCOQCW |
+| 1141 | `skin-towel.jpg` | Authentic Stock | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-skin-GRQG0LUZMW |
+| 1142 | `spa-candle-towels.jpg` | Anna Keibalo | Unsplash License | https://unsplash.com/photos/a-couple-of-candles-sitting-on-top-of-a-table-q8xEBCO6DQg |
+| 1142, 1159 | `spa-flatlay.jpg` | Healthy Living | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/flatlay-spa-2HEUUNACGX |
+| 1143, 1159 | `bath-salts.jpg` | Marina Pershina | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/aromatherapy-spa-SJX0UPY4VO |
+| 1143, 1149 | `spa-massage.jpg` | Authentic Stock | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-massage-VH22RVC5UT |
+| 1144 | `face-green.jpg` | Amirhossein Soltani | Unsplash License | https://unsplash.com/photos/a-woman-with-her-eyes-wide-open-UjmfamGVeMI |
+| 1144, 1147, 1153 | `powder-compact.jpg` | Matt Moloney | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/cosmetics-makeup-J5SNYQ3FQK |
+| 1145, 1152 | `hair-scissors.jpg` | Daria Andriianova | Unsplash License | https://unsplash.com/photos/a-woman-is-cutting-her-hair-with-scissors-Mq2t2Qe7OFk |
+| 1148 | `spa-oil-bottle.jpg` | Maria Kovalets | Unsplash License | https://unsplash.com/photos/a-bottle-of-oil-sitting-next-to-a-white-towel-VMDlsmJDW7U |
+| 1150 | `fade-comb.jpg` | Agustin Fernandez | Unsplash License | https://unsplash.com/photos/man-in-black-and-white-shirt-Sb5TuW7Nr1o |
+| 1152 | `hair-bob.jpg` | museumofnewzealand | CC0 1.0 (rawpixel) | https://www.rawpixel.com/image/13029665/price-hairdresser-september-1930-cuba-photographic-studio |
+| 1154 | `spa-salt-candle.jpg` | Maria Kovalets | Unsplash License | https://unsplash.com/photos/a-couple-of-candles-sitting-on-top-of-a-table-OGiLrFM4x_M |
+| 1155 | `beard-trim.jpg` | Mr Shave | Unsplash License | https://unsplash.com/photos/barber-trimming-beard-in-salon-4k60yfGy7fU |
+| 1155 | `shave-lather.jpg` | Arthur Humeau | Unsplash License | https://unsplash.com/photos/grayscale-photo-of-man-shaving-his-beard-Twd3yaqA2NM |
+| 1161, 1168, 1180 | `interior-red-chair.jpg` | Bilal Mansuri | Unsplash License | https://unsplash.com/photos/a-living-room-with-a-red-chair-and-a-white-table-pes0_kuwsOU |
+| 1161, 1168, 1178 | `interior-teal-sofa.jpg` | Kam Idris | Unsplash License | https://unsplash.com/photos/blue-sofa-beside-brown-wooden-table-wF9NH87U-2E |
+| 1161 | `villa-wood-tall.jpg` | Andre Morales Kalamar | Unsplash License | https://unsplash.com/photos/a-large-white-building-with-wooden-doors-and-windows-Is9zywNUhKg |
+| 1162 | `house-white-garden.jpg` | Pixasquare | Unsplash License | https://unsplash.com/photos/white-concrete-house-near-green-tree-during-daytime-4ojhpgKpS68 |
+| 1163, 1182, 1185 | `interior-arch-white.jpg` | Inside Weather | Unsplash License | https://unsplash.com/photos/black-and-brown-leather-padded-tub-sofa-Uxqlfigh6oE |
+| 1165, 1172 | `bath-green.jpg` | Travel Adventures | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/modern-bathroom-F4CZ0LN5OO |
+| 1165, 1183 | `kitchen-window.jpg` | Jordan Sanchez | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/kitchen-stove-T79SNT9MGV |
+| 1166, 1167, 1176 | `interior-yellow.jpg` | Bilal Mansuri | Unsplash License | https://unsplash.com/photos/a-living-room-with-a-yellow-couch-and-a-blue-table-neyTn2TcyiY |
+| 1169, 1171 | `villa-pool-white.jpg` | John Fornander | Unsplash License | https://unsplash.com/photos/modern-white-villa-with-swimming-pool-Id7u0EkTjBE |
+| 1172 | `bedroom-light.jpg` | Burst | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/bedroom-clean-OE0F9BHXJQ |
+| 1172 | `kitchen-galley.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/kitchen-interior-3ZX53UFU8B |
+| 1177 | `balcony-pink.jpg` | The Building Envelope | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/building-balconies-OZWP6E0R12 |
+| 1179 | `townhouse-tree.jpg` | Meri Vasilevski | Unsplash License | https://unsplash.com/photos/a-house-with-a-tree-in-front-of-it-4KXEQrDUizs |
+| 1181 | `cabin-aframe.jpg` | Alex Robert | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/cabin-house-FPE8G2EQCN |
+| 1181 | `lake-chalet.jpg` | Dino Reichmuth | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/nature-landscape-FWO7Y49Q5M |
+| 1185 | `bedroom-cabin.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/bed-bedroom-NNZ04PGNFD |
+| 1186, 1189 | `battle-ropes.jpg` | Scott Webb | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-MRTPJW5I7U |
+| 1186, 1198 | `stretch-loft-window.jpg` | Daria Shevtsova | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-stretch-MVCPFTBOTT |
+| 1186 | `yoga-class-loft.jpg` | Bruce Mars | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-yoga-NK0FIGBQJM |
+| 1186, 1203 | `yoga-white.jpg` | Matthew Henry | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/people-woman-AYWO7QN7K7 |
+| 1187 | `yoga-beach.jpg` | Aral Tasher | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/yoga-pose-PDCKFINKM5 |
+| 1187 | `yoga-rock-sea.jpg` | Burst | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/yoga-stretch-OYD9ZOOCCQ |
+| 1188 | `fit-profile-dark.jpg` | Scott Webb | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-373LUTBH99 |
+| 1190 | `gym-flatlay-white.jpg` | Healthy Living | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/fitness-weights-TDRGG50ZRR |
+| 1191, 1209 | `track-lane-1500.jpg` | Mateusz Dach | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/running-track-TTPC0MC6RF |
+| 1192 | `run-road-legs.jpg` | kinkate | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/people-running-2USDVKPSWS |
+| 1193 | `gym-lift-dark.jpg` | Jakub Klucký | Unsplash License | https://unsplash.com/photos/a-man-lifts-a-dumbbell-at-the-gym-TLQWp9q45lI |
+| 1193 | `shoe-lacing.jpg` | JESHOOTS.com | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/running-shoes-645GI8G1W4 |
+| 1194 | `bowl-fruit-oats.jpg` | JESHOOTS.com | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/breakfast-bowl-V9AOG26R2W |
+| 1194 | `juice-marble.jpg` | Healthy Living | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/healthy-smoothie-49CRAQPKUQ |
+| 1194 | `smoothie-leaves.jpg` | Tohm Brigitte | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/raspberry-blackberry-8X2LVKANB9 |
+| 1195 | `gym-woman-red.jpg` | SALAH PICTURES | Unsplash License | https://unsplash.com/photos/a-woman-holding-two-red-dumbs-in-her-hands-X2xV00F5534 |
+| 1196 | `gym-hall-bright.jpg` | HANS-Y | Unsplash License | https://unsplash.com/photos/gym-with-weight-machines-and-skyline-TcEhAievoNI |
+| 1198 | `yoga-mat-roll.jpg` | JESHOOTS.com | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-yoga-O5USQD0F3M |
+| 1200 | `coach-senior-stretch.jpg` | Direct Media | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/stretching-exercises-XUK1TN40FB |
+| 1200 | `run-senior.jpg` | Direct Media | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/senior-running-V1UPRPKBSO |
+| 1201 | `run-skyline.jpg` | Burst | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/woman-running-J5OPJDPN2R |
+| 1208 | `smoothie-dark.jpg` | Lisa Fotios | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/glass-strawberry-6R7WQNCE7Q |
+| 1209 | `sprint-blocks.jpg` | Braden Collum | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/running-people-G443L74KXK |
+| 1210 | `dumbbell-row-teal.jpg` | Jason Grant | Unsplash License | https://unsplash.com/photos/a-row-of-dumbs-in-a-gym-m4Jqyv5VwqY |
+| 1211 | `lake-mirror.jpg` | Tricia Gray | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/mountains-lake-PW0UP8VIQZ |
+| 1211 | `lake-peaks-dusk.jpg` | Burst | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/mountain-lake-PPC5CYC0DG |
+| 1213, 1226 | `suite-warm.jpg` | World Travel Adventures | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/modern-room-ORRHZ1VULX |
+| 1214 | `breakfast-basket.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/breakfast-table-ICNU11Y45B |
+| 1217 | `hiker-ridge.jpg` | Ales Krivec | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/girl-woman-LOJD881EX1 |
+| 1218 | `tent-view.jpg` | Elliott Chau | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/camping-tent-OCXLY7U3OG |
+| 1218 | `tents-valley.jpg` | Dino Reichmuth | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/sunlight-sunny-5SB1IJ2O5M |
+| 1220 | `lake-turquoise.jpg` | Aukje Leermakers | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/mountain-lake-5IGV8IZMBT |
+| 1222 | `palm-sun.jpg` | Joe deSousa | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/tropical-beach-807SY1FTFT |
+| 1223 | `beach-palms.jpg` | Matt Moloney | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/tropical-beach-4ASM8GQGNN |
+| 1226 | `hotel-bed-red.jpg` | sarahstierch | CC0 1.0 (Flickr) | https://www.flickr.com/photos/7633518@N08/54786700012 |
+| 1226 | `resort-pool.jpg` | World Travel Adventures | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/pool-resort-GFB7BAKJV5 |
+| 1228 | `infinity-pool.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/sunset-infinity-HJXKE7B6E9 |
+| 1229 | `palms-dusk.jpg` | Joe deSousa | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/tropical-beach-MJT2YTIXHC |
+| 1238, 1256 | `concert-confetti.jpg` | Pablo Heimplatz | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/confetti-concert-IHNJQ2HEXD |
+| 1238, 1256 | `concert-heart.jpg` | Anthony Delanoix | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/crowd-people-IUJP9OI22I |
+| 1240, 1256 | `concert-blue.jpg` | Desi Mendoza | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/band-singer-2BE6B9D920 |
+| 1242, 1252 | `guitar-play-purple.jpg` | Suvan Chowdhury | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/electric-guitar-45VQJS6717 |
+| 1245 | `concert-stagedive.jpg` | Jesse Darland | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/people-man-191P2Z8N6I |
+| 1246 | `concert-glow.jpg` | Yvette de Wit | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/people-party-AWAFB2ZLMS |
+| 1247, 1250 | `guitar-hollow.jpg` | Thomas Kelley | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/electric-guitar-SQ2DL1GFQF |
+| 1248 | `mic-spot.jpg` | Oscar Keys | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/microphone-performance-D0X50HUEQF |
+| 1249 | `mic-pink.jpg` | Suvan Chowdhury | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/mic-microphone-Q0LOIKU7GM |
+| 1252, 1259 | `mic-cymbals.jpg` | Vidsplay | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/microphone-drums-N06ELOLAT9 |
+| 1256 | `festival-night.jpg` | Matt Bango | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/concert-band-9OE1NIPQTX |
+| 1256 | `mic-bokeh.jpg` | Freestocks.org | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/microphone-music-8KQC04JDT0 |
+| 1256 | `stage-pedals.jpg` | Freestocks.org | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/music-band-RW2XCG8CY7 |
+| 1257 | `records-crate.jpg` | Artificial Photography | CC0 1.0 (StockSnap) | https://stocksnap.io/photo/records-albums-H38BP2XKUK |
+
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.
