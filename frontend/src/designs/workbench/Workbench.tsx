@@ -30,7 +30,7 @@ import { Present } from '../Present'
 import { isHiddenPage, shownPages, startAmong } from '../hidden'
 import { formatLine } from '../formats'
 import { GRID_STEP, pagePx, PX_PER, type DesignDocument, type Element, type Page } from '../model'
-import { knowPages, mockupOf, withContent } from '../render/mockup'
+import { knowPages, mockupOf, surfaceFrame, withContent } from '../render/mockup'
 import { fontsLoaded, onAssets } from '../render/assets'
 import { applyFonts, recolor, textsOf } from './colors'
 import { comboElements, comboFonts, type Combo } from './combos'
@@ -471,6 +471,8 @@ function Editor({
   const [penSettings, setPenSettings] = useState<Record<DrawTool, PenSetting>>(PEN_START)
   const pen = penSettings[drawTool]
   const [cropId, setCropId] = useState<string | null>(null)
+  // The surface of a mockup whose image is being cut (its flat frame lies over it while cutting).
+  const [cropSurface, setCropSurface] = useState(0)
   // "Radierer" of photos: the image being wiped, and the brush (kept for the next time).
   const [erasingId, setErasingId] = useState<string | null>(null)
   const [eraser, setEraser] = useState<EraserState>(ERASER_START)
@@ -1378,7 +1380,7 @@ function Editor({
     const pixels: [number, number] = [info.width, info.height]
     const patch: Partial<Element> = { image: info.id, pixels, origin: info.origin ?? undefined, showCredit: info.origin ? true : undefined }
     const fill = (frame: Element): Element => {
-      if (frame.type === 'mockup') return withContent(frame, aim.surface ?? 0, { kind: 'image', image: info.id, pixels })
+      if (frame.type === 'mockup') return withContent(frame, aim.surface ?? 0, { kind: 'image', image: info.id, pixels, ...credit(info.origin, info.origin ? true : undefined) })
       const next: Element = { ...frame, ...patch, crop: coverCrop(frame, pixels) }
       for (const key of Object.keys(patch)) if (next[key] === undefined) delete next[key]
       return next
@@ -1393,6 +1395,39 @@ function Editor({
           ...(info.origin ? { origin: info.origin, showCredit: true } : {}),
         }
     land(aim, element, fill, now)
+  }
+
+  /** The origin of a stock photo going onto a mockup's surface, so its source keeps showing in the credit line. */
+  const credit = (origin: unknown, showCredit: unknown): { origin?: Record<string, unknown>; showCredit?: boolean } =>
+    origin && typeof origin === 'object' ? { origin: origin as Record<string, unknown>, ...(showCredit === false ? { showCredit: false } : {}) } : {}
+
+  /** An image on the page that can go into a frame or a mockup: one of its own, not locked. */
+  const movedImage = (id: string): Dragged | null => {
+    const element = elementsNow().find((one) => one.id === id)
+    if (!element || element.type !== 'image' || typeof element.image !== 'string' || element.locked) return null
+    const raw = Array.isArray(element.pixels) ? element.pixels : []
+    const pixels: [number, number] = raw.length === 2 ? [Number(raw[0]) || element.width, Number(raw[1]) || element.height] : [element.width, element.height]
+    return { image: element.image, pixels }
+  }
+
+  /** An image moved on the page and let go over a frame or a mockup's surface: it goes in, like one dropped from a side
+   * part, and leaves the page. Its origin and shown source go with it into a frame. */
+  const moveInto = (id: string, at: { x: number; y: number }): boolean => {
+    const moved = movedImage(id)
+    const list = elementsNow()
+    const found = moved ? ops.frameAtPoint(list.filter((one) => one.id !== id), at) : null
+    if (!moved || !found) return false
+    const image = list.find((one) => one.id === id)!
+    const fill = (frame: Element): Element => {
+      if (frame.type === 'mockup') return withContent(frame, found.surface ?? 0, { kind: 'image', image: moved.image, pixels: moved.pixels, ...credit(image.origin, image.showCredit) })
+      const next: Element = { ...frame, image: moved.image, pixels: moved.pixels, crop: coverCrop(frame, moved.pixels), origin: image.origin, showCredit: image.showCredit, source: image.source, credit: image.credit }
+      delete next.erase
+      for (const key of ['origin', 'showCredit', 'source', 'credit']) if (next[key] === undefined) delete next[key]
+      return next
+    }
+    setDropHover(null)
+    commitElements(ops.patchDeep(list.filter((one) => one.id !== id), found.frame.id, fill), [found.top.id])
+    return true
   }
 
   /** An image of "Meine Bilder" onto the page, or into the frame it lands on or that is chosen. */
@@ -2395,7 +2430,8 @@ function Editor({
   const fontNow = fontSource ? ((typingId && marked ? marked.style.font : undefined) ?? (textOf(fontSource).paragraphs.flatMap((p) => p.runs).find((run) => run.font)?.font ?? textOf(fontSource).style.font)) : ''
   const typingElement = typingId ? elements.find((element) => element.id === typingId) ?? null : null
   const colors = designColors(doc)
-  const cropElement = cropId ? elements.find((element) => element.id === cropId) ?? null : null
+  const cropTarget = cropId ? elements.find((element) => element.id === cropId) ?? null : null
+  const cropElement = cropTarget?.type === 'mockup' ? surfaceFrame(cropTarget, cropSurface) : cropTarget
   const eraseElement = erasingId && !readOnly && !previewing && one && one.id === erasingId && typeof one.image === 'string' && !cropId ? one : null
   const fontFor = fontSide && (typingOrText || !!tableOne || !!chartOne)
   const showSide = !readOnly && !versionsOpen && !commentsOpen && !findOpen && (wide || toolOpen || fontFor)
@@ -2529,6 +2565,10 @@ function Editor({
           onUpload: () => mockupInput.current?.click(),
           onClear: () => commitElements(ops.patch(elements, [mockupOne.id], (element) => withContent(element, 0, null))),
           onLighting: (on) => changeOne(mockupOne.id, { lighting: on }),
+          onCrop: mockupShown?.kind === 'image' && !mockupOne.locked ? () => {
+            setCropSurface(0)
+            setCropId(mockupOne.id)
+          } : null,
           onDownload: () => void downloadSelection(),
         }
       : null
@@ -2869,6 +2909,14 @@ function Editor({
                   }
                   if ((element?.type === 'text' || takesText(element)) && !element.locked) startTyping(element.id)
                   if ((element?.type === 'image' || element?.type === 'frame') && element.image && !element.locked) setCropId(element.id)
+                  // A mockup: the image on the surface under the click is cut, flat over the surface.
+                  if (element?.type === 'mockup' && !element.locked) {
+                    const hit = ops.surfaceUnder(element, at)
+                    if (hit >= 0 && surfaceFrame(element, hit)) {
+                      setCropSurface(hit)
+                      setCropId(element.id)
+                    }
+                  }
                 }}
                 overlay={(current) =>
                   pathRecording ? (
@@ -2923,6 +2971,11 @@ function Editor({
                       onCancel={() => setCropId(null)}
                       onDone={(result) => {
                         setCropId(null)
+                        if (cropTarget?.type === 'mockup') {
+                          const content = mockupOf(cropTarget)?.surfaces[cropSurface]?.content
+                          if (content?.kind === 'image') commitElements(ops.patch(elements, [cropTarget.id], (element) => withContent(element, cropSurface, { ...content, crop: result.crop })))
+                          return
+                        }
                         changeOne(cropElement.id, cropElement.type === 'frame' ? { crop: result.crop } : result)
                       }}
                     />
@@ -2972,6 +3025,14 @@ function Editor({
                   const next = dragged && found ? { ...dragged, frame: found.frame.id, surface: found.surface } : null
                   setDropHover((old) => (old?.frame === next?.frame && old?.image === next?.image && old?.surface === next?.surface ? old : next))
                 }}
+                onMoveOver={(target, at) => {
+                  const moved = at ? movedImage(target) : null
+                  const found = moved && at ? frameAt(at) : null
+                  const next = moved && found ? { ...moved, frame: found.frame.id, surface: found.surface } : null
+                  setDropHover((old) => (old?.frame === next?.frame && old?.image === next?.image && old?.surface === next?.surface ? old : next))
+                  return !!next
+                }}
+                onMoveInto={moveInto}
                 guides={grid ? guidesOf(page) : null}
                 linkLabel={(href) => linkText(href, doc.pages, (n) => t('present.link.page', { n }))}
                 onGuides={(next) => commit(ops.withPage(doc, pageIndex, (one) => ({ ...one, guides: next })))}

@@ -371,6 +371,8 @@ export type ContextBarProps = {
     onUpload: () => void
     onClear: () => void
     onLighting: (on: boolean) => void
+    /** Cutting the image on the surface (``null`` while it shows a page or nothing). */
+    onCrop: (() => void) | null
     onDownload: () => void
   } | null
   chart: boolean
@@ -539,6 +541,7 @@ function MockupTools({ mockup }: { mockup: NonNullable<ContextBarProps['mockup']
         )}
       </PopButton>
       <BarButton icon={ImageUp} label={t('mockups.upload')} onClick={mockup.onUpload} testId="bar-mockup-upload" />
+      {mockup.onCrop && <BarButton icon={Crop} label={t('bars.crop')} word={t('bars.crop')} onClick={mockup.onCrop} testId="bar-mockup-crop" />}
       {mockup.filled && <BarButton icon={Eraser} label={t('mockups.clear')} onClick={mockup.onClear} testId="bar-mockup-clear" />}
       <PopButton icon={Sun} label={t('mockups.light')} testId="bar-mockup-light" width={260}>
         {() => <Checkbox label={t('mockups.lighting')} checked={mockup.lighting} onChange={mockup.onLighting} testId="bar-mockup-lighting" />}

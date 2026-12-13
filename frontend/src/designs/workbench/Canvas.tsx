@@ -95,6 +95,8 @@ const Node = memo(function Node({ element, top, draggable, typing, cell, faded =
           if (element.type === 'table' && cell) drawLocal(context._context, element, { ...draw, skipCell: { id: element.id, ...cell } })
           // A shape being typed into still shows, without its text (the editor shows it).
           if (element.type === 'shape') drawLocal(context._context, element, { ...draw, skipText: element.id })
+          // A mockup whose image is being cut stays: the flat frame of the cut lies over its surface.
+          if (element.type === 'mockup') drawLocal(context._context, element, draw)
           return
         }
         drawLocal(context._context, element, moving && stickerClock.now !== undefined ? { ...draw, time: stickerClock.now } : draw)
@@ -138,6 +140,8 @@ export function Canvas({
   onErase,
   onDropAt,
   onDragAt,
+  onMoveOver,
+  onMoveInto,
   readOnly = false,
   guides: pageGuides = null,
   onGuides,
@@ -197,6 +201,11 @@ export function Canvas({
   onDropAt: (data: DataTransfer, at: { x: number; y: number }) => void
   /** Where something dragged in hangs over the page, ``null`` when it leaves or lands (a frame shows the image). */
   onDragAt?: (at: { x: number; y: number } | null) => void
+  /** One image moved on the page: where the pointer hangs while it moves (``null`` once it is let go), so a frame or a
+   * mockup under it can show it inside. */
+  onMoveOver?: (id: string, at: { x: number; y: number } | null) => boolean
+  /** One image let go: ``true`` when it went into the frame or mockup under the pointer (the move is not kept then). */
+  onMoveInto?: (id: string, at: { x: number; y: number }) => boolean
   /** "Nur ansehen" and an older version: looking, zooming and panning only. */
   readOnly?: boolean
   /** The page's "Hilfslinien" while the rulers show; pulled from the rulers, moved and taken away
@@ -288,7 +297,8 @@ export function Canvas({
   const elements = page.elements
   const byId = new Map(elements.map((element) => [element.id, element]))
   const chosen = selection.map((id) => byId.get(id)).filter((element): element is Element => !!element)
-  const handled = chosen.filter((element) => !element.locked && !element.hidden)
+  // A mockup whose image is being cut keeps no handles: the cut's own frame is what changes.
+  const handled = chosen.filter((element) => !element.locked && !element.hidden && !(typing === element.id && element.type === 'mockup'))
   const handledKey = handled.map((element) => element.id).join(',')
 
   useEffect(() => {
@@ -556,6 +566,12 @@ export function Canvas({
     for (const [one, from] of current.start) st.findOne('#' + one)?.position({ x: from.x + dx, y: from.y + dy })
     setGuides({ vertical: snapped.vertical, horizontal: snapped.horizontal })
     setGaps(gapsAround({ ...current.box, x: current.box.x + dx, y: current.box.y + dy }, current.others, size))
+    const pointer = st.getPointerPosition()
+    if (onMoveOver && current.ids.length === 1 && pointer) {
+      // Over a frame or a mockup the image turns faint, so that it shows inside before it is let go.
+      const over = onMoveOver(current.lead, toPage(pointer))
+      node.opacity((byId.get(current.lead)?.opacity ?? 1) * (over ? 0.3 : 1))
+    }
   }
 
   const onDragEnd = (event: Konva.KonvaEventObject<DragEvent>) => {
@@ -568,7 +584,13 @@ export function Canvas({
     const origin = current.start.get(current.lead)!
     const dx = event.target.x() - origin.x
     const dy = event.target.y() - origin.y
+    if (current.ids.length === 1 && onMoveOver) {
+      onMoveOver(current.lead, null)
+      event.target.opacity(byId.get(current.lead)?.opacity ?? 1)
+    }
     if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return
+    const pointer = stage.current?.getPointerPosition()
+    if (onMoveInto && current.ids.length === 1 && pointer && onMoveInto(current.lead, toPage(pointer))) return
     onCommit(moveBy(elements, current.ids, dx, dy))
   }
 

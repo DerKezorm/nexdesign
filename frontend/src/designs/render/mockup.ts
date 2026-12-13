@@ -18,7 +18,8 @@ type Source = CanvasImageSource & { width: number; height: number }
 type Point = { x: number; y: number }
 type Quad = [Point, Point, Point, Point]
 
-export type MockupContent = { kind: 'image'; image: string; pixels?: [number, number]; crop?: Crop } | { kind: 'page'; page: string }
+/** An image may bring the origin of a stock photo: its source shows in the page's credit line like an image's. */
+export type MockupContent = { kind: 'image'; image: string; pixels?: [number, number]; crop?: Crop; origin?: Record<string, unknown>; showCredit?: boolean } | { kind: 'page'; page: string }
 
 /** A surface that is not flat (a mug, a bottle, cloth): where each point of a grid over the content lies on the
  * photo, as parts of the photo; ``points`` row by row, ``(cols + 1) × (rows + 1)`` of them. */
@@ -72,7 +73,9 @@ function cleanContent(raw: unknown): MockupContent | null {
   if (one.kind === 'image' && image) {
     const pixels = Array.isArray(one.pixels) && one.pixels.length === 2 ? ([finite(one.pixels[0], 1), finite(one.pixels[1], 1)] as [number, number]) : undefined
     const crop = one.crop && typeof one.crop === 'object' ? cropOf({ crop: one.crop } as unknown as Element) : undefined
-    return { kind: 'image', image, ...(pixels ? { pixels } : {}), ...(crop ? { crop } : {}) }
+    const origin = one.origin && typeof one.origin === 'object' && typeof (one.origin as Record<string, unknown>).service === 'string' ? (one.origin as Record<string, unknown>) : undefined
+    const showCredit = one.showCredit === false ? false : undefined
+    return { kind: 'image', image, ...(pixels ? { pixels } : {}), ...(crop ? { crop } : {}), ...(origin ? { origin } : {}), ...(origin && showCredit === false ? { showCredit } : {}) }
   }
   return null
 }
@@ -236,6 +239,54 @@ export function gridMap(grid: Grid, place: (p: Point) => Point): (u: number, v: 
       y: (1 - fv) * ((1 - fu) * a.y + fu * b.y) + fv * ((1 - fu) * d.y + fu * c.y),
     }
   }
+}
+
+/**
+ * The image on surface ``at`` as a flat picture frame lying over the surface: as large as the surface's area, in its
+ * proportions, centred on it and turned with the mockup. The crop editor cuts it like any frame; ``null`` when the
+ * surface shows no image (a page has no cut).
+ */
+export function surfaceFrame(element: Element, at: number): Element | null {
+  const surface = mockupOf(element)?.surfaces[at]
+  const content = surface?.content
+  if (!surface || content?.kind !== 'image') return null
+  const edge = scaled(outline(surface), element.width, element.height)
+  let area = 0
+  let cx = 0
+  let cy = 0
+  for (let i = 0, j = edge.length - 1; i < edge.length; j = i++) {
+    const cross = edge[j].x * edge[i].y - edge[i].x * edge[j].y
+    area += cross
+    cx += (edge[j].x + edge[i].x) * cross
+    cy += (edge[j].y + edge[i].y) * cross
+  }
+  if (Math.abs(area) < 1e-6) return null
+  cx /= 3 * area
+  cy /= 3 * area
+  area = Math.abs(area) / 2
+  const width = Math.sqrt(area * surface.aspect)
+  const height = width / surface.aspect
+  // The middle of the surface on the page: the mockup turns around its own middle.
+  const angle = ((element.rotation || 0) * Math.PI) / 180
+  const dx = cx - element.width / 2
+  const dy = cy - element.height / 2
+  const mx = element.x + element.width / 2 + dx * Math.cos(angle) - dy * Math.sin(angle)
+  const my = element.y + element.height / 2 + dx * Math.sin(angle) + dy * Math.cos(angle)
+  const pixels: [number, number] = content.pixels ?? [width, height]
+  return {
+    id: element.id,
+    type: 'frame',
+    name: element.name,
+    opacity: 1,
+    x: mx - width / 2,
+    y: my - height / 2,
+    width,
+    height,
+    rotation: element.rotation || 0,
+    image: content.image,
+    pixels,
+    crop: content.crop ?? coverCropFor(pixels, surface.aspect),
+  } as Element
 }
 
 /** The part of a picture of ``pixels`` that covers a surface of ``aspect``, in the middle, as parts of the picture. */

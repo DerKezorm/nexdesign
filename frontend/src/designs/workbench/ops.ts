@@ -558,6 +558,13 @@ export function frameAtPoint(elements: Element[], at: { x: number; y: number }):
   return null
 }
 
+/** The surface of a mockup under a point of the page, or -1. */
+export function surfaceUnder(element: Element, at: { x: number; y: number }): number {
+  if (element.type !== 'mockup') return -1
+  const inside = local(element, at)
+  return surfaceAt(element, inside.x, inside.y)
+}
+
 /** ``patch`` for one element that may lie inside groups. */
 export function patchDeep(elements: Element[], id: string, change: (element: Element) => Element): Element[] {
   return elements.map((element) => {

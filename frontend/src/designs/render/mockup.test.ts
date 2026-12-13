@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Element } from '../model'
-import { coverCropFor, gridMap, insideQuad, mockupImages, mockupOf, outline, projective, surfaceAt, triangleMap, withContent } from './mockup'
+import { coverCropFor, gridMap, insideQuad, mockupImages, mockupOf, outline, projective, surfaceAt, surfaceFrame, triangleMap, withContent } from './mockup'
 
 const phone = (): Element =>
   ({
@@ -95,5 +95,34 @@ describe('mockups', () => {
   it('ignores a grid that does not add up', () => {
     const broken = { ...phone(), surfaces: [{ quad: [[0, 0], [1, 0], [1, 1], [0, 1]], aspect: 1, warp: { kind: 'grid', cols: 2, rows: 1, points: [[0, 0]] }, shade: null, light: null, content: null }] } as unknown as Element
     expect(mockupOf(broken)!.surfaces[0].grid).toBeNull()
+  })
+
+  it('lays the image of a surface out as a flat frame over it, in the surface proportions, for cutting', () => {
+    const image = { kind: 'image' as const, image: 'd'.repeat(32), pixels: [1000, 1000] as [number, number] }
+    expect(surfaceFrame(phone(), 0)).toBeNull()
+    expect(surfaceFrame(withContent(phone(), 0, { kind: 'page', page: 'p1' }), 0)).toBeNull()
+    const frame = surfaceFrame(withContent(phone(), 0, image), 0)!
+    expect(frame.type).toBe('frame')
+    expect(frame.width / frame.height).toBeCloseTo(0.5, 6)
+    // The quad covers 0.55 × 0.8 of the 400 × 300 box: the frame is as large, centred on it.
+    expect(frame.width * frame.height).toBeCloseTo(0.55 * 0.8 * 400 * 300, 3)
+    expect(frame.x + frame.width / 2).toBeCloseTo(100 + 200, 3)
+    expect(frame.y + frame.height / 2).toBeGreaterThan(50 + 150)
+    expect(frame.crop).toEqual(coverCropFor([1000, 1000], 0.5))
+    // A cut kept on the content comes back; a turned mockup turns its frame around its own middle.
+    const cut = { x: 0.1, y: 0, w: 0.5, h: 1 }
+    expect(surfaceFrame(withContent(phone(), 0, { ...image, crop: cut }), 0)!.crop).toEqual(cut)
+    const turned = surfaceFrame(withContent({ ...phone(), rotation: 180 }, 0, image), 0)!
+    expect(turned.rotation).toBe(180)
+    expect(turned.x + turned.width / 2).toBeCloseTo(300, 3)
+    expect(turned.y + turned.height / 2).toBeLessThan(200)
+  })
+
+  it('keeps the origin of a stock photo on a surface, and nothing that is not one', () => {
+    const origin = { service: 'openverse', author: 'Ola', license: 'CC BY 4.0' }
+    const kept = mockupOf(withContent(phone(), 0, { kind: 'image', image: 'd'.repeat(32), origin, showCredit: false }))!.surfaces[0].content
+    expect(kept).toMatchObject({ origin, showCredit: false })
+    const junk = mockupOf(withContent(phone(), 0, { kind: 'image', image: 'd'.repeat(32), origin: { nope: 1 }, showCredit: false }))!.surfaces[0].content
+    expect(junk).toEqual({ kind: 'image', image: 'd'.repeat(32) })
   })
 })

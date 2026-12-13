@@ -61,6 +61,14 @@ describe('the words of stock photos', () => {
     expect(creditText(doc(photo('a', PEXELS), photo('b', BY)).pages[0], t)).toBe('Foto: J. Berg / Pexels · Jana Berg / Openverse · CC BY 4.0')
   })
 
+  it('a photo on a mockup keeps its source in the line, until the line is deleted', () => {
+    const mockup = { id: 'm', type: 'mockup', name: '', x: 0, y: 0, width: 100, height: 100, rotation: 0, opacity: 1, photo: 'a'.repeat(32), surfaces: [{ quad: [[0, 0], [1, 0], [1, 1], [0, 1]], aspect: 1, content: { kind: 'image', image: 'b'.repeat(32), origin: BY } }] } as unknown as Element
+    const before = syncCredits(doc(mockup), SIZE, t)
+    expect(words(line(before))).toBe('Foto: Jana Berg / Openverse · CC BY 4.0')
+    const given = { ...before, pages: [{ ...before.pages[0], elements: before.pages[0].elements.filter((element) => !element.creditLine) }] }
+    expect(line(syncCredits(creditsDropped(before, given), SIZE, t))).toBeUndefined()
+  })
+
   it('the line comes, keeps its place and style, follows the photos and goes', () => {
     const one = syncCredits(doc(photo('a', PEXELS)), SIZE, t)
     const made = line(one)

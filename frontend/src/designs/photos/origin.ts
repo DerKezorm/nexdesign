@@ -64,6 +64,8 @@ function credited(elements: Element[], out: StockOrigin[] = []): StockOrigin[] {
   for (const element of elements) {
     if (Array.isArray(element.children)) credited(element.children, out)
     if (element.image && isOrigin(element.origin) && element.showCredit !== false) out.push(element.origin)
+    // The images on a mockup's surfaces bring their origin along.
+    for (const content of mockupContents(element)) if (isOrigin(content.origin) && content.showCredit !== false) out.push(content.origin)
   }
   return out
 }
@@ -103,8 +105,19 @@ function newLine(text: string, page: { width: number; height: number }): Element
   return { ...element, y: Math.max(0, page.height - margin - element.height) }
 }
 
+type Content = { origin?: unknown; showCredit?: boolean }
+
+function mockupContents(element: Element): Content[] {
+  if (element.type !== 'mockup' || !Array.isArray(element.surfaces)) return []
+  return (element.surfaces as { content?: Content | null }[]).map((surface) => surface?.content).filter((content): content is Content => !!content && typeof content === 'object')
+}
+
 function creditsOff(elements: Element[]): Element[] {
   return elements.map((element) => {
+    if (mockupContents(element).some((content) => isOrigin(content.origin) && content.showCredit !== false)) {
+      const surfaces = (element.surfaces as { content?: Content | null }[]).map((surface) => (surface?.content && isOrigin(surface.content.origin) ? { ...surface, content: { ...surface.content, showCredit: false } } : surface))
+      return { ...element, surfaces }
+    }
     const children = Array.isArray(element.children) ? creditsOff(element.children) : element.children
     const off = element.image && isOrigin(element.origin) && element.showCredit !== false
     return off || children !== element.children ? { ...element, ...(off ? { showCredit: false } : {}), ...(children !== element.children ? { children } : {}) } : element
