@@ -1,4 +1,29 @@
 {
+  "0.4.0": {
+    "lead": "This version brings mockups: put your design or an image of your own on a photo, and it sits there in perspective right away, with light and shadow.",
+    "sections": [
+      {
+        "title": "A page of its own for mockups",
+        "where": "Sidebar › Mockups",
+        "body": "22 photos in four groups: devices, print and wall, mugs and bottles, fabric. A scene opens large; upload an image there, take one from My images or a page of your designs, and download the result at the size of the photo. Use in a design turns it into a new design."
+      },
+      {
+        "title": "Mockups in the workbench",
+        "where": "Workbench › Elements › Mockups",
+        "body": "A mockup lies on the page like any element. Drag an image onto it, also one already on the page, or let it show a page of the same design that changes along. A double click sets what part of the image shows."
+      },
+      {
+        "title": "Round and made of fabric",
+        "where": "Sidebar › Mockups",
+        "body": "On mugs, bottles and cans the image curves with the shape; on T-shirts and bags it follows the folds."
+      }
+    ],
+    "smallTitle": "Also",
+    "small": [
+      "An image already on the page can be dragged into a picture frame as well.",
+      "A stock photo keeps its source in the credit line when it goes into a mockup."
+    ]
+  },
   "0.3.0": {
     "lead": "This version brings 1,200 new templates: 2,200 in all now, in German and English, many with several pages and photos of their own.",
     "sections": [

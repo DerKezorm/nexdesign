@@ -44,6 +44,9 @@ needs a larger screen.*
   text inside, lines and arrows; frames for photos; tables; charts from a table or a CSV file; QR codes; drawing;
   icons, illustrations and emoji from open sets (Phosphor, Lucide, Fluent Emoji, Open Peeps, Humaaans) and moving
   stickers. Groups, layers, alignment with guides and a grid, color palettes and font pairs in one click.
+- **Mockups.** 22 photos (devices, print and wall, mugs and bottles, fabric) that take your design or an image in
+  perspective, with light and shadow, also curved on mugs and along the folds of a T-shirt. On a page of their own,
+  downloaded at the size of the photo, or as an element in the workbench that shows a page of the same design.
 - **Images and photos.** Upload JPG, PNG, WebP, HEIC and SVG, crop and filter them, remove the background in the
   browser. Search free photos on Openverse, and on Pexels, Pixabay and Unsplash with a key of your own; the credit line
   goes onto the page by itself. Photos from your Immich server.
@@ -89,7 +92,7 @@ services:
 ```
 
 Then `docker compose up -d`. Images for `linux/amd64` and `linux/arm64` are on the GitHub Container Registry and on
-Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.3.0`) and `latest`. The
+Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.4.0`) and `latest`. The
 [docker-compose.yml](docker-compose.yml) in this repository has the same service with every option explained; it
 builds from source with `build: .` in place of `image:`.
 

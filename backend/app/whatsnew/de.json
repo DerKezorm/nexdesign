@@ -1,4 +1,29 @@
 {
+  "0.4.0": {
+    "lead": "Diese Fassung bringt Mockups: Du legst dein Design oder ein eigenes Bild auf ein Foto, und es sitzt sofort perspektivisch richtig, mit Licht und Schatten.",
+    "sections": [
+      {
+        "title": "Eigene Seite für Mockups",
+        "where": "Seitenleiste › Mockups",
+        "body": "22 Fotos in vier Gruppen: Geräte, Druck und Wand, Tassen und Flaschen, Stoff. Eine Szene öffnet sich groß; dort lädst du ein Bild hoch, nimmst eines aus Meine Bilder oder eine Seite aus deinen Designs und lädst das Ergebnis in Fotogröße herunter. Mit „Im Design verwenden“ wird daraus ein neues Design."
+      },
+      {
+        "title": "Mockups in der Werkbank",
+        "where": "Werkbank › Elemente › Mockups",
+        "body": "Ein Mockup liegt wie jedes Element auf der Seite. Zieh ein Bild darauf, auch eines, das schon auf der Seite liegt, oder lass es eine Seite desselben Designs zeigen, die sich mitändert. Ein Doppelklick stellt den Ausschnitt ein."
+      },
+      {
+        "title": "Rund und aus Stoff",
+        "where": "Seitenleiste › Mockups",
+        "body": "Auf Tassen, Flaschen und Dosen wölbt sich das Bild mit der Form, auf T-Shirts und Taschen folgt es den Falten."
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": [
+      "Ein Bild, das schon auf der Seite liegt, lässt sich auch in einen Bildrahmen ziehen.",
+      "Die Quelle eines Stockfotos bleibt in der Quellenzeile, wenn das Foto in ein Mockup wandert."
+    ]
+  },
   "0.3.0": {
     "lead": "Diese Fassung bringt 1.200 neue Vorlagen: zusammen sind es jetzt 2.200, auf Deutsch und Englisch, viele mit mehreren Seiten und eigenen Fotos.",
     "sections": [
