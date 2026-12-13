@@ -197,7 +197,6 @@ def reformat_design(design_id: str, payload: FormatIn, account: Account, db: DbS
         height=payload.height,
         unit=payload.unit,
         request_id=payload.request_id,
-        elements=payload.elements,
     )
     return designs.summary(row)
 
