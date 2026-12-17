@@ -1,4 +1,20 @@
 {
+  "0.5.0": {
+    "lead": "nexdesign now speaks French.",
+    "sections": [
+      {
+        "title": "Français",
+        "where": "Settings › My account › Profile › Language",
+        "body": "nexdesign now also speaks French: every text of the app, sign-in included. It follows your browser, or pick French as your language in your profile. Mails and What's new stay in English for now. Thanks to Alan, who translated it.",
+        "link": {
+          "label": "Alan on GitHub",
+          "href": "https://github.com/AlanCretel"
+        }
+      }
+    ],
+    "smallTitle": "Also",
+    "small": []
+  },
   "0.4.0": {
     "lead": "This version brings mockups: put your design or an image of your own on a photo, and it sits there in perspective right away, with light and shadow.",
     "sections": [
