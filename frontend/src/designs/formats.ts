@@ -1,5 +1,5 @@
 /**
- * The 48 predefined formats in four groups. `formats.json` is the same file as the server's
+ * The 49 predefined formats in four groups. `formats.json` is the same file as the server's
  * (`backend/app/services/formats.json`, a test holds them together); names, group names and search words are texts of
  * the page (`formats.*` in the language files).
  */

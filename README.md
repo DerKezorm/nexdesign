@@ -35,7 +35,7 @@ needs a larger screen.*
 
 ## What is there
 
-- **Formats.** 48 fixed formats in four groups (social media, print, cards, screen) in pixels, millimetres or inches,
+- **Formats.** 49 fixed formats in four groups (social media, print, cards, screen) in pixels, millimetres or inches,
   and sizes of your own. "Change format" makes adapted copies in one or several formats at once, or changes the design
   itself.
 - **Templates.** 3,000 built-in templates in German and English, with photos from Unsplash, filtered by format and

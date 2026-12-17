@@ -43,6 +43,7 @@ const KINDS: Record<string, Kind> = {
   'twitch-panel': 'banner',
   'discord-banner': 'banner',
   'music-cover': 'photo',
+  'book-cover': 'poster',
   a4: 'doc',
   'a4-landscape': 'doc',
   'us-letter': 'doc',

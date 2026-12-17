@@ -336,6 +336,13 @@
    "unit": "px"
   },
   {
+   "key": "book-cover",
+   "group": "screen",
+   "width": 1600,
+   "height": 2560,
+   "unit": "px"
+  },
+  {
    "key": "video-background",
    "group": "screen",
    "width": 1920,
