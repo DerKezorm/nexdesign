@@ -3,6 +3,9 @@
 import { NEXUI_TEXTS } from '../vendor/nexui'
 import deOwn from './de.json'
 import enOwn from './en.json'
+import fr from './fr.json'
+import oidcFr from './oidc.fr.json'
+import oidcEn from '../vendor/nexoidc/oidc.en.json'
 
 // nexdesign's own texts, as the app ships them.
 const de = deOwn
