@@ -276,6 +276,7 @@ def test_every_shipped_template_opens_and_is_complete() -> None:
     from app.services import fonts
 
     known = {entry[0] for entry in fonts.catalog()}
+    made = (Path(__file__).resolve().parents[2] / "THIRD-PARTY.md").read_text(encoding="utf-8")
     for item in builtin.all_builtin():
         meta_de = builtin.meta(item, "de")
         meta_en = builtin.meta(item, "en")
@@ -286,6 +287,9 @@ def test_every_shipped_template_opens_and_is_complete() -> None:
         english = item.info["i18n"]["en"]
         assert set(english["texts"]) >= {text for text in _texts(item.document)}, item.id
         for _data, entry in item.images.values():
+            if not entry["source"]:  # a picture made for nexdesign: no outside author, listed in THIRD-PARTY.md
+                assert not entry["credit"] and not entry.get("origin") and f"`{entry['name']}`" in made, item.id
+                continue
             assert entry["source"] in ("openverse", "pexels", "unsplash") and entry["credit"], item.id
             # the photographer is named and linked (Unsplash photos)
             origin = entry.get("origin") or {}
