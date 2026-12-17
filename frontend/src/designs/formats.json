@@ -126,6 +126,13 @@
    "unit": "px"
   },
   {
+   "key": "music-cover",
+   "group": "social",
+   "width": 3000,
+   "height": 3000,
+   "unit": "px"
+  },
+  {
    "key": "flyer-a6",
    "group": "print",
    "width": 105,

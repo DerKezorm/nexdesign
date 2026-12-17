@@ -42,6 +42,7 @@ const KINDS: Record<string, Kind> = {
   'twitch-overlay': 'video',
   'twitch-panel': 'banner',
   'discord-banner': 'banner',
+  'music-cover': 'photo',
   a4: 'doc',
   'a4-landscape': 'doc',
   'us-letter': 'doc',
