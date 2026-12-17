@@ -71,7 +71,7 @@ needs a larger screen.*
 - **For programs and the other nex apps.** A REST API and an MCP server, each key with its own rights and folders, to
   search designs and templates, export pages and make designs from templates. [nexnotes](https://github.com/DerKezorm/nexnotes)
   and [nexlore](https://github.com/DerKezorm/nexlore) insert designs into notes after one click and one consent.
-- German and English, light and dark, installable as a web app.
+- German, English and French, light and dark, installable as a web app.
 
 ## Start
 
