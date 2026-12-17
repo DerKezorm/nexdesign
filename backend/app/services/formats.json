@@ -105,6 +105,27 @@
    "unit": "px"
   },
   {
+   "key": "twitch-panel",
+   "group": "social",
+   "width": 320,
+   "height": 160,
+   "unit": "px"
+  },
+  {
+   "key": "twitch-overlay",
+   "group": "social",
+   "width": 1920,
+   "height": 1080,
+   "unit": "px"
+  },
+  {
+   "key": "discord-banner",
+   "group": "social",
+   "width": 680,
+   "height": 240,
+   "unit": "px"
+  },
+  {
    "key": "flyer-a6",
    "group": "print",
    "width": 105,

@@ -15,14 +15,18 @@ from tests.conftest import save
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_44_formats_in_four_groups_the_same_on_both_sides() -> None:
+def test_47_formats_in_four_groups_the_same_on_both_sides() -> None:
     backend = json.loads(formats.FILE.read_text(encoding="utf-8"))
     frontend = json.loads((ROOT / "frontend" / "src" / "designs" / "formats.json").read_text(encoding="utf-8"))
     assert backend == frontend
     assert backend["groups"] == ["social", "print", "cards", "screen"]
-    assert len(backend["formats"]) == 44
-    assert len({fmt["key"] for fmt in backend["formats"]}) == 44
+    assert len(backend["formats"]) == 47
+    assert len({fmt["key"] for fmt in backend["formats"]}) == 47
     assert {fmt["group"] for fmt in backend["formats"]} == set(backend["groups"])
+    sizes = {fmt["key"]: (fmt["width"], fmt["height"], fmt["unit"]) for fmt in backend["formats"]}
+    assert sizes["twitch-panel"] == (320, 160, "px")
+    assert sizes["twitch-overlay"] == (1920, 1080, "px")
+    assert sizes["discord-banner"] == (680, 240, "px")
 
 
 @pytest.mark.parametrize(
