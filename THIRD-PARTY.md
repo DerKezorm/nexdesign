@@ -1454,6 +1454,51 @@ Each appears in one template only.
 | 2446 | `art-p7h-pixelhausen.png` | Seaside town from above |
 | 2447 | `art-p7h-gewaechshaus.png` | Greenhouse full of plants |
 
+The templates of the twelfth premium set (numbers 2461 and up: logos and brand kits) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 2465 | `p8a-brot-aehre.jpg` | Tommaso Urli | Unsplash License | https://unsplash.com/photos/brown-bread-on-brown-wooden-table-b5v5dKikmRU |
+| 2466 | `p8a-brot-haende.jpg` | Franzi Meyer | Unsplash License | https://unsplash.com/photos/person-holding-brown-bread-on-brown-wooden-chopping-board-7ARN514bTuA |
+| 2471 | `p8a-bohnen.jpg` | Aaron Jorbin | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/286625de1e/ |
+| 2477 | `p8a-weinkeller.jpg` | andresaam | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/56569d9335/ |
+| 2483 | `p8a-burger.jpg` | genesisoba | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6066b122df/ |
+| 2490 | `p8b-holz-latten.jpg` | Indira Rodríguez Guzmán | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3246af3c59/ |
+| 2490 | `p8b-holz-maserung.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3326860389/ |
+| 2491 | `p8b-holz-treppe.jpg` | Daniil Korbut | Unsplash License | https://unsplash.com/photos/a-spiral-wooden-staircase-in-a-building-HnSvW-yL9QU |
+| 2503 | `p8b-wand-rolle.jpg` | Theme Photos | Unsplash License | https://unsplash.com/photos/paint-roller-applying-blue-paint-Cl-OpYWFFm0 |
+| 2508 | `p8b-beton-treppe.jpg` | Pawel Madeja | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/738645e364/ |
+| 2508 | `p8b-glas-turm.jpg` | CHiSA | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/336b1ea3d7/ |
+| 2515 | `p8c-studio-hell.jpg` | Anna Rosar | Unsplash License | https://unsplash.com/photos/a-woman-doing-yoga-QjiPFLOIws0 |
+| 2527 | `p8c-yoga-holzboden.jpg` | Jared Rice | Unsplash License | https://unsplash.com/photos/woman-meditating-on-floor-with-overlooking-view-of-trees-8w7b4SdhOgw |
+| 2528 | `p8c-yoga-meer.jpg` | Ash Edmonds | Unsplash License | https://unsplash.com/photos/silhouette-of-woman-sitting-by-the-seashore-during-sunset-oQ7Y1cU-Rlg |
+| 2540 | `p8d-silhouette.jpg` | M.T ElGassier | Unsplash License | https://unsplash.com/photos/person-in-black-shirt-xuEr99by-1E |
+| 2540 | `p8d-studiolicht.jpg` | Alexander Zvir | Unsplash License | https://unsplash.com/photos/studio-lighting-equipment-in-front-window-mMhE37oiJWc |
+| 2541 | `p8d-rotlicht.jpg` | Salvador Escalante | Unsplash License | https://unsplash.com/photos/a-red-studio-light-illuminates-a-dark-room-hbASSwVUkok |
+| 2552 | `p8d-mikrokopf.jpg` | dlxmedia.hu | Unsplash License | https://unsplash.com/photos/microphone-with-yellow-light-N6jxoR1PcbE |
+| 2553 | `p8d-kondensator.jpg` | Sindre Aalberg | Unsplash License | https://unsplash.com/photos/black-condenser-microphone-on-black-background-LVhC_4aAFuY |
+| 2558 | `p8d-teekanne.jpg` | Seabee314 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Black_Glaze_Facet_Teapot.jpg |
+| 2559 | `p8d-terrakotta.jpg` | Sohail Anwar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2056a58df5/ |
+| 2565 | `p8e-stadthaus.jpg` | Rámon van Raaij | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2006620e5f/ |
+| 2578 | `p8e-wohnzimmer-licht.jpg` | Danilo Rios | Unsplash License | https://unsplash.com/photos/a-living-room-with-a-large-window-AgK_XAqSbfk |
+| 2596 | `p8f-rechenzentrum.jpg` | Javier Salinas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/61563ef3d9/ |
+| 2608 | `p8f-radler-stadt.jpg` | Max Bender | Unsplash License | https://unsplash.com/photos/person-riding-nbicycle-YOk0D5sz3e4 |
+| 2615 | `p8g-neval-falte.jpg` | Lupité Delgadillo | Unsplash License | https://unsplash.com/photos/a-close-up-of-a-folded-cloth-on-a-table-VsgV6J969AY |
+| 2615 | `p8g-neval-stoffe.jpg` | Mnz | Unsplash License | https://unsplash.com/photos/piled-of-black-gray-and-brown-clothes-AIE1_Kp5Zp4 |
+| 2621 | `p8g-stiel-knospe.jpg` | werkform | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2056647717/ |
+| 2621 | `p8g-stiel-pfingstrose.jpg` | david111780 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/130629175a/ |
+| 2627 | `p8g-nord-bogen.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5396b21170/ |
+| 2627 | `p8g-nord-keramik.jpg` | Anton Sukhinov | Unsplash License | https://unsplash.com/photos/brown-ceramic-vase-on-white-and-black-table-cloth-4GvsTa3Y-5I |
+| 2633 | `p8g-wachs-lavendel.jpg` | Óscar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/776352787e/ |
+| 2633 | `p8g-wachs-seife.jpg` | Sincerely Media | Unsplash License | https://unsplash.com/photos/purple-and-white-floral-ornament-vuZeirpqmmo |
+| 2652 | `p8h-bucht.jpg` | Benedikt Ledl | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/667664f04a/ |
+| 2652 | `p8h-kueste-abend.jpg` | CHiSA | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1116b22ab2/ |
+| 2653 | `p8h-wellen.jpg` | mdhasank | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/64862bd8a1/ |
+
 ## Photos of the mockup scenes
 
 The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
