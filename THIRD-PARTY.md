@@ -1618,6 +1618,110 @@ Each appears in one template only.
 | 2816 | `art-p9g-kessel.jpg` | Pour-over kettle in sand ceramic |
 | 2853 | `art-p9h-horizont.jpg` | Glass ribbon on violet dark |
 
+The templates of the fourteenth premium set (numbers 2861 and up: creators and social media) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 2864 | `p10a-ruehrei-lachs.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3706ad1174/ |
+| 2866 | `p10a-fruehstueck-brett.jpg` | tristup | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3866821b51/ |
+| 2866 | `p10a-tasse-schreibtisch.jpg` | WPKitchen | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1046a1ef01/ |
+| 2866 | `p10a-wiese-weg.jpg` | dangrijal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1616ae9728/ |
+| 2867 | `p10a-boot-abendrot.jpg` | Shahana | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/97965be6bd/ |
+| 2867 | `p10a-palme-einzeln.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/600691af9d/ |
+| 2868 | `p10a-lissabon-alfama.jpg` | Isabel Gutierrez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/35669e1d6f/ |
+| 2868 | `p10a-lissabon-burg.jpg` | Fábio Nunes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/17762f6801/ |
+| 2868 | `p10a-lissabon-kacheln.jpg` | bruxonama | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/71562f6292/ |
+| 2877 | `p10a-berge-abendlicht.jpg` | Keily Nuñez Chaves | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8956afd4b7/ |
+| 2882 | `p10a-kueste-luftbild.jpg` | Roland | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/38865bcceb/ |
+| 2897 | `p10b-haende-ton.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/41966356c9/ |
+| 2897 | `p10b-toepferladen.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/66165c35f7/ |
+| 2897 | `p10b-tonkruege.jpg` | Shruti Sona | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5016387e92/ |
+| 2899 | `p10b-becher-nebel.jpg` | Ajith R N | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8416538264/ |
+| 2899 | `p10b-flatlay-gelb.jpg` | soycelycruz | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/20364711f1/ |
+| 2900 | `p10b-monstera-blatt.jpg` | Josué Mora Salas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7506b1ff67/ |
+| 2900 | `p10b-pflanzen-trio.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1236a312e3/ |
+| 2900 | `p10b-philodendron.jpg` | spandankarki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5806a2ab75/ |
+| 2900 | `p10b-sukkulente.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4786a52056/ |
+| 2906 | `p10b-bucht.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/112685e2fc/ |
+| 2906 | `p10b-bucht-wald.jpg` | wenmirandav | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3486af6595/ |
+| 2906 | `p10b-klippen.jpg` | Joan Artes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8616454d45/ |
+| 2906 | `p10b-kuestendorf.jpg` | Iker Santos Insua | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5886a96e66/ |
+| 2927 | `p10c-nebelpfad.jpg` | Arina | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5826a2683f/ |
+| 2929 | `p10c-nebelwald.jpg` | Laxman Bhattarai | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5466aacf9d/ |
+| 2938 | `p10d-glasbogen.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/78668da8e4/ |
+| 2943 | `p10d-morgenmeer.jpg` | Ivan Tsoma | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/70669f8d27/ |
+| 2945 | `p10d-sitzreihen.jpg` | Tomek Lach | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/957645e31e/ |
+| 2948 | `p10d-crew.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/299677c450/ |
+| 2948 | `p10d-saal.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5176786995/ |
+| 2949 | `p10d-fensterlicht.jpg` | Fujiphilm | Unsplash License | https://unsplash.com/photos/laptop-on-a-wooden-table-near-a-window-Rt7WIJIIvyk |
+| 2954 | `p10d-glasdach.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/43068b6dd4/ |
+| 2957 | `p10d-kongress.jpg` | olazaleczny | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/12645e38aa/ |
+| 2958 | `p10d-lampe.jpg` | Marina Podrez | Unsplash License | https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-white-desk-QwOp3yIPm38 |
+| 2962 | `p10e-rosette.jpg` | Chuck Ayoub | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Rosette_Nebula_Caldwell_49.png |
+| 2963 | `p10e-schmetterling.jpg` | YourDataFiendSpaceCat | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:NGC_6302_Bug_Nebula.png |
+| 2964 | `p10e-ringnebel.jpg` | Giuseppe Donatiello from Oria (Brindisi), Italy | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Messier_57_-_The_Ring_Nebula_-_Flickr_-_gjdonatiello.jpg |
+| 2969 | `p10e-nebelwald.jpg` | niku1141 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/266a532f5b/ |
+| 2970 | `p10e-espresso.jpg` | Yam B Chhetri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3596795c8a/ |
+| 2971 | `p10e-gast-anzug.jpg` | Adam stachowiak97 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Adam_Stachowiak_w_ABM_Studio.jpg |
+| 2973 | `p10e-mischpult.jpg` | Fourstrings64 | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Recording_Album.jpg |
+| 2977 | `p10e-lacher.jpg` | Kit (formerly ConvertKit) | Unsplash License | https://unsplash.com/photos/man-in-white-crew-neck-t-shirt-wearing-black-framed-eyeglasses-tkXJoA_sn78 |
+| 2980 | `p10e-meer.jpg` | Mathyas Kurmann mathyaskurmann | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Mahia_ocean_waves_(Unsplash).jpg |
+| 3000 | `p10f-gitarre-meer.jpg` | Andy Rudorfer | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/22968137d6/ |
+| 3005 | `p10f-haende.jpg` | Elsa Tapia | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9426a217db/ |
+| 3006 | `p10f-rockkonzert.jpg` | Michael Burridge | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2361fd426c/ |
+| 3011 | `p10g-pasta.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/69468aab10/ |
+| 3013 | `p10g-lissabon.jpg` | Marco Almeida | Webdados | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/518631765b/ |
+| 3015 | `p10g-trockenblumen.jpg` | kaorock72 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/622636c4c3/ |
+| 3016 | `p10g-zimmerpflanzen.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/46368a2e37/ |
+| 3021 | `p10g-sofa-licht.jpg` | Kevin Lieder | Unsplash License | https://unsplash.com/photos/cozy-living-room-with-sunlight-streaming-through-sheer-curtains-5T_XETRABHs |
+| 3022 | `p10g-kerze.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5146a36cae/ |
+| 3025 | `p10g-kuestenstrasse.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2916865f7a/ |
+| 3028 | `p10g-briefumschlag.jpg` | kaorock72 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/73636c4b4f/ |
+| 3036 | `p10h-holzstapel.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9516aac1cb/ |
+| 3039 | `p10h-bergtal.jpg` | Roman Khadka | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3176a47e7e/ |
+| 3044 | `p10h-zimmer-blau.jpg` | MelissaH | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/49668ae245/ |
+| 3044 | `p10h-zimmer-klavier.jpg` | louise18 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8126a90fc8/ |
+| 3044 | `p10h-zimmer-sofa.jpg` | Ghasali Muhammad Elba | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/47469edc99/ |
+| 3045 | `p10h-bratreis.jpg` | Abishkaar Chettri | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9886abf2e2/ |
+| 3045 | `p10h-nudeln.jpg` | Dilip Modhavadiya | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9146ac0f5e/ |
+| 3045 | `p10h-ramen.jpg` | genrodri04 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8276af4a65/ |
+| 3047 | `p10h-lissabon-nacht.jpg` | Jeff Golenski | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3016a7fb59/ |
+| 3049 | `p10h-setzlinge.jpg` | Manjil Aryal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4176a20480/ |
+| 3054 | `p10h-kaffeetasse.jpg` | 12Dot | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/69867e45ee/ |
+| 3056 | `p10h-gratwanderung.jpg` | stephaniefallasm | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9786a715bf/ |
+
+Pictures made for the fourteenth premium set: an image model made them for nexdesign, they come from
+nobody else's collection and are given away under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Each appears in one template only.
+
+| Template | File | Picture |
+|---|---|---|
+| 2881 | `art-p10a-farbfaecher.jpg` | Fanned paper color swatches |
+| 2898 | `art-p10b-kerze.jpg` | Amber candle on a travertine plinth |
+| 2905 | `art-p10b-strandstuhl.jpg` | Empty striped beach chair by the sea |
+| 2960 | `art-p10d-papierland.jpg` | Paper-cut hills with trees at sunrise |
+| 2961 | `art-p10e-komet.jpg` | Glass comet with a trail of stardust |
+| 2965 | `art-p10e-moor.jpg` | Lantern on a foggy moor |
+| 2974 | `art-p10e-sofas.jpg` | Two clay sofas and a microphone |
+| 2978 | `art-p10e-huegel.jpg` | Paper-cut hills in sage and blue at dawn |
+| 2984 | `art-p10e-stillleben.jpg` | Still life with books, pear and pencil |
+| 2987 | `art-p10f-freibad.jpg` | Empty pool in a summer meadow |
+| 2990 | `art-p10f-meer.jpg` | Seascape at dusk, oil painting |
+| 2991 | `art-p10f-eiche.jpg` | Dead oak under the moon, etching |
+| 2994 | `art-p10f-fluss.jpg` | River valley, linocut print |
+| 2995 | `art-p10f-regen.jpg` | Desk by a rainy window, risograph |
+| 2997 | `art-p10f-sessel.jpg` | Velvet armchair and record player at night |
+| 3001 | `art-p10f-chrom.jpg` | Liquid chrome sculpture |
+| 3002 | `art-p10f-wueste.jpg` | Desert road at blue hour |
+| 3032 | `art-p10g-tasse.jpg` | Speckled stoneware mug on linen |
+| 3035 | `art-p10g-lagune.jpg` | Glacier lagoon at dusk |
+| 3038 | `art-p10h-glasformen.jpg` | Floating glass and chrome shapes |
+| 3059 | `art-p10h-satinwellen.jpg` | Satin waves in apricot and plum |
+
 ## Photos of the mockup scenes
 
 The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
