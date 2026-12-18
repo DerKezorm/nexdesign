@@ -17,7 +17,7 @@ background, notes and one-click color palettes.*
 
 ![The gallery of templates: filters by format and occasion, tiles for a holiday journal, harvest festival, a Halloween newsletter, an Oktoberfest poster and more](docs/screenshots/gallery.png)
 
-*A thousand templates come with nexdesign, each in German and English: social media, flyers and posters, cards and
+*3,200 templates come with nexdesign, each in German and English: social media, flyers and posters, cards and
 invitations, presentations and screens, for clubs, birthdays, families, weddings, holidays, sales and more. Some of
 them move. Accounts can offer their own designs as templates for everybody on the server.*
 
@@ -92,7 +92,7 @@ services:
 ```
 
 Then `docker compose up -d`. Images for `linux/amd64` and `linux/arm64` are on the GitHub Container Registry and on
-Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.5.0`) and `latest`. The
+Docker Hub (`derkezorm/nexdesign`), one tag per release (`0.6.0`) and `latest`. The
 [docker-compose.yml](docker-compose.yml) in this repository has the same service with every option explained; it
 builds from source with `build: .` in place of `image:`.
 

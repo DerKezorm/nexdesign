@@ -1,4 +1,38 @@
 {
+  "0.6.0": {
+    "lead": "This version brings 1,000 new templates: 3,200 in all now, plus five new formats.",
+    "sections": [
+      {
+        "title": "Pixel art and retro",
+        "where": "Sidebar › Templates",
+        "body": "8-bit invitations and parties, tournaments and LAN parties, arcade posters, retro menus and stationery, plus large pixel worlds as art prints. The small pixel motifs stay sharp at any size."
+      },
+      {
+        "title": "Logos and brand kits",
+        "where": "Sidebar › Templates",
+        "body": "32 brands for food, trades, health, creatives, retail, clubs and more, each with a logo, business card, letterhead, email signature, brand board and social media profile in one look, plus sheets of logo ideas."
+      },
+      {
+        "title": "Presentations and documents",
+        "where": "Sidebar › Templates",
+        "body": "Pitch decks, portfolios, resumes, press kits, catalogs, annual reports, infographics and slides for talks and teaching. Many of their charts are real charts whose values you can change."
+      },
+      {
+        "title": "For creators and social media",
+        "where": "Sidebar › Templates",
+        "body": "Carousels, story series with highlight covers, quotes, LinkedIn, Pinterest, YouTube channel banners, and covers for podcasts, albums and singles."
+      },
+      {
+        "title": "Art styles and posters",
+        "where": "Sidebar › Templates",
+        "body": "Magazine and newspaper, Swiss style and Bauhaus, Y2K and chrome, riso and neo-brutalism, art deco in black and gold, clay and watercolor, wall posters, book covers, and calendars and planners for 2027."
+      }
+    ],
+    "smallTitle": "Also",
+    "small": [
+      "New formats: Twitch panel, Twitch overlay, Discord banner, podcast and album cover (3000 × 3000 px) and ebook cover (1600 × 2560 px)."
+    ]
+  },
   "0.5.0": {
     "lead": "nexdesign now speaks French.",
     "sections": [

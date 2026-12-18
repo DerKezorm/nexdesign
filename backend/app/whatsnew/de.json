@@ -1,4 +1,38 @@
 {
+  "0.6.0": {
+    "lead": "Diese Fassung bringt 1.000 neue Vorlagen: zusammen sind es jetzt 3.200, dazu fünf neue Formate.",
+    "sections": [
+      {
+        "title": "Pixelart und Retro",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Einladungen und Feste im 8-Bit-Stil, Turniere und LAN-Partys, Arcade-Plakate, Speisekarten und Büropapier im Retro-Look, dazu große Pixel-Welten als Kunstdrucke. Die kleinen Pixelmotive bleiben in jeder Größe scharf."
+      },
+      {
+        "title": "Logos und Markenauftritt",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "32 Marken für Gastronomie, Handwerk, Gesundheit, Kreative, Handel, Vereine und mehr, jede mit Logo, Visitenkarte, Briefpapier, E-Mail-Signatur, Markenübersicht und Profil für Social Media in einer Linie, dazu Bögen mit Logo-Ideen."
+      },
+      {
+        "title": "Präsentationen und Dokumente",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Pitch-Decks, Portfolios, Lebensläufe, Pressemappen, Kataloge, Jahresberichte, Infografiken und Folien für Vorträge und Unterricht. Viele Diagramme darin sind echte Diagramme, deren Werte du ändern kannst."
+      },
+      {
+        "title": "Für Creator und Social Media",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Karussells, Story-Serien mit Highlight-Covern, Zitate, LinkedIn, Pinterest, Kanalbanner für YouTube sowie Cover für Podcasts, Alben und Singles."
+      },
+      {
+        "title": "Stilwelten und Kunstplakate",
+        "where": "Seitenleiste › Vorlagen",
+        "body": "Magazin und Zeitung, Swiss Style und Bauhaus, Y2K und Chrom, Riso und Neo-Brutalismus, Art déco in Schwarz und Gold, Knete und Aquarell, Wandposter, Buchcover sowie Kalender und Planer für 2027."
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": [
+      "Neue Formate: Twitch-Panel, Twitch-Overlay, Discord-Banner, Podcast- und Album-Cover (3000 × 3000 px) und E-Book-Cover (1600 × 2560 px)."
+    ]
+  },
   "0.5.0": {
     "lead": "nexdesign spricht jetzt Französisch.",
     "sections": [
