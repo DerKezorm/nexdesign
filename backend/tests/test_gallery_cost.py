@@ -4,6 +4,7 @@ previews; the photos of the templates stay in their files until asked for."""
 from __future__ import annotations
 
 import tracemalloc
+import zipfile
 
 import pytest
 from fastapi.testclient import TestClient
@@ -42,7 +43,13 @@ def test_the_built_in_templates_keep_no_photos_in_memory() -> None:
         tracemalloc.stop()
     photos = sum(len(builtin.by_id(item.id).images) for item in items)
     assert photos > 100
-    # The photos alone are some 400 MB; what stays is the documents as text and where each photo lies.
-    assert held < 150 * 1024 * 1024
+    # What stays is the documents and where each photo lies, so the memory grows with the documents' text and not
+    # with the photos, which alone are several times as large.
+    text = 0
+    for path in builtin.FOLDER.glob("*.nexdesign"):
+        with zipfile.ZipFile(path) as packed:
+            text += packed.getinfo("document.json").file_size
+    shipped = sum(path.stat().st_size for path in builtin.FOLDER.glob("*.nexdesign"))
+    assert held < 3 * text < shipped
     found = builtin.image(builtin.image_ids()[0])
     assert found is not None and images.kind_of(found[0][:4096]) is not None
