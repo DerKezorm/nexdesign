@@ -1,4 +1,16 @@
 {
+  "0.7.0": {
+    "lead": "This version brings 24 new mockups: 46 in all now, with a new group for packaging.",
+    "sections": [
+      {
+        "title": "24 new mockups",
+        "where": "Sidebar › Mockups",
+        "body": "46 photos in five groups now. New among others: two phones, a laptop with a phone, a tablet and a TV, an open magazine, letterhead with envelope and business card, an invitation, a roll-up banner, a wall calendar and a canvas, a wine bottle and a honey jar with labels, a hoodie, a pillow and a tote bag. The new group Packaging holds a box, a paper bag, a coffee pouch and a pump bottle."
+      }
+    ],
+    "smallTitle": "Also",
+    "small": []
+  },
   "0.6.0": {
     "lead": "This version brings 1,000 new templates: 3,200 in all now, plus five new formats.",
     "sections": [

@@ -1,4 +1,16 @@
 {
+  "0.7.0": {
+    "lead": "Diese Fassung bringt 24 neue Mockups: zusammen sind es jetzt 46, mit einer neuen Gruppe für Verpackungen.",
+    "sections": [
+      {
+        "title": "24 neue Mockups",
+        "where": "Seitenleiste › Mockups",
+        "body": "Jetzt 46 Fotos in fünf Gruppen. Neu sind unter anderem zwei Handys, Laptop mit Handy, Tablet und Fernseher, ein aufgeschlagenes Magazin, Briefpapier mit Umschlag und Visitenkarte, Einladung, Roll-up, Wandkalender und Leinwand, Weinflasche und Honigglas mit Etikett, Hoodie, Kissen und Stofftasche. In der neuen Gruppe Verpackung liegen Schachtel, Papiertüte, Kaffeebeutel und Pumpflasche."
+      }
+    ],
+    "smallTitle": "Außerdem",
+    "small": []
+  },
   "0.6.0": {
     "lead": "Diese Fassung bringt 1.000 neue Vorlagen: zusammen sind es jetzt 3.200, dazu fünf neue Formate.",
     "sections": [
