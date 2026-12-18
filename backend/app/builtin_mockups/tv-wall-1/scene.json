@@ -1,0 +1,56 @@
+{
+  "key": "tv-wall-1",
+  "name": {
+    "de": "Fernseher an der Wand",
+    "en": "TV on the wall"
+  },
+  "group": "devices",
+  "words": [
+    "fernseher",
+    "tv",
+    "television",
+    "bildschirm",
+    "screen",
+    "wohnzimmer",
+    "living room",
+    "video",
+    "präsentation",
+    "presentation"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.4237,
+          0.23087
+        ],
+        [
+          0.84685,
+          0.21691
+        ],
+        [
+          0.84532,
+          0.57789
+        ],
+        [
+          0.4289,
+          0.56582
+        ]
+      ],
+      "aspect": 1.7778,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "key": "phone-two-1",
+  "name": {
+    "de": "Zwei Handys auf Holz",
+    "en": "Two phones on wood"
+  },
+  "group": "devices",
+  "words": [
+    "handy",
+    "smartphone",
+    "phone",
+    "zwei",
+    "two",
+    "app",
+    "bildschirm",
+    "screen",
+    "holz",
+    "wood",
+    "draufsicht",
+    "flat lay"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.19224,
+          0.24565
+        ],
+        [
+          0.39868,
+          0.19061
+        ],
+        [
+          0.48363,
+          0.78134
+        ],
+        [
+          0.27638,
+          0.83537
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    },
+    {
+      "quad": [
+        [
+          0.55533,
+          0.2008
+        ],
+        [
+          0.76615,
+          0.2018
+        ],
+        [
+          0.76615,
+          0.80424
+        ],
+        [
+          0.55423,
+          0.80353
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-1.webp",
+      "light": "light-1.webp"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "key": "canvas-sofa-1",
+  "name": {
+    "de": "Leinwand über dem Sofa",
+    "en": "Canvas above a sofa"
+  },
+  "group": "print",
+  "words": [
+    "leinwand",
+    "canvas",
+    "kunstdruck",
+    "art print",
+    "wandbild",
+    "wall art",
+    "sofa",
+    "wohnzimmer",
+    "living room",
+    "wand",
+    "wall",
+    "quer",
+    "landscape"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.26779,
+          0.11526
+        ],
+        [
+          0.685,
+          0.15708
+        ],
+        [
+          0.685,
+          0.53273
+        ],
+        [
+          0.28278,
+          0.547
+        ]
+      ],
+      "aspect": 1.5,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

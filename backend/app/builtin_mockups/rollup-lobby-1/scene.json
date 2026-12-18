@@ -1,0 +1,57 @@
+{
+  "key": "rollup-lobby-1",
+  "name": {
+    "de": "Roll-up im Foyer",
+    "en": "Roll-up banner in a lobby"
+  },
+  "group": "print",
+  "words": [
+    "rollup",
+    "roll-up",
+    "banner",
+    "aufsteller",
+    "messe",
+    "trade show",
+    "foyer",
+    "lobby",
+    "event",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.32301,
+          0.14562
+        ],
+        [
+          0.67753,
+          0.14562
+        ],
+        [
+          0.67753,
+          0.85569
+        ],
+        [
+          0.32301,
+          0.85569
+        ]
+      ],
+      "aspect": 0.425,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

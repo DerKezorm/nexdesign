@@ -1,0 +1,58 @@
+{
+  "key": "pouch-coffee-1",
+  "name": {
+    "de": "Kaffeebeutel mit Bohnen",
+    "en": "Coffee pouch with beans"
+  },
+  "group": "packaging",
+  "words": [
+    "kaffee",
+    "coffee",
+    "beutel",
+    "standbodenbeutel",
+    "pouch",
+    "stand-up pouch",
+    "bohnen",
+    "beans",
+    "rösterei",
+    "roastery",
+    "verpackung",
+    "packaging"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.34375,
+          0.21181
+        ],
+        [
+          0.65625,
+          0.21181
+        ],
+        [
+          0.65625,
+          0.69531
+        ],
+        [
+          0.34375,
+          0.69531
+        ]
+      ],
+      "aspect": 0.5189,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

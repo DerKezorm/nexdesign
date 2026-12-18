@@ -1,0 +1,58 @@
+{
+  "key": "card-fingers-1",
+  "name": {
+    "de": "Visitenkarte zwischen den Fingern",
+    "en": "Business card between fingers"
+  },
+  "group": "print",
+  "words": [
+    "visitenkarte",
+    "business card",
+    "karte",
+    "card",
+    "hand",
+    "fingers",
+    "finger",
+    "druck",
+    "print",
+    "branding",
+    "büro",
+    "office"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": "front.webp",
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.28749,
+          0.31334
+        ],
+        [
+          0.74021,
+          0.31222
+        ],
+        [
+          0.74,
+          0.6822
+        ],
+        [
+          0.29105,
+          0.68388
+        ]
+      ],
+      "aspect": 1.5455,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

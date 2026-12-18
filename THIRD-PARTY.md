@@ -1842,28 +1842,52 @@ made them for nexdesign, and they are given away under CC0 1.0, like the layers 
 
 | Scene | Photo | Origin | License |
 |---|---|---|---|
+| `bag-paper-1` | A white paper shopping bag with twisted handles on a bench in a boutique | generated for nexdesign | CC0 1.0 |
 | `billboard-street-1` | An empty billboard by a street | generated for nexdesign | CC0 1.0 |
 | `book-shelf-1` | A book with a blank cover on a shelf | generated for nexdesign | CC0 1.0 |
 | `bottle-ledge-1` | A white steel bottle on a stone ledge in a garden | generated for nexdesign | CC0 1.0 |
+| `box-shelf-1` | A blank white product box on an oak shelf | generated for nexdesign | CC0 1.0 |
+| `calendar-wall-1` | A blank wall calendar with spiral binding | generated for nexdesign | CC0 1.0 |
 | `can-ice-1` | A white drink can between ice cubes on dark slate | generated for nexdesign | CC0 1.0 |
+| `canvas-sofa-1` | A blank canvas print above a linen sofa | generated for nexdesign | CC0 1.0 |
+| `card-fingers-1` | Fingers holding a blank business card in an office | generated for nexdesign | CC0 1.0 |
 | `card-table-1` | A blank greeting card on a table | generated for nexdesign | CC0 1.0 |
 | `cards-slate-1` | Two blank business cards on slate | generated for nexdesign | CC0 1.0 |
 | `citylight-street-1` | An empty poster box at a bus stop | generated for nexdesign | CC0 1.0 |
 | `flyer-hand-1` | A hand holding a blank flyer | generated for nexdesign | CC0 1.0 |
 | `frame-square-1` | A square picture frame with an empty mount | generated for nexdesign | CC0 1.0 |
 | `frame-wall-1` | A picture frame with an empty mount on a wall | generated for nexdesign | CC0 1.0 |
+| `hoodie-hanger-1` | A blank off-white hoodie on a wooden hanger | generated for nexdesign | CC0 1.0 |
+| `invitation-flowers-1` | A blank invitation card on an envelope with dried flowers | generated for nexdesign | CC0 1.0 |
+| `jar-honey-1` | A honey jar with a blank label on a kitchen table | generated for nexdesign | CC0 1.0 |
 | `laptop-desk-1` | A laptop with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
+| `laptop-phone-1` | A laptop and a phone with empty screens on a desk | generated for nexdesign | CC0 1.0 |
+| `magazine-open-1` | An open magazine with blank pages, seen from above | generated for nexdesign | CC0 1.0 |
+| `magazine-table-1` | A magazine with a blank cover on a wooden table | generated for nexdesign | CC0 1.0 |
 | `monitor-desk-1` | A monitor with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
+| `mug-desk-1` | A white mug in morning sun on a desk | generated for nexdesign | CC0 1.0 |
 | `mug-hands-1` | Two hands holding a white mug in front of a knitted sweater | generated for nexdesign | CC0 1.0 |
 | `mug-table-1` | A white mug on a wooden table by a window | generated for nexdesign | CC0 1.0 |
+| `phone-cafe-1` | A hand holding a phone with an empty screen, in a café with a cup of coffee | generated for nexdesign | CC0 1.0 |
 | `phone-desk-1` | A phone with an empty screen on a desk | generated for nexdesign | CC0 1.0 |
 | `phone-hand-1` | A hand holding a phone with an empty screen, in a café | generated for nexdesign | CC0 1.0 |
+| `phone-two-1` | Two phones with empty screens on light wood, seen from above | generated for nexdesign | CC0 1.0 |
+| `pillow-sofa-1` | A blank white pillow on a gray sofa | generated for nexdesign | CC0 1.0 |
 | `poster-wall-1` | An empty poster taped to a plaster wall above an oak sideboard | generated for nexdesign | CC0 1.0 |
+| `pouch-coffee-1` | A blank white stand-up coffee pouch with coffee beans | generated for nexdesign | CC0 1.0 |
+| `pump-stone-1` | A blank white pump bottle on a travertine slab | generated for nexdesign | CC0 1.0 |
+| `rollup-lobby-1` | An empty roll-up banner in an office lobby | generated for nexdesign | CC0 1.0 |
 | `sign-cafe-1` | An empty sign at a café | generated for nexdesign | CC0 1.0 |
+| `stationery-top-1` | A blank letterhead, envelope and business card, seen from above | generated for nexdesign | CC0 1.0 |
 | `tablet-hands-1` | Two hands holding a tablet with an empty screen | generated for nexdesign | CC0 1.0 |
+| `tablet-top-1` | A tablet with an empty screen in a fabric case, seen from above | generated for nexdesign | CC0 1.0 |
+| `tote-shoulder-1` | A blank canvas tote bag carried on the shoulder in a street, cropped below the face | generated for nexdesign | CC0 1.0 |
 | `tote-wall-1` | A blank canvas tote bag on a wooden peg | generated for nexdesign | CC0 1.0 |
+| `tshirt-flat-1` | A blank white t-shirt laid flat on wooden boards | generated for nexdesign | CC0 1.0 |
 | `tshirt-hanger-1` | A blank white t-shirt on a wooden hanger | generated for nexdesign | CC0 1.0 |
 | `tshirt-person-1` | A person wearing a blank white t-shirt, cropped below the face | generated for nexdesign | CC0 1.0 |
+| `tv-wall-1` | A TV with an empty screen on a living room wall | generated for nexdesign | CC0 1.0 |
+| `wine-table-1` | A wine bottle with a blank label on a terrace table | generated for nexdesign | CC0 1.0 |
 
 The other dependencies are listed in `backend/requirements.txt` and `frontend/package.json` and come with their own
 license files; the About page names the main ones.

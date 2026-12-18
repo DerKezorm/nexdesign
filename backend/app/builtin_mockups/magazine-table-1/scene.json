@@ -1,0 +1,58 @@
+{
+  "key": "magazine-table-1",
+  "name": {
+    "de": "Magazin auf dem Tisch",
+    "en": "Magazine on a table"
+  },
+  "group": "print",
+  "words": [
+    "magazin",
+    "zeitschrift",
+    "magazine",
+    "titelseite",
+    "cover",
+    "broschüre",
+    "brochure",
+    "a4",
+    "druck",
+    "print",
+    "tisch",
+    "table"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.07484,
+          0.36915
+        ],
+        [
+          0.52533,
+          0.24285
+        ],
+        [
+          0.87919,
+          0.65643
+        ],
+        [
+          0.3662,
+          0.84277
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "key": "bag-paper-1",
+  "name": {
+    "de": "Papiertüte im Laden",
+    "en": "Paper bag in a shop"
+  },
+  "group": "packaging",
+  "words": [
+    "tüte",
+    "papiertüte",
+    "einkaufstüte",
+    "paper bag",
+    "shopping bag",
+    "laden",
+    "shop",
+    "boutique",
+    "verpackung",
+    "packaging",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.31412,
+          0.42665
+        ],
+        [
+          0.69612,
+          0.42665
+        ],
+        [
+          0.69612,
+          0.76693
+        ],
+        [
+          0.31412,
+          0.76693
+        ]
+      ],
+      "aspect": 0.9038,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

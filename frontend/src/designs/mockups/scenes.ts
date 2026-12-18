@@ -15,6 +15,7 @@ export const GROUP_NAMES: Record<string, Named> = {
   print: { de: 'Druck und Wand', en: 'Print and wall' },
   drinkware: { de: 'Tassen und Flaschen', en: 'Mugs and bottles' },
   fabric: { de: 'Stoff', en: 'Fabric' },
+  packaging: { de: 'Verpackung', en: 'Packaging' },
 }
 
 let asked: Promise<SceneList> | null = null

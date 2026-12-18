@@ -1,0 +1,107 @@
+{
+  "key": "stationery-top-1",
+  "name": {
+    "de": "Briefpapier, Umschlag und Karte",
+    "en": "Letterhead, envelope and card"
+  },
+  "group": "print",
+  "words": [
+    "briefpapier",
+    "briefbogen",
+    "letterhead",
+    "umschlag",
+    "envelope",
+    "visitenkarte",
+    "business card",
+    "geschäftsausstattung",
+    "stationery",
+    "corporate design",
+    "branding",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.1506,
+          0.17244
+        ],
+        [
+          0.48638,
+          0.16901
+        ],
+        [
+          0.48787,
+          0.81297
+        ],
+        [
+          0.14906,
+          0.81361
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    },
+    {
+      "quad": [
+        [
+          0.51641,
+          0.23639
+        ],
+        [
+          0.90095,
+          0.23392
+        ],
+        [
+          0.90234,
+          0.49749
+        ],
+        [
+          0.51734,
+          0.49805
+        ]
+      ],
+      "aspect": 2.0,
+      "warp": null,
+      "shade": "shade-1.webp",
+      "light": null
+    },
+    {
+      "quad": [
+        [
+          0.62058,
+          0.59648
+        ],
+        [
+          0.79641,
+          0.59627
+        ],
+        [
+          0.797,
+          0.74692
+        ],
+        [
+          0.62104,
+          0.74665
+        ]
+      ],
+      "aspect": 1.5455,
+      "warp": null,
+      "shade": "shade-2.webp",
+      "light": null
+    }
+  ]
+}

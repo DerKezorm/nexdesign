@@ -1,0 +1,59 @@
+{
+  "key": "invitation-flowers-1",
+  "name": {
+    "de": "Einladung mit Trockenblumen",
+    "en": "Invitation with dried flowers"
+  },
+  "group": "print",
+  "words": [
+    "einladung",
+    "invitation",
+    "hochzeit",
+    "wedding",
+    "karte",
+    "card",
+    "a5",
+    "umschlag",
+    "envelope",
+    "trockenblumen",
+    "dried flowers",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.28422,
+          0.24245
+        ],
+        [
+          0.75,
+          0.24171
+        ],
+        [
+          0.75491,
+          0.76324
+        ],
+        [
+          0.28184,
+          0.76324
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

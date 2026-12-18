@@ -14,7 +14,7 @@ from tests.conftest import save
 
 def test_the_scenes_are_listed_with_an_element_ready_to_place(client: TestClient, account: Account) -> None:
     listing = client.get("/api/mockups").json()
-    assert listing["groups"] == ["devices", "print", "drinkware", "fabric"]
+    assert listing["groups"] == ["devices", "print", "drinkware", "fabric", "packaging"]
     keys = [scene["key"] for scene in listing["scenes"]]
     assert {"phone-hand-1", "poster-wall-1"} <= set(keys)
     phone = next(scene for scene in listing["scenes"] if scene["key"] == "phone-hand-1")

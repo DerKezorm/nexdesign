@@ -21,7 +21,7 @@ from typing import Any
 
 FOLDER = Path(__file__).resolve().parent.parent / "builtin_mockups"
 #: The groups of the gallery, in their order.
-GROUPS = ("devices", "print", "drinkware", "fabric")
+GROUPS = ("devices", "print", "drinkware", "fabric", "packaging")
 
 
 @dataclass(frozen=True)

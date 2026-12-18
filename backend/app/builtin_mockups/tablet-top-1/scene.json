@@ -1,0 +1,57 @@
+{
+  "key": "tablet-top-1",
+  "name": {
+    "de": "Tablet von oben",
+    "en": "Tablet from above"
+  },
+  "group": "devices",
+  "words": [
+    "tablet",
+    "ipad",
+    "bildschirm",
+    "screen",
+    "app",
+    "draufsicht",
+    "flat lay",
+    "leinen",
+    "linen",
+    "hülle",
+    "case"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.26111,
+          0.25044
+        ],
+        [
+          0.75821,
+          0.25136
+        ],
+        [
+          0.75919,
+          0.75079
+        ],
+        [
+          0.26058,
+          0.75136
+        ]
+      ],
+      "aspect": 1.3333,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

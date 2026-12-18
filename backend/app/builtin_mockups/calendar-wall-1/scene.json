@@ -1,0 +1,57 @@
+{
+  "key": "calendar-wall-1",
+  "name": {
+    "de": "Wandkalender",
+    "en": "Wall calendar"
+  },
+  "group": "print",
+  "words": [
+    "kalender",
+    "wandkalender",
+    "calendar",
+    "wall calendar",
+    "spiralbindung",
+    "spiral",
+    "a3",
+    "wand",
+    "wall",
+    "druck",
+    "print"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.22522,
+          0.17795
+        ],
+        [
+          0.77802,
+          0.17795
+        ],
+        [
+          0.77802,
+          0.78038
+        ],
+        [
+          0.22522,
+          0.78038
+        ]
+      ],
+      "aspect": 0.7071,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    }
+  ]
+}

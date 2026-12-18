@@ -1,0 +1,57 @@
+{
+  "key": "phone-cafe-1",
+  "name": {
+    "de": "Handy im Café",
+    "en": "Phone in a café"
+  },
+  "group": "devices",
+  "words": [
+    "handy",
+    "smartphone",
+    "phone",
+    "hand",
+    "café",
+    "cafe",
+    "coffee",
+    "app",
+    "bildschirm",
+    "screen",
+    "story"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    1856,
+    2304
+  ],
+  "photo": "photo.jpg",
+  "front": "front.webp",
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.34834,
+          0.25739
+        ],
+        [
+          0.65748,
+          0.25599
+        ],
+        [
+          0.66299,
+          0.7983
+        ],
+        [
+          0.35305,
+          0.80118
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    }
+  ]
+}

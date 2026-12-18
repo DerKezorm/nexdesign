@@ -1,0 +1,81 @@
+{
+  "key": "box-shelf-1",
+  "name": {
+    "de": "Produktschachtel im Regal",
+    "en": "Product box on a shelf"
+  },
+  "group": "packaging",
+  "words": [
+    "schachtel",
+    "karton",
+    "faltschachtel",
+    "box",
+    "product box",
+    "produkt",
+    "product",
+    "regal",
+    "shelf",
+    "verpackung",
+    "packaging"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.3375,
+          0.15158
+        ],
+        [
+          0.56453,
+          0.13426
+        ],
+        [
+          0.56682,
+          0.90076
+        ],
+        [
+          0.34246,
+          0.87187
+        ]
+      ],
+      "aspect": 0.42,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": null
+    },
+    {
+      "quad": [
+        [
+          0.56109,
+          0.13836
+        ],
+        [
+          0.65915,
+          0.16034
+        ],
+        [
+          0.66024,
+          0.86079
+        ],
+        [
+          0.56339,
+          0.89989
+        ]
+      ],
+      "aspect": 0.25,
+      "warp": null,
+      "shade": "shade-1.webp",
+      "light": null
+    }
+  ]
+}

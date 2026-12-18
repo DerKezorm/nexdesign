@@ -1,0 +1,83 @@
+{
+  "key": "laptop-phone-1",
+  "name": {
+    "de": "Laptop und Handy",
+    "en": "Laptop and phone"
+  },
+  "group": "devices",
+  "words": [
+    "laptop",
+    "notebook",
+    "handy",
+    "smartphone",
+    "phone",
+    "website",
+    "webseite",
+    "responsive",
+    "app",
+    "bildschirm",
+    "screen",
+    "schreibtisch",
+    "desk"
+  ],
+  "origin": {
+    "service": "generated",
+    "license": "CC0 1.0"
+  },
+  "pixels": [
+    2400,
+    1792
+  ],
+  "photo": "photo.jpg",
+  "front": null,
+  "surfaces": [
+    {
+      "quad": [
+        [
+          0.17778,
+          0.18644
+        ],
+        [
+          0.70327,
+          0.18469
+        ],
+        [
+          0.706,
+          0.59782
+        ],
+        [
+          0.1746,
+          0.59953
+        ]
+      ],
+      "aspect": 1.6,
+      "warp": null,
+      "shade": "shade-0.webp",
+      "light": "light-0.webp"
+    },
+    {
+      "quad": [
+        [
+          0.79412,
+          0.37509
+        ],
+        [
+          0.91023,
+          0.37817
+        ],
+        [
+          0.9047,
+          0.70163
+        ],
+        [
+          0.78673,
+          0.6959
+        ]
+      ],
+      "aspect": 0.4615,
+      "warp": null,
+      "shade": "shade-1.webp",
+      "light": "light-1.webp"
+    }
+  ]
+}
