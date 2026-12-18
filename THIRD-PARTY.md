@@ -1722,6 +1722,118 @@ Each appears in one template only.
 | 3038 | `art-p10h-glasformen.jpg` | Floating glass and chrome shapes |
 | 3059 | `art-p10h-satinwellen.jpg` | Satin waves in apricot and plum |
 
+The templates of the fifteenth premium set (numbers 3061 and up: art styles, posters, book covers and calendars) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 3061 | `p11a-bogen-sw.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4976a211ee/ |
+| 3061 | `p11a-flur-kleid.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1116a12c4c/ |
+| 3062 | `p11a-felskueste.jpg` | elemrr | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1566a33e59/ |
+| 3062 | `p11a-strand-hund.jpg` | Shahana | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/28165be781/ |
+| 3063 | `p11a-fenster-stadt.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/859690545e/ |
+| 3064 | `p11a-fotografin.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/15369a735e/ |
+| 3068 | `p11a-nebel-krater.jpg` | jasonmb012 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/12469cc6f1/ |
+| 3068 | `p11a-nebel-see.jpg` | Sakin Shrestha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/654697320e/ |
+| 3068 | `p11a-nebel-tal.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7106a28379/ |
+| 3070 | `p11a-steinwand.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2946b09ce4/ |
+| 3070 | `p11a-wendeltreppe.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4496abfc18/ |
+| 3071 | `p11a-blumenkohl.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8526aba426/ |
+| 3141 | `p11d-monstera.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/583692f474/ |
+| 3147 | `p11d-mikrofone.jpg` | Shawn Hooper | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/616634eafd/ |
+| 3148 | `p11d-graben.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5886a2644b/ |
+| 3148 | `p11d-rohre.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/596a1f05c4/ |
+| 3148 | `p11d-treppe.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3086a290fe/ |
+| 3154 | `p11d-plattenbau.jpg` | Abdur Rahman Emon | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/20268f4772/ |
+| 3234 | `p11g-duene.jpg` | Suraj Sutar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/33168485c9/ |
+| 3234 | `p11g-see-nebel.jpg` | annezazu | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2976a9f622/ |
+| 3240 | `p11h-tomate.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9946a36cbc/ |
+| 3246 | `p11h-schreibmaschine.jpg` | Ivan Tsoma | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/526651a304/ |
+| 3247 | `p11h-salzsee.jpg` | Diana Brenes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8896b0dc1f/ |
+| 3249 | `p11h-apr-tulpen.jpg` | Roy Tanck | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4766269971/ |
+| 3249 | `p11h-aug-brandung.jpg` | CHiSA | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1706b216d6/ |
+| 3249 | `p11h-dez-winterfluss.jpg` | Nawodi Herath | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/24169b19d1/ |
+| 3249 | `p11h-feb-raureif.jpg` | Nawodi Herath | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/11969b19db/ |
+| 3249 | `p11h-jan-berge.jpg` | Jamie Dąbrowiecki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9106a12493/ |
+| 3249 | `p11h-jul-sonnenblumen.jpg` | Mary Jane Duford | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1962fefb76/ |
+| 3249 | `p11h-jun-see.jpg` | andresper07 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1676b15aea/ |
+| 3249 | `p11h-mai-fluss.jpg` | Raúl Castro Acuña | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8246b16402/ |
+| 3249 | `p11h-mar-bluete.jpg` | Naoko Takano | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/56565bde0f/ |
+| 3249 | `p11h-nov-nebel.jpg` | Diana Brenes | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3456b0e519/ |
+| 3249 | `p11h-okt-laub.jpg` | 渡邉厚夫(たいちょ渡邉) | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8966b05a9d/ |
+| 3249 | `p11h-sep-trauben.jpg` | Sam Alderson | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9996710ded/ |
+
+Pictures made for the fifteenth premium set: an image model made them for nexdesign, they come from
+nobody else's collection and are given away under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Each appears in one template only.
+
+| Template | File | Picture |
+|---|---|---|
+| 3069 | `art-p11a-reiher.jpg` | Heron in the reeds, ink drawing |
+| 3072 | `art-p11a-collage.jpg` | Paper collage profile |
+| 3078 | `art-p11a-saengerin.jpg` | Singer, oil painting |
+| 3111 | `art-p11c-blob.jpg` | Liquid chrome sculpture |
+| 3113 | `art-p11c-foil.jpg` | Holographic foil |
+| 3117 | `art-p11c-heart.jpg` | Pink chrome heart balloon |
+| 3118 | `art-p11c-aqua.jpg` | Underwater light with glass bubbles |
+| 3119 | `art-p11c-mercury.jpg` | Liquid chrome ripples |
+| 3120 | `art-p11c-bust.jpg` | Marble bust in neon light |
+| 3121 | `art-p11c-orb.jpg` | Glass sphere with water and sprout |
+| 3125 | `art-p11c-butterfly.jpg` | Chrome butterfly |
+| 3126 | `art-p11c-planet.jpg` | Chrome planet with mirror ring |
+| 3130 | `art-p11c-blobjects.jpg` | Blobject still life |
+| 3137 | `art-p11d-megafon.jpg` | Risograph megaphone with paper scraps |
+| 3144 | `art-p11d-rauschen.jpg` | Risograph dreamer in tall grass |
+| 3145 | `art-p11d-fruehstueck.jpg` | Risograph breakfast still life |
+| 3170 | `art-p11e-flakon.jpg` | Art deco crystal perfume flacon with a stepped gold stopper on black marble |
+| 3178 | `art-p11e-coupe.jpg` | Cut-crystal coupe with a golden cocktail and a lemon peel on black |
+| 3182 | `art-p11e-panther.jpg` | Art deco black lacquer panther with gold leaf palms and sunburst |
+| 3186 | `art-p11f-monster.jpg` | Clay monster with party balloons |
+| 3187 | `art-p11f-kitahaus.jpg` | Clay kindergarten house diorama |
+| 3188 | `art-p11f-tiere.jpg` | Clay hedgehog, fox and snail |
+| 3189 | `art-p11f-picknick.jpg` | Clay picnic still life |
+| 3190 | `art-p11f-panorama.jpg` | Clay panorama landscape with toy train |
+| 3191 | `art-p11f-formen.jpg` | Abstract clay shapes still life |
+| 3192 | `art-p11f-regenbogen.jpg` | Clay rainbow with cloud and pencil |
+| 3193 | `art-p11f-torte.jpg` | Clay birthday cake with candles |
+| 3194 | `art-p11f-medaille.jpg` | Clay medal, trophy, sneaker and ball |
+| 3195 | `art-p11f-gemuese.jpg` | Row of smiling clay vegetables |
+| 3196 | `art-p11f-werkstatt.jpg` | Clay workshop flat lay |
+| 3197 | `art-p11f-elefant.jpg` | Clay baby elephant with balloon |
+| 3199 | `art-p11f-olive.jpg` | Watercolor olive wreath |
+| 3200 | `art-p11f-pfingstrose.jpg` | Watercolor peony garland |
+| 3201 | `art-p11f-zitrone.jpg` | Watercolor lemon branch |
+| 3202 | `art-p11f-kranz.jpg` | Watercolor eucalyptus and rose wreath |
+| 3203 | `art-p11f-wiese.jpg` | Watercolor wildflower bouquet |
+| 3204 | `art-p11f-graeser.jpg` | Watercolor grasses and lavender |
+| 3205 | `art-p11f-herbarium.jpg` | Watercolor herbarium: fern, ginkgo, eucalyptus |
+| 3206 | `art-p11f-feige.jpg` | Watercolor fig branch |
+| 3207 | `art-p11f-tomaten.jpg` | Watercolor tomatoes, basil and garlic |
+| 3208 | `art-p11f-anemonen.jpg` | Watercolor anemones |
+| 3209 | `art-p11f-farbklang.jpg` | Abstract botanical watercolor |
+| 3210 | `art-p11f-stiele.jpg` | Watercolor stems: lavender, foxglove, rosemary, snowdrop |
+| 3220 | `art-p11g-sumi.jpg` | Misty mountains in ink wash |
+| 3221 | `art-p11g-enso.jpg` | Ink circle |
+| 3225 | `art-p11g-cyan-farn.jpg` | Cyanotype fern |
+| 3225 | `art-p11g-cyan-ginkgo.jpg` | Cyanotype ginkgo branch |
+| 3225 | `art-p11g-cyan-gras.jpg` | Cyanotype meadow grasses |
+| 3226 | `art-p11g-palmen.jpg` | Palm shadows on a plaster wall |
+| 3227 | `art-p11g-linie-gesicht.jpg` | One-line face in profile |
+| 3227 | `art-p11g-linie-haende.jpg` | One-line hands with a flower |
+| 3229 | `art-p11g-mond.jpg` | Full moon |
+| 3230 | `art-p11g-pinsel.jpg` | Ocher brush stroke |
+| 3231 | `art-p11g-boegen3d.jpg` | Sculpture of arches |
+| 3232 | `art-p11g-collage.jpg` | Torn paper hills |
+| 3236 | `art-p11h-krimi-hafen.jpg` | Rainy harbour at night |
+| 3237 | `art-p11h-roman-see.jpg` | Rowing boat on a still lake |
+| 3238 | `art-p11h-fantasy-turm.jpg` | Tower above the clouds |
+| 3242 | `art-p11h-kinder-fuchs.jpg` | Fox with the moon in a bucket |
+| 3244 | `art-p11h-scifi-ring.jpg` | Ring over a desert planet |
+| 3245 | `art-p11h-liebe-zitronen.jpg` | Two on a sea wall under lemons |
+
 ## Photos of the mockup scenes
 
 The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
