@@ -1383,6 +1383,77 @@ page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos a
 | 2257 | `p6h-map-island.jpg` | Joan Vinckeboons | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:California_island_Vinckeboons5_courtesy_copy.jpg |
 | 2258 | `p6h-machine-hall.jpg` | Paris 16 | Public Domain Mark (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vue_d%27ensemble_de_la_Galerie_des_machines,_Exposition_1889.jpg |
 
+The templates of the eleventh premium set (numbers 2261 and up: pixel art and retro) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 2270 | `p7a-jubel-team.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/diverse-team-celebrating-by-throwing-papers-in-office-c4fyUMzHdVk |
+| 2272 | `p7a-abschied-selfie.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/coworkers-taking-a-selfie-at-an-office-party-zXgkwJiaRUs |
+| 2301 | `p7b-spieler-violett.jpg` | Fethi Benattallah | Unsplash License | https://unsplash.com/photos/young-man-in-an-orange-shirt-with-purple-lighting-sNHqVVdVhp8 |
+| 2302 | `p7b-pokal-hand.jpg` | appealdahal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2556965ffd/ |
+| 2307 | `p7b-drei-am-schirm.jpg` | Mikhail Seleznev | Unsplash License | https://unsplash.com/photos/three-young-men-focused-on-computer-screens-7t_lDHak9ug |
+| 2327 | `p7c-tasten.jpg` | Rafsan Jani | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6164dff5b2/ |
+| 2335 | `p7c-mikrofon.jpg` | Thom Bradley | Unsplash License | https://unsplash.com/photos/black-and-silver-microphone-on-brown-wooden-table-1Egp1XN4ZWE |
+| 2350 | `p7d-tastenkappen.jpg` | Shusei Toda | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/15069293aa/ |
+| 2355 | `p7d-domino.jpg` | Carlos Moreno | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3886ae0217/ |
+| 2363 | `p7e-flipper-bumper.jpg` | Wayne Patrick Finn | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:A_rebuilt_Terminator_2_pinball_machine_by_Wayne_Patrick_Finn_Melbourne_Australia._9.jpg |
+| 2384 | `p7e-flipper-verkabelung.jpg` | Wayne Patrick Finn | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:A_rebuilt_Terminator_2_pinball_machine_by_Wayne_Patrick_Finn_Melbourne_Australia._13.jpg |
+| 2387 | `p7f-pizza-salami.jpg` | Swetha B Chandran | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8366ab8b8a/ |
+| 2395 | `p7f-cheeseburger.jpg` | genesisoba | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9506b12271/ |
+| 2410 | `p7f-latte-oben.jpg` | shirishpoudel07 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/52268ebb46/ |
+| 2411 | `p7g-portrait-lachen.jpg` | Alef Morais | Unsplash License | https://unsplash.com/photos/a-smiling-man-in-a-black-shirt-LPvi7DMp-HU |
+| 2415 | `p7g-portrait-flieder.jpg` | Marina Nazina | Unsplash License | https://unsplash.com/photos/young-woman-in-white-shirt-near-purple-flowers-PPpelk38RD0 |
+| 2431 | `p7g-buero-lounge.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6436a200cf/ |
+| 2450 | `p7h-kreuzstich-leinen.jpg` | Barbara Landis | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Embroidered_Sampler_MET_DP368784.jpg |
+| 2451 | `p7h-perlen-dose.jpg` | Mutebi Ivan Junior | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1176a19721/ |
+
+Pictures made for the eleventh premium set: an image model made them for nexdesign, they come from
+nobody else's collection and are given away under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Each appears in one template only.
+
+| Template | File | Picture |
+|---|---|---|
+| 2261 | `art-p7a-wiese.png` | Birthday meadow with a party tent |
+| 2266 | `art-p7a-pixelmond.png` | Rooftops under a pixel moon |
+| 2273 | `art-p7a-feuerwerk.png` | City skyline with New Year fireworks |
+| 2286 | `art-p7b-burg.png` | Pixel castle on a hill at sunset |
+| 2299 | `art-p7b-nachtstadt.png` | Pixel city skyline at night from a rooftop |
+| 2300 | `art-p7b-lanraum.png` | Isometric pixel LAN party room at night |
+| 2321 | `art-p7c-neonstadt.png` | Pixel art synthwave city at night with a striped setting sun |
+| 2331 | `art-p7c-kranichburg.png` | Pixel art fantasy castle on a hill at night under a full moon |
+| 2332 | `art-p7c-pixeltal.png` | Pixel art valley with a lake and mountains at sunrise |
+| 2333 | `art-p7c-hafen.png` | Pixel art panorama of a seaside harbour town with a lighthouse at sunset |
+| 2334 | `art-p7c-bude.png` | Pixel art cozy bedroom studio at night with a sleeping cat |
+| 2336 | `art-p7d-stadt.png` | Pixel city at night with elevated train |
+| 2343 | `art-p7d-weltall.png` | Pixel deep space with nebula and ringed planet |
+| 2351 | `art-p7d-gildenhalle.png` | Pixel guild hall tavern at night |
+| 2360 | `art-p7d-treffen.png` | Pixel community meetup in a park at sunset |
+| 2362 | `art-p7e-halle.png` | Pixel arcade hall at night |
+| 2366 | `art-p7e-kino.png` | Pixel open-air cinema at dusk |
+| 2371 | `art-p7e-see.png` | Pixel mountain lake at sunrise |
+| 2373 | `art-p7e-museum.png` | Pixel museum hall at night |
+| 2388 | `art-p7f-ramen-gasse.png` | Pixel ramen stall in a rainy alley at night |
+| 2403 | `art-p7f-saftbar.png` | Pixel arcade mocktail bar at night |
+| 2407 | `art-p7f-backstube.png` | Pixel bakery in the morning |
+| 2416 | `art-p7g-horizont.png` | Pixel horizon at sunrise |
+| 2428 | `art-p7g-buero.png` | Isometric pixel office |
+| 2436 | `art-p7h-insel.png` | Floating island at dawn |
+| 2437 | `art-p7h-zimmer.png` | Cozy room on a rainy night |
+| 2438 | `art-p7h-stadt.png` | City block in the rain |
+| 2439 | `art-p7h-bergdorf.png` | Mountain village in the snow |
+| 2440 | `art-p7h-meer.png` | Reef in a glass cube |
+| 2441 | `art-p7h-station.png` | Space station above a ringed planet |
+| 2442 | `art-p7h-leuchtturm.png` | Lighthouse at sunset |
+| 2443 | `art-p7h-nachtmarkt.png` | Night market under lanterns |
+| 2444 | `art-p7h-buecherei.png` | Library by moonlight |
+| 2445 | `art-p7h-buecherturm.png` | Library tower looking up |
+| 2446 | `art-p7h-pixelhausen.png` | Seaside town from above |
+| 2447 | `art-p7h-gewaechshaus.png` | Greenhouse full of plants |
+
 ## Photos of the mockup scenes
 
 The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
