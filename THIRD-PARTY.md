@@ -1499,6 +1499,125 @@ page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos a
 | 2652 | `p8h-kueste-abend.jpg` | CHiSA | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1116b22ab2/ |
 | 2653 | `p8h-wellen.jpg` | mdhasank | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/64862bd8a1/ |
 
+The templates of the thirteenth premium set (numbers 2661 and up: presentations and documents) take their new
+photos from Unsplash under the same license, and others from the WordPress Photo Directory and Wikimedia Commons under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) or the
+[Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/), each checked on its source
+page (none taken from Pixabay, StockSnap or Foodiesfeed). Each of these photos appears in one template only.
+
+| Template | File | Photographer | License | Photo |
+|---|---|---|---|---|
+| 2661 | `p9a-gerste.jpg` | Teknad | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Wheat_(Triticum_aestivum)_field_near_Mantes-La-Jolie,_%C3%8Ele-de-France,_France.jpg |
+| 2667 | `p9a-fassade.jpg` | PICSELI picseli | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:City_skyscraper_architecture_(Unsplash).jpg |
+| 2669 | `p9a-baguettes.jpg` | Ahmet Düz | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg |
+| 2669 | `p9a-laib.jpg` | Kate Remmer studioktr | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Man_holding_bread_(Unsplash).jpg |
+| 2680 | `p9a-artischocken.jpg` | YannBernat | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:L%C3%A9gumes_invendus.jpg |
+| 2680 | `p9a-kohl.jpg` | Silar | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:02024_1711_Vegetables_of_Silesia.jpg |
+| 2682 | `p9a-tonkanne.jpg` | Ary de Milde | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Teapot_MET_DP-12587-004.jpg |
+| 2687 | `p9b-abendgrat.jpg` | Fabián González | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1816b10ed2/ |
+| 2687 | `p9b-bergsee.jpg` | jose3001 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5366ae7fa4/ |
+| 2687 | `p9b-farbberge.jpg` | jordanmupe | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7236afa21d/ |
+| 2687 | `p9b-nebeltal.jpg` | dangrijal | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/896afd212b/ |
+| 2688 | `p9b-blaufassade.jpg` | iruiz90693 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1946adafca/ |
+| 2689 | `p9b-bogenfenster.jpg` | Mohammed Kateregga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/266ad25674/ |
+| 2689 | `p9b-essraum.jpg` | jubybivin | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3646b01489/ |
+| 2689 | `p9b-gruenwand.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/48069a12ce/ |
+| 2692 | `p9b-kleiderstange.jpg` | myun | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1356b0c021/ |
+| 2692 | `p9b-stoffstapel.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2526b228c9/ |
+| 2698 | `p9b-drachenfrucht.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/4066adb3fc/ |
+| 2698 | `p9b-gruenfrucht.jpg` | Roberto Mora | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7006adac41/ |
+| 2698 | `p9b-mandarinen.jpg` | Roberto Mora | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5036adac0d/ |
+| 2701 | `p9b-schalen.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9726206e7c/ |
+| 2701 | `p9b-tonstapel.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/671691ab0a/ |
+| 2701 | `p9b-trockenbrett.jpg` | Nikita Sawarkar | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/855639d6ac/ |
+| 2711 | `p9c-fuehrung.jpg` | Beatriz Cattel | Unsplash License | https://unsplash.com/photos/man-in-a-blue-blazer-and-tan-pants-ITbhm4O_RQg |
+| 2713 | `p9c-informatik.jpg` | Preillumination SeTh | Unsplash License | https://unsplash.com/photos/man-with-glasses-in-beige-shirt-MZps6sz7CAE |
+| 2714 | `p9c-gestaltung.jpg` | Beatriz Cattel | Unsplash License | https://unsplash.com/photos/young-woman-with-long-brown-hair-wearing-a-black-shirt-UZmSn5GaSWY |
+| 2719 | `p9c-einstieg.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/a-young-black-woman-with-curly-hair-smiles-2I3IYCeFKns |
+| 2720 | `p9c-fassade.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/39568af891/ |
+| 2725 | `p9c-marketing.jpg` | ola szkolda | Unsplash License | https://unsplash.com/photos/young-blonde-woman-with-blue-eyes-looking-directly-ahead-O4kbEyCqYe0 |
+| 2727 | `p9c-physio.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/woman-with-curly-hair-smiling-W3Y7Pxv35NA |
+| 2728 | `p9c-hotel.jpg` | Vitaly Gariev | Unsplash License | https://unsplash.com/photos/a-woman-with-glasses-smiles-against-a-gray-background-s3aDHKxHZSc |
+| 2734 | `p9c-betrieb.jpg` | Christoph Aigner | Unsplash License | https://unsplash.com/photos/man-in-a-dark-suit-jacket-and-shirt-i8tPCHU4hNY |
+| 2736 | `p9d-wanderin-grat.jpg` | Madan G.C. | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2916a0c97c/ |
+| 2738 | `p9d-nachtstrasse.jpg` | Topher | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/15768f23bc/ |
+| 2740 | `p9d-faehre-nebel.jpg` | Junko Nukaga | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3266a1d8eb/ |
+| 2741 | `p9d-buehne-sw.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7086659866/ |
+| 2741 | `p9d-lichtshow.jpg` | Josh Pollock | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9676222e25/ |
+| 2742 | `p9d-cello.jpg` | Nora Ferreirós | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5746364e47/ |
+| 2743 | `p9d-schreibmaschine-blau.jpg` | AlfieGrand | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/68061e3f82/ |
+| 2745 | `p9d-makrelen.jpg` | Jose Varghese | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7356896678/ |
+| 2751 | `p9d-menge-sw.jpg` | Hannah Rodrigo | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Concert_crowd_(Unsplash).jpg |
+| 2753 | `p9d-infinity-pool.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5806a19820/ |
+| 2753 | `p9d-kliff-gruen.jpg` | Tilak Bahadur Karki | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3236a2841e/ |
+| 2754 | `p9d-seealp.jpg` | davidgonzalezwp | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/15262bef8d/ |
+| 2759 | `p9d-cappuccino.jpg` | Utsav Singh Rathour | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1616aacf59/ |
+| 2761 | `p9e-feld-gehen.jpg` | Pew Nguyen | Unsplash License | https://unsplash.com/photos/a-woman-standing-in-a-field-wearing-a-trench-coat-1pJJNUthZaU |
+| 2761 | `p9e-feld-mantel.jpg` | Pew Nguyen | Unsplash License | https://unsplash.com/photos/a-woman-standing-in-a-field-looking-up-at-the-sky-NBbH4fx77t8 |
+| 2761 | `p9e-feld-ruecken.jpg` | Pew Nguyen | Unsplash License | https://unsplash.com/photos/a-woman-in-a-trench-coat-walking-through-a-field-U28JJHRtTzs |
+| 2761 | `p9e-feld-weite.jpg` | Pew Nguyen | Unsplash License | https://unsplash.com/photos/a-woman-standing-in-a-field-with-a-hat-on-65eIWS0A9DA |
+| 2763 | `p9e-korbsessel.jpg` | Bigul Malayi | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/27568e4142/ |
+| 2764 | `p9e-vase-blau.jpg` | Creator:Ruskin Pottery | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vase_MET_DP-675-047.jpg |
+| 2764 | `p9e-vase-braun.jpg` | Meissen Manufactory | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vase_MET_DP155616.jpg |
+| 2764 | `p9e-vase-rot.jpg` | Creator:Ruskin Pottery | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Vase_MET_DP-675-023.jpg |
+| 2766 | `p9e-rebgasse.jpg` | Alvaro Gómez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5696450ef1/ |
+| 2766 | `p9e-traube.jpg` | Sakin Shrestha | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8806a18727/ |
+| 2767 | `p9e-hochzeit-haende.jpg` | 550Park Luxury Wedding Films | Unsplash License | https://unsplash.com/photos/a-bride-and-groom-holding-hands-in-front-of-a-fence-EvX_tuqpD1o |
+| 2767 | `p9e-hochzeit-strauss.jpg` | Krismas | Unsplash License | https://unsplash.com/photos/man-in-black-suit-jacket-and-woman-in-white-dress-lRpSCdKIpeE |
+| 2767 | `p9e-hochzeit-weg.jpg` | Jakob Owens | Unsplash License | https://unsplash.com/photos/man-and-woman-walking-on-road-during-daytime-BMNTl3Svxbo |
+| 2772 | `p9e-kaffeebohnen.jpg` | Chuck Grimmett | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/12961feeb9/ |
+| 2772 | `p9e-kaffeekirschen.jpg` | Mateus Machado Luna | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/43161c3666/ |
+| 2774 | `p9e-ranunkeln.jpg` | Alisa Anton alisaanton | CC0 1.0 (Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Rural_bouquet_(Unsplash).jpg |
+| 2785 | `p9e-festtafel.jpg` | Javier Salinas | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6064a19bf1/ |
+| 2811 | `p9g-keimling.jpg` | Makarand Mane | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/24565ccce2/ |
+| 2811 | `p9g-waldweg.jpg` | Anushila Basnet | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8916ae07a2/ |
+| 2815 | `p9g-bohnen.jpg` | 大澤一志 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/766958710a/ |
+| 2815 | `p9g-bohnenhand.jpg` | Pablo Moratinos | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/574679b081/ |
+| 2817 | `p9g-bach.jpg` | jbarquero90228 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6896b08ddc/ |
+| 2817 | `p9g-tropfen.jpg` | jussanchezr | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1776af5204/ |
+| 2819 | `p9g-treppe-aussen.jpg` | Nahuai Badiola | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3636ad4acd/ |
+| 2819 | `p9g-treppe-holz.jpg` | Jhanea | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7136a91159/ |
+| 2821 | `p9g-fachwerk.jpg` | Nick Weisser | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7726436d28/ |
+| 2823 | `p9g-quartier.jpg` | Jonas Hoss | Unsplash License | https://unsplash.com/photos/brown-high-rise-building-eLayuQEk2iw |
+| 2825 | `p9g-saal.jpg` | Javier Casares | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/741642ffed/ |
+| 2825 | `p9g-sitze.jpg` | Alina Kakshapati | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/47268d2242/ |
+| 2827 | `p9g-glaeser.jpg` | Nilo Velez | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/93367865aa/ |
+| 2827 | `p9g-salat.jpg` | Moses Cursor Ssebunya | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5046ae4791/ |
+| 2830 | `p9g-katze.jpg` | kemblystefy | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7386b1d8ce/ |
+| 2830 | `p9g-welpe.jpg` | luisch | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/3269e8249e/ |
+| 2832 | `p9g-steg.jpg` | Sujata Paul | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6556b013cd/ |
+| 2832 | `p9g-tagungsraum.jpg` | Rolly Bueno | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/83968083cc/ |
+| 2836 | `p9h-allee.jpg` | Swetha B Chandran | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/1866af1906/ |
+| 2836 | `p9h-krone.jpg` | eliasdanielarias11 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9536b0113c/ |
+| 2843 | `p9h-biene.jpg` | lfonseca70447 | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8376a66c6a/ |
+| 2845 | `p9h-pflanze.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/9336abf90f/ |
+| 2847 | `p9h-kaffeetrocknung.jpg` | Jennifer Bourn | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/34361f03e7/ |
+| 2847 | `p9h-roestpfanne.jpg` | Carlos Longarela | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/8067af4d11/ |
+| 2857 | `p9h-beet.jpg` | Rashed Hossain | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/6246b237b8/ |
+| 2857 | `p9h-ernte.jpg` | Md Masum Molla Alhaz | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/7626a46193/ |
+| 2857 | `p9h-setzlinge.jpg` | Md. Meahadi Hasan | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/2456af44ec/ |
+| 2857 | `p9h-tomaten.jpg` | Md. Meahadi Hasan | CC0 1.0 (WordPress Photo Directory) | https://wordpress.org/photos/photo/5546adb783/ |
+
+Pictures made for the thirteenth premium set: an image model made them for nexdesign, they come from
+nobody else's collection and are given away under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Each appears in one template only.
+
+| Template | File | Picture |
+|---|---|---|
+| 2662 | `art-p9a-zellen.jpg` | Glowing battery cells |
+| 2663 | `art-p9a-kopfhoerer.jpg` | Sand-colored over-ear headphones |
+| 2670 | `art-p9a-laterne.jpg` | Solar camping lantern |
+| 2693 | `art-p9b-hocker.jpg` | Walnut stool on a paper backdrop |
+| 2695 | `art-p9b-leuchte.jpg` | Sage table lamp on a sand plinth |
+| 2737 | `art-p9d-brotlaib.jpg` | Round sourdough loaf on a linen cloth, from above |
+| 2746 | `art-p9d-wein-kerzenlicht.jpg` | Glass of red wine with grapes and cheese by candlelight |
+| 2762 | `art-p9e-ringe.jpg` | Gold rings and a chain on dark slate |
+| 2765 | `art-p9e-serum.jpg` | Three amber skincare bottles on travertine |
+| 2773 | `art-p9e-leuchte.jpg` | Opal glass pendant lamp with brass ring in a dark room |
+| 2781 | `art-p9e-glut.jpg` | Glowing charcoal embers in a cast-iron fire bowl |
+| 2816 | `art-p9g-kessel.jpg` | Pour-over kettle in sand ceramic |
+| 2853 | `art-p9h-horizont.jpg` | Glass ribbon on violet dark |
+
 ## Photos of the mockup scenes
 
 The photos of the mockups (the page "Mockups" and the section "Mockups" of the elements) lie with their layers in `backend/app/builtin_mockups`,
