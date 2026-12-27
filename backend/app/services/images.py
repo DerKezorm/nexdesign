@@ -22,7 +22,9 @@ import logging
 import re
 import secrets
 import sqlite3
+import threading
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from typing import Any
 
@@ -37,6 +39,16 @@ from ..models_media import DesignImage
 from . import backup_hooks
 
 logger = logging.getLogger("nexdesign.images")
+
+#: How many images are decoded at the same time. A photo of 12 megapixels takes some 50 MB while its versions are
+#: made, and a gallery asks for all its thumbnails together.
+AT_ONCE = 2
+#: From this many pixels on, an image is decoded with no other large one beside it.
+LARGE_PIXELS = 16_000_000
+#: The threads images are decoded in, always the same few and not those of the requests: the C library keeps memory a
+#: thread gave back for that thread, so forty threads that each decoded one photo held some 2 GB with 0.2 GB in use.
+_DECODERS = ThreadPoolExecutor(AT_ONCE, thread_name_prefix="image")
+_ONE_LARGE = threading.Lock()
 
 MAX_BYTES = get_settings().max_image_mb * 1024 * 1024
 DISPLAY_SIDE = 2048
@@ -186,9 +198,11 @@ def _svg_size(root: ET.Element) -> tuple[int, int]:
 
 
 def _encode(image: Image.Image, side: int | None, fmt: str, quality: int) -> bytes:
-    if side and max(image.size) > side:
-        image = image.copy()
-        image.thumbnail((side, side), Image.Resampling.LANCZOS)
+    longest = max(image.size)
+    if side and longest > side:
+        # As ``thumbnail`` does it, but that needs a copy of the whole picture to work on.
+        width, height = (max(1, round(length * side / longest)) for length in image.size)
+        image = image.resize((width, height), Image.Resampling.LANCZOS, reducing_gap=2.0)
     out = io.BytesIO()
     if fmt == "JPEG" and image.mode not in ("RGB", "L"):
         image = image.convert("RGB")
@@ -218,17 +232,14 @@ def _open(data: bytes, kind: str, name: str, limit: int) -> Image.Image:
 
 
 def _raster(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
-    image = _open(data, kind, name, limit)
-    upright = ImageOps.exif_transpose(image) or image
-    turned = upright.size != image.size or upright is not image
+    # One variable for the picture and no copies of it: decoded, a photo of 48 megapixels takes some 190 MB.
+    upright = _open(data, kind, name, limit)
+    ImageOps.exif_transpose(upright, in_place=True)
     if upright.mode not in ("RGB", "RGBA", "L", "LA"):
         upright = upright.convert("RGBA" if _alpha(upright) else "RGB")
     alpha = _alpha(upright)
-    full = None
-    full_type = ""
-    if kind == "heic" or turned:
-        full = _encode(upright, None, "PNG" if alpha else "JPEG", 92)
-        full_type = "image/png" if alpha else "image/jpeg"
+    full = _encode(upright, None, "PNG" if alpha else "JPEG", 92)
+    full_type = "image/png" if alpha else "image/jpeg"
     width, height = upright.size
     return {
         "width": width,
@@ -253,6 +264,27 @@ def new_id() -> str:
 def is_id(value: Any) -> bool:
     """Whether ``value`` can be the id of an image row; everything that looks one up asks here."""
     return isinstance(value, str) and _ID.fullmatch(value) is not None
+
+
+def _pixels(data: bytes) -> int:
+    """How many pixels a file says it has, read from its head; 0 for one that does not open (``_raster`` says why)."""
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            return image.width * image.height
+    except Exception:  # noqa: BLE001  (whatever a broken file raises, it is raised again where it is told)
+        return 0
+
+
+def _decoded(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
+    """``_raster`` in one of the few threads for it; waits for its turn. Everything that decodes an image asks here."""
+
+    def work() -> dict[str, Any]:
+        if _pixels(data) <= LARGE_PIXELS:
+            return _raster(data, kind, name, limit)
+        with _ONE_LARGE:
+            return _raster(data, kind, name, limit)
+
+    return _DECODERS.submit(work).result()
 
 
 def _clean_name(name: str) -> str:
@@ -291,7 +323,7 @@ def make(
         made: dict[str, Any] = {"width": width, "height": height, "full": cleaned, "full_type": TYPES["svg"],
                                 "display": None, "thumb": None}
     else:
-        made = _raster(data, kind, name, STORED_PIXELS if stored else MAX_PIXELS)
+        made = _decoded(data, kind, name, STORED_PIXELS if stored else MAX_PIXELS)
     now = utcnow()
     return DesignImage(id=new_id(), owner_id=owner, name=name, kind=kind, size=len(data), original=data,
                        created_at=now, source=_clean_name(source)[:16] if source else "",
@@ -399,7 +431,13 @@ def _shipped_thumb(image_id: str) -> tuple[bytes, str] | None:
 
 
 def _shipped_version(image_id: str, which: str) -> tuple[bytes, str] | None:
-    return _shipped_thumb(image_id) if which == "thumb" else _shipped_bytes(image_id, which)
+    if which == "thumb":
+        return _shipped_thumb(image_id)
+    if which == "display":
+        return _shipped_bytes(image_id, which)
+    # In full size, asked for once by an export: five hundred of them kept would be half a gigabyte.
+    shipped = _shipped(image_id)
+    return None if shipped is None else _shipped_variant(shipped, which)
 
 
 def warm_shipped(image_id: str) -> None:
@@ -434,7 +472,7 @@ def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
     if not data:
         # Left out of a backup: made again from the original.
         original = db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b""
-        made = _raster(original, row.kind, row.name, STORED_PIXELS)
+        made = _decoded(original, row.kind, row.name, STORED_PIXELS)
         row.display = made["display"]
         row.thumb = made["thumb"]
         db.commit()

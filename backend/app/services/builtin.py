@@ -24,11 +24,11 @@ import json
 import zipfile
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
-from functools import cache
 from pathlib import Path
 from typing import Any
 
 from . import motion, nexfile
+from .once import Once
 
 FOLDER = Path(__file__).resolve().parent.parent / "builtin_templates"
 PREFIX = "b-"
@@ -95,7 +95,7 @@ def _rename(value: Any, names: dict[str, str]) -> Any:
     return value
 
 
-@cache
+@Once
 def _all() -> tuple[Builtin, ...]:
     found: list[Builtin] = []
     if not FOLDER.is_dir():
@@ -127,7 +127,7 @@ def by_id(template_id: str) -> Builtin | None:
     return next((item for item in _all() if item.id == template_id), None)
 
 
-@cache
+@Once
 def _images() -> dict[str, Builtin]:
     return {image_id: template for template in _all() for image_id in template.images}
 

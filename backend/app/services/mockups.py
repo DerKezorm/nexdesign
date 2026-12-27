@@ -15,9 +15,10 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from functools import cache
 from pathlib import Path
 from typing import Any
+
+from .once import Once
 
 FOLDER = Path(__file__).resolve().parent.parent / "builtin_mockups"
 #: The groups of the gallery, in their order.
@@ -39,7 +40,7 @@ def _image_id(key: str, name: str, data: bytes) -> str:
     return hashlib.sha256(f"mockup/{key}/{name}/".encode() + hashlib.sha256(data).digest()).hexdigest()[:32]
 
 
-@cache
+@Once
 def _all() -> tuple[Scene, ...]:
     found: list[Scene] = []
     if not FOLDER.is_dir():
@@ -55,7 +56,7 @@ def _all() -> tuple[Scene, ...]:
     return tuple(found)
 
 
-@cache
+@Once
 def _images() -> dict[str, Path]:
     return {image_id: path for scene in _all() for image_id, path in scene.files.items()}
 
