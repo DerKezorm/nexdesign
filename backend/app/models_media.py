@@ -74,8 +74,8 @@ class DesignImage(Base):
     height: Mapped[int] = mapped_column(Integer)
     size: Mapped[int] = mapped_column(Integer)
     original: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
-    #: Full size in a form every browser draws (HEIC turned into JPG or PNG, a turned photo turned upright); ``None``
-    #: when the original is that already.
+    #: Full size in a form every browser draws (HEIC turned into JPG or PNG, a turned photo turned upright, colours for
+    #: print made RGB); ``None`` when the original is that already.
     full: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
     full_type: Mapped[str] = mapped_column(String(32), default="")
     #: At most 2048 pixels on the long side, for the workbench; made again when missing.

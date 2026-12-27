@@ -4,10 +4,10 @@
   (``NEXDESIGN_MAX_IMAGE_MEGAPIXELS``), told apart by their first bytes, not by the name. A file that says it is one
   of them and cannot be opened is refused as broken; nothing half is ever stored, because a row is written only
   after the whole file was read and checked.
-* A photo from the iPhone (HEIC, HDR) is turned upright and kept in plain colours: ``full`` holds it as JPG or
-  PNG in full size for the export; the original stays as it came. Every image gets a version of at most 2048
-  pixels for the workbench and a thumbnail for the list, both made again when missing (backups leave
-  them out).
+* The export draws the file as it came. Only one a browser does not draw right (HEIC, a photo that says it has to be
+  turned, colours for print) gets a version of its own in full size, ``full``, as JPG or PNG; the original stays as it
+  came. Every image gets a version of at most 2048 pixels for the workbench and a thumbnail for the list, both made
+  again when missing (backups leave them out).
 * An SVG is cleaned before it is kept: no scripts, no event attributes, no embedded pages, no addresses outside the
   file. It is drawn by the browser as an image, which runs nothing either.
 * An image belongs to the account that uploaded it; its address is a long random id, readable by every signed-in
@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from typing import Any
 
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import ExifTags, Image, ImageOps, UnidentifiedImageError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -36,7 +36,7 @@ from ..config import get_settings
 from ..errors import error
 from ..models import utcnow
 from ..models_media import DesignImage
-from . import backup_hooks
+from . import backup_hooks, image_metadata
 
 logger = logging.getLogger("nexdesign.images")
 
@@ -197,7 +197,7 @@ def _svg_size(root: ET.Element) -> tuple[int, int]:
 # ---- Raster ----
 
 
-def _encode(image: Image.Image, side: int | None, fmt: str, quality: int) -> bytes:
+def _encode(image: Image.Image, side: int | None, fmt: str, quality: int, profile: bytes | None = None) -> bytes:
     longest = max(image.size)
     if side and longest > side:
         # As ``thumbnail`` does it, but that needs a copy of the whole picture to work on.
@@ -206,7 +206,7 @@ def _encode(image: Image.Image, side: int | None, fmt: str, quality: int) -> byt
     out = io.BytesIO()
     if fmt == "JPEG" and image.mode not in ("RGB", "L"):
         image = image.convert("RGB")
-    image.save(out, fmt, quality=quality, **({"method": 4} if fmt == "WEBP" else {}))
+    image.save(out, fmt, quality=quality, icc_profile=profile, **({"method": 4} if fmt == "WEBP" else {}))
     return out.getvalue()
 
 
@@ -231,23 +231,52 @@ def _open(data: bytes, kind: str, name: str, limit: int) -> Image.Image:
     return image
 
 
+#: The ways to compress a JPEG that browsers read: baseline, extended and progressive, each with Huffman coding.
+_JPEG_FRAMES = (0xC0, 0xC1, 0xC2)
+
+
+def _drawn_right(image: Image.Image, data: bytes, kind: str) -> bool:
+    """Whether every browser draws the file itself upright and in the colours of the smaller versions."""
+    if kind == "heic" or image.mode == "CMYK":
+        return False
+    if kind == "jpg" and image_metadata.jpeg_frame(data) not in _JPEG_FRAMES:
+        return False
+    # The same word on turning ``exif_transpose`` goes by.
+    return image.getexif().get(ExifTags.Base.Orientation, 1) not in range(2, 9)
+
+
+def _profile(image: Image.Image) -> bytes | None:
+    """The colour profile of the pixels, which the versions keep: without it the colours of a phone's photo turn dull.
+    One for other colours than RGB no longer fits once the pixels are RGB."""
+    profile = image.info.get("icc_profile")
+    return profile if isinstance(profile, bytes) and profile[16:20] == b"RGB " else None
+
+
 def _raster(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
     # One variable for the picture and no copies of it: decoded, a photo of 48 megapixels takes some 190 MB.
     upright = _open(data, kind, name, limit)
+    drawn_right = _drawn_right(upright, data, kind)
+    profile = _profile(upright)
     ImageOps.exif_transpose(upright, in_place=True)
+    if upright.mode.startswith("I;16"):
+        # Pillow cuts 16 bits off at 255 instead of scaling them: nearly everything would turn white.
+        upright = upright.point(lambda value: value / 256).convert("L")
     if upright.mode not in ("RGB", "RGBA", "L", "LA"):
         upright = upright.convert("RGBA" if _alpha(upright) else "RGB")
     alpha = _alpha(upright)
-    full = _encode(upright, None, "PNG" if alpha else "JPEG", 92)
-    full_type = "image/png" if alpha else "image/jpeg"
+    full = None
+    full_type = ""
+    if not drawn_right:
+        full = _encode(upright, None, "PNG" if alpha else "JPEG", 92, profile)
+        full_type = "image/png" if alpha else "image/jpeg"
     width, height = upright.size
     return {
         "width": width,
         "height": height,
         "full": full,
         "full_type": full_type,
-        "display": _encode(upright, DISPLAY_SIDE, "WEBP", 86),
-        "thumb": _encode(upright, THUMB_SIDE, "WEBP", 80),
+        "display": _encode(upright, DISPLAY_SIDE, "WEBP", 86, profile),
+        "thumb": _encode(upright, THUMB_SIDE, "WEBP", 80, profile),
     }
 
 
@@ -478,6 +507,19 @@ def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
         db.commit()
         data = made[which]
     return data, "image/webp"
+
+
+def guest_variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
+    """A version for a guest behind a link: the file as it came, but without what the camera wrote into it. A photo says
+    where it was taken, often the owner's home."""
+    data, media = variant(db, image_id, which)
+    if which != "full" or media == TYPES["svg"]:
+        return data, media
+    try:
+        return image_metadata.without(data), media
+    except ValueError:
+        # Built in a way only Pillow reads: the smaller version carries no metadata.
+        return variant(db, image_id, "display")
 
 
 def delete(db: Session, owner: int, image_id: str) -> None:
