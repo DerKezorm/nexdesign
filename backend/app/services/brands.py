@@ -298,7 +298,7 @@ def add_item(db: Session, account_id: int, brand_id: str, kind: str, value: str)
         if not _COLOR.fullmatch(value):
             raise error("invalid_input", "The input is not valid.", 422, fields=["value"])
     elif kind == "logo":
-        if not re.fullmatch(r"[0-9a-f]{32}", value):
+        if not images.is_id(value):
             raise error("not_found", "Not found.", 404)
         images.info(db, value)
     elif kind == "font":

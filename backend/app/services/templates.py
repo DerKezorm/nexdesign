@@ -555,12 +555,12 @@ def _copy_images(db: Session, viewer: int, doc: dict[str, Any], shipped: builtin
                               credit=str(entry.get("credit") or ""), hidden=True, origin=entry.get("origin"),
                               stored=True)
         else:
-            source = db.get(DesignImage, image_id) if len(image_id) == 32 else None
+            source = db.get(DesignImage, image_id) if images.is_id(image_id) else None
             if source is None:
                 continue
             now = utcnow()
             row = DesignImage(
-                id=document.new_id(), owner_id=viewer, name=source.name, kind=source.kind, width=source.width,
+                id=images.new_id(), owner_id=viewer, name=source.name, kind=source.kind, width=source.width,
                 height=source.height, size=source.size, original=source.original, full=source.full,
                 full_type=source.full_type, display=source.display, thumb=source.thumb, source=source.source,
                 credit=source.credit, origin=source.origin, created_at=now, deleted_at=now,

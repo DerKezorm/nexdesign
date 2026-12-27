@@ -179,7 +179,7 @@ def pack(
         if image_bytes and image_id in image_bytes:
             data, meta = image_bytes[image_id]
         else:
-            row = db.get(DesignImage, image_id) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+            row = db.get(DesignImage, image_id) if images.is_id(image_id) else None
             if row is not None:
                 data = db.scalar(select(DesignImage.original).where(DesignImage.id == image_id))
                 meta = {"name": row.name, "kind": row.kind, "width": row.width, "height": row.height,

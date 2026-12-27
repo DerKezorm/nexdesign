@@ -97,7 +97,7 @@ def guest(token: str, db: DbSession, response: Response) -> dict[str, Any]:
 def guest_image(token: str, image_id: str, which: Literal["full", "display", "thumb"], db: DbSession) -> Response:
     row = _guest(db, token)
     # Only images that stand in this design: a guest reads nothing else of the server.
-    if not re.fullmatch(r"[0-9a-f]{32}", image_id) or image_id not in row.document:
+    if not images.is_id(image_id) or f'"{image_id}"' not in row.document:
         raise error("not_found", "Not found.", 404)
     data, media = images.variant(db, image_id, which)
     headers = {"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff",

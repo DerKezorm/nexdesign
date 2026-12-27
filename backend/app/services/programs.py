@@ -551,7 +551,7 @@ def _images(db: Session, scope: Scope, pictures: dict[str, Any]) -> tuple[dict[s
     for field_id, picture in pictures.items():
         if "image_id" in picture:
             image_id = picture["image_id"]
-            row = db.get(DesignImage, image_id) if isinstance(image_id, str) and len(image_id) == 32 else None
+            row = db.get(DesignImage, image_id) if images.is_id(image_id) else None
             if row is None or row.owner_id != scope.account_id or row.deleted_at is not None:
                 raise error("image_unknown", f"There is no image {str(image_id)[:40]!r} in 'Meine Bilder'.", 422)
         else:

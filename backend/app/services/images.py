@@ -240,6 +240,21 @@ def _raster(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
     }
 
 
+#: What an image id looks like. The short form is of copies nexdesign up to 0.7.1 made of the images of a template
+#: an account offered; designs, their versions and files in open windows name them, so they stay readable.
+_ID = re.compile(r"[0-9a-f]{32}|[0-9a-f]{16}")
+
+
+def new_id() -> str:
+    """The id of a new image row."""
+    return secrets.token_hex(16)
+
+
+def is_id(value: Any) -> bool:
+    """Whether ``value`` can be the id of an image row; everything that looks one up asks here."""
+    return isinstance(value, str) and _ID.fullmatch(value) is not None
+
+
 def _clean_name(name: str) -> str:
     name = "".join(ch for ch in name if ch.isprintable()).strip() or "Bild"
     return name[:NAME_MAX]
@@ -278,7 +293,7 @@ def make(
     else:
         made = _raster(data, kind, name, STORED_PIXELS if stored else MAX_PIXELS)
     now = utcnow()
-    return DesignImage(id=secrets.token_hex(16), owner_id=owner, name=name, kind=kind, size=len(data), original=data,
+    return DesignImage(id=new_id(), owner_id=owner, name=name, kind=kind, size=len(data), original=data,
                        created_at=now, source=_clean_name(source)[:16] if source else "",
                        credit="".join(ch for ch in credit if ch.isprintable()).strip()[:200],
                        deleted_at=now if hidden else None, origin=origin_text(origin), **made)
@@ -330,7 +345,7 @@ def listing(db: Session, owner: int, offset: int, limit: int) -> dict[str, Any]:
 
 
 def _row(db: Session, image_id: str) -> DesignImage:
-    row = db.get(DesignImage, image_id) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    row = db.get(DesignImage, image_id) if is_id(image_id) else None
     if row is None:
         raise error("not_found", "Not found.", 404)
     return row
@@ -350,7 +365,7 @@ def _shipped(image_id: str) -> DesignImage | None:
 
 
 def info(db: Session, image_id: str) -> DesignImage:
-    shipped = _shipped(image_id) if re.fullmatch(r"[0-9a-f]{32}", image_id) else None
+    shipped = _shipped(image_id) if is_id(image_id) else None
     return shipped if shipped is not None else _row(db, image_id)
 
 
