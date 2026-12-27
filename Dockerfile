@@ -52,6 +52,10 @@ ENV PYTHONUNBUFFERED=1 \
     NEXDESIGN_FRONTEND_DIST=/app/static \
     PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
 
+# The C library keeps memory that was given back in up to eight heaps per core, and the server answers in forty threads:
+# under a long load of images, exports and uploads it held some 350 MB more than with two heaps, at the same speed.
+ENV MALLOC_ARENA_MAX=2
+
 WORKDIR /app
 
 # curl for the healthcheck, gosu to drop root at start.
