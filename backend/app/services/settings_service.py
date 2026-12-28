@@ -15,6 +15,9 @@ from ..vendor.nexoidc import flow
 DEFAULTS: dict[str, Any] = {
     #: The version that ran last on this data: a different one at the start makes a backup first.
     "running_version": "",
+    #: The full versions of images nobody needs any more are gone (services/image_tidy); a backup of before brings them
+    #: back together with this being off.
+    "images_tidied": False,
     "log_mode": "normal",
     "log_mode_until": None,
     #: off | daily | weekly | monthly (the shared module sicherung). Daily in the night unless the operator decides

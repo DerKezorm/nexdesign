@@ -24,12 +24,13 @@ import secrets
 import sqlite3
 import threading
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from typing import Any
 
 from PIL import ExifTags, Image, ImageOps, UnidentifiedImageError
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from ..config import get_settings
@@ -304,16 +305,48 @@ def _pixels(data: bytes) -> int:
         return 0
 
 
-def _decoded(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
-    """``_raster`` in one of the few threads for it; waits for its turn. Everything that decodes an image asks here."""
+def _in_turn[T](data: bytes, work: Callable[[], T]) -> T:
+    """``work`` on the image ``data`` in one of the few threads for it; waits for its turn. Everything that decodes an
+    image asks here."""
 
-    def work() -> dict[str, Any]:
+    def run() -> T:
         if _pixels(data) <= LARGE_PIXELS:
-            return _raster(data, kind, name, limit)
+            return work()
         with _ONE_LARGE:
-            return _raster(data, kind, name, limit)
+            return work()
 
-    return _DECODERS.submit(work).result()
+    return _DECODERS.submit(run).result()
+
+
+def _decoded(data: bytes, kind: str, name: str, limit: int) -> dict[str, Any]:
+    return _in_turn(data, lambda: _raster(data, kind, name, limit))
+
+
+def drop_spare(db: Session, image_id: str) -> int:
+    """Takes away the full version of a stored image whose file every browser draws right (up to 0.7.3 every image got
+    one), and answers the bytes it held. The smaller versions go too where they would look different today (a colour
+    profile, 16 bits); they are made again when asked for. The file itself is never touched."""
+    row = db.execute(select(DesignImage.original, DesignImage.kind, func.length(DesignImage.full))
+                     .where(DesignImage.id == image_id)).one_or_none()
+    # No transaction stays open while the image is looked at.
+    db.commit()
+    if row is None or not row[2]:
+        return 0
+    data, kind, held = row
+
+    def look() -> tuple[bool, bool]:
+        with Image.open(io.BytesIO(data)) as image:
+            return _drawn_right(image, data, kind), _profile(image) is not None or image.mode.startswith("I;16")
+
+    spare, looks_different = _in_turn(data, look)
+    if not spare:
+        return 0
+    values: dict[str, Any] = {"full": None, "full_type": ""}
+    if looks_different:
+        values |= {"display": None, "thumb": None}
+    db.execute(update(DesignImage).where(DesignImage.id == image_id).values(values))
+    db.commit()
+    return int(held)
 
 
 def _clean_name(name: str) -> str:
@@ -502,6 +535,9 @@ def variant(db: Session, image_id: str, which: str) -> tuple[bytes, str]:
         # Left out of a backup: made again from the original.
         original = db.scalar(select(DesignImage.original).where(DesignImage.id == image_id)) or b""
         made = _decoded(original, row.kind, row.name, STORED_PIXELS)
+        # All of them together: one made by an earlier version may show other colours than those made now.
+        row.full = made["full"]
+        row.full_type = made["full_type"]
         row.display = made["display"]
         row.thumb = made["thumb"]
         db.commit()

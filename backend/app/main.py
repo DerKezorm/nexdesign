@@ -175,6 +175,17 @@ async def _warm_builtin_images(stop: asyncio.Event) -> None:
     logger.info("Images of the built-in templates ready: %d", made)
 
 
+async def _tidy_images(stop: asyncio.Event) -> None:
+    """Once, some time after a start: the full versions of stored images that nobody needs any more go."""
+    from .services import image_tidy
+
+    await asyncio.sleep(30)
+    try:
+        await image_tidy.run(stop)
+    except Exception:
+        logger.exception("Tidying the images failed; the next start tries again")
+
+
 def _backup_before_update() -> None:
     """A new version starting on data of an older one: a backup first, the way back if the new version goes wrong.
     Nothing to keep on a fresh data folder."""
@@ -239,6 +250,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         tasks.append(asyncio.create_task(cleanup.run_forever(stop)))
         tasks.append(asyncio.create_task(_sweep_forever(stop)))
         tasks.append(asyncio.create_task(_warm_builtin_images(stop)))
+        tasks.append(asyncio.create_task(_tidy_images(stop)))
     logger.info("nexdesign %s started sqlite=%s", __version__, sqlite3.sqlite_version)
     with SessionLocal() as db:
         konten_setup.announce_setup(KontenStore(db))
